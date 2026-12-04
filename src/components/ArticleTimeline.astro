@@ -25,15 +25,20 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
               ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
             data-fields={JSON.stringify({ year: article.date.slice(0, 4), category: article.category, evidence: article.evidence_type, tag: article.tags })}>
-            <div class="meta"><time datetime={article.date}>{dateLabel(article.date)}</time><span>{article.publisher}</span></div>
-            <h3><a href={article.url}>{article.title} <span aria-hidden="true">↗</span></a></h3>
-            <p>{article.description}</p>
-            <div class="meta">
-              <span>{categories[article.category]}</span>
-              <span>{evidence[article.evidence_type]}</span>
-              {article.tags.map((tag) => <span class="tag">{tag}</span>)}
-              {relatedActors.map((actor) => <a href={path(`threat-actors/#${actor.id}`)}>{actor.name}</a>)}
-              {relatedTools.map((tool) => <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>)}
+            <div class="article-byline">
+              <time datetime={article.date}>{dateLabel(article.date)}</time>
+              <span>{article.publisher}</span>
+            </div>
+            <div class="article-copy">
+              <h3><a href={article.url}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+              <p>{article.description}</p>
+              <div class="meta">
+                <span class="article-evidence">{evidence[article.evidence_type]}</span>
+                <span>{categories[article.category]}</span>
+                {article.tags.map((tag) => <span class="tag">{tag}</span>)}
+                {relatedActors.map((actor) => <a href={path(`threat-actors/#${actor.id}`)}>{actor.name}</a>)}
+                {relatedTools.map((tool) => <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>)}
+              </div>
             </div>
           </article>
         );
