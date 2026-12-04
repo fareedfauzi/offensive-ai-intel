@@ -71,7 +71,7 @@ a:hover { text-decoration: underline; }
 .site-header { margin-top: 1rem; }
 .site-header-inner {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: 14rem minmax(0, 1fr) auto;
   align-items: center;
   gap: .85rem;
   padding: .65rem .85rem;
@@ -308,16 +308,24 @@ details[open] > summary > .ui-icon { transform: rotate(90deg); }
 }
 
 .ui-icon { display: inline-block; width: .88em; height: .88em; vertical-align: -.06em; }
-.brand-symbol {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 auto;
-  border-radius: 9px;
-  background: var(--button-gradient);
-  color: #fff;
-  font-size: 22px;
+.brand-wordmark {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+  border-radius: .55rem;
+}
+.page-heading .image-heading {
+  width: min(100%, 40rem);
+  background: none;
+}
+.image-heading img { display: block; width: 100%; height: auto; border-radius: .65rem; }
+[data-theme='light'] .brand-wordmark,
+[data-theme='light'] .image-heading img {
+  background: #080c19;
+  border-radius: .65rem;
+}
+@media (max-width: 440px) {
+  .brand-wordmark { width: min(100%, 12rem); }
 }
 .article-details {
   display: grid;

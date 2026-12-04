@@ -7,10 +7,10 @@ import { path } from '../lib/utils';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const { title, description, updated, accent = 'violet', heading = title } = Astro.props as {
-  title: string; description: string; updated?: string; accent?: string; heading?: string;
+const { title, description, updated, accent = 'violet', heading = title, headingImage } = Astro.props as {
+  title: string; description: string; updated?: string; accent?: string; heading?: string; headingImage?: string;
 };
-const siteName = 'Offensive AI Intelligence';
+const siteName = 'Offensive AI Threat Intelligence';
 const pageTitle = `${title} | ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -39,7 +39,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <Header />
     <main id="main" class="shell" tabindex="-1">
       <div class="page-heading">
-        <h1>{heading}</h1>
+        <h1 class:list={{ 'image-heading': headingImage }}>
+          {headingImage ? <img src={path(headingImage)} width="1440" height="480" alt={heading} /> : heading}
+        </h1>
         <p>{description}</p>
         <slot name="heading-actions" />
       </div>
