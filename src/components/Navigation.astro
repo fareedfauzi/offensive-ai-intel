@@ -1,9 +1,11 @@
 ---
+import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 import { navigation } from '../lib/routes';
+const icons = ['chart', 'article', 'binoculars', 'link', 'actor', 'shield'] as const;
 ---
-<nav aria-label="Primary" class="shell flex flex-wrap gap-x-6">
-  {navigation.map(([label, route]) => (
-    <a href={path(route)} aria-current={Astro.url.pathname === path(route) ? 'page' : undefined}>{label}</a>
+<nav aria-label="Primary">
+  {navigation.map(([label, route], index) => (
+    <a href={path(route)} aria-current={Astro.url.pathname === path(route) ? 'page' : undefined}><Icon name={icons[index]} /> {label}</a>
   ))}
 </nav>

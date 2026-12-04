@@ -10,7 +10,7 @@ export const classificationColors: Record<Category, string> = {
   autonomous: '#784ba4',
   uncategorized: '#64748b',
 };
-export const categoricalColors = ['#08766e', '#3d5299', '#784ba4', '#348897', '#5869a6', '#9165a7', '#64748b'];
+export const categoricalColors = ['#187e77', '#5555bd', '#8944ba', '#186f98', '#9a3d81', '#8d5818', '#566988'];
 
 export function rankValues(rows: AnalyticsArticle[], field: CountField): Ranked[] {
   const counts = new Map<string, number>();

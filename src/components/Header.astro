@@ -3,13 +3,34 @@ import Icon from './Icon.astro';
 import Navigation from './Navigation.astro';
 import { path } from '../lib/utils';
 ---
-<header class="site-header">
-  <div class="shell flex items-center justify-between gap-4 py-5">
-    <a class="brand flex items-center gap-3" href={path()}>
+<header class="site-header shell">
+  <div class="site-header-inner">
+    <a class="brand" href={path()}>
       <span class="brand-symbol"><Icon name="crosshairs" /></span>
       Offensive AI Intelligence
     </a>
-    <a class="github" href="https://github.com/fareedfauzi/offensive-ai-intel"><Icon name="github" /> GitHub</a>
+    <Navigation />
+    <div class="site-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme">
+        <span class="theme-light-icon"><Icon name="sun" /></span>
+        <span class="theme-dark-icon"><Icon name="moon" /></span>
+      </button>
+      <a class="github" href="https://github.com/fareedfauzi/offensive-ai-intel" aria-label="GitHub repository"><Icon name="github" /> <span>GitHub</span></a>
+    </div>
   </div>
-  <Navigation />
 </header>
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const root = document.documentElement;
+  function updateLabel() {
+    toggle.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+  }
+  updateLabel();
+  toggle.addEventListener('click', () => {
+    const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    try { localStorage.setItem('oai-theme', theme); } catch {}
+    updateLabel();
+    window.dispatchEvent(new Event('oai-theme-change'));
+  });
+</script>

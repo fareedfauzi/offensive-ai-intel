@@ -11,7 +11,7 @@ import { dateLabel, lastUpdated, options, path } from '../lib/utils';
 const data = loadData();
 const formatOptions: [string, string][] = Object.entries(formats).map(([id, [name]]) => [id, name]);
 ---
-<BaseLayout title="Detections" description="Defensive rules and hunting queries for activity associated with AI-enabled cyber operations." updated={lastUpdated(data)}>
+<BaseLayout accent="amber" title="Detections" description="Defensive rules and hunting queries for activity associated with AI-enabled cyber operations." updated={lastUpdated(data)}>
   <div data-list>
     <Filters label="Search detections" filters={[
       { key: 'platform', label: 'Platform', options: options(data.detections.map((row) => row.platform)) },

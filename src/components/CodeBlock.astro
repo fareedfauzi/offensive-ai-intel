@@ -15,6 +15,6 @@ const tokens = language === 'generic'
     {download && <a class="button" href={download} download>Download rule</a>}
   </div>
   {language && language !== 'generic'
-    ? <Code code={code} lang={language} theme="github-light" />
+    ? <Code code={code} lang={language} themes={{ light: 'github-light', dark: 'github-dark' }} />
     : <pre><code>{tokens.map((token, index) => index % 2 ? <span class="code-literal">{token}</span> : token)}</code></pre>}
 </div>

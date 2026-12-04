@@ -467,6 +467,7 @@ async function start(root: HTMLElement) {
   });
   for (const control of Object.values(controls)) control.addEventListener('change', update);
   for (const control of matrices) control.addEventListener('change', update);
+  window.addEventListener('oai-theme-change', update);
   toolbar.hidden = false;
   update();
 }

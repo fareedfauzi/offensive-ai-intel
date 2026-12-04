@@ -9,7 +9,7 @@ import { lastUpdated } from '../lib/utils';
 const data = loadData();
 const { articles } = data;
 ---
-<BaseLayout title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+<BaseLayout accent="purple" title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
   <div data-list data-query-filters>
     <Filters label="Search articles" filters={articleFilterOptions(articles)} dateRange />
     <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />

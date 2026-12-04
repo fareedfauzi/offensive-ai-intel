@@ -8,7 +8,7 @@ import { loadData } from '../lib/data-loader';
 import { dateLabel, lastUpdated, options } from '../lib/utils';
 const data = loadData();
 ---
-<BaseLayout title="Tools & Sources" description="Public documentation on offensive AI tooling and original reporting sources." updated={lastUpdated(data)}>
+<BaseLayout accent="teal" title="Tools & Sources" description="Public documentation on offensive AI tooling and original reporting sources." updated={lastUpdated(data)}>
   <nav class="tab-bar" aria-label="Resource sections" data-resource-tabs>
     <a href="#tools" id="tools-tab">Tools</a>
     <a href="#sources" id="sources-tab">Sources</a>

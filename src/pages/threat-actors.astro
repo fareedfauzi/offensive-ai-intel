@@ -9,7 +9,7 @@ import { lastUpdated, dateLabel } from '../lib/utils';
 const data = loadData();
 const actors = data['threat-actors'];
 ---
-<BaseLayout title="Threat Actors" description="Public reporting on how tracked threat actors have used AI in cyber operations." updated={lastUpdated(data)}>
+<BaseLayout accent="pink" title="Threat Actors" description="Public reporting on how tracked threat actors have used AI in cyber operations." updated={lastUpdated(data)}>
   <div data-list>
     <Filters label="Search threat actors" />
     {actors.map((actor) => (

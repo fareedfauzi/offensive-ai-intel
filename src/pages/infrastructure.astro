@@ -10,7 +10,7 @@ const data = loadData();
 const { infrastructure, tools } = data;
 const toolNames = new Map(tools.map((tool) => [tool.id, tool.name]));
 ---
-<BaseLayout title="Infrastructure Hunting" description="Reference fingerprints for reviewing infrastructure associated with offensive AI operations. A software match alone cannot establish malicious activity." updated={lastUpdated(data)}>
+<BaseLayout accent="cyan" title="Infrastructure Hunting" description="Reference fingerprints for reviewing infrastructure associated with offensive AI operations. A software match alone cannot establish malicious activity." updated={lastUpdated(data)}>
   <div data-list>
     <Filters label="Search fingerprints" filters={[
       { key: 'platform', label: 'Platform', options: options(infrastructure.map((row) => row.platform)) },

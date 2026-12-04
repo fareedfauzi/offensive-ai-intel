@@ -17,9 +17,15 @@ const tooltip = {
   borderWidth: 0,
   textStyle: { color: '#fff', fontSize: 12 },
 };
-const textStyle = { fontFamily: 'system-ui, sans-serif', fontSize: 12, color: '#26354b' };
-const categoryAxis = { type: 'category', axisTick: { show: false }, axisLine: { lineStyle: { color: '#d8e0eb' } } };
-const valueAxis = { type: 'value', minInterval: 1, splitLine: { lineStyle: { color: '#e6edf4' } } };
+function chartColors() {
+  const style = getComputedStyle(document.documentElement);
+  return {
+    text: style.getPropertyValue('--muted').trim(),
+    heading: style.getPropertyValue('--heading').trim(),
+    grid: style.getPropertyValue('--chart-grid').trim(),
+    surface: style.getPropertyValue('--panel').trim(),
+  };
+}
 
 export function setupCharts(root: HTMLElement, navigate: (filters: Filters) => void) {
   const states = new Map<HTMLElement, ChartState>();
@@ -69,7 +75,7 @@ export function setupCharts(root: HTMLElement, navigate: (filters: Filters) => v
       animation: !matchMedia('(prefers-reduced-motion: reduce)').matches,
       animationDuration: 250,
       animationDurationUpdate: 150,
-      textStyle,
+      textStyle: { fontFamily: 'Plus Jakarta Sans Variable, system-ui, sans-serif', fontSize: 12, color: chartColors().text },
       ...state.options,
     }, { notMerge: true });
   }
@@ -85,14 +91,15 @@ export function setupCharts(root: HTMLElement, navigate: (filters: Filters) => v
 }
 
 export function donut(values: PlotValue[], center: string, unit: string): PlotOptions {
+  const colors = chartColors();
   return {
     tooltip: { ...tooltip, trigger: 'item', formatter: `{b}\n{c} ${unit} · {d}%` },
     graphic: [
-      { type: 'text', left: 'center', top: 'middle', style: { text: center, fontSize: 24, fontWeight: 700, fill: '#14223a' }, silent: true },
+      { type: 'text', left: 'center', top: 'middle', style: { text: center, fontSize: 24, fontWeight: 700, fill: colors.heading }, silent: true },
     ],
     series: [{
       type: 'pie', radius: ['54%', '82%'], data: values, label: { show: false },
-      itemStyle: { borderColor: '#fff', borderWidth: 2 },
+      itemStyle: { borderColor: colors.surface, borderWidth: 2 },
       emphasis: { scaleSize: 5 },
     }],
   };
@@ -105,11 +112,19 @@ interface Series {
 }
 
 export function bars(labels: string[], series: Series[], horizontal = false, stacked = false): PlotOptions {
+  const colors = chartColors();
+  const valueAxis = {
+    type: 'value', minInterval: 1,
+    axisLabel: { color: colors.text },
+    splitLine: { lineStyle: { color: colors.grid } },
+  };
   const labelAxis = {
-    ...categoryAxis,
+    type: 'category',
+    axisTick: { show: false },
+    axisLine: { lineStyle: { color: colors.grid } },
     data: labels,
     ...(horizontal ? { inverse: true } : {}),
-    axisLabel: { hideOverlap: true, ...(horizontal ? { width: 86, overflow: 'truncate' } : { fontSize: 10 }) },
+    axisLabel: { color: colors.text, hideOverlap: true, ...(horizontal ? { width: 86, overflow: 'truncate' } : { fontSize: 10 }) },
   };
   return {
     tooltip: { ...tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
@@ -119,7 +134,7 @@ export function bars(labels: string[], series: Series[], horizontal = false, sta
     series: series.map(({ name, color, values }) => ({
       name, type: 'bar', data: values, ...(stacked ? { stack: 'total' } : {}),
       barMaxWidth: horizontal ? 22 : 34,
-      itemStyle: { color },
+      itemStyle: { color, borderRadius: stacked ? 0 : horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0] },
       emphasis: { focus: 'series' },
     })),
   };
@@ -132,7 +147,7 @@ export function treemap(values: PlotValue[]): PlotOptions {
       type: 'treemap', data: values, nodeClick: false, roam: false, breadcrumb: { show: false },
       left: 0, right: 0, top: 0, bottom: 0,
       label: { show: true, color: '#fff', fontSize: 11, lineHeight: 15, overflow: 'truncate', formatter: '{b}\n{c}' },
-      itemStyle: { borderColor: '#fff', gapWidth: 2 },
+      itemStyle: { borderColor: chartColors().surface, gapWidth: 2 },
     }],
   };
 }
@@ -156,7 +171,7 @@ export function sankey(nodes: FlowNode[], links: FlowLink[]): PlotOptions {
       data: nodes.map((node) => ({ ...node, count: node.value, value: undefined, name: node.id })),
       links, lineStyle: { color: 'gradient', opacity: 0.32, curveness: 0.48 },
       emphasis: { focus: 'trajectory' },
-      label: { color: '#26354b', fontSize: 10, width: 112, overflow: 'truncate', formatter: (params: { name: string }) => labels.get(params.name) ?? params.name },
+      label: { color: chartColors().text, fontSize: 10, width: 112, overflow: 'truncate', formatter: (params: { name: string }) => labels.get(params.name) ?? params.name },
     }],
   };
 }
