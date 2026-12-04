@@ -2,18 +2,22 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
+import ArticleCoverage from '../components/ArticleCoverage.astro';
 import ArticleTimeline from '../components/ArticleTimeline.astro';
 import { loadData } from '../lib/data-loader';
 import { categories, evidence } from '../lib/schemas';
-import { lastUpdated, options } from '../lib/utils';
+import { dateLabel, lastUpdated, options } from '../lib/utils';
 const data = loadData();
 const { articles } = data;
+const months = [...new Set(articles.map(({ date }) => date.slice(0, 7)))].sort().reverse();
 const years = [...new Set(articles.map(({ date }) => date.slice(0, 4)))].sort().reverse();
 ---
 <BaseLayout title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
   <div data-list>
+    <ArticleCoverage articles={articles} />
     <Filters label="Search articles" filters={[
       { key: 'year', label: 'Year', options: years.map((year) => [year, year]) },
+      { key: 'month', label: 'Month', options: months.map((month) => [month, dateLabel(`${month}-01`, true)]) },
       { key: 'category', label: 'Classification', options: Object.entries(categories) },
       { key: 'evidence', label: 'Evidence', options: Object.entries(evidence) },
       { key: 'tag', label: 'Tag', options: options(articles.flatMap((article) => article.tags)) },

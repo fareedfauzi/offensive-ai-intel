@@ -7,6 +7,10 @@ function normalize(value: string) {
 for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const search = list.querySelector<HTMLInputElement>('[data-search]');
   const filters = [...list.querySelectorAll<HTMLSelectElement>('[data-filter]')];
+  const coverageButtons = [...list.querySelectorAll<HTMLButtonElement>('[data-coverage-available]')];
+  const filtersByKey = new Map(filters.map((filter) => [filter.dataset.filter, filter]));
+  const year = filtersByKey.get('year');
+  const month = filtersByKey.get('month');
   const records = [...list.querySelectorAll<HTMLElement>('[data-record]')].map((element) => ({
     element,
     text: normalize(element.dataset.record ?? ''),
@@ -18,6 +22,9 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const controls = list.querySelector<HTMLElement>('[data-controls]');
 
   function update() {
+    for (const button of coverageButtons) {
+      button.setAttribute('aria-pressed', String(filtersByKey.get(button.dataset.coverageFilter)?.value === button.value));
+    }
     const words = normalize(search?.value ?? '').trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const { element, text, fields } of records) {
@@ -37,7 +44,24 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
     if (controls) controls.hidden = false;
     if (counter) counter.hidden = false;
     search?.addEventListener('input', update);
-    for (const filter of filters) filter.addEventListener('change', update);
+    for (const filter of filters) {
+      filter.addEventListener('change', () => {
+        if (year?.value && month?.value && !month.value.startsWith(year.value)) {
+          if (filter === month) year.value = '';
+          if (filter === year) month.value = '';
+        }
+        update();
+      });
+    }
+    for (const button of coverageButtons) {
+      const filter = filtersByKey.get(button.dataset.coverageFilter);
+      if (!filter) continue;
+      button.disabled = false;
+      button.addEventListener('click', () => {
+        filter.value = filter.value === button.value ? '' : button.value;
+        filter.dispatchEvent(new Event('change'));
+      });
+    }
     update();
   }
 }

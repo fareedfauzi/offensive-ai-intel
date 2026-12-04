@@ -1,0 +1,65 @@
+---
+import { categories, type Intelligence } from '../lib/schemas';
+import { dateLabel } from '../lib/utils';
+
+const { articles } = Astro.props as { articles: Intelligence['articles'] };
+const monthlyCounts = new Map<string, number>();
+const classificationCounts = new Map<keyof typeof categories, number>();
+for (const article of articles) {
+  const month = article.date.slice(0, 7);
+  monthlyCounts.set(month, (monthlyCounts.get(month) ?? 0) + 1);
+  classificationCounts.set(article.category, (classificationCounts.get(article.category) ?? 0) + 1);
+}
+const latest = [...monthlyCounts.keys()].sort().at(-1);
+const end = new Date(`${latest}-01T00:00:00Z`);
+const shortMonth = new Intl.DateTimeFormat('en', {month: 'short', timeZone: 'UTC'});
+const months = latest ? Array.from({length: 12}, (_, index) => {
+  const date = new Date(Date.UTC(end.getUTCFullYear(), end.getUTCMonth() - 11 + index, 1));
+  const key = date.toISOString().slice(0, 7);
+  return { key, short: shortMonth.format(date), label: dateLabel(date.toISOString(), true), count: monthlyCounts.get(key) ?? 0 };
+}) : [];
+const peak = Math.max(1, ...months.map(({ count }) => count));
+---
+{latest && <section class="coverage" aria-labelledby="coverage-heading">
+  <h2 id="coverage-heading">Coverage at a glance</h2>
+  <div class="coverage-panels">
+    <div>
+      <div class="coverage-heading">
+        <h3>Articles published</h3>
+        <p>{months[0].label} – {months[11].label}</p>
+      </div>
+      <ul class="coverage-chart" aria-label="Monthly article counts">
+        {months.map(({ key, short, label, count }) => (
+          <li>
+            <button type="button" data-coverage-filter="month" value={key} aria-pressed="false"
+              aria-label={`${label}, ${count} ${count === 1 ? 'article' : 'articles'}`} disabled
+              data-coverage-available={count > 0 ? '' : undefined}>
+              <span class="coverage-track" aria-hidden="true">
+                <span class="coverage-bar" style={`--bar-height: ${count / peak * 100}%`}></span>
+              </span>
+              <span aria-hidden="true">{count}</span>
+              <span class="coverage-month" aria-hidden="true">{short}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <div class="coverage-heading">
+        <h3>Attack classifications</h3>
+        <p>All articles</p>
+      </div>
+      <ul class="coverage-categories">
+        {Object.entries(categories).map(([key, label]) => {
+          const count = classificationCounts.get(key as keyof typeof categories) ?? 0;
+          return <li>
+            <button type="button" data-coverage-filter="category" value={key} aria-pressed="false" disabled
+              data-coverage-available={count > 0 ? '' : undefined}>
+              <span>{label}</span><strong>{count}</strong>
+            </button>
+          </li>;
+        })}
+      </ul>
+    </div>
+  </div>
+</section>}
