@@ -1,42 +1,254 @@
 ---
-import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
+import Icon from '../components/Icon.astro';
 import CodeBlock from '../components/CodeBlock.astro';
-import RelatedArticles from '../components/RelatedArticles.astro';
 import { loadData } from '../lib/data-loader';
-import { formats } from '../lib/schemas';
-import { dateLabel, lastUpdated, options, path, toolLink } from '../lib/utils';
+import { packFormats, packStatus } from '../lib/schemas';
+import { lastUpdated } from '../lib/utils';
+
 const data = loadData();
-const formatOptions: [string, string][] = Object.entries(formats).map(([id, [name]]) => [id, name]);
+const packs = data['detection-packs'];
+const statusOrder = Object.keys(packStatus) as (typeof packStatus extends Record<infer K, string> ? K : never)[];
+const statusLabel = packStatus;
+
+const ruleCount = (rules: Record<string, number | undefined>) => Object.values(rules).reduce<number>((n, value) => n + (value ?? 0), 0);
+const frameworkLine = (framework: (typeof packs)[number]['frameworks'][number]) => {
+  const parts: string[] = [];
+  if (framework.rules) {
+    for (const [key, value] of Object.entries(framework.rules)) {
+      if (value) parts.push(`${value} ${key}`);
+    }
+  }
+  if (framework.indicators) parts.push(`${framework.indicators} indicators`);
+  return parts.join(' · ');
+};
+const sorted = (frameworks: (typeof packs)[number]['frameworks']) =>
+  [...frameworks].sort((a, b) =>
+    statusOrder.indexOf(a.status) - statusOrder.indexOf(b.status)
+    || (b.exposed_active ?? -1) - (a.exposed_active ?? -1)
+    || ruleCount(b.rules ?? {}) - ruleCount(a.rules ?? {})
+    || a.name.localeCompare(b.name));
+
+const statusOptions: [string, string][] = statusOrder
+  .filter((status) => packs.some((pack) => pack.frameworks.some((framework) => framework.status === status)))
+  .map((status) => [status, statusLabel[status]]);
+const totals = [
+  ['Packs', packs.length],
+  ['Frameworks covered', packs.reduce((n, pack) => n + pack.frameworks.length, 0)],
+  ['Rule formats', new Set(packs.flatMap((pack) => pack.formats.map(({ format }) => format))).size],
+  ['Indicators', packs.reduce((n, pack) => n + (pack.indicators ?? 0), 0)],
+] as const;
 ---
-<BaseLayout accent="amber" title="Detections" description="Defensive rules and hunting queries for activity associated with AI-enabled cyber operations." updated={lastUpdated(data)}>
-  <div data-list>
-    {data.detections.length > 0 && <Filters label="Search detections" filters={[
-      { key: 'platform', label: 'Platform', options: options(data.detections.map((row) => row.platform)) },
-      { key: 'format', label: 'Format', options: formatOptions },
-    ]} />}
-    {data.detections.map((row) => {
-      const [label, extension, language] = formats[row.format];
-      const tool = data.tools.find(({ id }) => id === row.tool);
+<BaseLayout
+  accent="amber"
+  title="Detections"
+  description="External detection packs for agentic and AI-enabled attacks: what each one covers, which frameworks it names, and how to run it."
+  updated={lastUpdated(data)}
+>
+  <div data-list id="detections">
+    <div class="det-intro">
+      <p>
+        This site does not publish its own detection rules. It indexes the community packs that do, because what an
+        attacking AI agent leaves behind is tool-specific and changes with every fork: the projects below review the
+        frameworks' source code, publish rules for the traces it produces, and keep them tested. Counts are as
+        published by each project at the commit shown; deploy rules monitor-only until you have tuned them on your own
+        data.
+      </p>
+      <dl class="det-stats">
+        {totals.map(([label, value]) => <div><dt>{label}</dt><dd>{value.toLocaleString('en-GB')}</dd></div>)}
+      </dl>
+    </div>
+    <Filters label="Search packs, frameworks or formats" filters={[{ key: 'status', label: 'Framework seen in', options: statusOptions }]} />
+    {packs.map((pack) => {
+      const frameworks = sorted(pack.frameworks);
+      const seen = frameworks.filter((framework) => framework.status === 'attacks').length;
+      const search = [
+        pack.name, pack.publisher, pack.summary, pack.scope, pack.license,
+        ...pack.formats.map(({ format, note }) => `${packFormats[format]} ${note} ${format}`),
+        ...pack.highlights, ...pack.tiers.map(({ tier, meaning }) => `${tier} ${meaning}`),
+        ...frameworks.map((framework) => `${framework.name} ${framework.summary} ${framework.seen_in ?? ''}`),
+      ].join(' ');
       return (
-        <article class="record" id={row.id} data-record={`${Object.values(row).join(' ')} ${label} ${tool?.name ?? ''}`}
-          data-fields={JSON.stringify({ platform: row.platform, format: row.format })}>
-          <h2 class="record-title">{row.name}</h2>
-          <div class="meta">
-            <span>{label}</span><span>{row.platform}</span>
-            <span>Updated <time datetime={row.last_updated}>{dateLabel(row.last_updated)}</time></span>
-          </div>
-          <p>{row.description}</p>
-          <p>Required telemetry · {row.telemetry}</p>
-          <p>Technique · {row.technique} {tool && <a href={toolLink(tool)}>{tool.name}</a>}</p>
-          <CodeBlock code={row.rule} language={language} label="Copy rule" download={path(`downloads/detections/${row.id}.${extension}`)} />
-          <p class="meta"><span>{row.author}</span><span>{row.license}</span><a href={row.reference}>Reference <Icon name="external" /></a></p>
-          {row.article && <RelatedArticles ids={[row.article]} articles={data.articles} />}
+        <article class="det-pack" id={pack.id} data-record={search} data-fields={JSON.stringify({ status: frameworks.map((framework) => framework.status) })}>
+          <header class="det-head">
+            <div class="det-title">
+              <h2>{pack.name}</h2>
+              <p class="meta">
+                <span>{pack.publisher}</span>
+                <span>v{pack.version} · {pack.released}</span>
+                <span>{pack.license}</span>
+              </p>
+            </div>
+            <div class="det-links">
+              <a class="button" href={pack.url} target="_blank" rel="noreferrer noopener">Repository <Icon name="external" /></a>
+              {pack.writeup && <a class="button" href={pack.writeup} target="_blank" rel="noreferrer noopener">Write-up <Icon name="external" /></a>}
+            </div>
+          </header>
+          <p class="det-summary">{pack.summary}</p>
+          <p class="det-scope"><strong>{pack.scope}</strong></p>
+
+          <ul class="det-formats">
+            {pack.formats.map(({ format, count, note }) => (
+              <li>
+                <span class="det-format-name">{packFormats[format]}</span>
+                {count !== undefined && <span class="det-format-count">{count.toLocaleString('en-GB')}</span>}
+                <span class="det-format-note">{note}</span>
+              </li>
+            ))}
+          </ul>
+
+          {pack.highlights.length > 0 && (
+            <ul class="det-highlights">
+              {pack.highlights.map((highlight) => <li>{highlight}</li>)}
+            </ul>
+          )}
+
+          {pack.tiers.length > 0 && (
+            <div class="det-tiers">
+              <h3>Confidence tiers</h3>
+              <ul>
+                {pack.tiers.map(({ tier, meaning, action }) => (
+                  <li>
+                    <span class="det-tier" data-tier={tier}>{tier}</span>
+                    <span class="det-tier-meaning">{meaning}</span>
+                    <span class="det-tier-action">{action}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <dl class="det-deploy">
+            {pack.deploy.map(({ target, how }) => (
+              <div><dt>{target}</dt><dd>{how}</dd></div>
+            ))}
+          </dl>
+
+          {pack.quickstart && (
+            <details class="det-quickstart">
+              <summary>Quick start</summary>
+              <CodeBlock code={pack.quickstart} language="generic" label="Copy commands" />
+            </details>
+          )}
+
+          <details class="det-frameworks" open={frameworks.length <= 5}>
+            <summary>
+              {pack.frameworks.length} frameworks covered, {seen} seen in attacks — expand for the rules and exposure per framework
+              {pack.exposure_as_of && <span class="det-fw-caveat"> · exposure counted to {pack.exposure_as_of}</span>}
+            </summary>
+            <ul>
+              {frameworks.map((framework) => (
+                <li id={`${pack.id}-${framework.id}`} data-in-frameworks>
+                  <div class="det-fw-head">
+                    <a class="det-fw-name" href={framework.url} target="_blank" rel="noreferrer noopener">{framework.name}</a>
+                    <span class="det-fw-status" data-status={framework.status}>{statusLabel[framework.status]}</span>
+                    {framework.exposed_active !== undefined && (
+                      <span class="det-fw-exposure" title={`${framework.exposed_30d?.toLocaleString('en-GB') ?? framework.exposed_active.toLocaleString('en-GB')} seen in the past 30 days`}>
+                        {framework.exposed_active.toLocaleString('en-GB')} exposed
+                      </span>
+                    )}
+                  </div>
+                  <p class="det-fw-summary">{framework.summary}</p>
+                  {framework.seen_in && <p class="det-fw-seen">Seen in {framework.seen_in}</p>}
+                  {frameworkLine(framework) && <p class="det-fw-rules">{frameworkLine(framework)}</p>}
+                </li>
+              ))}
+            </ul>
+          </details>
         </article>
       );
     })}
-    <Empty message={!data.detections.length && 'No detection rules have been published yet.'} />
+    <Empty message={!packs.length && 'No detection packs have been indexed yet.'} />
   </div>
 </BaseLayout>
+
+<style>
+  .det-intro {
+    border: 1px solid var(--border);
+    border-radius: .85rem;
+    background: var(--wash);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .det-intro p { color: var(--muted); font-size: .86rem; line-height: 1.7; max-width: 84ch; margin: 0; }
+  .det-stats { display: flex; flex-wrap: wrap; gap: .55rem 1.6rem; margin: .9rem 0 0; }
+  .det-stats div { display: grid; gap: .1rem; }
+  .det-stats dt { color: var(--muted); font: 650 .72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .det-stats dd { margin: 0; color: var(--accent); font: 700 1.25rem/1.2 var(--font-display, inherit); }
+
+  .det-pack {
+    border: 1px solid var(--border);
+    border-radius: .85rem;
+    background: var(--panel);
+    padding: 1.1rem;
+    margin-bottom: 1rem;
+    display: grid;
+    gap: .7rem;
+    overflow-wrap: anywhere;
+    scroll-margin-top: 1rem;
+  }
+  .det-head { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: flex-start; justify-content: space-between; }
+  .det-title h2 { font-size: 1.2rem; margin: 0; }
+  .det-title .meta { margin-top: .25rem; }
+  .det-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .det-links .button { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; min-height: 2.2rem; padding-block: .35rem; }
+  .det-links :global(.ui-icon) { font-size: .8em; }
+  .det-summary { margin: 0; font-size: .9rem; line-height: 1.7; max-width: 88ch; }
+  .det-scope { margin: 0; color: var(--muted); font-size: .8rem; }
+  .det-scope strong { color: var(--heading); font-weight: 600; }
+
+  .det-formats { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .4rem; margin: 0; padding: 0; }
+  .det-formats li {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: .1rem .4rem;
+    align-items: baseline;
+    border: 1px solid var(--border);
+    border-radius: .5rem;
+    background: var(--bg);
+    padding: .45rem .6rem;
+  }
+  .det-format-name { color: var(--heading); font-size: .8rem; font-weight: 650; }
+  .det-format-count { color: var(--accent); font: 700 .8rem/1 var(--font-mono); justify-self: end; }
+  .det-format-note { grid-column: 1 / -1; color: var(--muted); font-size: .74rem; line-height: 1.5; }
+
+  .det-highlights { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: .82rem; line-height: 1.6; display: grid; gap: .2rem; }
+  .det-highlights li::marker { color: var(--accent); }
+
+  .det-tiers h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .4rem; font-family: var(--font-mono); }
+  .det-tiers ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+  .det-tiers li { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); gap: .15rem .6rem; align-items: baseline; font-size: .8rem; }
+  .det-tier { font: 700 .74rem/1.6 var(--font-mono); color: var(--bg); background: var(--accent); border-radius: .3rem; text-align: center; }
+  .det-tier[data-tier='T3'], .det-tier[data-tier='T4'] { background: var(--border); color: var(--heading); }
+  .det-tier-meaning { color: var(--heading); }
+  .det-tier-action { grid-column: 2; color: var(--muted); font-size: .76rem; }
+
+  .det-deploy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .3rem .9rem; margin: 0; }
+  .det-deploy div { border-left: 2px solid var(--border); padding-left: .55rem; }
+  .det-deploy dt { color: var(--heading); font-size: .78rem; font-weight: 650; }
+  .det-deploy dd { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+
+  .det-pack details { border-top: 1px solid var(--border); padding-top: .55rem; }
+  .det-pack summary { cursor: pointer; color: var(--link); font-size: .82rem; font-weight: 600; }
+  .det-pack summary:hover { text-decoration: underline; }
+  .det-fw-caveat { color: var(--muted); font-weight: 400; }
+
+  .det-frameworks ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; gap: .5rem; }
+  .det-frameworks li { border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .65rem; scroll-margin-top: 1rem; }
+  .det-frameworks li:target { outline: 1px solid var(--link); }
+  .det-fw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .5rem; }
+  .det-fw-name { color: var(--heading); font-size: .84rem; font-weight: 650; }
+  .det-fw-status { font: 600 .66rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--border); border-radius: .3rem; padding: .18rem .3rem; color: var(--muted); }
+  .det-fw-status[data-status='attacks'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+  .det-fw-exposure { margin-left: auto; color: var(--muted); font: 600 .68rem/1 var(--font-mono); }
+  .det-fw-summary { margin: .15rem 0 0; color: var(--muted); font-size: .76rem; line-height: 1.55; }
+  .det-fw-seen { margin: .15rem 0 0; color: var(--muted); font-size: .74rem; line-height: 1.5; font-style: italic; }
+  .det-fw-rules { margin: .15rem 0 0; color: var(--link); font: 600 .7rem/1.4 var(--font-mono); }
+
+  @media (max-width: 640px) {
+    .det-pack { padding: .85rem; }
+    .det-fw-exposure { margin-left: 0; }
+  }
+</style>

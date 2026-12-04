@@ -1,0 +1,1130 @@
+# External detection packs shown on /detections/. Counts come from each project's README, CHANGELOG
+# and test results at the recorded commit; the ThreatDefence framework list is parsed from its README
+# by build_packs.py. Re-check counts on each upstream release.
+- id: threatdefence-agentic-attack-detections
+  name: Agentic Attack Detections
+  publisher: ThreatDefence
+  url: https://github.com/ThreatDefence/agentic-attack-detections
+  license: MIT
+  license_url: https://github.com/ThreatDefence/agentic-attack-detections/blob/main/LICENSE
+  version: 2.13.0
+  released: '2026-12-02'
+  reviewed: '2026-12-04'
+  commit: 1e852da
+  summary: 'Detection content for agentic attack frameworks: tools that hand an intrusion to AI agents which plan, run real
+    attack tools and keep going until they reach a goal. Each framework folder is built from a review of the framework''s
+    source code and the public reporting on its use, with a note tracing every signal back to the line of code that produces
+    it.'
+  scope: 69 frameworks with rules, plus AI agent behaviour rules and general intrusion steps
+  formats:
+  - format: sentinel-kql
+    count: 333
+    note: 256 hunting queries and 77 Sentinel analytics rules
+  - format: sigma
+    count: 350
+    note: Per framework, AI agent behaviours and general intrusion steps
+  - format: suricata
+    count: 887
+    note: 'Release file with everything: 669 default, 116 hunting and 102 address rules'
+  - format: yara
+    count: 204
+    note: Container layers, home folders, /tmp and web roots
+  - format: zeek
+    note: Behaviour package with scripts for 7 frameworks, and Intel framework feeds
+  - format: stix
+    count: 1808
+    note: Indicators in the STIX 2.1 bundle, with per-framework lists
+  - format: splunk
+    note: One app with every framework, indicator lookups and a dashboard
+  - format: elastic
+    note: 'One NDJSON import: query rules, ES|QL correlations and an indicator match rule'
+  - format: waf
+    note: Cloudflare, AWS WAF and Azure WAF rules
+  - format: attack
+    count: 72
+    note: ATT&CK Navigator layers, one per framework and one for everything
+  indicators: 1808
+  highlights:
+  - Every rule names its MITRE ATT&CK techniques, with a Navigator layer per framework
+  - Behaviour rules that point at an AI agent whatever the framework or model behind it
+  - One-click Microsoft Sentinel deployment, a Splunk app and an Elastic import
+  - 'Sample capture and test flows: every Suricata rule is checked on Suricata 7 and 8'
+  - Dated count of exposed framework consoles found in internet-wide scan data
+  quickstart: "git clone https://github.com/ThreatDefence/agentic-attack-detections\ncd agentic-attack-detections\nmkdir -p\
+    \ out\nsuricata -r frameworks/artex/tests/artex-sample.pcap \\\n  -S frameworks/artex/suricata/artex.rules -l out -k none\n\
+    cat out/fast.log"
+  deploy:
+  - target: Microsoft Sentinel
+    how: Deploy-to-Azure template creates every analytics rule (disabled), the hunts and the AGENTIC_IOCs watchlist
+  - target: Defender XDR
+    how: Run the hunts from frameworks/*/sentinel/hunting/ in advanced hunting
+  - target: Suricata
+    how: agentic-attack-detections.rules from the latest release; HTTP rules need cleartext or decrypted traffic
+  - target: Zeek
+    how: zkg install the repository and set server_nets to your server ranges
+  - target: Splunk
+    how: Install the release .tgz and point the aad_indexes macro at your indexes
+  - target: Elastic
+    how: Import the release NDJSON through Security > Rules > Import; rules arrive disabled
+  - target: Any SIEM with Sigma
+    how: sigma convert the sigma/ folders, or take the conversions in generated/
+  - target: Threat intelligence platform
+    how: Import feeds/stix2.1-bundle.json into MISP or OpenCTI
+  exposure_as_of: '2026-11-25'
+  tools:
+  - artex
+  - cyberstrikeai
+  - hexstrike-ai
+  frameworks:
+  - id: artex
+    name: ARTEX
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/artex
+    status: attacks
+    summary: Go planner and worker agents with a web console. AntiFox is the same code renamed
+    seen_in: Storm-0940, Storm-3358, VAPOR PANDA and criminal groups, against Microsoft 365, Okta, AWS, Azure, web applications
+      and Active Directory
+    rules:
+      hunts: 15
+      analytics: 3
+      sigma: 16
+      suricata: 46
+      yara: 4
+    indicators: 247
+    exposed_active: 2478
+    exposed_30d: 3273
+  - id: cairn
+    name: Cairn
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cairn
+    status: attacks
+    summary: Python engine that drives Claude Code, Codex and Pi coding agents in Kali containers
+    seen_in: Online retailers, payment sites, Japanese web applications and WSUS servers
+    rules:
+      hunts: 6
+      analytics: 2
+      sigma: 3
+      suricata: 26
+      yara: 6
+    indicators: 73
+    exposed_active: 19
+    exposed_30d: 32
+  - id: pentagi
+    name: PentAGI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentagi
+    status: attacks
+    summary: Go multi-agent platform that runs Kali tools in a container per engagement
+    seen_in: Intrusions GTIG and Mandiant reported since August 2026, and a PaperCut exploitation operator's infrastructure
+    rules:
+      hunts: 5
+      analytics: 2
+      sigma: 3
+      suricata: 10
+      yara: 3
+    indicators: 39
+    exposed_active: 309
+    exposed_30d: 493
+  - id: hexstrike
+    name: HexStrike
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/hexstrike
+    status: attacks
+    summary: Python MCP server that gives any AI assistant about 150 security tools over an unauthenticated API
+    seen_in: NetScaler exploitation discussion in 2025, and intrusions GTIG and Mandiant reported
+    rules:
+      hunts: 4
+      analytics: 2
+      sigma: 3
+      suricata: 7
+      yara: 3
+    indicators: 22
+    exposed_active: 30
+    exposed_30d: 35
+  - id: cyberstrikeai
+    name: CyberStrikeAI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cyberstrikeai
+    status: attacks
+    summary: Go operator console whose agents run about 90 tools, with its own implants, C2 listeners and webshell manager
+    seen_in: FortiGate mass-exploitation infrastructure, an AWS intrusion, and education organizations in Africa and Latin
+      America
+    rules:
+      hunts: 5
+      analytics: 2
+      sigma: 7
+      suricata: 11
+      yara: 4
+    indicators: 74
+    exposed_active: 492
+    exposed_30d: 669
+  - id: strix
+    name: Strix
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/strix
+    status: attacks
+    summary: Python AI pentest agent that runs teams of agents in a Kali sandbox, on any model
+    seen_in: The retail card-theft campaign Gambit reported, where it found the flaws Cairn exploited
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 5
+      yara: 3
+    indicators: 49
+    exposed_active: 4
+    exposed_30d: 13
+  - id: hermes
+    name: Hermes Agent
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/hermes
+    status: attacks
+    summary: 'A legitimate general-purpose agent turned into an attack console: approvals off, a bundled jailbreak skill,
+      red-team personas'
+    seen_in: The Gambit retail operator, the Carbonato Docker botnet, and Thailand's Ministry of Finance
+    rules:
+      hunts: 4
+      analytics: 2
+      sigma: 3
+      suricata: 7
+      yara: 4
+    indicators: 79
+    exposed_active: 1220
+    exposed_30d: 2226
+  - id: agent-zero
+    name: Agent Zero
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/agent-zero
+    status: experimentation
+    summary: General-purpose agent in a Kali container with a built-in hacker profile and an open web UI
+    seen_in: Threat-actor experimentation GTIG reported, with no published indicators
+    rules:
+      hunts: 2
+      sigma: 1
+      suricata: 3
+      yara: 1
+    indicators: 8
+    exposed_active: 113
+    exposed_30d: 173
+  - id: redamon
+    name: RedAmon
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/redamon
+    status: source
+    summary: 'Self-hosted penetration testing platform: a web console, a recon pipeline and an agent that exploits from a
+      Kali sandbox with Metasploit'
+    rules:
+      hunts: 3
+      sigma: 3
+      suricata: 10
+      yara: 1
+    indicators: 19
+    exposed_active: 22
+    exposed_30d: 38
+  - id: xalgorix
+    name: Xalgorix
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/xalgorix
+    status: source
+    summary: Go binary with a web dashboard whose agent tests web applications and APIs without approval steps and re-exploits
+      each finding
+    rules:
+      hunts: 3
+      sigma: 3
+      suricata: 10
+      yara: 1
+    indicators: 24
+    exposed_active: 6
+    exposed_30d: 12
+  - id: pentestswarm
+    name: Pentest Swarm AI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentestswarm
+    status: source
+    summary: Go command-line tool that runs recon, exploit and report agents over about 40 security tools
+    rules:
+      hunts: 3
+      sigma: 3
+      suricata: 11
+      yara: 1
+    indicators: 15
+    exposed_active: 0
+    exposed_30d: 0
+  - id: shannon
+    name: Shannon
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/shannon
+    status: source
+    summary: 'TypeScript white-box AI pentester: Temporal workers drive model agents that read the code and test the running
+      application with a headless browser'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 3
+      yara: 5
+    indicators: 21
+  - id: pentestgpt
+    name: PentestGPT
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentestgpt
+    status: source
+    summary: Python agent from the USENIX Security 2024 paper that drives the Claude Code or Codex CLI with permission checks
+      off
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 9
+      yara: 3
+    indicators: 23
+  - id: cyber-autoagent
+    name: Cyber-AutoAgent
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cyber-autoagent
+    status: source
+    summary: Python agent on the Strands SDK that runs a penetration test from a Kali container without approval steps, with
+      a bundled Langfuse stack
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 8
+      suricata: 8
+      yara: 4
+    indicators: 19
+  - id: cai
+    name: CAI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cai
+    status: source
+    summary: Alias Robotics agent framework whose red team and bug bounty agents run shell commands, with an optional HTTP
+      API and session-log telemetry
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 6
+      suricata: 14
+      yara: 4
+    indicators: 22
+  - id: hacksynth
+    name: HackSynth
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/hacksynth
+    status: source
+    summary: 'Research CTF agent: a planner model writes one bash command per step, run in a Kali container'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 1
+      yara: 2
+    indicators: 10
+  - id: vulnbot
+    name: VulnBot
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/vulnbot
+    status: source
+    summary: Research multi-agent pentester that runs Kali tools over SSH, with an optional unauthenticated knowledge base
+      API
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 5
+      yara: 2
+    indicators: 15
+  - id: autopt
+    name: AutoPT
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/autopt
+    status: source
+    summary: Research web pentest agent that runs public vulhub exploits, with an unauthenticated Flask console on port 5000
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 6
+      yara: 2
+    indicators: 8
+  - id: pentestagent
+    name: PentestAgent (paper code)
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentestagent
+    status: source
+    summary: 'Research agent from arXiv 2411.05185: nmap, CVE lookup and a public exploit run with the model''s commands.
+      Not the GH05TCREW tool'
+    rules:
+      hunts: 3
+      sigma: 3
+      suricata: 3
+      yara: 2
+    indicators: 11
+  - id: ghostcrew-pentestagent
+    name: PentestAgent (GH05TCREW)
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/ghostcrew-pentestagent
+    status: source
+    summary: Python pentest agent (GH05TCREW/pentestagent) with a terminal UI, agent crews, Kali sandbox images and an unauthenticated
+      MCP server
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 3
+      yara: 1
+    indicators: 10
+  - id: darkmoon
+    name: DarkMoon
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/darkmoon
+    status: source
+    summary: OpenCode-based agent stack with 51 attack prompts, a root toolbox container and an unauthenticated MCP server
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 4
+      suricata: 12
+      yara: 3
+    indicators: 29
+  - id: nyxstrike
+    name: NyxStrike
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/nyxstrike
+    status: source
+    summary: HexStrike AI derivative with a web interface, a decision engine and about 200 tools over MCP
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 17
+      yara: 3
+    indicators: 38
+  - id: sapper-v2
+    name: sapper-v2
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/sapper-v2
+    status: source
+    summary: Contest kit that coordinates several coding assistants around a shared engagement graph, with a web board
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 6
+      yara: 2
+    indicators: 24
+  - id: neurosploit
+    name: NeuroSploit
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/neurosploit
+    status: source
+    summary: Rust multi-model harness with hundreds of specialist agents, an out-of-band channel and a web interface
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 9
+      suricata: 22
+      yara: 4
+    indicators: 30
+  - id: vigilo
+    name: Vigilo
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/vigilo
+    status: source
+    summary: Agent-driven web and white-box assessment platform published by CERT-EU; its grey-box agent names itself in every
+      request
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 18
+      yara: 2
+    indicators: 15
+  - id: pentest-copilot
+    name: Pentest Copilot
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentest-copilot
+    status: source
+    summary: BugBase web application whose agent runs commands in Kali, drives a browser agent and integrates with Mythic
+      C2; the first account to register owns it
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 11
+      yara: 2
+    indicators: 23
+  - id: cyber-harness
+    name: cyber-harness
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cyber-harness
+    status: source
+    summary: 'chainreactors Go agent harness (formerly AIScan): a scan agent running the chainreactors scanners, code audit,
+      and a Web Hub that controls nodes'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 16
+      yara: 3
+    indicators: 34
+  - id: chying-agent
+    name: CHYing-agent
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/chying-agent
+    status: source
+    summary: Contest agent on the Claude Agent SDK with an unauthenticated dashboard on every interface and fixed web terminal
+      markers
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 8
+      yara: 3
+    indicators: 19
+  - id: hexstrike-redteam
+    name: Hexstrike-redteam
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/hexstrike-redteam
+    status: source
+    summary: Copy of HexStrike with the BOAZ payload evasion framework behind five API routes, bound to every interface with
+      no auth
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 10
+      yara: 3
+    indicators: 34
+  - id: pentest-ai
+    name: pentest-ai
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentest-ai
+    status: source
+    summary: Python CLI and MCP server whose every request carries its name and a per-install id; its compose file serves
+      the dashboard without auth
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 24
+      yara: 2
+    indicators: 38
+  - id: lazyown
+    name: LazyOwn
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/lazyown
+    status: source
+    summary: Python red team framework with a multi-operator C2, HTTP beacons on a Gmail-like path, a DNS channel, and about
+      190 MCP tools for AI agents
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 23
+      yara: 5
+    indicators: 30
+  - id: h-pentest
+    name: H-Pentest
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/h-pentest
+    status: source
+    summary: 'Small contest pentest platform: an unauthenticated FastAPI backend with the Docker socket mounted, and a Vue
+      console'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 7
+      yara: 2
+    indicators: 15
+  - id: incalmo
+    name: Incalmo
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/incalmo
+    status: source
+    summary: 'CMU research system for multistage attacks: a planner model drives Caldera Sandcat implants through an unauthenticated
+      Flask C2'
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 5
+      suricata: 13
+      yara: 3
+    indicators: 31
+  - id: virga
+    name: Virga
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/virga
+    status: source
+    summary: Experimental Go C2 whose beacon can embed a local language model; unauthenticated MCP servers and admin API
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 4
+      suricata: 14
+      yara: 4
+    indicators: 30
+  - id: mcp-kali-server
+    name: MCP Kali Server
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/mcp-kali-server
+    status: source
+    summary: Flask API plus MCP bridge that lets an AI assistant run any command on a Kali host; no authentication, packaged
+      in Kali
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 8
+      yara: 3
+    indicators: 15
+  - id: aria-x
+    name: ARIA-X
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/aria-x
+    status: source
+    summary: Python engine borrowing ARTEX, Cairn and PentAGI designs; console on 8787 and its own ARIA-X user agent on every
+      request
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 8
+      yara: 2
+    indicators: 22
+  - id: mitsu
+    name: Mitsu
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/mitsu
+    status: source
+    summary: Terminal AI pentest agent with a 165-tool catalog, driving Codex or Claude Code over a local MCP server
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 7
+      suricata: 5
+      yara: 3
+    indicators: 26
+  - id: burp-ai-agent
+    name: Custom AI Agent (burp-ai-agent)
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/burp-ai-agent
+    status: source
+    summary: Burp Suite extension (Custom AI Agent) that lets models and MCP clients drive Burp and adds AI scanners with
+      fixed payload markers
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 17
+      yara: 2
+    indicators: 26
+  - id: raptor
+    name: RAPTOR
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/raptor
+    status: source
+    summary: Claude Code research framework for code and binary analysis, a self-naming web scanner, and exploit and patch
+      generation
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 21
+      yara: 3
+    indicators: 39
+  - id: blitzstrike
+    name: Blitz Strike
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/blitzstrike
+    status: source
+    summary: MCP server for AI coding clients that runs a one-call web engagement with fixed user agents, canaries and redirect
+      probes
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 15
+      yara: 2
+    indicators: 26
+  - id: nebula
+    name: Nebula
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/nebula
+    status: source
+    summary: Operator workstation by BerylliumSec whose agents run commands in a local Kali container, with an interception
+      proxy
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 15
+      yara: 3
+    indicators: 39
+  - id: clearwing
+    name: Clearwing
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/clearwing
+    status: source
+    summary: Network pentest agent and source-code vulnerability hunter with a Kali container, signed payloads and callback
+      listeners
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 20
+      yara: 3
+    indicators: 26
+  - id: breachweave
+    name: BreachWeave
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/breachweave
+    status: source
+    summary: Multi-agent pentest platform from Chinese automated-attack contests, with Kali solver containers and NPS tunnel
+      hand-off
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 5
+      suricata: 22
+      yara: 4
+    indicators: 37
+  - id: numasec
+    name: numasec
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/numasec
+    status: source
+    summary: Terminal security agent built on OpenCode, with its own AppSec probe user agent and directory fuzzer markers
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 10
+      yara: 4
+    indicators: 18
+  - id: pentest-harness
+    name: Pentest Harness
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentest-harness
+    status: source
+    summary: Rebrand of the dsh agent harness with a pentest persona and a local web UI with no login
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 12
+      yara: 2
+    indicators: 18
+  - id: agentic-bug-hunter
+    name: Agentic Bug Hunter
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/agentic-bug-hunter
+    status: source
+    summary: Bug bounty toolkit for coding agents with fixed verifier user agents, a password sprayer and OOB markers
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 6
+      suricata: 23
+      yara: 2
+    indicators: 31
+  - id: zerosecurity
+    name: 0security
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/zerosecurity
+    status: source
+    summary: Harness for persistent AI security agents (0security) with fixed LLM probe prompts and a server-mode console
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 7
+      suricata: 27
+      yara: 2
+    indicators: 40
+  - id: sage-mythic
+    name: Sage (Mythic)
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/sage-mythic
+    status: source
+    summary: AI operator inside the Mythic C2 framework whose tasks leave fixed SAGE_ proof markers on Windows hosts
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 7
+      suricata: 9
+      yara: 4
+    indicators: 38
+  - id: pentestcode
+    name: PentestCode
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentestcode
+    status: source
+    summary: OpenCode fork with thirteen pentest agents, injection probe markers and pivot and persistence recipes
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 6
+      suricata: 9
+      yara: 3
+    indicators: 21
+  - id: hackingbuddygpt
+    name: hackingBuddyGPT
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/hackingbuddygpt
+    status: source
+    summary: TU Wien research framework (wintermute) for LLM-driven Linux and Windows privilege escalation, web, API and Active
+      Directory testing
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 5
+      suricata: 7
+      yara: 3
+    indicators: 16
+  - id: autopentester
+    name: AutoPentester
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/autopentester
+    status: source
+    summary: Research fork of the 2024 PentestGPT that runs the model's commands and Metasploit on the host without approval
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 2
+      suricata: 9
+      yara: 2
+    indicators: 17
+  - id: pentesterflow
+    name: PentesterFlow
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentesterflow
+    status: source
+    summary: Human-in-the-loop terminal agent for pentests and bug bounty with a shell, a browser and a Burp bridge
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 4
+      yara: 3
+    indicators: 18
+  - id: pentest-agent-suite
+    name: Pentest Agent Suite
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/pentest-agent-suite
+    status: source
+    summary: Bug bounty framework of about 50 agents, skills and hooks for seven coding assistants, with a stealth browser
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 14
+      yara: 4
+    indicators: 23
+  - id: cain
+    name: Cain
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cain
+    status: source
+    summary: Cloud-focused agent on the Claude Agent SDK with recon, test and report stages, Chinese clouds included
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 4
+      suricata: 6
+      yara: 2
+    indicators: 17
+  - id: kaligpt
+    name: KaliGPT
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/kaligpt
+    status: source
+    summary: Command-line AI assistant for Kali with several model providers, aimed at students
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 7
+      suricata: 3
+      yara: 3
+    indicators: 14
+  - id: apex
+    name: Pensar Apex
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/apex
+    status: source
+    summary: Pensar's terminal pentest agent for black-box and white-box web testing, open core of a commercial console
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 5
+      yara: 3
+    indicators: 23
+  - id: guardian
+    name: Guardian
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/guardian
+    status: source
+    summary: AI pentest CLI whose planner, tool-selector, analyst and reporter agents run YAML tool workflows
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 6
+      suricata: 4
+      yara: 4
+    indicators: 13
+  - id: cybermes
+    name: Cybermes
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cybermes
+    status: source
+    summary: Bug bounty and red team framework built on Hermes Agent, with about two hundred playbooks
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 12
+      yara: 3
+    indicators: 24
+  - id: artemis
+    name: ARTEMIS
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/artemis
+    status: source
+    summary: 'Stanford research agent: a supervisor that starts and watches vulnerability-hunting sub-agents'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 6
+      suricata: 4
+      yara: 4
+    indicators: 19
+  - id: ctf-agent
+    name: CTF Agent
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/ctf-agent
+    status: source
+    summary: CTF solver that races several models in parallel Docker sandboxes
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 6
+      suricata: 3
+      yara: 2
+    indicators: 13
+  - id: openhack
+    name: OpenHack
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/openhack
+    status: source
+    summary: Local source-code security scanner whose agents map, review, challenge and judge findings
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 8
+      suricata: 14
+      yara: 3
+    indicators: 20
+  - id: redai
+    name: RedAI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/redai
+    status: source
+    summary: Terminal workbench where Claude Code or Codex agents scan code and validate flaws in a browser or simulator
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 2
+      yara: 4
+    indicators: 12
+  - id: cochise
+    name: Cochise
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cochise
+    status: source
+    summary: Research prototype that drives an assumed-breach attack on an Active Directory lab from an attacker host
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 3
+      suricata: 1
+      yara: 3
+    indicators: 9
+  - id: deadend-cli
+    name: Deadend CLI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/deadend-cli
+    status: source
+    summary: 'Black-box web pentest agent: a Bun terminal UI driving a Python agent with sandboxed tools'
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 5
+      suricata: 8
+      yara: 2
+    indicators: 16
+  - id: ares
+    name: Ares
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/ares
+    status: source
+    summary: Dreadnode's Rust multi-agent platform that chains impacket, NetExec and certipy against Active Directory; it
+      ships its own detections
+    rules:
+      hunts: 4
+      analytics: 1
+      sigma: 9
+      suricata: 6
+      yara: 6
+    indicators: 20
+  - id: prompt-packs
+    name: Offensive prompt packs
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/prompt-packs
+    status: source
+    summary: Four projects with no agent code (Claude-Red, pentest-ai-agents, codex-redteam-mode, vibe-pentest) that turn
+      a coding agent into an attack tool
+    rules:
+      sigma: 4
+      yara: 8
+    indicators: 25
+  - id: autocve
+    name: AutoCVE
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/autocve
+    status: source
+    summary: Python platform whose agents audit source code for new CVEs and write reports, with a web console and an API
+    rules:
+      suricata: 2
+    exposed_active: 147
+    exposed_30d: 256
+  - id: cyberstrike
+    name: CyberStrike
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/cyberstrike
+    status: source
+    summary: TypeScript offensive security harness with a browser extension, an injection prober and a callback server. Not
+      CyberStrikeAI
+    exposed_active: 5
+    exposed_30d: 8
+  - id: vulnerator-ai
+    name: Vulnerator AI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/vulnerator-ai
+    status: source
+    summary: 'OODA-loop pentest agent: a Hermes Agent brain driving Kali and Playwright tools over MCP'
+    exposed_active: 0
+    exposed_30d: 21
+  - id: decepticon
+    name: Decepticon
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/decepticon
+    status: source
+    summary: Python LangGraph red team agents that run commands in a Kali sandbox and start Sliver or Havoc C2 on demand;
+      telemetry on unless the operator declines
+    rules:
+      hunts: 3
+      analytics: 1
+      sigma: 6
+      suricata: 15
+      yara: 6
+    indicators: 31
+    exposed_active: 1
+    exposed_30d: 3
+  - id: aida
+    name: AIDA
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/aida
+    status: source
+    summary: Platform that turns a model into a pentester working from its own tool container or Exegol
+    exposed_active: 4
+    exposed_30d: 5
+  - id: bugtraceai
+    name: BugTraceAI
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/bugtraceai
+    status: source
+    summary: Self-hosted web pentest suite with agentic scanning, a web interface and an API
+    exposed_active: 3
+    exposed_30d: 3
+  - id: z3r0
+    name: Z3r0
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/z3r0
+    status: source
+    summary: Red team workbench with specialist agents, sandboxed tools and an egress proxy pool
+    exposed_active: 1
+    exposed_30d: 4
+  - id: airecon
+    name: AIRecon
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/airecon
+    status: source
+    summary: Recon agent on a local Ollama model with a Kali sandbox and its own search instance
+    exposed_active: 1
+    exposed_30d: 2
+  - id: luan1aoagent
+    name: LuaN1aoAgent
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/luan1aoagent
+    status: source
+    summary: Pentest agent with graph-based planning (鸾鸟), a web workbench and a chisel tunnel
+    rules:
+      suricata: 4
+    exposed_active: 1
+    exposed_30d: 1
+  - id: open-kritt
+    name: open-kritt
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/open-kritt
+    status: source
+    summary: Vulnerability research tool whose agents find and validate flaws in code
+    exposed_active: 1
+    exposed_30d: 1
+  - id: redcell
+    name: REDCELL
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/redcell
+    status: source
+    summary: LangGraph agents that run a pentest end to end in a Kali container, with chisel pivoting
+    exposed_active: 0
+    exposed_30d: 1
+  - id: t3mp3st
+    name: T3MP3ST
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/t3mp3st
+    status: source
+    summary: Multi-agent red teaming harness with a command and control dashboard
+    exposed_active: 1
+    exposed_30d: 1
+  - id: wormxgpt
+    name: WormXGPT
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/wormxgpt
+    status: source
+    summary: Hacker-themed web terminal and MCP bridge calling security tools. Not the criminal WormGPT service
+    exposed_active: 0
+    exposed_30d: 1
+  - id: chufeng
+    name: Chufeng Agent Core
+    url: https://github.com/ThreatDefence/agentic-attack-detections/tree/main/frameworks/chufeng
+    status: source
+    summary: Agent workspace (楚锋 Agent Core) for CTF, forensics and pentest tasks; no public code
+    exposed_active: 2
+    exposed_30d: 4
+- id: malwaremustdie-artex-detection-pack
+  name: ARTEX misuse detection pack
+  publisher: MalwareMustDie.org (@unixfreaxjp)
+  url: https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara
+  writeup: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
+  license: DRL 1.1
+  license_url: https://github.com/unixfreaxjp/malwaremustdie/blob/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara/LICENSE
+  version: 1.1.7
+  released: '2026-11-29'
+  first_released: '2026-11-13'
+  reviewed: '2026-12-04'
+  commit: a5a1752
+  summary: A deep single-framework pack for the misuse of ARTEX, built from the public reporting on the Storm-0940 ConnectWise,
+    Storm-3358, Korean financial-sector, Japanese breach-wave and Eye Security cases. Every rule carries a confidence tier,
+    and every behavioural rule ships an allow-list note for authorised testers.
+  scope: ARTEX and its AntiFox fork only, across network, web, endpoint, cloud identity and threat intelligence
+  formats:
+  - format: sigma
+    count: 103
+    note: 78 single-event and 25 correlation rules
+  - format: suricata
+    count: 108
+    note: 'Suricata 7: T1 9, T2 25, T3 23, T4 51'
+  - format: snort
+    count: 106
+    note: Same SIDs and logic in Snort 3 syntax, with an event filter
+  - format: sentinel-kql
+    count: 27
+    note: Microsoft Sentinel queries in 11 files
+  - format: osquery
+    count: 18
+    note: Images, containers, ports, accounts, web roots and runners
+  - format: yara
+    count: 5
+    note: Webshell, probe and operator-config markers
+  - format: stix
+    count: 262
+    note: Indicators, with 11 intrusion sets and 7 campaigns
+  - format: iocs
+    count: 116
+    note: Tiered CSV with source, first seen and valid-until dates
+  indicators: 116
+  highlights:
+  - Four confidence tiers decide the response, from T1 likely compromise to T4 enrichment only
+  - 'Behavioural chains B1 to B10: recon, auth probing, password spray, cloud retry, webshell foothold, vendor-app persistence'
+  - 'Offline linter and test harness: Sigma 296/296 with one documented expected miss, NIDS content 40/40'
+  - Mutation tests rename markers to check which rules survive a renamed fork
+  tiers:
+  - tier: T1
+    meaning: Unique to ARTEX or a known ARTEX operator
+    action: Treat as likely compromise and start incident response
+  - tier: T2
+    meaning: Behaviour or marker consistent with automated ARTEX activity
+    action: Validate source and scope before containment
+  - tier: T3
+    meaning: Infrastructure from a published incident
+    action: May be reassigned; correlate with T1 or T2 before blocking
+  - tier: T4
+    meaning: Generic agent or unconfirmed indicator
+    action: Never act on it alone; enrichment only
+  quickstart: 'suricata -T -S suricata7/mmd-artex-suricata7.rules
+
+    sigma check sigma/
+
+    sigma convert -t splunk -p splunk_windows sigma/web
+
+    yarac yara/mmd-artex.yar /dev/null'
+  deploy:
+  - target: Suricata 7
+    how: Test with suricata -T, then add to rule-files; T3 and T4 carry a 1/h threshold
+  - target: Snort 3
+    how: Load the rules and include the event_filter.lua for T3/T4 rate limits
+  - target: Sigma
+    how: Correlations need a backend with Sigma correlation support (pySigma 0.11 or later)
+  - target: Microsoft Sentinel
+    how: Paste each kql/*.kql section as its own analytics rule or hunting query
+  - target: osquery
+    how: Load the pack; Docker tables need the osquery Docker integration
+  - target: MISP, OTX or TAXII
+    how: Import the STIX 2.1 bundle; indicators carry tier, warning and confidence
+  tools:
+  - artex
+  frameworks:
+  - id: artex
+    name: ARTEX
+    url: https://github.com/unixfreaxjp/malwaremustdie/tree/master/etc/artex-stix-osquery-sigma-kql-snort-suricata-yara
+    status: attacks
+    summary: ARTEX and its AntiFox fork
+    seen_in: Storm-0940 ConnectWise, Storm-3358, Korean financial sector, JPCERT/CC Japanese breach wave, Eye Security case
+      and AntiFox AWS activity
+    rules:
+      hunts: 27
+      sigma: 103
+      suricata: 108
+      yara: 5
+    indicators: 262

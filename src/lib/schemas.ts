@@ -37,6 +37,26 @@ export const formats = {
   snort: ['Snort', 'rules', 'generic'],
   other: ['Other', 'txt', 'generic'],
 } as const;
+export const packFormats = {
+  'sentinel-kql': 'Microsoft Sentinel KQL',
+  sigma: 'Sigma',
+  suricata: 'Suricata',
+  snort: 'Snort',
+  yara: 'YARA',
+  zeek: 'Zeek',
+  osquery: 'osquery',
+  splunk: 'Splunk SPL',
+  elastic: 'Elastic',
+  waf: 'WAF rules',
+  stix: 'STIX 2.1',
+  attack: 'ATT&CK layers',
+  iocs: 'Indicator list',
+} as const;
+export const packStatus = {
+  attacks: 'Seen in attacks',
+  experimentation: 'Experimentation only',
+  source: 'Source review only',
+} as const;
 export const iocTypes = {
   ipv4: 'IPv4', ipv6: 'IPv6', domain: 'Domain', url: 'URL',
   md5: 'MD5', sha1: 'SHA1', sha256: 'SHA256', email: 'Email', other: 'Other',
@@ -206,6 +226,31 @@ export const schemas = {
   directory: z.strictObject({
     id, name: text, url, description: text,
     categories: z.array(z.enum(keys(directoryCategories))).min(1),
+  }),
+  'detection-packs': z.strictObject({
+    id, name: text, publisher: text, url, writeup: url.optional(), license: text, license_url: url,
+    version: text, released: date, first_released: date.optional(), reviewed: date, commit: text,
+    summary: text, scope: text, highlights: words, quickstart: text.optional(),
+    indicators: z.number().int().nonnegative().optional(), exposure_as_of: date.optional(),
+    formats: z.array(z.strictObject({
+      format: z.enum(keys(packFormats)), count: z.number().int().nonnegative().optional(), note: text,
+    })).min(1),
+    tiers: z.array(z.strictObject({ tier: text, meaning: text, action: text })).default([]),
+    deploy: z.array(z.strictObject({ target: text, how: text })).default([]),
+    tools: ids,
+    frameworks: z.array(z.strictObject({
+      id, name: text, url, status: z.enum(keys(packStatus)), summary: text, seen_in: text.optional(),
+      rules: z.strictObject({
+        hunts: z.number().int().nonnegative().optional(),
+        analytics: z.number().int().nonnegative().optional(),
+        sigma: z.number().int().nonnegative().optional(),
+        suricata: z.number().int().nonnegative().optional(),
+        yara: z.number().int().nonnegative().optional(),
+      }).optional(),
+      indicators: z.number().int().nonnegative().optional(),
+      exposed_active: z.number().int().nonnegative().optional(),
+      exposed_30d: z.number().int().nonnegative().optional(),
+    })).min(1),
   }),
   detections: z.strictObject({
     id, name: text, description: text, format: z.enum(keys(formats)),

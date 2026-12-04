@@ -43,7 +43,7 @@ Astro renders the content at build time. Tailwind and shared CSS handle presenta
 
 Edit the relevant YAML list in `data/`, validate it, and open a pull request. Stable IDs connect related records. See the [content guide](docs/CONTENT_GUIDE.md), [data schema](docs/DATA_SCHEMA.md), and [contribution guide](CONTRIBUTING.md).
 
-The infrastructure directory starts empty pending editorial review. Downloads contain the same defanged indicators as the public listing. Detection rules include their provenance, license, and telemetry requirements.
+The infrastructure directory starts empty pending editorial review. Downloads contain the same defanged indicators as the public listing. The Detections page at `/detections/` indexes community detection packs rather than in-house rules: it lists each pack's formats and rule counts, how to deploy it, its confidence tiers and the frameworks it covers, with the upstream commit the numbers were read from.
 
 ## Deploy
 
