@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { articleFilterLink } from '../lib/utils';
 
 const { filter, title, counts } = Astro.props as {
@@ -25,7 +26,7 @@ const highest = entries[0]?.[1] ?? 1;
         ))}
       </ul>
       {entries.length > initialLimit && <details>
-        <summary>Show {entries.length - initialLimit} more</summary>
+        <summary><Icon name="chevron" /> Show {entries.length - initialLimit} more</summary>
         <ul class="coverage-categories">
           {entries.slice(initialLimit).map(([name, count]) => (
             <li><a href={articleFilterLink(filter, name)} aria-label={`${name}, ${count} ${count === 1 ? 'article' : 'articles'}`}><span>{name}</span><strong>{count}</strong></a></li>

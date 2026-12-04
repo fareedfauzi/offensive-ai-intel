@@ -99,7 +99,18 @@ td code { overflow-wrap: anywhere; }
 .code-actions { padding: .4rem .6rem; }
 .code-block pre { padding: .75rem; overflow-x: auto; background: var(--bg); font-size: .85rem; }
 .links { list-style: disc; margin: .35rem 0 .35rem 1.3rem; }
-summary { cursor: pointer; color: var(--link); margin-top: .5rem; }
+summary {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--link);
+  margin-top: .5rem;
+}
+summary::-webkit-details-marker { display: none; }
+summary > .ui-icon { flex: 0 0 auto; width: .7em; height: .7em; }
+details[open] > summary > .ui-icon { transform: rotate(90deg); }
 .tab-bar { display: flex; gap: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1rem; }
 .tab-bar a { padding: .55rem .8rem; border-bottom: 2px solid transparent; }
 .tab-bar a[aria-selected='true'] { color: var(--link); border-image: var(--gradient) 1; }
@@ -180,7 +191,7 @@ summary { cursor: pointer; color: var(--link); margin-top: .5rem; }
 }
 .country-map h2 { font-size: 1.15rem; }
 .country-map > p { color: var(--muted); font-size: .83rem; margin-top: .25rem; }
-.country-map svg { display: block; width: min(100%, 52rem); margin: .65rem auto .45rem; }
+.country-map-graphic > svg { display: block; width: min(100%, 52rem); margin: .65rem auto .45rem; }
 .country-fill { stroke: #fff; stroke-width: .55; fill: var(--country-color); background: var(--country-color); }
 .country-fill.level-0 { --country-color: #e7edf3; }
 .country-fill.level-1 { --country-color: #a4d8d1; }

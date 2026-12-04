@@ -23,7 +23,7 @@ const actors = data['threat-actors'];
         </div>
         <p>{actor.usage}</p>
         <details>
-          <summary>Services and references</summary>
+          <summary><Icon name="chevron" /> Services and references</summary>
           {actor.services.length > 0 && <p>AI services · {actor.services.join(', ')}</p>}
           {actor.campaigns.length > 0 && <p>Campaigns · {actor.campaigns.join(', ')}</p>}
           {actor.motivation && <p>Motivation · {actor.motivation}</p>}

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { geoEqualEarth, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { GeometryCollection, Topology } from 'topojson-specification';
@@ -57,7 +58,7 @@ const level = (count: number) => count >= 10 ? 4 : count >= 5 ? 3 : count >= 2 ?
     {bins.map((label, index) => <li><span class={`country-fill level-${index}`} aria-hidden="true"></span>{label}</li>)}
   </ul>
   <details>
-    <summary>Browse affected countries</summary>
+    <summary><Icon name="chevron" /> Browse affected countries</summary>
     <ul class="country-map-list">
       {countries.map(([code, count]) => <li>
         <a href={articleFilterLink('country', code)}>
