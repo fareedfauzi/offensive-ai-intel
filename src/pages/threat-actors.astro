@@ -21,12 +21,33 @@ const actors = data['threat-actors'];
           <span>First reported <time datetime={actor.first_reported}>{dateLabel(actor.first_reported)}</time></span>
         </div>
         <p>{actor.usage}</p>
-        {actor.services.length > 0 && <p>AI tools: {actor.services.join(', ')}</p>}
         {actor.campaigns.length > 0 && <p>Campaigns · {actor.campaigns.join(', ')}</p>}
         {actor.motivation && <p>Motivation · {actor.motivation}</p>}
-        <RelatedArticles ids={actor.articles} articles={data.articles} />
+        <div class="actor-sources">
+          {actor.services.length > 0 && <p class="actor-tools"><strong>AI tools:</strong> {actor.services.join(', ')}</p>}
+          <RelatedArticles ids={actor.articles} articles={data.articles} />
+        </div>
       </article>
     ))}
     <Empty message={!actors.length && 'No threat actor profiles have been published yet.'} />
   </div>
 </BaseLayout>
+
+<style>
+  .actor-sources {
+    margin-top: .65rem;
+    padding-top: .45rem;
+    border-top: 1px solid var(--border);
+    font: 500 .9rem/1.5 var(--font-display);
+  }
+
+  .actor-sources .actor-tools {
+    color: var(--muted);
+    font: .8rem/1.55 var(--font-mono);
+  }
+
+  .actor-tools strong {
+    color: var(--accent);
+    font-weight: 650;
+  }
+</style>
