@@ -190,7 +190,7 @@
   publisher: Guardz
   url: https://guardz.com/blog/artex-agentic-ai-framework/
   description: Guardz reviews ARTEX capabilities and discusses how defenders can assess the risks of agentic intrusion tooling.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, defense]
 - id: ahnlab-asec-10-28-96188
@@ -199,7 +199,7 @@
   publisher: AhnLab ASEC
   url: https://asec.ahnlab.com/en/96188/
   description: AhnLab reviews October incidents in South Korea and Japan and discusses the exposure of peripheral services.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, exposed services, Asia]
 - id: microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
@@ -226,7 +226,7 @@
   publisher: AhnLab
   url: https://www.ahnlab.com/en/contents/content-center/36367
   description: AhnLab reviews October breaches and discusses AI-assisted vulnerability discovery and offensive tooling.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, vulnerability research, exposed services]
 - id: google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
@@ -271,7 +271,7 @@
   publisher: Florian Roth
   url: https://cyb3rops.medium.com/the-tipping-point-when-cyber-attacks-stop-being-limited-by-people-8f0395fdfe06
   description: Florian Roth discusses how reported agentic intrusions change the amount of operator time needed to sustain an attack.
-  category: uncategorized
+  category: agentic
   evidence_type: reported
   tags: [ARTEX, Cairn, intrusion trends]
 - id: hunt-io-11-04-artex-south-korea-bank-infrastructure
@@ -334,7 +334,7 @@
   publisher: Cloud Security Alliance
   url: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-intrusion-financial-api-abuse-2026/
   description: Cloud Security Alliance reviews public reporting on agentic intrusions and recommends controls for financial API environments.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, financial APIs, defense]
 - id: brandefense-11-06-agentic-ai-exposed-secrets
@@ -343,7 +343,7 @@
   publisher: Brandefense
   url: https://brandefense.io/security-news/agentic-ai-exposed-secrets/
   description: Brandefense summarizes reporting on the role of leaked credentials in agentic cloud intrusions.
-  category: uncategorized
+  category: agentic
   evidence_type: reported
   tags: [ARTEX, exposed secrets, cloud]
 - id: scanmalware-11-07-agentic-hacking-frameworks
@@ -379,7 +379,7 @@
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
   description: Unit 42 assesses agentic red-team tools and discusses how defenders can recognize misuse.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, defense]
 - id: gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
@@ -397,7 +397,7 @@
   publisher: Salesforce
   url: https://www.salesforce.com/blog/artex-agentic-ai-attacks/
   description: Salesforce discusses reported ARTEX-related activity and recommendations for protecting enterprise environments.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, defense]
 - id: socradar-11-12-artex-ai-pentest-consoles-us
@@ -415,7 +415,7 @@
   publisher: StepSecurity
   url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
   description: StepSecurity reviews attacker adoption of ARTEX and discusses the importance of protecting secrets in software projects.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, exposed secrets, software supply chain]
 - id: fbi-ic3-11-13-261113-pdf
@@ -451,7 +451,7 @@
   publisher: Cloudflare
   url: https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/
   description: Cloudflare discusses ways to adapt security controls to adversaries using AI-based orchestration.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [agentic tooling, defense]
 - id: cisco-talos-11-13-artex-and-beyond
@@ -460,7 +460,7 @@
   publisher: Cisco Talos
   url: https://blog.talosintelligence.com/artex-and-beyond/
   description: Cisco Talos reviews AI-enabled penetration testing platforms and their relevance to defenders.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, defensive research]
 - id: elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
@@ -469,7 +469,7 @@
   publisher: Elastic Security Labs
   url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
   description: Elastic Security Labs analyzes common behavior across agentic attack frameworks from a detection perspective.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [agentic tooling, detections]
 - id: sentinelone-11-13-artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage
@@ -478,7 +478,7 @@
   publisher: SentinelOne
   url: https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
   description: SentinelOne reviews ARTEX and public reporting on its use in cybercrime and espionage.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, cybercrime, espionage]
 - id: etugen-11-13-staging-server-llm-token-heist
@@ -505,7 +505,7 @@
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
   description: ThreatDefence discusses detection and hunting for activity associated with ARTEX.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, detections]
 - id: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
@@ -523,7 +523,7 @@
   publisher: Jeffrey Appel
   url: https://jeffreyappel.nl/artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up/
   description: Jeffrey Appel discusses how Microsoft Defender telemetry can help investigate behaviors associated with ARTEX.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, Microsoft Defender, detections]
 - id: canadian-centre-for-cyber-security-11-21-cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks
@@ -550,7 +550,7 @@
   publisher: Gabriel Abdelgawad
   url: https://www.gabrielabdelgawad.com/p/what-my-siem-missed-when-i-ran-artex
   description: Gabriel Abdelgawad describes visibility gaps found while testing how a SIEM records ARTEX activity.
-  category: uncategorized
+  category: agentic
   evidence_type: research
   tags: [ARTEX, SIEM, detections]
 - id: youtube-11-24-watch
@@ -559,7 +559,7 @@
   publisher: YouTube
   url: https://www.youtube.com/watch?v=7q7CSxntccw
   description: In a conference talk, Eyal Sela discusses reported autonomous attacks and implications for behavior-based defense.
-  category: uncategorized
+  category: autonomous
   evidence_type: reported
   tags: [conference talk, intrusion trends]
 - id: shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
@@ -568,7 +568,7 @@
   publisher: Shadowserver
   url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
   description: Shadowserver compares internet exposure measurements with traffic observed by its honeypots.
-  category: uncategorized
+  category: agentic
   evidence_type: observed
   tags: [agentic tooling, honeypots, infrastructure]
 - id: florian-roth-11-25-aofs-and-defensive-minimalism-slides-en-pdf
