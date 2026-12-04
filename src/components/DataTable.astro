@@ -2,10 +2,10 @@
 import Icon from './Icon.astro';
 import CopyButton from './CopyButton.astro';
 import { iocTypes, type Intelligence } from '../lib/schemas';
-import { articleLink, dateLabel, defang, path } from '../lib/utils';
+import { articleLink, dateLabel, defang, path, toolLink } from '../lib/utils';
 const { data } = Astro.props as { data: Intelligence };
 const actors = new Map(data['threat-actors'].map((actor) => [actor.id, actor.name]));
-const tools = new Map(data.tools.map((tool) => [tool.id, tool.name]));
+const tools = new Map(data.tools.map((tool) => [tool.id, tool]));
 ---
 <div class="table-scroll" data-group>
   <table aria-label="Reported indicators of compromise">
@@ -16,14 +16,14 @@ const tools = new Map(data.tools.map((tool) => [tool.id, tool.name]));
         const actor = row.actor ? actors.get(row.actor) : undefined;
         const tool = row.tool ? tools.get(row.tool) : undefined;
         return (
-          <tr id={row.id} data-ioc-type={row.type} data-record={[value, iocTypes[row.type], row.campaign, actor, tool, row.notes].join(' ')}
+          <tr id={row.id} data-ioc-type={row.type} data-record={[value, iocTypes[row.type], row.campaign, actor, tool?.name, row.notes].join(' ')}
             data-fields={JSON.stringify({ type: row.type, campaign: row.campaign, actor: row.actor })}>
             <td><code>{value}</code> <CopyButton value={value} label="Copy IOC" /></td>
             <td>{iocTypes[row.type]}</td>
             <td>
               {row.campaign && <div>{row.campaign}</div>}
               {row.actor && <div><a href={path(`threat-actors/#${row.actor}`)}>{actor}</a></div>}
-              {row.tool && <div><a href={path(`resources/#tool-${row.tool}`)}>{tool}</a></div>}
+              {tool && <div><a href={toolLink(tool)}>{tool.name}</a></div>}
               {row.notes && <div>{row.notes}</div>}
             </td>
             <td>

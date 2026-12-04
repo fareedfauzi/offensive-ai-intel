@@ -83,7 +83,15 @@ export function loadData(directory = pathToFileURL(resolve('data') + '/')): Inte
     validate('iocs', row.id, 'threat-actors', [row.actor]);
   }
   for (const row of data.infrastructure) validate('infrastructure', row.id, 'tools', [row.tool]);
-  for (const row of data.tools) validate('tools', row.id, 'articles', row.articles);
+  const catalogUrls = new Set<string>();
+  for (const row of data.tools) {
+    if (row.access) {
+      const url = new URL(row.url);
+      url.hash = '';
+      duplicate('tools', row.id, url.href.replace(/\/$/, ''), catalogUrls, 'catalog URL');
+    }
+    validate('tools', row.id, 'articles', row.articles);
+  }
   for (const row of data['threat-actors']) validate('threat-actors', row.id, 'articles', row.articles);
   for (const row of data.detections) {
     validate('detections', row.id, 'tools', [row.tool]);

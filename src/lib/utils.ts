@@ -24,7 +24,7 @@ export function lastUpdated(data: Intelligence) {
     ...data.articles.map((row) => row.date),
     ...data.infrastructure.map((row) => row.last_verified),
     ...data.iocs.map((row) => row.date_added),
-    ...data.tools.map((row) => row.first_documented),
+    ...data.tools.flatMap((row) => row.first_documented ? [row.first_documented] : []),
     ...data['threat-actors'].map((row) => row.first_reported),
     ...data.detections.map((row) => row.last_updated),
   ];
@@ -43,4 +43,8 @@ export function articleQueryLink(filters: Partial<Record<string, string>>) {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
   return articleLink(params.size ? `?${params}` : '');
+}
+
+export function toolLink(tool: Intelligence['tools'][number]) {
+  return tool.access ? path(`resources/#tool-${tool.id}`) : tool.url;
 }

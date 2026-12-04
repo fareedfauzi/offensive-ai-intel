@@ -7,7 +7,7 @@ import CodeBlock from '../components/CodeBlock.astro';
 import RelatedArticles from '../components/RelatedArticles.astro';
 import { loadData } from '../lib/data-loader';
 import { formats } from '../lib/schemas';
-import { dateLabel, lastUpdated, options, path } from '../lib/utils';
+import { dateLabel, lastUpdated, options, path, toolLink } from '../lib/utils';
 const data = loadData();
 const formatOptions: [string, string][] = Object.entries(formats).map(([id, [name]]) => [id, name]);
 ---
@@ -30,7 +30,7 @@ const formatOptions: [string, string][] = Object.entries(formats).map(([id, [nam
           </div>
           <p>{row.description}</p>
           <p>Required telemetry · {row.telemetry}</p>
-          <p>Technique · {row.technique} {tool && <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>}</p>
+          <p>Technique · {row.technique} {tool && <a href={toolLink(tool)}>{tool.name}</a>}</p>
           <CodeBlock code={row.rule} language={language} label="Copy rule" download={path(`downloads/detections/${row.id}.${extension}`)} />
           <p class="meta"><span>{row.author}</span><span>{row.license}</span><a href={row.reference}>Reference <Icon name="external" /></a></p>
           {row.article && <RelatedArticles ids={[row.article]} articles={data.articles} />}

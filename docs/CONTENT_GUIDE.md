@@ -11,7 +11,7 @@ Each dataset is a YAML list. An empty dataset is `[]`. Edit a record in place to
 - **Evidence** distinguishes firsthand observations in the wild, secondary reports, security research, proofs of concept, and unverified claims. Preserve the original source's confidence.
 - **Infrastructure** records state whether a match identifies exposed software or confirmed malicious infrastructure. Include validation date, false positives, and scope limitations.
 - **IOCs** require credible publication references. Store the original value in YAML and let the site defang it for display, copying and download. Keep suspicious addresses out of clickable links and notes. A shared service appearing in a report does not establish that it is malicious.
-- **Tools** distinguish legitimate dual-use tools, research, observed malicious abuse, and documented malicious tools.
+- **Tools** use the official repository or product URL. Add `access: Open source`, `Free`, or `Commercial` to publish a directory card. Check the license or product terms before assigning access. Omit `access` for article-linked intelligence records that belong outside the directory.
 - **Sources** point to primary reporting, public research, or relevant feeds.
 - **Threat actors** summarize the observed AI usage and attribute it to the original researchers. Include only supported aliases and campaign associations.
 - **Detections** identify telemetry, technique, platform, authorship, redistribution license, and likely false positives. Verify rules in the intended engine before using them in production.

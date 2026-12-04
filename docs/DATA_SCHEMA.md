@@ -7,7 +7,7 @@ The [Zod definitions](../src/lib/schemas.ts) and [cross-record checks](../src/li
 | `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `section`, `sectors[]`, `industries[]`, `threat_actors[]`, `ai_tools[]`, `actors[]`, `tools[]`, `affected_countries[]` |
 | `infrastructure.yaml` | `name`, `description`, `tool`, `platform`, `query`, `reference`, `last_verified`, `notes`, `scope` | |
 | `iocs.yaml` | `indicator`, `type`, `date_added`, `reference` | `campaign`, `actor`, `tool`, `article`, `first_seen`, `notes` |
-| `tools.yaml` | `name`, `description`, `category`, `url`, `first_documented`, `usage`, `references[]` | `articles[]` |
+| `tools.yaml` | `name`, `category`, `url` | `access`, `description`, `first_documented`, `usage`, `references[]`, `articles[]` |
 | `sources.yaml` | `name`, `description`, `category`, `url` | `rss`, `tags[]` |
 | `threat-actors.yaml` | `name`, `usage`, `evidence_type`, `first_reported`, `references[]` | `aliases[]`, `motivation`, `services[]`, `campaigns[]`, `articles[]` |
 | `detections.yaml` | `name`, `description`, `format`, `platform`, `telemetry`, `rule`, `technique`, `reference`, `author`, `license`, `last_updated` | `tool`, `article` |

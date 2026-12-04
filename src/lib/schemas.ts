@@ -86,9 +86,11 @@ export const schemas = {
       || host?.replace(/^\[|\]$/g, '').replace(/\.$/, '') !== target?.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.$/, '');
   }, { path: ['reference'], message: 'Use a publication URL on a separate host from the indicator' }),
   tools: z.strictObject({
-    id, name: text, description: text, category: text, url, first_documented: date,
-    usage: z.enum(['Legitimate dual-use tool', 'Security research', 'Observed malicious abuse', 'Documented malicious tool']),
-    references: links, articles: ids,
+    id, name: text, category: text, url,
+    access: z.enum(['Open source', 'Free', 'Commercial']).optional(),
+    description: text.optional(), first_documented: date.optional(),
+    usage: z.enum(['Legitimate dual-use tool', 'Security research', 'Observed malicious abuse', 'Documented malicious tool']).optional(),
+    references: z.array(url).default([]), articles: ids,
   }),
   sources: z.strictObject({
     id, name: text, description: text, category: text, url, rss: url.optional(), tags: words,

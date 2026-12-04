@@ -3,29 +3,48 @@ import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
-import RelatedArticles from '../components/RelatedArticles.astro';
 import { loadData } from '../lib/data-loader';
-import { dateLabel, lastUpdated, options } from '../lib/utils';
+import { lastUpdated, options } from '../lib/utils';
+
 const data = loadData();
+const tools = data.tools.filter((tool) => tool.access).sort((a, b) => a.name.localeCompare(b.name));
 ---
-<BaseLayout accent="teal" title="Tools" description="Public documentation on AI tools used in offensive cyber operations." updated={lastUpdated(data)}>
-  <div id="tools" data-list>
+<BaseLayout accent="teal" title="Tools" description="A directory of tools for researching, detecting, and defending against AI-enabled cyber activity." updated={lastUpdated(data)}>
+  <div id="tools" data-list data-query-filters>
     <Filters label="Search tools" filters={[
-      { key: 'category', label: 'Category', options: options(data.tools.map((tool) => tool.category)) },
+      { key: 'category', label: 'Category', options: options(tools.map(({ category }) => category)) },
+      { key: 'access', label: 'Access model', options: options(tools.flatMap(({ access }) => access ? [access] : [])) },
     ]} />
-    {data.tools.map((tool) => (
-      <article class="record" id={`tool-${tool.id}`} data-record={Object.values(tool).join(' ')}
-        data-fields={JSON.stringify({ category: tool.category })}>
-        <h2 class="record-title"><a href={tool.url}>{tool.name} <Icon name="external" /></a></h2>
-        <div class="meta">
-          <span>{tool.category}</span><span>{tool.usage}</span>
-          <span>First documented <time datetime={tool.first_documented}>{dateLabel(tool.first_documented)}</time></span>
-        </div>
-        <p>{tool.description}</p>
-        <ul class="links">{tool.references.map((reference) => <li><a href={reference}>{new URL(reference).hostname} <Icon name="external" /></a></li>)}</ul>
-        <RelatedArticles ids={tool.articles} articles={data.articles} />
-      </article>
-    ))}
-    <Empty message={!data.tools.length && 'No tool profiles have been published yet.'} />
+    <div class="tool-grid">
+      {tools.map(({ id, name, url, category, access }) => {
+        const host = new URL(url).hostname.replace(/^www\./, '');
+        return (
+          <article class="record" id={`tool-${id}`} data-record={[name, url, category, access].join(' ')}
+            data-fields={JSON.stringify({ category, access })}>
+            <h2 class="record-title"><a href={url}>{name} <Icon name="external" /></a></h2>
+            <div class="meta"><span>{category}</span><span class="tool-access">{access}</span></div>
+            <a class="tool-link" href={url} aria-label={`Visit ${name} on ${host}`}>{host}</a>
+          </article>
+        );
+      })}
+    </div>
+    <Empty message={!tools.length && 'No tools have been published yet.'} />
   </div>
 </BaseLayout>
+
+<style>
+  .tool-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: .75rem;
+  }
+  .tool-grid .record { margin: 0; display: grid; gap: .55rem; align-content: start; }
+  .tool-access {
+    color: var(--accent);
+    background: var(--wash);
+    border-radius: .35rem;
+    padding: .15rem .42rem;
+    font-weight: 700;
+  }
+  .tool-link { font: .77rem/1.4 var(--font-mono); width: fit-content; }
+</style>

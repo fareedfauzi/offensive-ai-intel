@@ -4,7 +4,7 @@ import { categories, evidence, type Intelligence } from '../lib/schemas';
 import CountryFlag from './CountryFlag.astro';
 import { articleFields } from '../lib/article-filters';
 import { countryName } from '../lib/countries';
-import { dateLabel, path } from '../lib/utils';
+import { dateLabel, path, toolLink } from '../lib/utils';
 const { articles, actors, tools } = Astro.props as {
   articles: Intelligence['articles']; actors: Intelligence['threat-actors']; tools: Intelligence['tools'];
 };
@@ -25,7 +25,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
         const relatedTools = tools.filter((tool) => article.tools.includes(tool.id));
         const actorLinks = new Map(relatedActors.flatMap(({ name, aliases, id }) =>
           [name, ...aliases].map((label) => [label, path(`threat-actors/#${id}`)] as const)));
-        const toolLinks = new Map(relatedTools.map(({ name, id }) => [name, path(`resources/#tool-${id}`)]));
+        const toolLinks = new Map(relatedTools.map((tool) => [tool.name, toolLink(tool)]));
         const metadata = [
           { label: 'Sector', values: article.sectors },
           { label: 'Industry', values: article.industries },

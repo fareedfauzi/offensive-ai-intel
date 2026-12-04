@@ -8,3 +8,195 @@
   references:
     - https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
   articles: [gtig-ai-threat-tracker-november-2025, sssc-ip-lamehug-july-2025]
+
+- id: agent-scan
+  name: Agent Scan
+  url: https://github.com/snyk/agent-scan
+  category: Agent security
+  access: Open source
+
+- id: agent-threat-rules
+  name: Agent Threat Rules
+  url: https://github.com/Agent-Threat-Rule/agent-threat-rules
+  category: Detection engineering
+  access: Open source
+
+- id: agentic-attack-detections
+  name: Agentic Attack Detections
+  url: https://github.com/ThreatDefence/agentic-attack-detections
+  category: Threat hunting
+  access: Open source
+
+- id: ai-bom
+  name: AI BOM
+  url: https://github.com/cisco-ai-defense/aibom
+  category: AI supply chain security
+  access: Open source
+
+- id: aisoc
+  name: AiSOC
+  url: https://github.com/beenuar/AiSOC
+  category: Security operations
+  access: Open source
+
+- id: beelzebub
+  name: Beelzebub
+  url: https://github.com/beelzebub-labs/beelzebub
+  category: Deception and honeypots
+  access: Open source
+
+- id: cisco-mcp-scanner
+  name: Cisco MCP Scanner
+  url: https://github.com/cisco-ai-defense/mcp-scanner
+  category: Agent security
+  access: Open source
+
+- id: clawsec
+  name: ClawSec
+  url: https://github.com/prompt-security/clawsec
+  category: Agent security
+  access: Open source
+
+- id: ctinexus
+  name: CTINexus
+  url: https://github.com/peng-gao-lab/ctinexus
+  category: Threat intelligence
+  access: Open source
+
+- id: defenseclaw
+  name: DefenseClaw
+  url: https://github.com/cisco-ai-defense/defenseclaw
+  category: Agent security
+  access: Open source
+
+- id: gepetto
+  name: Gepetto
+  url: https://github.com/JusticeRage/Gepetto
+  category: Binary analysis
+  access: Open source
+
+- id: guardrails-ai
+  name: Guardrails AI
+  url: https://github.com/guardrails-ai/guardrails
+  category: Runtime guardrails
+  access: Open source
+
+- id: iatelligence
+  name: IATelligence
+  url: https://github.com/fr0gger/IATelligence
+  category: Binary analysis
+  access: Open source
+
+- id: lakera-ai-agent-security
+  name: Lakera AI Agent Security
+  url: https://www.lakera.ai/ai-agent-security
+  category: Runtime guardrails
+  access: Commercial
+
+- id: mindgard
+  name: Mindgard
+  url: https://mindgard.ai/
+  category: AI security assessment
+  access: Commercial
+
+- id: modelaudit
+  name: ModelAudit
+  url: https://github.com/promptfoo/modelaudit
+  category: AI supply chain security
+  access: Open source
+
+- id: modelscan
+  name: ModelScan
+  url: https://github.com/protectai/modelscan
+  category: AI supply chain security
+  access: Open source
+
+- id: nemo-guardrails
+  name: NeMo Guardrails
+  url: https://github.com/NVIDIA-NeMo/Guardrails
+  category: Runtime guardrails
+  access: Open source
+
+- id: nono
+  name: nono
+  url: https://github.com/nolabs-ai/nono
+  category: Agent containment
+  access: Open source
+
+- id: numbat
+  name: numbat
+  url: https://github.com/perplexityai/numbat
+  category: Agent telemetry
+  access: Open source
+
+- id: pipelock
+  name: Pipelock
+  url: https://github.com/pipelab-org/pipelock
+  category: Runtime guardrails
+  access: Open source
+
+- id: rulellm
+  name: RuleLLM
+  url: https://github.com/zhang-xr/RuleLLM
+  category: Detection engineering
+  access: Open source
+
+- id: shuffle
+  name: Shuffle
+  url: https://github.com/Shuffle/Shuffle
+  category: Security operations
+  access: Open source
+
+- id: sigmaiq
+  name: SigmAIQ
+  url: https://github.com/AttackIQ/SigmAIQ
+  category: Detection engineering
+  access: Open source
+
+- id: skill-safe
+  name: Skill Safe
+  url: https://skillsafe.online/
+  category: Agent security
+  access: Free
+
+- id: stride-gpt
+  name: STRIDE GPT
+  url: https://github.com/mrwadams/stride-gpt
+  category: Threat modeling
+  access: Open source
+
+- id: ti-mindmap-gpt
+  name: TI-Mindmap-GPT
+  url: https://github.com/format81/TI-Mindmap-GPT
+  category: Threat intelligence
+  access: Open source
+
+- id: uber-adr
+  name: Uber ADR
+  url: https://github.com/uber/ADR
+  category: Agent telemetry
+  access: Open source
+
+- id: vigil-soc
+  name: Vigil SOC
+  url: https://github.com/Vigil-SOC/vigil
+  category: Security operations
+  access: Open source
+
+- id: vulnhalla
+  name: Vulnhalla
+  url: https://github.com/cyberark/Vulnhalla
+  category: Security finding triage
+  access: Open source
+
+- id: watcher
+  name: Watcher
+  url: https://github.com/thalesgroup-cert/Watcher
+  category: Threat intelligence
+  access: Open source
+
+- id: whatileaked
+  name: whatileaked
+  url: https://github.com/selan-ai/whatileaked
+  category: Credential exposure auditing
+  access: Open source
