@@ -789,6 +789,17 @@
   threat_actors: [Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon]
   actors: [storm-0940, storm-3358, onyx-sleet, pearl-sleet, crystal-typhoon, salt-typhoon]
   ai_tools: [ARTEX]
+- id: yeswehack-11-27-artex-agentic-offensive-frameworks-risks-guardrails
+  title: "ARTEX and the rise of Agentic Offensive Frameworks: architecture, risks, and guardrails"
+  date: '2026-11-27'
+  publisher: YesWeHack
+  url: https://www.yeswehack.com/fr/lab/artex-agentic-offensive-frameworks-risks-guardrails
+  description: "YesWeHack describes ARTEX's dual-graph planner and worker design, then examines the risks of running it, from more than 12,000 unverified forks after the original repository was deleted to a trojanised container image, unauthenticated instances leaking credentials and guardrails its own analysis found bypassable."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  ai_tools: [ARTEX]
+  tools: [artex]
 - id: cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
   title: Defending Against Malicious Use of Agentic Offensive Frameworks
   date: '2026-11-30'
@@ -817,13 +828,14 @@
   date: '2026-12-02'
   publisher: Sophos
   url: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
-  description: Sophos examines activity from a financial campaign involving ARTEX.
+  description: Sophos analyses the task database operators left exposed while running ARTEX against about 100 organisations, 80 percent of them financial, and reconstructs chained SSRF, blind SQL injection, database-mediated command execution, linked-server lateral movement and credential theft.
   category: agentic
   evidence_type: observed
   sectors: [Financial services, Entertainment]
   industries: [Payments, Digital banking, Cryptocurrency, Online gambling, Digital wallets]
   ai_tools: [ARTEX]
-  affected_countries: [ID]
+  tools: [artex]
+  affected_countries: [ID, TH, VN, PH, MY]
 - id: spycloud-12-03-artex-analysis-ai-driven-intrustion-and-targeting
   title: "ARTEX Exposed: How Agentic Offensive Frameworks Hack and Cash Out"
   date: '2026-12-03'
