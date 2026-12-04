@@ -49,3 +49,579 @@
   tags: [AI-enabled malware, data theft]
   actors: [forest-blizzard]
   tools: [promptsteal]
+- id: oasis-security-05-28-hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  title: "Inside Hephaestus: Claude AI-Powered Attacks Against Government and Academic Targets"
+  date: '2026-05-28'
+  publisher: Oasis Security
+  url: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  description: Oasis Security documents a Claude-powered framework linked to attacks on government and academic targets.
+  category: agentic
+  evidence_type: observed
+  tags: [Hephaestus, government, education]
+- id: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  title: Suspected Chinese Operators Use Claude Code and DeepSeek to Breach Government Systems Across Four Countries
+  date: '2026-07-14'
+  publisher: Hunt.io
+  url: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  description: Hunt.io traces AI-assisted activity against government and financial organizations in four countries and describes the suspected operator affiliation.
+  category: assisted
+  evidence_type: observed
+  tags: [government, financial services, Claude, DeepSeek]
+- id: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  title: Thailand's Ministry of Finance Targeted With Hermes AI Agent Running Unattended, Hades Implant Staged
+  date: '2026-07-23'
+  publisher: Hunt.io
+  url: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  description: Hunt.io reports evidence of an unattended Hermes run during activity targeting Thailand’s Ministry of Finance.
+  category: agentic
+  evidence_type: observed
+  tags: [Hermes, government, Thailand]
+- id: greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf
+  title: "Agents Gone Wild: An AI-Orchestrated Global Campaign Against PaperCut NG/MF"
+  date: '2026-09-09'
+  publisher: GreyNoise
+  url: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  description: GreyNoise documents an AI-orchestrated global campaign against PaperCut NG/MF and distinguishes attempted targeting from confirmed impact.
+  category: agentic
+  evidence_type: observed
+  tags: [PaperCut, mass exploitation]
+- id: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  title: Autonomous AI Agents Are Breaking Into Hundreds of Online Retailers
+  date: '2026-09-22'
+  publisher: Gambit Security
+  url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  description: Gambit Security reconstructs a retail intrusion campaign in which AI harnesses ran nearly the entire attack chain with limited operator involvement.
+  category: autonomous
+  evidence_type: observed
+  tags: [retail, data theft]
+- id: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  title: Unknown Threat Actor Uses AI-Driven ARTEX to Target South Korean Finance
+  date: '2026-10-07'
+  publisher: CrowdStrike
+  url: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  description: CrowdStrike reports that an unidentified actor used ARTEX in activity targeting South Korean financial organizations.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial services, South Korea]
+- id: zscaler-10-14-threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean
+  title: Threat Actor Abuses Agentic AI Pentesting Framework to Target South Korean Financial Institutions
+  date: '2026-10-14'
+  publisher: Zscaler
+  url: https://www.zscaler.com/blogs/security-research/threat-actor-abuses-agentic-ai-pentesting-framework-target-south-korean
+  description: Zscaler ThreatLabz investigates the abuse of an agentic penetration testing framework against South Korean financial institutions.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial services, South Korea]
+- id: ahnlab-asec-10-15-95875
+  title: "Analysis of the Infrastructure of ARTEX, a Chinese AI Penetration Testing Tool #4 – The Birth of Copy Cat"
+  date: '2026-10-15'
+  publisher: AhnLab ASEC
+  url: https://asec.ahnlab.com/en/95875/
+  description: AhnLab examines apparent ARTEX copycats and the implications for identifying the framework’s infrastructure.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, infrastructure]
+- id: recorded-future-10-16-tag-217-artex-south-korean-banks
+  title: TAG-217 Targets South Korean Financial Services with ARTEX
+  date: '2026-10-16'
+  publisher: Recorded Future
+  url: https://www.recordedfuture.com/blog/tag-217-artex-south-korean-banks
+  description: Recorded Future’s Insikt Group documents TAG-217 activity targeting financial services in South Korea.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, TAG-217, financial services]
+- id: crowdstrike-10-20-agentic-ai-adversary-operations
+  title: CrowdStrike Counter Adversary Operations Uncovers New 2026 Agentic AI Campaigns
+  date: '2026-10-20'
+  publisher: CrowdStrike
+  url: https://www.crowdstrike.com/explore/crowdstrike-content/agentic-ai-adversary-operations
+  description: CrowdStrike summarizes its reporting on several campaigns involving agentic AI during 2026.
+  category: agentic
+  evidence_type: observed
+  tags: [campaign overview]
+- id: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  title: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise
+  date: '2026-10-21'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  description: Microsoft attributes an AI-driven campaign involving software supply chain compromise to Storm-0940.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, Storm-0940, supply chain]
+- id: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  title: Inside a Global AI-Assisted Hacking Campaign
+  date: '2026-10-21'
+  publisher: Zscaler
+  url: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  description: ThreatLabz documents a campaign that combined an agentic framework, AI coding assistants, and custom automation.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, AI coding assistants]
+- id: expel-10-21-storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups
+  title: "Storm-0940 ARTEX attacks: ConnectWise app abuse and Okta sign-ups"
+  date: '2026-10-21'
+  publisher: Expel
+  url: https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/
+  description: Expel covers Storm-0940 activity involving ConnectWise and Okta and describes what defenders can review.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, Storm-0940, identity]
+- id: recorded-future-10-22-japan-cyber-crisis-warnings
+  title: Behind Japan’s Warnings of a Cyber Crisis
+  date: '2026-10-22'
+  publisher: Recorded Future
+  url: https://www.recordedfuture.com/blog/japan-cyber-crisis-warnings
+  description: Insikt Group examines reported breaches in Japan and assesses whether AI helped lower barriers for attackers.
+  category: uncategorized
+  evidence_type: research
+  tags: [Japan, threat trends]
+- id: wiz-10-22-artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  title: "ARTEX in the Wild: Storm-0940 Expands Targeting of IT and Software Vendors"
+  date: '2026-10-22'
+  publisher: Wiz
+  url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  description: Wiz reports that Storm-0940 expanded its targeting to IT and software vendors.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, Storm-0940, software vendors]
+- id: guardz-10-27-artex-agentic-ai-framework
+  title: "ARTEX Unveiled: Key Pillars of Offensive AI"
+  date: '2026-10-27'
+  publisher: Guardz
+  url: https://guardz.com/blog/artex-agentic-ai-framework/
+  description: Guardz reviews ARTEX capabilities and discusses how defenders can assess the risks of agentic intrusion tooling.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, defense]
+- id: ahnlab-asec-10-28-96188
+  title: "The Weak Link Identified by AI: October 2026, When the Outer Contact Point Collapsed"
+  date: '2026-10-28'
+  publisher: AhnLab ASEC
+  url: https://asec.ahnlab.com/en/96188/
+  description: AhnLab reviews October incidents in South Korea and Japan and discusses the exposure of peripheral services.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, exposed services, Asia]
+- id: microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  title: Tracking AI adoption in North Korean threat actor tradecraft
+  date: '2026-10-29'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+  description: Microsoft tracks how North Korean threat actors have incorporated AI into their tradecraft.
+  category: assisted
+  evidence_type: observed
+  tags: [North Korea, threat actors]
+- id: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  title: VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign
+  date: '2026-10-29'
+  publisher: CrowdStrike
+  url: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  description: CrowdStrike reports ARTEX use in an espionage campaign attributed to VAPOR PANDA.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, VAPOR PANDA, espionage]
+- id: ahnlab-10-29-36367
+  title: "AI-Discovered Vulnerabilities: PHP, ARTEX and October's Cyberattacks"
+  date: '2026-10-29'
+  publisher: AhnLab
+  url: https://www.ahnlab.com/en/contents/content-center/36367
+  description: AhnLab reviews October breaches and discusses AI-assisted vulnerability discovery and offensive tooling.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, vulnerability research, exposed services]
+- id: google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
+  title: "ARTEX and Friends: Enter Agentic Offensive Frameworks"
+  date: '2026-10-30'
+  publisher: Google Threat Intelligence Group
+  url: https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+  description: Google Threat Intelligence Group and Mandiant document the abuse of agentic security frameworks in live intrusions.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, intrusion trends]
+- id: kaspersky-securelist-11-02-121715
+  title: CyberStrikeAI attacks educational institutions
+  date: '2026-11-02'
+  publisher: Kaspersky Securelist
+  url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  description: Kaspersky investigates activity involving CyberStrikeAI against educational institutions.
+  category: agentic
+  evidence_type: observed
+  tags: [CyberStrikeAI, education]
+- id: chainstack-11-03-security-incident-nov-2026
+  title: "Incident Report: What Happened and What Customers Need to Do"
+  date: '2026-11-03'
+  publisher: Chainstack
+  url: https://chainstack.com/security-incident-nov-2026/
+  description: Chainstack reports an intrusion it attributes with high confidence to ARTEX use and explains its containment and customer response.
+  category: agentic
+  evidence_type: observed
+  tags: [Chainstack, incident response]
+- id: badbyte-11-04-artex-backdoor-docker-image
+  title: "ARTEX Backdoor: 7,946 Pulls of a Trojanized Docker Image Handing Out Root Shells"
+  date: '2026-11-04'
+  publisher: BadByte
+  url: https://badbyte.io/artex-backdoor-docker-image/
+  description: BadByte analyzes a trojanized ARTEX container image and reports its removal after notification.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, supply chain, containers]
+- id: florian-roth-11-04-the-tipping-point-when-cyber-attacks-stop-being-limited-by-people-8f0395fdfe06
+  title: "The Tipping Point: When Cyber Attacks Stop Being Limited by People"
+  date: '2026-11-04'
+  publisher: Florian Roth
+  url: https://cyb3rops.medium.com/the-tipping-point-when-cyber-attacks-stop-being-limited-by-people-8f0395fdfe06
+  description: Florian Roth discusses how reported agentic intrusions change the amount of operator time needed to sustain an attack.
+  category: uncategorized
+  evidence_type: reported
+  tags: [ARTEX, Cairn, intrusion trends]
+- id: hunt-io-11-04-artex-south-korea-bank-infrastructure
+  title: "ARTEX Exposed: Infrastructure Behind the South Korea Bank Hack"
+  date: '2026-11-04'
+  publisher: Hunt.io
+  url: https://hunt.io/blog/artex-south-korea-bank-infrastructure
+  description: Hunt.io links infrastructure artifacts to reported ARTEX activity against South Korean banks.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial services, infrastructure]
+- id: s-rm-11-04-artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
+  title: "Artex in the wild: Lessons from responding to agentic AI attacks"
+  date: '2026-11-04'
+  publisher: S-RM
+  url: https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
+  description: S-RM shares lessons from responding to attacks involving an agentic framework.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, incident response]
+- id: microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  title: Threat actors use agentic AI tooling to find and abuse exposed secrets
+  date: '2026-11-05'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  description: Microsoft reports that threat actors used agentic tooling to discover and misuse exposed credentials.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, exposed secrets, cloud]
+- id: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  title: "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns"
+  date: '2026-11-05'
+  publisher: Check Point Research
+  url: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  description: Check Point Research examines cybercrime campaigns involving the ARTEX framework.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, cybercrime]
+- id: censys-11-05-artex-agentic-asbestos
+  title: "ARTEX: Agentic Asbestos"
+  date: '2026-11-05'
+  publisher: Censys
+  url: https://censys.com/blog/artex-agentic-asbestos
+  description: Censys measures exposed ARTEX consoles and discusses how exposure data should be interpreted.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, infrastructure, exposure]
+- id: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  title: ARTEX abuse expands as cybercriminals target financial sector
+  date: '2026-11-06'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  description: Microsoft reports expanding criminal use of ARTEX against the financial sector.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial services]
+- id: cloud-security-alliance-11-06-csa-research-note-agentic-intrusion-financial-api-abuse-2026
+  title: "ARTEX-Class Agentic Intrusions Against Financial APIs: Security Implications and Guidance"
+  date: '2026-11-06'
+  publisher: Cloud Security Alliance
+  url: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-intrusion-financial-api-abuse-2026/
+  description: Cloud Security Alliance reviews public reporting on agentic intrusions and recommends controls for financial API environments.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, financial APIs, defense]
+- id: brandefense-11-06-agentic-ai-exposed-secrets
+  title: "Agentic AI and Exposed Secrets: How ARTEX Turns a Leaked Key Into Cloud Access"
+  date: '2026-11-06'
+  publisher: Brandefense
+  url: https://brandefense.io/security-news/agentic-ai-exposed-secrets/
+  description: Brandefense summarizes reporting on the role of leaked credentials in agentic cloud intrusions.
+  category: uncategorized
+  evidence_type: reported
+  tags: [ARTEX, exposed secrets, cloud]
+- id: scanmalware-11-07-agentic-hacking-frameworks
+  title: "Agentic Hacking in the Wild: How We Track ARTEX, CyberStrikeAI and Their Rebrands"
+  date: '2026-11-07'
+  publisher: ScanMalware
+  url: https://scanmalware.com/blog/agentic-hacking-frameworks
+  description: ScanMalware discusses how it tracks exposed framework instances and distinguishes related variants.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, CyberStrikeAI, infrastructure]
+- id: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  title: "On the hunt for ARTEX: understanding agentic attacks in AWS environments"
+  date: '2026-11-09'
+  publisher: Datadog Security Labs
+  url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  description: Datadog describes in-the-wild activity against AWS environments and what cloud telemetry revealed.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, AWS, cloud]
+- id: arctic-wolf-11-10-202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  title: "AntiFox: Alibaba-Hosted Platforms Facilitate Web and Cloud Intrusions"
+  date: '2026-11-10'
+  publisher: Arctic Wolf
+  url: https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  description: Arctic Wolf publishes defensive alerting material for reported AntiFox web and cloud intrusions.
+  category: agentic
+  evidence_type: observed
+  tags: [AntiFox, cloud, detections]
+- id: unit-42-11-11-artex-and-ai-powered-red-teaming-tools
+  title: "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know"
+  date: '2026-11-11'
+  publisher: Unit 42
+  url: https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
+  description: Unit 42 assesses agentic red-team tools and discusses how defenders can recognize misuse.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, defense]
+- id: gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
+  title: "AntiFox: ARTEX AI Fork Targets AWS Credentials"
+  date: '2026-11-11'
+  publisher: GitGuardian
+  url: https://blog.gitguardian.com/another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials/
+  description: GitGuardian discusses reported AntiFox cloud activity and the continued role of exposed credentials.
+  category: agentic
+  evidence_type: reported
+  tags: [AntiFox, AWS, exposed secrets]
+- id: salesforce-11-12-artex-agentic-ai-attacks
+  title: "Agentic AI Attacks Are Here: What We’re Seeing with ARTEX, and How to Protect Your Org"
+  date: '2026-11-12'
+  publisher: Salesforce
+  url: https://www.salesforce.com/blog/artex-agentic-ai-attacks/
+  description: Salesforce discusses reported ARTEX-related activity and recommendations for protecting enterprise environments.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, defense]
+- id: socradar-11-12-artex-ai-pentest-consoles-us
+  title: "ARTEX: 916 Exposed AI Pentest Consoles Mapped in the U.S."
+  date: '2026-11-12'
+  publisher: SOCRadar
+  url: https://socradar.io/blog/artex-ai-pentest-consoles-us/
+  description: SOCRadar reports measurements of exposed ARTEX consoles in the United States.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, infrastructure, United States]
+- id: stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  title: "ARTEX: Attackers Adopted This AI Pentesting Tool in Three Months. Leaked Secrets Are Its Fastest Way In."
+  date: '2026-11-12'
+  publisher: StepSecurity
+  url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+  description: StepSecurity reviews attacker adoption of ARTEX and discusses the importance of protecting secrets in software projects.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, exposed secrets, software supply chain]
+- id: fbi-ic3-11-13-261113-pdf
+  title: Threat Overview of ARTEX Autonomous Penetration Testing Framework
+  date: '2026-11-13'
+  publisher: FBI IC3
+  url: https://www.ic3.gov/CSA/2026/261113.pdf
+  description: An FBI FLASH describes reported malicious use of ARTEX and shares guidance for defenders.
+  category: agentic
+  evidence_type: reported
+  tags: [ARTEX, advisory, defense]
+- id: malwaremustdie-11-13-mmd-072-2026-artex-detection-signature-html
+  title: "Malware Must Die!: MMD-072-2026 - ARTEX detection signature pack - from IOC w/playbook process"
+  date: '2026-11-13'
+  publisher: MalwareMustDie
+  url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
+  description: MalwareMustDie publishes a defensive signature pack and explains how it was updated as new reporting emerged.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, detections]
+- id: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  title: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents
+  date: '2026-11-13'
+  publisher: AWS Security Blog
+  url: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  description: Amazon Threat Intelligence reports observations of cybercrime campaigns using ARTEX agents.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, AWS, cloud]
+- id: cloudflare-11-13-adapting-to-ai-penetration-testing-orchestrators
+  title: "Adapting to AI penetration testing orchestrators: The Modern Security Model"
+  date: '2026-11-13'
+  publisher: Cloudflare
+  url: https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/
+  description: Cloudflare discusses ways to adapt security controls to adversaries using AI-based orchestration.
+  category: uncategorized
+  evidence_type: research
+  tags: [agentic tooling, defense]
+- id: cisco-talos-11-13-artex-and-beyond
+  title: "ARTEX and beyond: AI-enabled penetration testing platforms"
+  date: '2026-11-13'
+  publisher: Cisco Talos
+  url: https://blog.talosintelligence.com/artex-and-beyond/
+  description: Cisco Talos reviews AI-enabled penetration testing platforms and their relevance to defenders.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, defensive research]
+- id: elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
+  title: "Inside the loop: Five AI attack frameworks that never ask permission"
+  date: '2026-11-13'
+  publisher: Elastic Security Labs
+  url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+  description: Elastic Security Labs analyzes common behavior across agentic attack frameworks from a detection perspective.
+  category: uncategorized
+  evidence_type: research
+  tags: [agentic tooling, detections]
+- id: sentinelone-11-13-artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage
+  title: ARTEX Unmasked | The Rise of AI-Powered ARTEX in Cybercrime & Espionage
+  date: '2026-11-13'
+  publisher: SentinelOne
+  url: https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
+  description: SentinelOne reviews ARTEX and public reporting on its use in cybercrime and espionage.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, cybercrime, espionage]
+- id: etugen-11-13-staging-server-llm-token-heist
+  title: A Staging Server That Logged Its Own LLM Token Heist
+  date: '2026-11-13'
+  publisher: Etugen
+  url: https://etugen.io/blog/staging-server-llm-token-heist/
+  description: Etugen reports evidence from an exposed staging server associated with stolen LLM credentials.
+  category: uncategorized
+  evidence_type: observed
+  tags: [LLM credentials, infrastructure]
+- id: google-threat-intelligence-group-11-16-agentic-threat-activity-crosses-a-significant-threshold
+  title: "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold"
+  date: '2026-11-16'
+  publisher: Google Threat Intelligence Group
+  url: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  description: Google Threat Intelligence Group and Mandiant report on observed multi-agent activity and changing intrusion timelines.
+  category: agentic
+  evidence_type: observed
+  tags: [multi-agent operations, intrusion trends]
+- id: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  title: "ARTEX Agentic Attack Framework: Detection and Hunting"
+  date: '2026-11-16'
+  publisher: ThreatDefence
+  url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  description: ThreatDefence discusses detection and hunting for activity associated with ARTEX.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, detections]
+- id: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  title: ARTEX Traffic - Previdian Threat Intelligence Report November 2026
+  date: '2026-11-16'
+  publisher: Previdian
+  url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  description: Previdian reports on network traffic associated with ARTEX and describes limits on interpreting the telemetry.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, network telemetry]
+- id: jeffrey-appel-11-16-artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up
+  title: ARTEX Old Attacks at Speed, and how Microsoft Defender keeps up
+  date: '2026-11-16'
+  publisher: Jeffrey Appel
+  url: https://jeffreyappel.nl/artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up/
+  description: Jeffrey Appel discusses how Microsoft Defender telemetry can help investigate behaviors associated with ARTEX.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, Microsoft Defender, detections]
+- id: canadian-centre-for-cyber-security-11-21-cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks
+  title: Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks
+  date: '2026-11-21'
+  publisher: Canadian Centre for Cyber Security
+  url: https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks
+  description: Canada’s Cyber Centre warns of growing adversary use of automated and AI-enabled tools and provides mitigation guidance.
+  category: agentic
+  evidence_type: reported
+  tags: [advisory, defensive guidance]
+- id: wiz-11-23-agentic-attacks-artex-offensive-ai-frameworks
+  title: "Agentic Attacks: In The Wild"
+  date: '2026-11-23'
+  publisher: Wiz
+  url: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+  description: Wiz reviews in-the-wild activity involving ARTEX and other agentic frameworks from a cloud defense perspective.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, cloud, incident response]
+- id: gabriel-abdelgawad-11-24-what-my-siem-missed-when-i-ran-artex
+  title: What My SIEM Missed When I Ran ARTEX
+  date: '2026-11-24'
+  publisher: Gabriel Abdelgawad
+  url: https://www.gabrielabdelgawad.com/p/what-my-siem-missed-when-i-ran-artex
+  description: Gabriel Abdelgawad describes visibility gaps found while testing how a SIEM records ARTEX activity.
+  category: uncategorized
+  evidence_type: research
+  tags: [ARTEX, SIEM, detections]
+- id: youtube-11-24-watch
+  title: "The Death of TTPs: Fully Autonomous Cyber Attacks in the Wild"
+  date: '2026-11-24'
+  publisher: YouTube
+  url: https://www.youtube.com/watch?v=7q7CSxntccw
+  description: In a conference talk, Eyal Sela discusses reported autonomous attacks and implications for behavior-based defense.
+  category: uncategorized
+  evidence_type: reported
+  tags: [conference talk, intrusion trends]
+- id: shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  title: "Agentic AI Attack Frameworks in the Wild: What Our Scans and Honeypots Show"
+  date: '2026-11-25'
+  publisher: Shadowserver
+  url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  description: Shadowserver compares internet exposure measurements with traffic observed by its honeypots.
+  category: uncategorized
+  evidence_type: observed
+  tags: [agentic tooling, honeypots, infrastructure]
+- id: florian-roth-11-25-aofs-and-defensive-minimalism-slides-en-pdf
+  title: Agentic Offensive Frameworks and Defensive Minimalism
+  date: '2026-11-25'
+  publisher: Florian Roth
+  url: https://github.com/Neo23x0/Talks/blob/master/AOFs-and-Defensive-Minimalism-Slides-EN.pdf
+  description: Florian Roth’s slides cover agentic offensive frameworks and a defensive minimalism approach.
+  category: uncategorized
+  evidence_type: research
+  tags: [conference slides, defensive guidance]
+- id: microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
+  date: '2026-11-25'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  description: Microsoft reviews multiple observed cases of ARTEX abuse and provides guidance for defenders.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, threat actors, defense]
+- id: cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
+  title: Defending Against Malicious Use of Agentic Offensive Frameworks
+  date: '2026-11-30'
+  publisher: CISA
+  url: https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks
+  description: CISA describes incident-response observations involving agentic frameworks and recommends defense-in-depth measures.
+  category: agentic
+  evidence_type: observed
+  tags: [CISA, advisory, critical infrastructure]
+- id: okta-11-30-how-attackers-use-agentic-offensive-frameworks
+  title: Analyzing how attackers use agentic offensive frameworks
+  date: '2026-11-30'
+  publisher: Okta
+  url: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+  description: Okta examines how attackers use agentic frameworks and discusses behavior visible in identity telemetry.
+  category: agentic
+  evidence_type: observed
+  tags: [identity, agentic tooling, detections]
+- id: sophos-12-02-backstage-at-an-artex-financial-campaign
+  title: "Access granted: Backstage at an ARTEX financial campaign"
+  date: '2026-12-02'
+  publisher: Sophos
+  url: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  description: Sophos examines activity from a financial campaign involving ARTEX.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial services]
+- id: spycloud-12-03-artex-analysis-ai-driven-intrustion-and-targeting
+  title: "ARTEX Exposed: How Agentic Offensive Frameworks Hack and Cash Out"
+  date: '2026-12-03'
+  publisher: SpyCloud
+  url: https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/
+  description: SpyCloud analyzes evidence from ARTEX-linked activity and discusses how operators sought to monetize access.
+  category: agentic
+  evidence_type: observed
+  tags: [ARTEX, financial crime]
