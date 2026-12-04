@@ -1,0 +1,64 @@
+---
+import { geoEqualEarth, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import world from 'world-atlas/countries-110m.json';
+import detailedWorld from 'world-atlas/countries-50m.json';
+import { countryName, mapCountryCode } from '../lib/countries';
+import CountryFlag from './CountryFlag.astro';
+
+const { counts, articleCount } = Astro.props as { counts: Map<string, number>; articleCount: number };
+const topology = world as unknown as Topology<{ countries: GeometryCollection }>;
+const land = feature(topology, topology.objects.countries);
+const boundaries = {
+  type: 'FeatureCollection' as const,
+  features: land.features.filter((country) => mapCountryCode(country.id) !== 'AQ'),
+};
+const width = 840;
+const height = 395;
+const projection = geoEqualEarth().fitExtent([[5, 5], [width - 5, height - 5]], boundaries);
+const shape = geoPath(projection).digits(1);
+const mapped = new Set(boundaries.features.map((country) => mapCountryCode(country.id)));
+const detail = detailedWorld as unknown as typeof topology;
+const markers = feature(detail, detail.objects.countries).features.flatMap((country) => {
+  const code = mapCountryCode(country.id);
+  if (!code || mapped.has(code) || !counts.has(code)) return [];
+  const [x, y] = shape.centroid(country);
+  return [{ code, x: x.toFixed(1), y: y.toFixed(1), count: counts.get(code)! }];
+});
+const countries = [...counts].sort(([a, left], [b, right]) =>
+  right - left || countryName(a).localeCompare(countryName(b)));
+const bins = ['No mentions', '1', '2–4', '5–9', '10+'];
+const level = (count: number) => count >= 10 ? 4 : count >= 5 ? 3 : count >= 2 ? 2 : count;
+---
+{countries.length > 0 && <section class="country-map" aria-labelledby="country-map-title">
+  <h2 id="country-map-title">Countries affected</h2>
+  <p>{articleCount} {articleCount === 1 ? 'article names' : 'articles name'} victims across {countries.length} {countries.length === 1 ? 'location' : 'countries and territories'}. Shading shows article mentions by country.</p>
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="World map shaded by the number of articles reporting victims in each country">
+    {boundaries.features.map((country) => {
+      const code = mapCountryCode(country.id);
+      const count = code ? counts.get(code) ?? 0 : 0;
+      return <path class={`country-fill level-${level(count)}`} d={shape(country)}>
+        {code && <title>{countryName(code)} · {count} {count === 1 ? 'article' : 'articles'}</title>}
+      </path>;
+    })}
+    {markers.map(({ code, x, y, count }) => (
+      <circle class={`country-fill level-${level(count)}`} cx={x} cy={y} r="3">
+        <title>{countryName(code)} · {count} {count === 1 ? 'article' : 'articles'}</title>
+      </circle>
+    ))}
+  </svg>
+  <ul class="country-legend" aria-label="Articles per country">
+    {bins.map((label, index) => <li><span class={`country-fill level-${index}`} aria-hidden="true"></span>{label}</li>)}
+  </ul>
+  <details>
+    <summary>Browse affected countries</summary>
+    <ul class="country-map-list">
+      {countries.map(([code, count]) => <li>
+        <button type="button" data-country-filter="country" value={code} disabled aria-pressed="false">
+          <CountryFlag code={code} decorative /><span>{countryName(code)}</span><strong>{count}</strong>
+        </button>
+      </li>)}
+    </ul>
+  </details>
+</section>}

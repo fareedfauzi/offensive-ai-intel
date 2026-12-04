@@ -7,7 +7,7 @@ function normalize(value: string) {
 for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const search = list.querySelector<HTMLInputElement>('[data-search]');
   const filters = [...list.querySelectorAll<HTMLSelectElement>('[data-filter]')];
-  const coverageButtons = [...list.querySelectorAll<HTMLButtonElement>('[data-coverage-available]')];
+  const coverageButtons = [...list.querySelectorAll<HTMLButtonElement>('[data-coverage-available], [data-country-filter]')];
   const filtersByKey = new Map(filters.map((filter) => [filter.dataset.filter, filter]));
   const year = filtersByKey.get('year');
   const month = filtersByKey.get('month');
@@ -23,7 +23,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
 
   function update() {
     for (const button of coverageButtons) {
-      button.setAttribute('aria-pressed', String(filtersByKey.get(button.dataset.coverageFilter)?.value === button.value));
+      button.setAttribute('aria-pressed', String(filtersByKey.get(button.dataset.coverageFilter ?? button.dataset.countryFilter)?.value === button.value));
     }
     const words = normalize(search?.value ?? '').trim().split(/\s+/).filter(Boolean);
     let visible = 0;
@@ -54,7 +54,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
       });
     }
     for (const button of coverageButtons) {
-      const filter = filtersByKey.get(button.dataset.coverageFilter);
+      const filter = filtersByKey.get(button.dataset.coverageFilter ?? button.dataset.countryFilter);
       if (!filter) continue;
       button.disabled = false;
       button.addEventListener('click', () => {

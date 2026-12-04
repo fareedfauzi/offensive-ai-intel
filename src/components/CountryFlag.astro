@@ -1,0 +1,8 @@
+---
+import { countryName } from '../lib/countries';
+import { path } from '../lib/utils';
+const { code, decorative = false } = Astro.props as { code: string; decorative?: boolean };
+const name = countryName(code);
+---
+<img class="country-flag" src={path(`flags/${code.toLowerCase()}.svg`)}
+  alt={decorative ? '' : name} title={name} width="20" height="15" loading="lazy" />

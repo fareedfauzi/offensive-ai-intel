@@ -5,6 +5,7 @@ Each dataset is a YAML list. An empty dataset is `[]`. Edit a record in place to
 ## Editorial checks
 
 - **Articles** link to the primary publication and summarize the relevant offensive use of AI in your own words. Use `assisted` for human-led activity using AI, `agentic` for an agent coordinating substantive steps, and `autonomous` only when sources establish independent execution of the operation. Use `uncategorized` when the evidence does not establish a classification.
+- **Victim countries** use `affected_countries` for countries the article identifies for victims or organizations subjected to observed attacks. Leave out attacker locations, hosting locations, reconnaissance-only targets, and regions whose countries are unstated.
 - **Evidence** distinguishes firsthand observations in the wild, secondary reports, security research, proofs of concept, and unverified claims. Preserve the original source's confidence.
 - **Infrastructure** records state whether a match identifies exposed software or confirmed malicious infrastructure. Include validation date, false positives, and scope limitations.
 - **IOCs** require credible publication references. Store the original value in YAML and let the site defang it for display, copying and download. Keep suspicious addresses out of clickable links and notes. A shared service appearing in a report does not establish that it is malicious.

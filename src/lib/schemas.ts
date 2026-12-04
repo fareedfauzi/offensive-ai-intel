@@ -1,5 +1,6 @@
 import { isIP } from 'node:net';
 import { z } from 'zod';
+import { isCountryCode } from './countries';
 
 const text = z.string().trim().min(1);
 export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -62,6 +63,8 @@ export const schemas = {
     id, title: text, date, publisher: text, url, description: text,
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)), tags: words,
     actors: ids, tools: ids,
+    affected_countries: z.array(z.string().refine(isCountryCode, 'Expected an ISO 3166-1 alpha-2 country code'))
+      .refine((codes) => new Set(codes).size === codes.length, 'Duplicate affected country').default([]),
   }),
   infrastructure: z.strictObject({
     id, name: text, description: text, tool: id, platform: text, query: text,
