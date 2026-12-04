@@ -1,6 +1,6 @@
 export const articlesRoute = 'articles/';
 
 export const navigation = [
-  ['Dashboard', ''], ['Articles', articlesRoute], ['Infrastructure Hunting', 'infrastructure/'], ['IOCs', 'iocs/'],
+  ['Dashboard', ''], ['Articles', articlesRoute], ['Infrastructure Hunting', 'infrastructure/'],
   ['Tools & Sources', 'resources/'], ['Threat Actors', 'threat-actors/'], ['Detections', 'detections/'],
 ] as const;
