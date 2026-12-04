@@ -1,5 +1,4 @@
 ---
-import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
@@ -22,18 +21,10 @@ const actors = data['threat-actors'];
           <span>First reported <time datetime={actor.first_reported}>{dateLabel(actor.first_reported)}</time></span>
         </div>
         <p>{actor.usage}</p>
-        <details>
-          <summary><Icon name="chevron" /> Services and references</summary>
-          {actor.services.length > 0 && <p>AI services · {actor.services.join(', ')}</p>}
-          {actor.campaigns.length > 0 && <p>Campaigns · {actor.campaigns.join(', ')}</p>}
-          {actor.motivation && <p>Motivation · {actor.motivation}</p>}
-          <ul class="links">
-            {actor.references.map((reference, index) => (
-              <li><a href={reference}>Reference {index + 1} · {new URL(reference).hostname} <Icon name="external" /></a></li>
-            ))}
-          </ul>
-          <RelatedArticles ids={actor.articles} articles={data.articles} />
-        </details>
+        {actor.services.length > 0 && <p>AI tools: {actor.services.join(', ')}</p>}
+        {actor.campaigns.length > 0 && <p>Campaigns · {actor.campaigns.join(', ')}</p>}
+        {actor.motivation && <p>Motivation · {actor.motivation}</p>}
+        <RelatedArticles ids={actor.articles} articles={data.articles} />
       </article>
     ))}
     <Empty message={!actors.length && 'No threat actor profiles have been published yet.'} />
