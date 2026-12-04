@@ -1,31 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleCoverage from '../components/ArticleCoverage.astro';
-import AffectedCountriesMap from '../components/AffectedCountriesMap.astro';
-import ArticleBreakdown from '../components/ArticleBreakdown.astro';
-import { articleBreakdowns, countArticleValues } from '../lib/article-analytics';
-import { loadData } from '../lib/data-loader';
-import { lastUpdated } from '../lib/utils';
+import { path } from '../lib/utils';
 
-const data = loadData();
-const { articles } = data;
-const countryCounts = countArticleValues(articles, 'affected_countries');
-const articlesWithCountries = articles.filter(({ affected_countries }) => affected_countries.length).length;
+return Astro.redirect(path(), 301);
 ---
-<BaseLayout title="Dashboard" description="Explore publication trends, victim geography, and the sectors, industries, AI tools, and threat actors covered in the article archive." updated={lastUpdated(data)}>
-  {articles.length ? (
-    <>
-      <ArticleCoverage articles={articles} />
-      <AffectedCountriesMap counts={countryCounts} articleCount={articlesWithCountries} />
-      <section class="coverage analytics-section" aria-labelledby="breakdowns-heading">
-        <h2 id="breakdowns-heading">Intelligence breakdowns</h2>
-        <p>Counts represent articles that report each value. An article can appear in multiple entries.</p>
-        <div class="analytics-breakdowns">
-          {articleBreakdowns.map(({ field, filter, title }) => (
-            <ArticleBreakdown filter={filter} title={title} counts={countArticleValues(articles, field)} />
-          ))}
-        </div>
-      </section>
-    </>
-  ) : <p class="empty">No articles have been published yet.</p>}
-</BaseLayout>

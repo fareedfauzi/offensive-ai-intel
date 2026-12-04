@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import CopyButton from './CopyButton.astro';
 import { iocTypes, type Intelligence } from '../lib/schemas';
-import { dateLabel, defang, path } from '../lib/utils';
+import { articleLink, dateLabel, defang, path } from '../lib/utils';
 const { data } = Astro.props as { data: Intelligence };
 const actors = new Map(data['threat-actors'].map((actor) => [actor.id, actor.name]));
 const tools = new Map(data.tools.map((tool) => [tool.id, tool.name]));
@@ -32,7 +32,7 @@ const tools = new Map(data.tools.map((tool) => [tool.id, tool.name]));
             </td>
             <td>
               <a href={row.reference}>Source <Icon name="external" /></a>
-              {row.article && <div><a href={path(`#${row.article}`)}>Related article</a></div>}
+              {row.article && <div><a href={articleLink(`#${row.article}`)}>Related article</a></div>}
             </td>
           </tr>
         );

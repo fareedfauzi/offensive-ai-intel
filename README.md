@@ -37,7 +37,7 @@ The production build validates all YAML and produces HTML, downloads, and a site
 | `docs/` | Editorial guidelines, schema reference, and future collection design |
 | `.github/workflows/deploy.yml` | Build, validation, and GitHub Pages deployment |
 
-Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. Font licenses are in [public/licenses](public/licenses). The Dashboard summarizes published article metadata. There is no database, backend, visitor tracking, external font service, or live scanning.
+Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. Font licenses are in [public/licenses](public/licenses). The Dashboard is the homepage and summarizes published article metadata. The article timeline is at `/articles/` under the project base path. There is no database, backend, visitor tracking, external font service, or live scanning.
 
 ## Add intelligence
 

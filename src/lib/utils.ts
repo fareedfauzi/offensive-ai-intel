@@ -1,4 +1,5 @@
 import type { Intelligence } from './schemas';
+import { articlesRoute } from './routes';
 
 export function path(relative = '') {
   return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${relative}`;
@@ -34,6 +35,10 @@ export function options(values: string[]): [string, string][] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b)).map((value) => [value, value]);
 }
 
+export function articleLink(fragment = '') {
+  return path(articlesRoute + fragment);
+}
+
 export function articleFilterLink(filter: string, value: string) {
-  return path(`?${new URLSearchParams({ [filter]: value })}`);
+  return articleLink(`?${new URLSearchParams({ [filter]: value })}`);
 }

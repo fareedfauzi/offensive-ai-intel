@@ -1,35 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Filters from '../components/Filters.astro';
-import Empty from '../components/Empty.astro';
+import ArticleCoverage from '../components/ArticleCoverage.astro';
+import AffectedCountriesMap from '../components/AffectedCountriesMap.astro';
+import ArticleBreakdown from '../components/ArticleBreakdown.astro';
 import { articleBreakdowns, countArticleValues } from '../lib/article-analytics';
-import { countryName } from '../lib/countries';
-import ArticleTimeline from '../components/ArticleTimeline.astro';
 import { loadData } from '../lib/data-loader';
-import { categories, evidence } from '../lib/schemas';
-import { dateLabel, lastUpdated, options } from '../lib/utils';
+import { articleLink, lastUpdated } from '../lib/utils';
+
 const data = loadData();
 const { articles } = data;
-const months = [...new Set(articles.map(({ date }) => date.slice(0, 7)))].sort().reverse();
 const countryCounts = countArticleValues(articles, 'affected_countries');
-const countries: [string, string][] = [...countryCounts.keys()]
-  .map((code): [string, string] => [code, countryName(code)])
-  .sort((a, b) => a[1].localeCompare(b[1]));
-const years = [...new Set(articles.map(({ date }) => date.slice(0, 4)))].sort().reverse();
+const legacyArticleIds = articles.map(({ id }) => id);
+const legacyArticleFilters = ['year', 'month', 'category', 'country', 'evidence', ...articleBreakdowns.map(({ filter }) => filter)];
+const articlesPath = articleLink();
+const articlesWithCountries = articles.filter(({ affected_countries }) => affected_countries.length).length;
 ---
-<BaseLayout title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
-  <div data-list data-query-filters>
-    <Filters label="Search articles" filters={[
-      { key: 'year', label: 'Year', options: years.map((year) => [year, year]) },
-      { key: 'month', label: 'Month', options: months.map((month) => [month, dateLabel(`${month}-01`, true)]) },
-      { key: 'category', label: 'Classification', options: Object.entries(categories) },
-      { key: 'country', label: 'Country affected', options: countries },
-      { key: 'evidence', label: 'Evidence', options: Object.entries(evidence) },
-      ...articleBreakdowns.map(({ field, filter, label }) => ({
-        key: filter, label, options: options(articles.flatMap((article) => article[field])),
-      })),
-    ]} />
-    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
-    <Empty message={!articles.length && 'No articles have been published yet.'} />
-  </div>
+<BaseLayout title="Dashboard" description="Explore publication trends, victim geography, and the sectors, industries, AI tools, and threat actors covered in the article archive." updated={lastUpdated(data)}>
+  <script define:vars={{ legacyArticleIds, legacyArticleFilters, articlesPath }}>
+    function redirectLegacyArticleLink() {
+      const { search, hash } = location;
+      const params = new URLSearchParams(search);
+      if (legacyArticleIds.includes(hash.slice(1)) || legacyArticleFilters.some((key) => params.has(key))) {
+        location.replace(articlesPath + search + hash);
+      }
+    }
+
+    redirectLegacyArticleLink();
+    window.addEventListener('hashchange', redirectLegacyArticleLink);
+  </script>
+  {articles.length ? (
+    <>
+      <ArticleCoverage articles={articles} />
+      <AffectedCountriesMap counts={countryCounts} articleCount={articlesWithCountries} />
+      <section class="coverage analytics-section" aria-labelledby="breakdowns-heading">
+        <h2 id="breakdowns-heading">Intelligence breakdowns</h2>
+        <p>Counts represent articles that report each value. An article can appear in multiple entries.</p>
+        <div class="analytics-breakdowns">
+          {articleBreakdowns.map(({ field, filter, title }) => (
+            <ArticleBreakdown filter={filter} title={title} counts={countArticleValues(articles, field)} />
+          ))}
+        </div>
+      </section>
+    </>
+  ) : <p class="empty">No articles have been published yet.</p>}
 </BaseLayout>
