@@ -314,16 +314,7 @@ details[open] > summary > .ui-icon { transform: rotate(90deg); }
   height: auto;
   border-radius: .55rem;
 }
-.page-heading .image-heading {
-  width: min(100%, 40rem);
-  background: none;
-}
-.image-heading img { display: block; width: 100%; height: auto; border-radius: .65rem; }
-[data-theme='light'] .brand-wordmark,
-[data-theme='light'] .image-heading img {
-  background: #080c19;
-  border-radius: .65rem;
-}
+[data-theme='light'] .brand-wordmark { background: #080c19; }
 @media (max-width: 440px) {
   .brand-wordmark { width: min(100%, 12rem); }
 }
