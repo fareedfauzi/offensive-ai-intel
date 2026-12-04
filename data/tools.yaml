@@ -9,194 +9,139 @@
     - https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
   articles: [gtig-ai-threat-tracker-november-2025, sssc-ip-lamehug-july-2025]
 
-- id: agent-scan
-  name: Agent Scan
-  url: https://github.com/snyk/agent-scan
-  category: Agent security
+- id: artex
+  name: ARTEX
+  category: Agentic pentesting framework
+  access: Formerly open source
+  url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  description: Microsoft documented adoption by state-aligned and financially motivated groups.
+  articles:
+  - microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  - check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
+
+- id: cyberstrikeai
+  name: CyberStrikeAI
+  category: Agentic pentesting framework
   access: Open source
+  url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  description: Kaspersky reported malicious activity against educational institutions.
+  articles:
+  - google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
+  - kaspersky-securelist-11-02-121715
+  - unit-42-11-11-artex-and-ai-powered-red-teaming-tools
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
 
-- id: agent-threat-rules
-  name: Agent Threat Rules
-  url: https://github.com/Agent-Threat-Rule/agent-threat-rules
-  category: Detection engineering
+- id: cairn
+  name: Cairn
+  category: Agentic pentesting framework
   access: Open source
+  url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  description: Gambit Security documented use in a campaign against online retailers.
+  articles:
+  - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
+  - okta-11-30-how-attackers-use-agentic-offensive-frameworks
 
-- id: agentic-attack-detections
-  name: Agentic Attack Detections
-  url: https://github.com/ThreatDefence/agentic-attack-detections
-  category: Threat hunting
+- id: pentagi
+  name: PentAGI
+  category: Agentic pentesting framework
   access: Open source
+  url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  description: Shadowserver observed traffic from infrastructure running this tool at its honeypots.
+  articles:
+  - google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
+  - elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
 
-- id: ai-bom
-  name: AI BOM
-  url: https://github.com/cisco-ai-defense/aibom
-  category: AI supply chain security
+- id: hexstrike-ai
+  name: HexStrike AI
+  category: Security tooling orchestrator
   access: Open source
+  url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+  description: Covered in Elastic's analysis and CISA's advisory on malicious use of offensive frameworks.
+  articles:
+  - elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
+  - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
 
-- id: aisoc
-  name: AiSOC
-  url: https://github.com/beenuar/AiSOC
-  category: Security operations
+- id: strix
+  name: Strix
+  category: Agentic pentesting framework
   access: Open source
+  url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  description: Gambit Security documented use alongside Cairn in a retail campaign.
+  articles:
+  - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
 
-- id: beelzebub
-  name: Beelzebub
-  url: https://github.com/beelzebub-labs/beelzebub
-  category: Deception and honeypots
+- id: redamon
+  name: RedAmon
+  category: Agentic pentesting framework
   access: Open source
+  url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  description: Shadowserver reported honeypot traffic from infrastructure hosting this framework.
+  articles:
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
 
-- id: cisco-mcp-scanner
-  name: Cisco MCP Scanner
-  url: https://github.com/cisco-ai-defense/mcp-scanner
-  category: Agent security
+- id: pentestcode
+  name: PentestCode
+  category: Agentic pentesting framework
   access: Open source
+  url: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+  description: Okta reported observed deployment in its analysis of offensive framework abuse.
+  articles:
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  - okta-11-30-how-attackers-use-agentic-offensive-frameworks
 
-- id: clawsec
-  name: ClawSec
-  url: https://github.com/prompt-security/clawsec
-  category: Agent security
+- id: antifox
+  name: AntiFox
+  category: ARTEX derivative
+  access: Access unverified
+  url: https://blog.gitguardian.com/another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials/
+  description: GitGuardian and Arctic Wolf reported activity associated with this ARTEX fork.
+  articles:
+  - arctic-wolf-11-10-202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  - gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+
+- id: scopeweaver
+  name: ScopeWeaver
+  category: ARTEX derivative
+  access: Access unverified
+  url: https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/
+  description: SpyCloud documented ScopeWeaver in its investigation of exposed operator infrastructure.
+  articles:
+  - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  - spycloud-12-03-artex-analysis-ai-driven-intrustion-and-targeting
+
+- id: reaper
+  name: REAPER
+  category: ARTEX derivative
+  access: Access unverified
+  url: https://asec.ahnlab.com/en/95875/
+  description: AhnLab analyzed an ARTEX derivative carrying the REAPER name.
+  articles:
+  - ahnlab-asec-10-15-95875
+
+- id: hermes-agent
+  name: Hermes Agent
+  category: General-purpose agent
   access: Open source
+  url: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  description: Hunt.io and Gambit Security reported abuse of this general-purpose agent in separate campaigns.
+  articles:
+  - hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  - okta-11-30-how-attackers-use-agentic-offensive-frameworks
 
-- id: ctinexus
-  name: CTINexus
-  url: https://github.com/peng-gao-lab/ctinexus
-  category: Threat intelligence
-  access: Open source
-
-- id: defenseclaw
-  name: DefenseClaw
-  url: https://github.com/cisco-ai-defense/defenseclaw
-  category: Agent security
-  access: Open source
-
-- id: gepetto
-  name: Gepetto
-  url: https://github.com/JusticeRage/Gepetto
-  category: Binary analysis
-  access: Open source
-
-- id: guardrails-ai
-  name: Guardrails AI
-  url: https://github.com/guardrails-ai/guardrails
-  category: Runtime guardrails
-  access: Open source
-
-- id: iatelligence
-  name: IATelligence
-  url: https://github.com/fr0gger/IATelligence
-  category: Binary analysis
-  access: Open source
-
-- id: lakera-ai-agent-security
-  name: Lakera AI Agent Security
-  url: https://www.lakera.ai/ai-agent-security
-  category: Runtime guardrails
-  access: Commercial
-
-- id: mindgard
-  name: Mindgard
-  url: https://mindgard.ai/
-  category: AI security assessment
-  access: Commercial
-
-- id: modelaudit
-  name: ModelAudit
-  url: https://github.com/promptfoo/modelaudit
-  category: AI supply chain security
-  access: Open source
-
-- id: modelscan
-  name: ModelScan
-  url: https://github.com/protectai/modelscan
-  category: AI supply chain security
-  access: Open source
-
-- id: nemo-guardrails
-  name: NeMo Guardrails
-  url: https://github.com/NVIDIA-NeMo/Guardrails
-  category: Runtime guardrails
-  access: Open source
-
-- id: nono
-  name: nono
-  url: https://github.com/nolabs-ai/nono
-  category: Agent containment
-  access: Open source
-
-- id: numbat
-  name: numbat
-  url: https://github.com/perplexityai/numbat
-  category: Agent telemetry
-  access: Open source
-
-- id: pipelock
-  name: Pipelock
-  url: https://github.com/pipelab-org/pipelock
-  category: Runtime guardrails
-  access: Open source
-
-- id: rulellm
-  name: RuleLLM
-  url: https://github.com/zhang-xr/RuleLLM
-  category: Detection engineering
-  access: Open source
-
-- id: shuffle
-  name: Shuffle
-  url: https://github.com/Shuffle/Shuffle
-  category: Security operations
-  access: Open source
-
-- id: sigmaiq
-  name: SigmAIQ
-  url: https://github.com/AttackIQ/SigmAIQ
-  category: Detection engineering
-  access: Open source
-
-- id: skill-safe
-  name: Skill Safe
-  url: https://skillsafe.online/
-  category: Agent security
-  access: Free
-
-- id: stride-gpt
-  name: STRIDE GPT
-  url: https://github.com/mrwadams/stride-gpt
-  category: Threat modeling
-  access: Open source
-
-- id: ti-mindmap-gpt
-  name: TI-Mindmap-GPT
-  url: https://github.com/format81/TI-Mindmap-GPT
-  category: Threat intelligence
-  access: Open source
-
-- id: uber-adr
-  name: Uber ADR
-  url: https://github.com/uber/ADR
-  category: Agent telemetry
-  access: Open source
-
-- id: vigil-soc
-  name: Vigil SOC
-  url: https://github.com/Vigil-SOC/vigil
-  category: Security operations
-  access: Open source
-
-- id: vulnhalla
-  name: Vulnhalla
-  url: https://github.com/cyberark/Vulnhalla
-  category: Security finding triage
-  access: Open source
-
-- id: watcher
-  name: Watcher
-  url: https://github.com/thalesgroup-cert/Watcher
-  category: Threat intelligence
-  access: Open source
-
-- id: whatileaked
-  name: whatileaked
-  url: https://github.com/selan-ai/whatileaked
-  category: Credential exposure auditing
-  access: Open source
+- id: hephaestus
+  name: Hephaestus
+  category: Agentic attack framework
+  access: Access unverified
+  url: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  description: Oasis Security reported attacks against government and academic institutions.
+  articles:
+  - oasis-security-05-28-hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia

@@ -9,21 +9,22 @@ import { lastUpdated, options } from '../lib/utils';
 const data = loadData();
 const tools = data.tools.filter((tool) => tool.access).sort((a, b) => a.name.localeCompare(b.name));
 ---
-<BaseLayout accent="teal" title="Tools" description="A directory of tools for researching, detecting, and defending against AI-enabled cyber activity." updated={lastUpdated(data)}>
+<BaseLayout accent="teal" title="Tools" description="Offensive AI frameworks and other tools threat actors can abuse, with reporting to support detection engineering and threat hunting." updated={lastUpdated(data)}>
   <div id="tools" data-list data-query-filters>
     <Filters label="Search tools" filters={[
       { key: 'category', label: 'Category', options: options(tools.map(({ category }) => category)) },
       { key: 'access', label: 'Access model', options: options(tools.flatMap(({ access }) => access ? [access] : [])) },
     ]} />
     <div class="tool-grid">
-      {tools.map(({ id, name, url, category, access }) => {
+      {tools.map(({ id, name, url, category, access, description }) => {
         const host = new URL(url).hostname.replace(/^www\./, '');
         return (
-          <article class="record" id={`tool-${id}`} data-record={[name, url, category, access].join(' ')}
+          <article class="record" id={`tool-${id}`} data-record={[name, url, category, access, description].join(' ')}
             data-fields={JSON.stringify({ category, access })}>
-            <h2 class="record-title"><a href={url}>{name} <Icon name="external" /></a></h2>
+            <h2 class="record-title">{name}</h2>
             <div class="meta"><span>{category}</span><span class="tool-access">{access}</span></div>
-            <a class="tool-link" href={url} aria-label={`Visit ${name} on ${host}`}>{host}</a>
+            {description && <p class="tool-context">{description}</p>}
+            <a class="tool-link" href={url} aria-label={`Read reporting on ${name} from ${host}`}>{host} <Icon name="external" /></a>
           </article>
         );
       })}
@@ -46,5 +47,6 @@ const tools = data.tools.filter((tool) => tool.access).sort((a, b) => a.name.loc
     padding: .15rem .42rem;
     font-weight: 700;
   }
+  .tool-grid .tool-context { color: var(--muted); font-size: .83rem; margin: 0; }
   .tool-link { font: .77rem/1.4 var(--font-mono); width: fit-content; }
 </style>
