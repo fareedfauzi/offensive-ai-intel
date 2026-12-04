@@ -13,10 +13,10 @@ const formatOptions: [string, string][] = Object.entries(formats).map(([id, [nam
 ---
 <BaseLayout accent="amber" title="Detections" description="Defensive rules and hunting queries for activity associated with AI-enabled cyber operations." updated={lastUpdated(data)}>
   <div data-list>
-    <Filters label="Search detections" filters={[
+    {data.detections.length > 0 && <Filters label="Search detections" filters={[
       { key: 'platform', label: 'Platform', options: options(data.detections.map((row) => row.platform)) },
       { key: 'format', label: 'Format', options: formatOptions },
-    ]} />
+    ]} />}
     {data.detections.map((row) => {
       const [label, extension, language] = formats[row.format];
       const tool = data.tools.find(({ id }) => id === row.tool);
