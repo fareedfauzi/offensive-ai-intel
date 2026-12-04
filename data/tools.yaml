@@ -1,0 +1,10 @@
+- id: promptsteal
+  name: PROMPTSTEAL (LAMEHUG)
+  description: Data-theft malware that uses a language model during execution. Google Threat Intelligence Group observed it in operations against Ukraine, and CERT-UA reported it as LAMEHUG.
+  category: AI-enabled malware
+  url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  first_documented: '2025-07-28'
+  usage: Documented malicious tool
+  references:
+    - https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
+  articles: [gtig-ai-threat-tracker-november-2025, sssc-ip-lamehug-july-2025]

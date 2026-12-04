@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import { loadData } from '../lib/data-loader';
+import { dateLabel, lastUpdated, options, path } from '../lib/utils';
+const data = loadData();
+const { infrastructure, tools } = data;
+const toolNames = new Map(tools.map((tool) => [tool.id, tool.name]));
+---
+<BaseLayout title="Infrastructure Hunting" description="Reference fingerprints for reviewing infrastructure associated with offensive AI operations. A software match alone cannot establish malicious activity." updated={lastUpdated(data)}>
+  <div data-list>
+    <Filters label="Search fingerprints" filters={[
+      { key: 'platform', label: 'Platform', options: options(infrastructure.map((row) => row.platform)) },
+      { key: 'tool', label: 'Tool', options: [...new Set(infrastructure.map((row) => row.tool))].map((id) => [id, toolNames.get(id)!]) },
+    ]} />
+    {infrastructure.map((row) => (
+      <article class="record" id={row.id} data-record={`${Object.values(row).join(' ')} ${toolNames.get(row.tool)}`}
+        data-fields={JSON.stringify({ platform: row.platform, tool: row.tool })}>
+        <h2 class="record-title">{row.name}</h2>
+        <div class="meta">
+          <span>{row.platform}</span><a href={path(`resources/#tool-${row.tool}`)}>{toolNames.get(row.tool)}</a>
+          <span>{row.scope}</span><span>Verified <time datetime={row.last_verified}>{dateLabel(row.last_verified)}</time></span>
+        </div>
+        <p>{row.description}</p><p>{row.notes}</p>
+        <CodeBlock code={row.query} label="Copy query" />
+        <p><a href={row.reference}>Original reference ↗</a></p>
+      </article>
+    ))}
+    <Empty message={!infrastructure.length && 'No infrastructure fingerprints have been published yet.'} />
+  </div>
+</BaseLayout>

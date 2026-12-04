@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { loadData } from '../lib/data-loader';
+import { formats } from '../lib/schemas';
+import { dateLabel, lastUpdated, options, path } from '../lib/utils';
+const data = loadData();
+const formatOptions: [string, string][] = Object.entries(formats).map(([id, [name]]) => [id, name]);
+---
+<BaseLayout title="Detections" description="Defensive rules and hunting queries for activity associated with AI-enabled cyber operations." updated={lastUpdated(data)}>
+  <div data-list>
+    <Filters label="Search detections" filters={[
+      { key: 'platform', label: 'Platform', options: options(data.detections.map((row) => row.platform)) },
+      { key: 'format', label: 'Format', options: formatOptions },
+    ]} />
+    {data.detections.map((row) => {
+      const [label, extension, language] = formats[row.format];
+      const tool = data.tools.find(({ id }) => id === row.tool);
+      return (
+        <article class="record" id={row.id} data-record={`${Object.values(row).join(' ')} ${label} ${tool?.name ?? ''}`}
+          data-fields={JSON.stringify({ platform: row.platform, format: row.format })}>
+          <h2 class="record-title">{row.name}</h2>
+          <div class="meta">
+            <span>{label}</span><span>{row.platform}</span>
+            <span>Updated <time datetime={row.last_updated}>{dateLabel(row.last_updated)}</time></span>
+          </div>
+          <p>{row.description}</p>
+          <p>Required telemetry · {row.telemetry}</p>
+          <p>Technique · {row.technique} {tool && <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>}</p>
+          <CodeBlock code={row.rule} language={language} label="Copy rule" download={path(`downloads/detections/${row.id}.${extension}`)} />
+          <p class="meta"><span>{row.author}</span><span>{row.license}</span><a href={row.reference}>Reference ↗</a></p>
+          {row.article && <RelatedArticles ids={[row.article]} articles={data.articles} />}
+        </article>
+      );
+    })}
+    <Empty message={!data.detections.length && 'No detection rules have been published yet.'} />
+  </div>
+</BaseLayout>

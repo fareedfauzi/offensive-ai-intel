@@ -1,0 +1,26 @@
+---
+interface Props {
+  label: string;
+  filters?: { key: string; label: string; options: [string, string][] }[];
+}
+const { label, filters = [] } = Astro.props;
+---
+<div class="filters flex flex-wrap items-end gap-3" data-controls hidden>
+  <label class="search-field">
+    <span>{label}</span>
+    <input type="search" data-search placeholder="Search by keyword" />
+  </label>
+  {filters.map(({ key, label, options }) => (
+    <label>
+      <span>{label}</span>
+      <select data-filter={key}>
+        <option value="">All</option>
+        {options.map(([value, name]) => <option value={value}>{name}</option>)}
+      </select>
+    </label>
+  ))}
+</div>
+<p class="results" data-count role="status" hidden></p>
+<script>
+  import '../lib/search';
+</script>

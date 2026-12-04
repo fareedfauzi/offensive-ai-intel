@@ -1,0 +1,15 @@
+---
+import { dateLabel } from '../lib/utils';
+const { updated } = Astro.props;
+const repository = 'https://github.com/fareedfauzi/offensive-ai-intel';
+---
+<footer class="site-footer">
+  <div class="shell flex flex-wrap items-center justify-between gap-4 py-6">
+    <nav class="flex flex-wrap gap-5" aria-label="Footer">
+      <a href={`${repository}#readme`}>About</a>
+      <a href={repository}>GitHub</a>
+      <a href={`${repository}/blob/main/CONTRIBUTING.md`}>Contribute</a>
+    </nav>
+    {updated && <span>Latest record date <time datetime={updated}>{dateLabel(updated)}</time></span>}
+  </div>
+</footer>

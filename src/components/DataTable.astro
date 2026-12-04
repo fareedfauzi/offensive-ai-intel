@@ -1,0 +1,41 @@
+---
+import CopyButton from './CopyButton.astro';
+import { iocTypes, type Intelligence } from '../lib/schemas';
+import { dateLabel, defang, path } from '../lib/utils';
+const { data } = Astro.props as { data: Intelligence };
+const actors = new Map(data['threat-actors'].map((actor) => [actor.id, actor.name]));
+const tools = new Map(data.tools.map((tool) => [tool.id, tool.name]));
+---
+<div class="table-scroll" data-group>
+  <table aria-label="Reported indicators of compromise">
+    <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col">Context</th><th scope="col">Dates</th><th scope="col">Reference</th></tr></thead>
+    <tbody>
+      {data.iocs.map((row) => {
+        const value = defang(row.indicator, row.type);
+        const actor = row.actor ? actors.get(row.actor) : undefined;
+        const tool = row.tool ? tools.get(row.tool) : undefined;
+        return (
+          <tr id={row.id} data-ioc-type={row.type} data-record={[value, iocTypes[row.type], row.campaign, actor, tool, row.notes].join(' ')}
+            data-fields={JSON.stringify({ type: row.type, campaign: row.campaign, actor: row.actor })}>
+            <td><code>{value}</code> <CopyButton value={value} label="Copy IOC" /></td>
+            <td>{iocTypes[row.type]}</td>
+            <td>
+              {row.campaign && <div>{row.campaign}</div>}
+              {row.actor && <div><a href={path(`threat-actors/#${row.actor}`)}>{actor}</a></div>}
+              {row.tool && <div><a href={path(`resources/#tool-${row.tool}`)}>{tool}</a></div>}
+              {row.notes && <div>{row.notes}</div>}
+            </td>
+            <td>
+              {row.first_seen && <div>First seen <time datetime={row.first_seen}>{dateLabel(row.first_seen)}</time></div>}
+              <div>Added <time datetime={row.date_added}>{dateLabel(row.date_added)}</time></div>
+            </td>
+            <td>
+              <a href={row.reference}>Source ↗</a>
+              {row.article && <div><a href={path(`#${row.article}`)}>Related article</a></div>}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>

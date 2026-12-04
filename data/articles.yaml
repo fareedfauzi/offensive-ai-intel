@@ -1,0 +1,51 @@
+- id: openai-state-affiliated-actors-2024
+  title: Disrupting malicious uses of AI by state-affiliated threat actors
+  date: '2024-02-14'
+  publisher: OpenAI
+  url: https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  description: OpenAI and Microsoft reported disrupting five state-affiliated actors that used language models for tasks including research, translation and scripting support.
+  category: assisted
+  evidence_type: observed
+  tags: [reconnaissance, scripting, state-affiliated actors]
+  actors: [forest-blizzard]
+- id: microsoft-threat-actors-2024
+  title: Staying ahead of threat actors in the age of AI
+  date: '2024-02-14'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+  description: Microsoft describes observed language-model use by five threat actors and maps the reported behavior to established threat frameworks.
+  category: assisted
+  evidence_type: observed
+  tags: [reconnaissance, scripting, state-affiliated actors]
+  actors: [forest-blizzard]
+- id: openai-abuse-october-2025
+  title: 'Disrupting malicious uses of AI: October 2025'
+  date: '2025-10-07'
+  publisher: OpenAI
+  url: https://openai.com/global-affairs/disrupting-malicious-uses-of-ai-october-2025/
+  description: OpenAI describes how it identified and disrupted online abuse, including cases involving malicious cyber activity.
+  category: assisted
+  evidence_type: observed
+  tags: [platform abuse]
+- id: gtig-ai-threat-tracker-november-2025
+  title: 'GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools'
+  date: '2025-11-05'
+  publisher: Google Threat Intelligence Group
+  url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  description: Google documents experimental and deployed AI-enabled malware, including an observed APT28 operation in Ukraine using PROMPTSTEAL.
+  category: assisted
+  evidence_type: observed
+  tags: [AI-enabled malware, data theft]
+  actors: [forest-blizzard]
+  tools: [promptsteal]
+- id: sssc-ip-lamehug-july-2025
+  title: APT28 Targets Security and Defence Sector with AI-Powered Software
+  date: '2025-07-28'
+  publisher: SSSCIP Sectoral CSIRT
+  url: https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
+  description: Ukraine’s sectoral CSIRT summarizes CERT-UA’s findings on LAMEHUG and reports moderate confidence in the APT28 attribution.
+  category: assisted
+  evidence_type: reported
+  tags: [AI-enabled malware, data theft]
+  actors: [forest-blizzard]
+  tools: [promptsteal]

@@ -1,0 +1,13 @@
+- id: forest-blizzard
+  name: Forest Blizzard
+  aliases: [APT28, Fancy Bear]
+  services: [OpenAI services, 'Qwen2.5-Coder via Hugging Face']
+  usage: Microsoft and OpenAI observed accounts associated with Forest Blizzard using language models to research satellite communications and radar imaging and assist with scripting tasks. Google later attributed the use of PROMPTSTEAL in Ukraine to APT28.
+  evidence_type: observed
+  first_reported: '2024-02-14'
+  campaigns: [PROMPTSTEAL activity against Ukraine]
+  articles: [openai-state-affiliated-actors-2024, microsoft-threat-actors-2024, gtig-ai-threat-tracker-november-2025]
+  references:
+    - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+    - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+    - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools

@@ -1,0 +1,10 @@
+- id: promptsteal-sha256-766c356d
+  indicator: '766c356d6a4b00078a0293460c5967764fcd788da8c1cd1df708695f3a15b777'
+  type: sha256
+  campaign: PROMPTSTEAL activity against Ukraine
+  actor: forest-blizzard
+  tool: promptsteal
+  article: gtig-ai-threat-tracker-november-2025
+  date_added: '2026-12-04'
+  reference: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  notes: Sample hash linked from the PROMPTSTEAL row of Google's malware summary table.

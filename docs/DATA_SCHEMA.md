@@ -1,0 +1,19 @@
+# Data schema
+
+The [Zod definitions](../src/lib/schemas.ts) and [cross-record checks](../src/lib/data-loader.ts) are authoritative. All records require a dataset-unique lowercase hyphenated `id`. Dates use `YYYY-MM-DD`. Reference links use HTTP(S) with no embedded credentials. Unknown fields fail validation. Fields marked optional can be omitted. Optional array fields default to empty arrays.
+
+| YAML file | Required fields in addition to ID | Optional fields |
+| --- | --- | --- |
+| `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `tags[]`, `actors[]`, `tools[]` |
+| `infrastructure.yaml` | `name`, `description`, `tool`, `platform`, `query`, `reference`, `last_verified`, `notes`, `scope` | |
+| `iocs.yaml` | `indicator`, `type`, `date_added`, `reference` | `campaign`, `actor`, `tool`, `article`, `first_seen`, `notes` |
+| `tools.yaml` | `name`, `description`, `category`, `url`, `first_documented`, `usage`, `references[]` | `articles[]` |
+| `sources.yaml` | `name`, `description`, `category`, `url` | `rss`, `tags[]` |
+| `threat-actors.yaml` | `name`, `usage`, `evidence_type`, `first_reported`, `references[]` | `aliases[]`, `motivation`, `services[]`, `campaigns[]`, `articles[]` |
+| `detections.yaml` | `name`, `description`, `format`, `platform`, `telemetry`, `rule`, `technique`, `reference`, `author`, `license`, `last_updated` | `tool`, `article` |
+
+Article categories are `assisted`, `agentic`, `autonomous`, and `uncategorized`. Evidence types are `observed`, `reported`, `research`, `poc`, and `unverified`. Infrastructure scope is either `exposed software` or `confirmed malicious infrastructure`.
+
+IOC types are `ipv4`, `ipv6`, `domain`, `url`, `md5`, `sha1`, `sha256`, `email`, and `other`. A reference should link to a report on a different host than the network indicator. Detection formats are `sigma`, `yara`, `elastic-kql`, `elastic-eql`, `sentinel-kql`, `splunk`, `suricata`, `snort`, and `other`. Tool usage values are `Legitimate dual-use tool`, `Security research`, `Observed malicious abuse`, and `Documented malicious tool`.
+
+`actor(s)`, `tool(s)`, and `article(s)` reference IDs in the corresponding dataset. URLs inside `references[]` are original sources. A single article URL cannot appear twice, including when only the fragment differs. An indicator and type identify an IOC record across campaigns.

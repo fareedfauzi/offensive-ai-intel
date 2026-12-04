@@ -1,0 +1,43 @@
+---
+import { categories, evidence, type Intelligence } from '../lib/schemas';
+import { dateLabel, path } from '../lib/utils';
+const { articles, actors, tools } = Astro.props as {
+  articles: Intelligence['articles']; actors: Intelligence['threat-actors']; tools: Intelligence['tools'];
+};
+const months = new Map<string, typeof articles>();
+for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))) {
+  const key = article.date.slice(0, 7);
+  const group = months.get(key) ?? [];
+  group.push(article);
+  months.set(key, group);
+}
+---
+<div class="timeline">
+  {[...months].map(([month, entries]) => (
+    <section data-group aria-labelledby={`month-${month}`}>
+      <h2 class="month" id={`month-${month}`}>{dateLabel(`${month}-01`, true)}</h2>
+      {entries.map((article) => {
+        const relatedActors = actors.filter((actor) => article.actors.includes(actor.id));
+        const relatedTools = tools.filter((tool) => article.tools.includes(tool.id));
+        return (
+          <article class="record" id={article.id}
+            data-record={[article.title, article.description, article.publisher, ...article.tags,
+              ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
+              categories[article.category], evidence[article.evidence_type]].join(' ')}
+            data-fields={JSON.stringify({ year: article.date.slice(0, 4), category: article.category, evidence: article.evidence_type, tag: article.tags })}>
+            <div class="meta"><time datetime={article.date}>{dateLabel(article.date)}</time><span>{article.publisher}</span></div>
+            <h3><a href={article.url}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+            <p>{article.description}</p>
+            <div class="meta">
+              <span>{categories[article.category]}</span>
+              <span>{evidence[article.evidence_type]}</span>
+              {article.tags.map((tag) => <span class="tag">{tag}</span>)}
+              {relatedActors.map((actor) => <a href={path(`threat-actors/#${actor.id}`)}>{actor.name}</a>)}
+              {relatedTools.map((tool) => <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>)}
+            </div>
+          </article>
+        );
+      })}
+    </section>
+  ))}
+</div>

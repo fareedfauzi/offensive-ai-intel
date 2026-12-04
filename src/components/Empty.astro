@@ -1,0 +1,5 @@
+---
+const { message } = Astro.props;
+---
+{message && <p class="empty">{message}</p>}
+<p class="empty" data-no-results hidden>No records match your search and filters.</p>

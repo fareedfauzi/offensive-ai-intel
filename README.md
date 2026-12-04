@@ -1,2 +1,54 @@
-# offensive-ai-intel
-fareedfauzi.github.io/offensive-ai-intel/
+# Offensive AI Intelligence
+
+Tracking the evolution of AI-enabled offensive cyber operations. This is a static, open threat intelligence publication for source-backed reporting, infrastructure hunting, indicators, resources, threat actors, and defensive detections.
+
+**Project site** · <https://fareedfauzi.github.io/offensive-ai-intel/>
+
+## Local development
+
+Use Node.js 24 LTS and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open `http://localhost:4321/offensive-ai-intel/`.
+
+```sh
+npm run validate
+npm run check
+npm test
+npm run build
+npm run preview
+```
+
+The production build validates all YAML and produces HTML, downloads, and a sitemap in `dist/`. The preview uses the same project base path.
+
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `data/` | Editorial records grouped by dataset |
+| `src/pages/` | Six public sections and static download and SEO endpoints |
+| `src/components/`, `src/layouts/` | Shared Astro presentation and progressive enhancement |
+| `src/lib/` | Zod schemas, validation, search, and export formatting |
+| `scripts/`, `tests/` | Validation CLI and regression checks |
+| `docs/` | Editorial guidelines, schema reference, and future collection design |
+| `.github/workflows/deploy.yml` | Build, validation, and GitHub Pages deployment |
+
+Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. Font licenses are in [public/licenses](public/licenses). There is no database, backend, analytics, external font service, or live scanning.
+
+## Add intelligence
+
+Edit the relevant YAML list in `data/`, validate it, and open a pull request. Stable IDs connect related records. See the [content guide](docs/CONTENT_GUIDE.md), [data schema](docs/DATA_SCHEMA.md), and [contribution guide](CONTRIBUTING.md).
+
+The infrastructure directory starts empty pending editorial review. Downloads contain the same defanged indicators as the public listing. Detection rules include their provenance, license, and telemetry requirements.
+
+## Deploy
+
+In the project repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push or merge to `main`, or run the workflow manually from `main`. Pull requests run checks without publishing. GitHub Pages serves the project under `/offensive-ai-intel/`. [Astro GitHub Pages deployment guide](https://docs.astro.build/en/guides/deploy/github/)
+
+The project publishes its own sitemap and a project-path `robots.txt`. Crawlers read robots policies at the host root, which is controlled by the personal blog.
+
+See the [implementation plan](IMPLEMENTATION_PLAN.md) and the [future automation plan](docs/AUTOMATION_PLAN.md).

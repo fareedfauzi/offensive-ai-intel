@@ -1,0 +1,14 @@
+---
+import Navigation from './Navigation.astro';
+import { path } from '../lib/utils';
+---
+<header class="site-header">
+  <div class="shell flex items-center justify-between gap-4 py-5">
+    <a class="brand flex items-center gap-3" href={path()}>
+      <img src={path('favicon.svg')} width="36" height="36" alt="" />
+      Offensive AI Intelligence
+    </a>
+    <a class="github" href="https://github.com/fareedfauzi/offensive-ai-intel">GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <Navigation />
+</header>

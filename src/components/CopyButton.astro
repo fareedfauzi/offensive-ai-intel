@@ -1,0 +1,29 @@
+---
+const { value, label = 'Copy' } = Astro.props as { value: string; label?: string };
+---
+<span class="copy-control" data-copy-control hidden>
+  <button type="button" class="button" data-copy-value={value}>{label}</button>
+  <span class="sr-only" role="status"></span>
+</span>
+<script>
+  for (const control of document.querySelectorAll<HTMLElement>('[data-copy-control]')) {
+    const button = control.querySelector<HTMLButtonElement>('button')!;
+    const status = control.querySelector<HTMLElement>('[role="status"]')!;
+    if (!navigator.clipboard) continue;
+    control.hidden = false;
+    const label = button.textContent;
+    let timer: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue ?? '');
+        button.textContent = 'Copied';
+        status.textContent = 'Copied to clipboard';
+      } catch {
+        button.textContent = 'Copy failed';
+        status.textContent = 'Clipboard unavailable. Select the text to copy it manually.';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = label; status.textContent = ''; }, 2500);
+    });
+  }
+</script>

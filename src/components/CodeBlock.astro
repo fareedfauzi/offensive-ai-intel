@@ -1,0 +1,20 @@
+---
+import { Code } from 'astro:components';
+import { formats } from '../lib/schemas';
+import CopyButton from './CopyButton.astro';
+const { code, language, label, download } = Astro.props as {
+  code: string; language?: (typeof formats)[keyof typeof formats][2]; label: string; download?: string;
+};
+const tokens = language === 'generic'
+  ? code.split(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b[0-9]+\b)/g)
+  : [code];
+---
+<div class="code-block">
+  <div class="code-actions flex flex-wrap items-center justify-end gap-2">
+    <CopyButton value={code} label={label} />
+    {download && <a class="button" href={download} download>Download rule</a>}
+  </div>
+  {language && language !== 'generic'
+    ? <Code code={code} lang={language} theme="github-dark" />
+    : <pre><code>{tokens.map((token, index) => index % 2 ? <span class="code-literal">{token}</span> : token)}</code></pre>}
+</div>

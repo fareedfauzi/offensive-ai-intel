@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import ArticleTimeline from '../components/ArticleTimeline.astro';
+import { loadData } from '../lib/data-loader';
+import { categories, evidence } from '../lib/schemas';
+import { lastUpdated, options } from '../lib/utils';
+const data = loadData();
+const { articles } = data;
+const years = [...new Set(articles.map(({ date }) => date.slice(0, 4)))].sort().reverse();
+---
+<BaseLayout title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+  <div data-list>
+    <Filters label="Search articles" filters={[
+      { key: 'year', label: 'Year', options: years.map((year) => [year, year]) },
+      { key: 'category', label: 'Classification', options: Object.entries(categories) },
+      { key: 'evidence', label: 'Evidence', options: Object.entries(evidence) },
+      { key: 'tag', label: 'Tag', options: options(articles.flatMap((article) => article.tags)) },
+    ]} />
+    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
+    <Empty message={!articles.length && 'No articles have been published yet.'} />
+  </div>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import RelatedArticles from '../components/RelatedArticles.astro';
+import { loadData } from '../lib/data-loader';
+import { dateLabel, lastUpdated, options } from '../lib/utils';
+const data = loadData();
+---
+<BaseLayout title="Tools & Sources" description="Public documentation on offensive AI tooling and original reporting sources." updated={lastUpdated(data)}>
+  <nav class="tab-bar" aria-label="Resource sections" data-resource-tabs>
+    <a href="#tools" id="tools-tab">Tools</a>
+    <a href="#sources" id="sources-tab">Sources</a>
+  </nav>
+  <section id="tools" aria-labelledby="tools-tab" data-list>
+    <Filters label="Search tools" filters={[
+      { key: 'category', label: 'Category', options: options(data.tools.map((tool) => tool.category)) },
+    ]} />
+    {data.tools.map((tool) => (
+      <article class="record" id={`tool-${tool.id}`} data-record={Object.values(tool).join(' ')}
+        data-fields={JSON.stringify({ category: tool.category })}>
+        <h2 class="record-title"><a href={tool.url}>{tool.name} ↗</a></h2>
+        <div class="meta">
+          <span>{tool.category}</span><span>{tool.usage}</span>
+          <span>First documented <time datetime={tool.first_documented}>{dateLabel(tool.first_documented)}</time></span>
+        </div>
+        <p>{tool.description}</p>
+        <ul class="links">{tool.references.map((reference) => <li><a href={reference}>{new URL(reference).hostname} ↗</a></li>)}</ul>
+        <RelatedArticles ids={tool.articles} articles={data.articles} />
+      </article>
+    ))}
+    <Empty message={!data.tools.length && 'No tool profiles have been published yet.'} />
+  </section>
+  <section id="sources" aria-labelledby="sources-tab" data-list>
+    <Filters label="Search sources" filters={[
+      { key: 'category', label: 'Category', options: options(data.sources.map((source) => source.category)) },
+    ]} />
+    {data.sources.map((source) => (
+      <article class="record" id={`source-${source.id}`} data-record={Object.values(source).join(' ')}
+        data-fields={JSON.stringify({ category: source.category })}>
+        <h2 class="record-title"><a href={source.url}>{source.name} ↗</a></h2>
+        <p>{source.description}</p>
+        <div class="meta"><span>{source.category}</span>{source.tags.map((tag) => <span class="tag">{tag}</span>)}
+          {source.rss && <a href={source.rss}>RSS ↗</a>}
+        </div>
+      </article>
+    ))}
+    <Empty message={!data.sources.length && 'No sources have been published yet.'} />
+  </section>
+</BaseLayout>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-resource-tabs]')!;
+  const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('a')];
+  bar.setAttribute('role', 'tablist');
+  const panels = tabs.map((tab) => {
+    const panel = document.querySelector<HTMLElement>(tab.hash)!;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    return panel;
+  });
+
+  function selectFromLocation() {
+    const fragment = location.hash.slice(1);
+    const index = Number(fragment === 'sources' || fragment.startsWith('source-'));
+    tabs.forEach((tab, current) => {
+      tab.setAttribute('aria-selected', String(index === current));
+      tab.tabIndex = index === current ? 0 : -1;
+      panels[current].hidden = index !== current;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', (event) => {
+      event.preventDefault();
+      history.pushState(null, '', tab.hash);
+      selectFromLocation();
+    });
+    tab.addEventListener('keydown', (event) => {
+      const target = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+      if (target === undefined) return;
+      event.preventDefault();
+      tabs[target].click();
+      tabs[target].focus();
+    });
+  });
+  window.addEventListener('hashchange', selectFromLocation);
+  selectFromLocation();
+</script>

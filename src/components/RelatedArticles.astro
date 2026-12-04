@@ -1,0 +1,9 @@
+---
+import type { Intelligence } from '../lib/schemas';
+import { path } from '../lib/utils';
+const { ids, articles } = Astro.props as { ids: string[]; articles: Intelligence['articles'] };
+const related = ids.map((id) => articles.find((article) => article.id === id)).filter((article) => !!article);
+---
+{related.length > 0 && <ul class="links">
+  {related.map((article) => <li><a href={path(`#${article.id}`)}>{article.title}</a></li>)}
+</ul>}

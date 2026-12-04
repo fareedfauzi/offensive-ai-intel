@@ -1,0 +1,16 @@
+# Content guide
+
+Each dataset is a YAML list. An empty dataset is `[]`. Edit a record in place to correct it and keep its ID so existing links continue to work. Quote dates and indicators, and use YAML block scalars for rules and queries.
+
+## Editorial checks
+
+- **Articles** link to the primary publication and summarize the relevant offensive use of AI in your own words. Use `assisted` for human-led activity using AI, `agentic` for an agent coordinating substantive steps, and `autonomous` only when sources establish independent execution of the operation. Use `uncategorized` when the evidence does not establish a classification.
+- **Evidence** distinguishes firsthand observations in the wild, secondary reports, security research, proofs of concept, and unverified claims. Preserve the original source's confidence.
+- **Infrastructure** records state whether a match identifies exposed software or confirmed malicious infrastructure. Include validation date, false positives, and scope limitations.
+- **IOCs** require credible publication references. Store the original value in YAML and let the site defang it for display, copying and download. Keep suspicious addresses out of clickable links and notes. A shared service appearing in a report does not establish that it is malicious.
+- **Tools** distinguish legitimate dual-use tools, research, observed malicious abuse, and documented malicious tools.
+- **Sources** point to primary reporting, public research, or relevant feeds.
+- **Threat actors** summarize the observed AI usage and attribute it to the original researchers. Include only supported aliases and campaign associations.
+- **Detections** identify telemetry, technique, platform, authorship, redistribution license, and likely false positives. Verify rules in the intended engine before using them in production.
+
+Review the [schema](DATA_SCHEMA.md), then validate and preview locally. GitHub Actions checks and publishes accepted changes to `main`. Test fixtures belong outside `data/`.

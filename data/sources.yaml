@@ -1,0 +1,18 @@
+- id: openai-abuse-reports
+  name: OpenAI abuse reports
+  description: First-party case studies on detected misuse of OpenAI models and account disruptions.
+  category: AI security research
+  url: https://openai.com/index/disrupting-malicious-uses-of-ai/
+  tags: [case studies, platform abuse]
+- id: microsoft-threat-intelligence
+  name: Microsoft Threat Intelligence
+  description: Original threat actor research and reporting on observed AI use.
+  category: Threat intelligence research
+  url: https://www.microsoft.com/en-us/security/blog/content-type/research/
+  tags: [threat actors]
+- id: google-threat-intelligence
+  name: Google Threat Intelligence Group
+  description: First-party threat reports from Google and Mandiant, including the AI Threat Tracker series.
+  category: Threat intelligence research
+  url: https://cloud.google.com/blog/topics/threat-intelligence
+  tags: [case studies, AI-enabled malware]
