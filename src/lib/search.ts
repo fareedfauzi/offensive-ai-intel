@@ -7,8 +7,8 @@ function normalize(value: string) {
 for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const search = list.querySelector<HTMLInputElement>('[data-search]');
   const filters = [...list.querySelectorAll<HTMLSelectElement>('[data-filter]')];
-  const coverageButtons = [...list.querySelectorAll<HTMLButtonElement>('[data-coverage-available], [data-country-filter]')];
-  const filtersByKey = new Map(filters.map((filter) => [filter.dataset.filter, filter]));
+  const syncQuery = list.hasAttribute('data-query-filters');
+  const filtersByKey = new Map(filters.map((filter) => [filter.dataset.filter!, filter]));
   const year = filtersByKey.get('year');
   const month = filtersByKey.get('month');
   const records = [...list.querySelectorAll<HTMLElement>('[data-record]')].map((element) => ({
@@ -22,9 +22,6 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const controls = list.querySelector<HTMLElement>('[data-controls]');
 
   function update() {
-    for (const button of coverageButtons) {
-      button.setAttribute('aria-pressed', String(filtersByKey.get(button.dataset.coverageFilter ?? button.dataset.countryFilter)?.value === button.value));
-    }
     const words = normalize(search?.value ?? '').trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const { element, text, fields } of records) {
@@ -44,22 +41,29 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
     if (controls) controls.hidden = false;
     if (counter) counter.hidden = false;
     search?.addEventListener('input', update);
+    if (syncQuery) {
+      const params = new URLSearchParams(location.search);
+      for (const [key, filter] of filtersByKey) {
+        const value = params.get(key);
+        if (value !== null && [...filter.options].some((option) => option.value === value)) filter.value = value;
+      }
+      if (year?.value && month?.value && !month.value.startsWith(year.value)) year.value = '';
+    }
     for (const filter of filters) {
       filter.addEventListener('change', () => {
         if (year?.value && month?.value && !month.value.startsWith(year.value)) {
           if (filter === month) year.value = '';
           if (filter === year) month.value = '';
         }
+        if (syncQuery) {
+          const url = new URL(location.href);
+          for (const [key, field] of filtersByKey) {
+            if (field.value) url.searchParams.set(key, field.value);
+            else url.searchParams.delete(key);
+          }
+          history.replaceState(history.state, '', url);
+        }
         update();
-      });
-    }
-    for (const button of coverageButtons) {
-      const filter = filtersByKey.get(button.dataset.coverageFilter ?? button.dataset.countryFilter);
-      if (!filter) continue;
-      button.disabled = false;
-      button.addEventListener('click', () => {
-        filter.value = filter.value === button.value ? '' : button.value;
-        filter.dispatchEvent(new Event('change'));
       });
     }
     update();

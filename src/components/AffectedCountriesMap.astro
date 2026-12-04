@@ -5,6 +5,7 @@ import type { GeometryCollection, Topology } from 'topojson-specification';
 import world from 'world-atlas/countries-110m.json';
 import detailedWorld from 'world-atlas/countries-50m.json';
 import { countryName, mapCountryCode } from '../lib/countries';
+import { articleFilterLink } from '../lib/utils';
 import CountryFlag from './CountryFlag.astro';
 
 const { counts, articleCount } = Astro.props as { counts: Map<string, number>; articleCount: number };
@@ -59,9 +60,9 @@ const level = (count: number) => count >= 10 ? 4 : count >= 5 ? 3 : count >= 2 ?
     <summary>Browse affected countries</summary>
     <ul class="country-map-list">
       {countries.map(([code, count]) => <li>
-        <button type="button" data-country-filter="country" value={code} disabled aria-pressed="false">
+        <a href={articleFilterLink('country', code)}>
           <CountryFlag code={code} decorative /><span>{countryName(code)}</span><strong>{count}</strong>
-        </button>
+        </a>
       </li>)}
     </ul>
   </details>

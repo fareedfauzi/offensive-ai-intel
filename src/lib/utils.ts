@@ -33,3 +33,7 @@ export function lastUpdated(data: Intelligence) {
 export function options(values: string[]): [string, string][] {
   return [...new Set(values)].sort((a, b) => a.localeCompare(b)).map((value) => [value, value]);
 }
+
+export function articleFilterLink(filter: string, value: string) {
+  return path(`?${new URLSearchParams({ [filter]: value })}`);
+}

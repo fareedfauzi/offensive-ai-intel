@@ -1,6 +1,6 @@
 ---
 import { categories, type Intelligence } from '../lib/schemas';
-import { dateLabel } from '../lib/utils';
+import { articleFilterLink, dateLabel } from '../lib/utils';
 
 const { articles } = Astro.props as { articles: Intelligence['articles'] };
 const monthlyCounts = new Map<string, number>();
@@ -31,15 +31,16 @@ const peak = Math.max(1, ...months.map(({ count }) => count));
       <ul class="coverage-chart" aria-label="Monthly article counts">
         {months.map(({ key, short, label, count }) => (
           <li>
-            <button type="button" data-coverage-filter="month" value={key} aria-pressed="false"
-              aria-label={`${label}, ${count} ${count === 1 ? 'article' : 'articles'}`} disabled
-              data-coverage-available={count > 0 ? '' : undefined}>
+            <div class="coverage-month-slot">
+              {count > 0
+                ? <a href={articleFilterLink('month', key)} aria-label={`${label}, ${count} ${count === 1 ? 'article' : 'articles'}`}></a>
+                : <span class="sr-only">{label}, 0 articles</span>}
               <span class="coverage-track" aria-hidden="true">
                 <span class="coverage-bar" style={`--bar-height: ${count / peak * 100}%`}></span>
               </span>
               <span aria-hidden="true">{count}</span>
               <span class="coverage-month" aria-hidden="true">{short}</span>
-            </button>
+            </div>
           </li>
         ))}
       </ul>
@@ -53,10 +54,9 @@ const peak = Math.max(1, ...months.map(({ count }) => count));
         {Object.entries(categories).map(([key, label]) => {
           const count = classificationCounts.get(key as keyof typeof categories) ?? 0;
           return <li>
-            <button type="button" data-coverage-filter="category" value={key} aria-pressed="false" disabled
-              data-coverage-available={count > 0 ? '' : undefined}>
-              <span>{label}</span><strong>{count}</strong>
-            </button>
+            {count > 0 ? (
+              <a href={articleFilterLink('category', key)}><span>{label}</span><strong>{count}</strong></a>
+            ) : <div><span>{label}</span><strong>{count}</strong></div>}
           </li>;
         })}
       </ul>
