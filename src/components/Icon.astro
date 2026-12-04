@@ -1,8 +1,11 @@
 ---
-import { faArrowUpRightFromSquare, faChevronRight, faCrosshairs } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUpRightFromSquare, faChevronRight, faCrosshairs, faGlobe, faIndustry, faMicrochip, faNewspaper, faShieldHalved, faUserSecret } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
-const icons = { external: faArrowUpRightFromSquare, chevron: faChevronRight, crosshairs: faCrosshairs, github: faGithub };
+const icons = { external: faArrowUpRightFromSquare, chevron: faChevronRight, crosshairs: faCrosshairs, github: faGithub,
+  globe: faGlobe, industry: faIndustry, chip: faMicrochip, article: faNewspaper,
+  shield: faShieldHalved, actor: faUserSecret,
+};
 const { name } = Astro.props as { name: keyof typeof icons };
 const [width, height, , , path] = icons[name].icon;
 ---

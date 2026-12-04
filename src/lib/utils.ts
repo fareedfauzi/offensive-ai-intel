@@ -39,6 +39,8 @@ export function articleLink(fragment = '') {
   return path(articlesRoute + fragment);
 }
 
-export function articleFilterLink(filter: string, value: string) {
-  return articleLink(`?${new URLSearchParams({ [filter]: value })}`);
+export function articleQueryLink(filters: Partial<Record<string, string>>) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) if (value) params.set(key, value);
+  return articleLink(params.size ? `?${params}` : '');
 }

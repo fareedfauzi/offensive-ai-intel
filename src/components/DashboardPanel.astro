@@ -1,0 +1,22 @@
+---
+const { id, title, description, chart = false, wide = false } = Astro.props as {
+  id: string; title: string; description?: string; chart?: boolean; wide?: boolean;
+};
+---
+<section class:list={['dashboard-panel', { 'dashboard-wide': wide }]} aria-labelledby={`dashboard-${id}`} data-panel={id}>
+  <div class="dashboard-panel-heading">
+    <div>
+      <h3 id={`dashboard-${id}`}>{title}</h3>
+      {description && <p>{description}</p>}
+    </div>
+    <slot name="controls" />
+  </div>
+  {chart && <div class:list={['dashboard-chart-frame', { 'dashboard-flow-frame': id === 'relationships' }]}
+    role={id === 'relationships' ? 'region' : undefined}
+    aria-label={id === 'relationships' ? 'Scrollable relationship chart' : undefined}
+    tabindex={id === 'relationships' ? 0 : undefined}>
+    <div class="dashboard-canvas" data-chart={id} role="img" aria-label={title}></div>
+  </div>}
+  <p class="dashboard-empty" data-panel-empty hidden>No matching article data.</p>
+  <slot />
+</section>

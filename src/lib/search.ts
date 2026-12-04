@@ -1,3 +1,4 @@
+import { matchesFilters } from './article-filters';
 import { defang } from './utils';
 
 function normalize(value: string) {
@@ -6,7 +7,7 @@ function normalize(value: string) {
 
 for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const search = list.querySelector<HTMLInputElement>('[data-search]');
-  const filters = [...list.querySelectorAll<HTMLSelectElement>('[data-filter]')];
+  const filters = [...list.querySelectorAll<HTMLSelectElement | HTMLInputElement>('[data-filter]')];
   const syncQuery = list.hasAttribute('data-query-filters');
   const filtersByKey = new Map(filters.map((filter) => [filter.dataset.filter!, filter]));
   const year = filtersByKey.get('year');
@@ -23,12 +24,10 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
 
   function update() {
     const words = normalize(search?.value ?? '').trim().split(/\s+/).filter(Boolean);
+    const active = Object.fromEntries([...filtersByKey].map(([key, field]) => [key, field.value]));
     let visible = 0;
     for (const { element, text, fields } of records) {
-      const matches = words.every((word) => text.includes(word) || (element.dataset.iocType && text.includes(defang(word, element.dataset.iocType)))) && filters.every((filter) => {
-        const field = fields[filter.dataset.filter ?? ''];
-        return !filter.value || (Array.isArray(field) ? field.includes(filter.value) : field === filter.value);
-      });
+      const matches = words.every((word) => text.includes(word) || (element.dataset.iocType && text.includes(defang(word, element.dataset.iocType)))) && matchesFilters(fields, active);
       element.hidden = !matches;
       if (matches) visible++;
     }
@@ -45,7 +44,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
       const params = new URLSearchParams(location.search);
       for (const [key, filter] of filtersByKey) {
         const value = params.get(key);
-        if (value !== null && [...filter.options].some((option) => option.value === value)) filter.value = value;
+        if (value !== null && (filter instanceof HTMLInputElement || [...filter.options].some((option) => option.value === value))) filter.value = value;
       }
       if (year?.value && month?.value && !month.value.startsWith(year.value)) year.value = '';
     }

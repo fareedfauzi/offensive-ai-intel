@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
 import CountryFlag from './CountryFlag.astro';
+import { articleFields } from '../lib/article-filters';
 import { countryName } from '../lib/countries';
 import { dateLabel, path } from '../lib/utils';
 const { articles, actors, tools } = Astro.props as {
@@ -36,7 +37,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
             data-record={[article.title, article.description, article.publisher, ...metadata.flatMap(({ values }) => values), ...article.affected_countries.map(countryName),
               ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
-            data-fields={JSON.stringify({ year: article.date.slice(0, 4), month, category: article.category, evidence: article.evidence_type, sector: article.sectors, industry: article.industries, actor: article.threat_actors, tool: article.ai_tools, country: article.affected_countries })}>
+            data-fields={JSON.stringify(articleFields(article))}>
             <div class="article-byline">
               <time datetime={article.date}>{dateLabel(article.date)}</time>
               <span>{article.publisher}</span>

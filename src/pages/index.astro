@@ -1,21 +1,40 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ArticleCoverage from '../components/ArticleCoverage.astro';
 import AffectedCountriesMap from '../components/AffectedCountriesMap.astro';
-import ArticleBreakdown from '../components/ArticleBreakdown.astro';
+import DashboardPanel from '../components/DashboardPanel.astro';
+import Icon from '../components/Icon.astro';
 import { articleBreakdowns, countArticleValues } from '../lib/article-analytics';
+import { articleFilterOptions } from '../lib/article-filter-options';
+import { articleFields } from '../lib/article-filters';
+import { countryName } from '../lib/countries';
+import { rankValues } from '../lib/dashboard-data';
 import { loadData } from '../lib/data-loader';
-import { articleLink, lastUpdated } from '../lib/utils';
+import { categories, evidence } from '../lib/schemas';
+import { articleLink, lastUpdated, path } from '../lib/utils';
 
 const data = loadData();
 const { articles } = data;
-const countryCounts = countArticleValues(articles, 'affected_countries');
+const rows = articles.map(articleFields);
+const options = articleFilterOptions(articles);
+const countries = countArticleValues(articles, 'affected_countries');
+const articlesWithCountries = rows.filter(({ country }) => country.length).length;
 const legacyArticleIds = articles.map(({ id }) => id);
-const legacyArticleFilters = ['year', 'month', 'category', 'country', 'evidence', ...articleBreakdowns.map(({ filter }) => filter)];
+const legacyArticleFilters = ['year', 'month', 'category', 'country', 'evidence', 'from', 'to', ...articleBreakdowns.map(({ filter }) => filter)];
 const articlesPath = articleLink();
-const articlesWithCountries = articles.filter(({ affected_countries }) => affected_countries.length).length;
+const cards = [
+  { key: 'articles', label: 'Total articles', icon: 'article', value: rows.length },
+  { key: 'countries', label: 'Countries affected', icon: 'globe', value: countries.size },
+  { key: 'tools', label: 'AI tools observed', icon: 'chip', value: rankValues(rows, 'tool').length },
+  { key: 'actors', label: 'Threat actors identified', icon: 'actor', value: rankValues(rows, 'actor').length },
+  { key: 'sectors', label: 'Sectors affected', icon: 'industry', value: rankValues(rows, 'sector').length },
+  { key: 'observed', label: 'Observed in the wild', icon: 'shield', value: rows.filter((row) => row.evidence === 'observed').length },
+] as const;
+const payload = JSON.stringify({
+  rows, categories, evidence, flagBase: path('flags/'),
+  countryNames: Object.fromEntries([...countries.keys()].map((code) => [code, countryName(code)])),
+}).replaceAll('<', '\\u003c');
 ---
-<BaseLayout title="Dashboard" description="Explore publication trends, victim geography, and the sectors, industries, AI tools, and threat actors covered in the article archive." updated={lastUpdated(data)}>
+<BaseLayout title="Dashboard" description="Offensive AI threat intelligence analysis from published articles." updated={lastUpdated(data)}>
   <script define:vars={{ legacyArticleIds, legacyArticleFilters, articlesPath }}>
     function redirectLegacyArticleLink() {
       const { search, hash } = location;
@@ -24,23 +43,118 @@ const articlesWithCountries = articles.filter(({ affected_countries }) => affect
         location.replace(articlesPath + search + hash);
       }
     }
-
     redirectLegacyArticleLink();
     window.addEventListener('hashchange', redirectLegacyArticleLink);
   </script>
-  {articles.length ? (
-    <>
-      <ArticleCoverage articles={articles} />
-      <AffectedCountriesMap counts={countryCounts} articleCount={articlesWithCountries} />
-      <section class="coverage analytics-section" aria-labelledby="breakdowns-heading">
-        <h2 id="breakdowns-heading">Intelligence breakdowns</h2>
-        <p>Counts represent articles that report each value. An article can appear in multiple entries.</p>
-        <div class="analytics-breakdowns">
-          {articleBreakdowns.map(({ field, filter, title }) => (
-            <ArticleBreakdown filter={filter} title={title} counts={countArticleValues(articles, field)} />
+  <div class="analytics-dashboard" data-dashboard>
+    <script type="application/json" is:inline data-dashboard-data set:html={payload}></script>
+    <noscript><p class="empty">Enable JavaScript to explore interactive charts and filters.</p></noscript>
+    <section aria-labelledby="dashboard-overview" class="dashboard-section">
+      <h2 id="dashboard-overview">Overview</h2>
+      <div class="dashboard-toolbar" data-dashboard-toolbar hidden>
+        <div class="dashboard-filter-fields">
+          {[options.find(({ key }) => key === 'year')!, options.find(({ key }) => key === 'category')!].map(({ key, label, options }) => (
+            <label><span>{label}</span><select data-dashboard-filter={key}><option value="">All</option>
+              {options.map(([value, name]) => <option value={value}>{name}</option>)}
+            </select></label>
           ))}
+          <label><span>From date</span><input type="date" data-dashboard-filter="from" /></label>
+          <label><span>To date</span><input type="date" data-dashboard-filter="to" /></label>
         </div>
-      </section>
-    </>
-  ) : <p class="empty">No articles have been published yet.</p>}
+        <details>
+          <summary><Icon name="chevron" /> More filters</summary>
+          <div class="dashboard-filter-fields">
+            {options.filter(({ key }) => key !== 'year' && key !== 'category').map(({ key, label, options }) => (
+              <label><span>{label}</span><select data-dashboard-filter={key}><option value="">All</option>
+                {options.map(([value, name]) => <option value={value}>{name}</option>)}
+              </select></label>
+            ))}
+          </div>
+        </details>
+        <div class="dashboard-filter-status">
+          <p role="status" data-dashboard-status>{rows.length} articles</p>
+          <button class="button" type="button" data-dashboard-reset>Reset filters</button>
+        </div>
+      </div>
+      <dl class="dashboard-kpis">
+        {cards.map(({ key, label, icon, value }) => (
+          <div>
+            <dt><Icon name={icon} /> {label}</dt>
+            <dd data-kpi={key}>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="dashboard-grid dashboard-overview-grid">
+        <DashboardPanel id="publication" title="Publication trends" description="Articles published over time. Counts reflect reporting volume." chart>
+          <div slot="controls" class="dashboard-chart-controls">
+            <label><span>Interval</span><select data-grain><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select></label>
+            <label><span>View</span><select data-trend-mode><option value="total">Total</option><option value="stacked">By classification</option></select></label>
+          </div>
+          <div data-trend-legend></div>
+          <details data-panel-detail><summary><Icon name="chevron" /> Browse periods</summary><div data-publication-list></div></details>
+        </DashboardPanel>
+        <DashboardPanel id="classifications" title="Attack classifications" chart>
+          <div data-dashboard-legend="classifications"></div>
+        </DashboardPanel>
+      </div>
+    </section>
+    <section aria-labelledby="dashboard-geography" class="dashboard-section">
+      <h2 id="dashboard-geography">Geographic intelligence</h2>
+      <AffectedCountriesMap counts={countries} articleCount={articlesWithCountries} />
+      {!countries.size && <p class="empty">No articles name affected countries.</p>}
+    </section>
+    <section aria-labelledby="dashboard-breakdowns" class="dashboard-section">
+      <h2 id="dashboard-breakdowns">Intelligence breakdowns</h2>
+      <div class="dashboard-grid">
+        <DashboardPanel id="tools" title="AI tools observed" description="Rectangle size represents the number of articles reporting the tool." chart>
+          <details data-panel-detail><summary><Icon name="chevron" /> Complete tool ranking</summary><div data-ranked-list="tool"></div></details>
+        </DashboardPanel>
+        <DashboardPanel id="sectors" title="Targeted sectors" description="Percentages reflect sector mentions. Articles can report multiple sectors." chart>
+          <div data-dashboard-legend="sectors"></div>
+          <details data-panel-detail><summary><Icon name="chevron" /> Complete sector breakdown</summary><div data-ranked-list="sector"></div></details>
+        </DashboardPanel>
+        <DashboardPanel id="actors" title="Threat actors" description="Reported names are counted as written in the dataset.">
+          <label slot="controls" class="dashboard-inline-control"><span>View</span><select data-actor-mode><option value="packed">Packed bubbles</option><option value="ranked">Ranked bars</option></select></label>
+          <div class="dashboard-bubbles" data-actor-bubbles></div>
+          <div data-actor-bars hidden></div>
+          <details data-panel-detail><summary><Icon name="chevron" /> Complete actor ranking</summary><div data-ranked-list="actor"></div></details>
+        </DashboardPanel>
+        <DashboardPanel id="industries" title="Targeted industries" description="Top 10 industries by number of articles.">
+          <div data-industry-rank></div>
+          <details data-panel-detail><summary><Icon name="chevron" /> Complete industry ranking</summary><div data-ranked-list="industry"></div></details>
+        </DashboardPanel>
+      </div>
+    </section>
+    <section aria-labelledby="dashboard-correlation" class="dashboard-section">
+      <h2 id="dashboard-correlation">Correlation analysis</h2>
+      <p class="dashboard-note">Co-occurrence means the same article reports both entries. It does not establish that an actor used a tool or that a tool targeted a specific sector.</p>
+      <div class="dashboard-grid">
+        <DashboardPanel id="tool-class" title="AI tools vs attack classifications" description="Article counts by classification for the eight most frequently reported tools." chart wide>
+          <div data-tool-class-legend></div>
+          <details data-panel-detail><summary><Icon name="chevron" /> Browse tool and classification counts</summary><div data-tool-class-table></div></details>
+        </DashboardPanel>
+        <DashboardPanel id="actor-tools" title="Threat actors vs AI tools" description="Article-level co-occurrence.">
+          <label slot="controls" class="dashboard-matrix-control"><input type="checkbox" data-matrix-expand="actor" /> Show all</label>
+          <div data-matrix="actor"></div>
+        </DashboardPanel>
+        <DashboardPanel id="sector-tools" title="AI tools vs targeted sectors" description="Article-level co-occurrence.">
+          <label slot="controls" class="dashboard-matrix-control"><input type="checkbox" data-matrix-expand="sector" /> Show all</label>
+          <div data-matrix="sector"></div>
+        </DashboardPanel>
+        <DashboardPanel id="relationships" title="Intelligence relationships" description="AI tools → attack classifications → targeted sectors" chart wide>
+          <p class="dashboard-note">Each link counts an article once for that pair. Articles with multiple tools or sectors can contribute to multiple links. Paths represent reporting relationships, not attack sequences.</p>
+          <details data-panel-detail><summary><Icon name="chevron" /> Browse relationship counts</summary><div data-relationship-list></div></details>
+        </DashboardPanel>
+      </div>
+    </section>
+    <section aria-labelledby="dashboard-evidence" class="dashboard-section">
+      <h2 id="dashboard-evidence">Evidence analysis</h2>
+      <DashboardPanel id="evidence" title="Evidence classifications" description="Distribution of the evidence categories assigned to matching articles." chart>
+        <div data-dashboard-legend="evidence"></div>
+      </DashboardPanel>
+    </section>
+  </div>
 </BaseLayout>
+<script>
+  import '../lib/dashboard';
+</script>
