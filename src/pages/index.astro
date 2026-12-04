@@ -34,7 +34,7 @@ const payload = JSON.stringify({
   countryNames: Object.fromEntries([...countries.keys()].map((code) => [code, countryName(code)])),
 }).replaceAll('<', '\\u003c');
 ---
-<BaseLayout title="Dashboard" heading="Offensive AI Intelligence" description="Track how threat actors use AI in cyber operations. Explore published reporting by geography, sector, tool, and actor." updated={lastUpdated(data)}>
+<BaseLayout title="Dashboard" heading="Offensive AI Intelligence" description="Tracking adversarial use of AI in cyber operations." updated={lastUpdated(data)}>
   <a slot="heading-actions" class="button hero-action" href={articlesPath}><Icon name="article" /> Browse articles</a>
   <script define:vars={{ legacyArticleIds, legacyArticleFilters, articlesPath }}>
     function redirectLegacyArticleLink() {
