@@ -2921,3 +2921,8 @@
   url: "https://github.com/enaqx/awesome-pentest"
   categories: [awesome-lists]
   description: "A collection of awesome penetration testing resources and tools"
+- id: nebusec-artexpot
+  name: "ArtexPot"
+  url: "https://github.com/NebuSec/ArtexPot"
+  categories: [honeypots]
+  description: "Seven decoy targets built so that attacking them runs code inside the visiting agent's own container: a git-dumper 0-day, pickled backups, shadowed bytecode and a backdoored SDK."

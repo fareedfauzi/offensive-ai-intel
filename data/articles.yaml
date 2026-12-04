@@ -800,6 +800,17 @@
   section: knowledge
   ai_tools: [ARTEX]
   tools: [artex]
+- id: nebusec-11-28-artexpot-honeypots-that-hack-artex-back
+  title: "ArtexPot: the honeypots that hack ARTEX back"
+  date: '2026-11-28'
+  publisher: NebuSec
+  url: https://nebusec.ai/research/artexpot/
+  description: "NebuSec built seven decoy targets that turn ARTEX's own tooling against it: unmodified ARTEX ran the researchers' code as root inside its own container in 33 of 36 runs, the fastest after 27 seconds, through a 0-day bypass of git-dumper's sanitizer and through pickled backups, shadowed bytecode and a backdoored SDK."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  ai_tools: [ARTEX, DeepSeek, GPT-5.6]
+  tools: [artex]
 - id: cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
   title: Defending Against Malicious Use of Agentic Offensive Frameworks
   date: '2026-11-30'

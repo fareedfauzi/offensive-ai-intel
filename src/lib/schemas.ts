@@ -124,7 +124,7 @@ export const directoryCategories = {
   ],
   'honeypots': [
     'AI honeypots and deception',
-    'Honeypots and deception surfaces built on language models.',
+    'Decoy services and deception built to attract, fingerprint or trap models and the agents running them.',
     'Honeypots',
   ],
   'benchmarks': [
