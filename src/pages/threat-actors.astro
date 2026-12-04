@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
@@ -28,7 +29,7 @@ const actors = data['threat-actors'];
           {actor.motivation && <p>Motivation · {actor.motivation}</p>}
           <ul class="links">
             {actor.references.map((reference, index) => (
-              <li><a href={reference}>Reference {index + 1} · {new URL(reference).hostname} ↗</a></li>
+              <li><a href={reference}>Reference {index + 1} · {new URL(reference).hostname} <Icon name="external" /></a></li>
             ))}
           </ul>
           <RelatedArticles ids={actor.articles} articles={data.articles} />

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
 import CountryFlag from './CountryFlag.astro';
 import { countryName } from '../lib/countries';
@@ -21,32 +22,51 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
       {entries.map((article) => {
         const relatedActors = actors.filter((actor) => article.actors.includes(actor.id));
         const relatedTools = tools.filter((tool) => article.tools.includes(tool.id));
+        const actorLinks = new Map(relatedActors.flatMap(({ name, aliases, id }) =>
+          [name, ...aliases].map((label) => [label, path(`threat-actors/#${id}`)] as const)));
+        const toolLinks = new Map(relatedTools.map(({ name, id }) => [name, path(`resources/#tool-${id}`)]));
+        const metadata = [
+          { label: 'Sector', values: article.sectors },
+          { label: 'Industry', values: article.industries },
+          { label: 'Threat actor', values: article.threat_actors, links: actorLinks },
+          { label: 'AI tools used', values: article.ai_tools, links: toolLinks },
+        ];
         return (
           <article class="record" id={article.id}
-            data-record={[article.title, article.description, article.publisher, ...article.tags, ...article.affected_countries.map(countryName),
+            data-record={[article.title, article.description, article.publisher, ...metadata.flatMap(({ values }) => values), ...article.affected_countries.map(countryName),
               ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
-            data-fields={JSON.stringify({ year: article.date.slice(0, 4), month, category: article.category, evidence: article.evidence_type, tag: article.tags, country: article.affected_countries })}>
+            data-fields={JSON.stringify({ year: article.date.slice(0, 4), month, category: article.category, evidence: article.evidence_type, sector: article.sectors, country: article.affected_countries })}>
             <div class="article-byline">
               <time datetime={article.date}>{dateLabel(article.date)}</time>
               <span>{article.publisher}</span>
             </div>
             <div class="article-copy">
-              <h3><a href={article.url}>{article.title} <span aria-hidden="true">↗</span></a></h3>
+              <h3><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
               <p>{article.description}</p>
               <div class="meta">
                 <span class="article-evidence">{evidence[article.evidence_type]}</span>
                 <span>{categories[article.category]}</span>
-                {article.tags.map((tag) => <span class="tag">{tag}</span>)}
-                {relatedActors.map((actor) => <a href={path(`threat-actors/#${actor.id}`)}>{actor.name}</a>)}
-                {relatedTools.map((tool) => <a href={path(`resources/#tool-${tool.id}`)}>{tool.name}</a>)}
               </div>
-              <div class="affected-countries">
-                <span>Countries affected:</span>
-                {article.affected_countries.length
-                  ? article.affected_countries.map((code) => <CountryFlag code={code} />)
-                  : <span>Unspecified</span>}
-              </div>
+              <dl class="article-details">
+                {metadata.map(({ label, values, links }) => (
+                  <div>
+                    <dt>{label}</dt>
+                    <dd>{values.length ? values.map((value, index) => {
+                      const href = links?.get(value) ?? links?.get(value.replace(/ \(suspected\)$/, ''));
+                      return <>{index > 0 && ', '}{href ? <a href={href}>{value}</a> : value}</>;
+                    }) : '-'}</dd>
+                  </div>
+                ))}
+                <div class="article-countries">
+                  <dt>Countries affected</dt>
+                  <dd class="affected-countries">
+                    {article.affected_countries.length
+                      ? article.affected_countries.map((code) => <CountryFlag code={code} />)
+                      : '-'}
+                  </dd>
+                </div>
+              </dl>
             </div>
           </article>
         );

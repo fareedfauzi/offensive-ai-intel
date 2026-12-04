@@ -31,7 +31,7 @@ const years = [...new Set(articles.map(({ date }) => date.slice(0, 4)))].sort().
       { key: 'category', label: 'Classification', options: Object.entries(categories) },
       { key: 'country', label: 'Country affected', options: countries },
       { key: 'evidence', label: 'Evidence', options: Object.entries(evidence) },
-      { key: 'tag', label: 'Tag', options: options(articles.flatMap((article) => article.tags)) },
+      { key: 'sector', label: 'Sector', options: options(articles.flatMap((article) => article.sectors)) },
     ]} />
     <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
     <Empty message={!articles.length && 'No articles have been published yet.'} />

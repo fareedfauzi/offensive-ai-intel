@@ -1,0 +1,11 @@
+---
+import { faArrowUpRightFromSquare, faCrosshairs } from '@fortawesome/free-solid-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
+
+const icons = { external: faArrowUpRightFromSquare, crosshairs: faCrosshairs, github: faGithub };
+const { name } = Astro.props as { name: keyof typeof icons };
+const [width, height, , , path] = icons[name].icon;
+---
+<svg class="ui-icon" viewBox={`0 0 ${width} ${height}`} fill="currentColor" aria-hidden="true" focusable="false">
+  {(Array.isArray(path) ? path : [path]).map((data) => <path d={data} />)}
+</svg>

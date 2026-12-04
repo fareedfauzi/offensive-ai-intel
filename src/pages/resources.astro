@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
@@ -19,13 +20,13 @@ const data = loadData();
     {data.tools.map((tool) => (
       <article class="record" id={`tool-${tool.id}`} data-record={Object.values(tool).join(' ')}
         data-fields={JSON.stringify({ category: tool.category })}>
-        <h2 class="record-title"><a href={tool.url}>{tool.name} ↗</a></h2>
+        <h2 class="record-title"><a href={tool.url}>{tool.name} <Icon name="external" /></a></h2>
         <div class="meta">
           <span>{tool.category}</span><span>{tool.usage}</span>
           <span>First documented <time datetime={tool.first_documented}>{dateLabel(tool.first_documented)}</time></span>
         </div>
         <p>{tool.description}</p>
-        <ul class="links">{tool.references.map((reference) => <li><a href={reference}>{new URL(reference).hostname} ↗</a></li>)}</ul>
+        <ul class="links">{tool.references.map((reference) => <li><a href={reference}>{new URL(reference).hostname} <Icon name="external" /></a></li>)}</ul>
         <RelatedArticles ids={tool.articles} articles={data.articles} />
       </article>
     ))}
@@ -38,10 +39,10 @@ const data = loadData();
     {data.sources.map((source) => (
       <article class="record" id={`source-${source.id}`} data-record={Object.values(source).join(' ')}
         data-fields={JSON.stringify({ category: source.category })}>
-        <h2 class="record-title"><a href={source.url}>{source.name} ↗</a></h2>
+        <h2 class="record-title"><a href={source.url}>{source.name} <Icon name="external" /></a></h2>
         <p>{source.description}</p>
-        <div class="meta"><span>{source.category}</span>{source.tags.map((tag) => <span class="tag">{tag}</span>)}
-          {source.rss && <a href={source.rss}>RSS ↗</a>}
+        <div class="meta"><span>{source.category}</span>
+          {source.rss && <a href={source.rss}>RSS <Icon name="external" /></a>}
         </div>
       </article>
     ))}

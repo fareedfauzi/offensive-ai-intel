@@ -1,14 +1,15 @@
 ---
+import Icon from './Icon.astro';
 import Navigation from './Navigation.astro';
 import { path } from '../lib/utils';
 ---
 <header class="site-header">
   <div class="shell flex items-center justify-between gap-4 py-5">
     <a class="brand flex items-center gap-3" href={path()}>
-      <img src={path('favicon.svg')} width="36" height="36" alt="" />
+      <span class="brand-symbol"><Icon name="crosshairs" /></span>
       Offensive AI Intelligence
     </a>
-    <a class="github" href="https://github.com/fareedfauzi/offensive-ai-intel">GitHub <span aria-hidden="true">↗</span></a>
+    <a class="github" href="https://github.com/fareedfauzi/offensive-ai-intel"><Icon name="github" /> GitHub</a>
   </div>
   <Navigation />
 </header>

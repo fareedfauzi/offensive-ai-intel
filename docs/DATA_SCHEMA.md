@@ -4,7 +4,7 @@ The [Zod definitions](../src/lib/schemas.ts) and [cross-record checks](../src/li
 
 | YAML file | Required fields in addition to ID | Optional fields |
 | --- | --- | --- |
-| `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `tags[]`, `actors[]`, `tools[]`, `affected_countries[]` |
+| `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `sectors[]`, `industries[]`, `threat_actors[]`, `ai_tools[]`, `actors[]`, `tools[]`, `affected_countries[]` |
 | `infrastructure.yaml` | `name`, `description`, `tool`, `platform`, `query`, `reference`, `last_verified`, `notes`, `scope` | |
 | `iocs.yaml` | `indicator`, `type`, `date_added`, `reference` | `campaign`, `actor`, `tool`, `article`, `first_seen`, `notes` |
 | `tools.yaml` | `name`, `description`, `category`, `url`, `first_documented`, `usage`, `references[]` | `articles[]` |
@@ -19,3 +19,5 @@ IOC types are `ipv4`, `ipv6`, `domain`, `url`, `md5`, `sha1`, `sha256`, `email`,
 `actor(s)`, `tool(s)`, and `article(s)` reference IDs in the corresponding dataset. URLs inside `references[]` are original sources. A single article URL cannot appear twice, including when only the fragment differs. An indicator and type identify an IOC record across campaigns.
 
 `affected_countries` accepts unique uppercase ISO 3166-1 alpha-2 codes for victim countries supported by the article. Omit the field when country-level locations are unspecified. The map counts each article once per country.
+
+`sectors` are broad victim categories such as Financial services. `industries` are more specific activities such as Banking. `threat_actors` and `ai_tools` use display names reported by the source. The `actors` and `tools` ID arrays still connect articles to directory records.
