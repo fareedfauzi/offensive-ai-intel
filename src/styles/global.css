@@ -116,15 +116,17 @@ a:hover { text-decoration: underline; }
 .site-header nav a:nth-child(3) { --nav-accent: #a5b4fc; }
 .site-header nav a:nth-child(4) { --nav-accent: #67e8f9; }
 .site-header nav a:nth-child(5) { --nav-accent: #5eead4; }
-.site-header nav a:nth-child(6) { --nav-accent: #f9a8d4; }
-.site-header nav a:nth-child(7) { --nav-accent: #fcd47d; }
+.site-header nav a:nth-child(6) { --nav-accent: #7dd3fc; }
+.site-header nav a:nth-child(7) { --nav-accent: #f9a8d4; }
+.site-header nav a:nth-child(8) { --nav-accent: #fcd47d; }
 [data-theme='light'] .site-header nav a:nth-child(1) { --nav-accent: #663cb3; }
 [data-theme='light'] .site-header nav a:nth-child(2) { --nav-accent: #743cb2; }
 [data-theme='light'] .site-header nav a:nth-child(3) { --nav-accent: #4344b5; }
 [data-theme='light'] .site-header nav a:nth-child(4) { --nav-accent: #08677a; }
 [data-theme='light'] .site-header nav a:nth-child(5) { --nav-accent: #087568; }
-[data-theme='light'] .site-header nav a:nth-child(6) { --nav-accent: #a32f72; }
-[data-theme='light'] .site-header nav a:nth-child(7) { --nav-accent: #805000; }
+[data-theme='light'] .site-header nav a:nth-child(6) { --nav-accent: #0369a1; }
+[data-theme='light'] .site-header nav a:nth-child(7) { --nav-accent: #a32f72; }
+[data-theme='light'] .site-header nav a:nth-child(8) { --nav-accent: #805000; }
 .site-header nav a:hover, .site-header nav a[aria-current='page'], .theme-toggle:hover, .github:hover {
   background: var(--wash);
   color: var(--heading);

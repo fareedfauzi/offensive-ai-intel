@@ -30,14 +30,14 @@ The production build validates all YAML and produces HTML, downloads, and a site
 | Path | Purpose |
 | --- | --- |
 | `data/` | Editorial records grouped by dataset |
-| `src/pages/` | Articles, Dashboard, five intelligence sections, and static endpoints |
+| `src/pages/` | Articles, Dashboard, five intelligence sections, the Directory, and static endpoints |
 | `src/components/`, `src/layouts/` | Shared Astro presentation and progressive enhancement |
 | `src/lib/` | Zod schemas, validation, search, and export formatting |
 | `scripts/`, `tests/` | Validation CLI and regression checks |
 | `docs/` | Editorial guidelines, schema reference, and future collection design |
 | `.github/workflows/deploy.yml` | Build, validation, and GitHub Pages deployment |
 
-Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. Font licenses are in [public/licenses](public/licenses). The Dashboard is the homepage and summarizes published article metadata with interactive charts. Filters run in the browser. Dashboard links open matching articles with shareable query parameters. Counts represent articles or metadata mentions, and correlation charts report article-level co-occurrence. The article timeline is at `/articles/` under the project base path. There is no database, backend, visitor tracking, external font service, or live scanning.
+Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. The Directory at `/directory/` collects AI security tooling into categories: offensive agents, commercial platforms, MCP servers, models, benchmarks and guardrails. It is an inventory rather than an assessment: descriptions are condensed from each project's own README, repository about text or site metadata, inclusion is not an endorsement, and an entry can sit in more than one category. Font licenses are in [public/licenses](public/licenses). The Dashboard is the homepage and summarizes published article metadata with interactive charts. Filters run in the browser. Dashboard links open matching articles with shareable query parameters. Counts represent articles or metadata mentions, and correlation charts report article-level co-occurrence. The article timeline is at `/articles/` under the project base path. There is no database, backend, visitor tracking, external font service, or live scanning.
 
 ## Add intelligence
 

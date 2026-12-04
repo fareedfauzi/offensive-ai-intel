@@ -90,6 +90,12 @@ export function loadData(directory = pathToFileURL(resolve('data') + '/')): Inte
     }
     validate('tools', row.id, 'articles', row.articles);
   }
+  const directoryUrls = new Set<string>();
+  for (const row of data.directory) {
+    const url = new URL(row.url);
+    url.hash = '';
+    duplicate('directory', row.id, url.href, directoryUrls, 'URL');
+  }
   for (const row of data['threat-actors']) validate('threat-actors', row.id, 'articles', row.articles);
   for (const row of data.detections) {
     validate('detections', row.id, 'tools', [row.tool]);

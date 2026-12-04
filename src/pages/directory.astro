@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import Icon from '../components/Icon.astro';
+import { loadData } from '../lib/data-loader';
+import { directoryCategories } from '../lib/schemas';
+
+const data = loadData();
+const reviewed = '2026-12-04';
+const order = Object.keys(directoryCategories) as (keyof typeof directoryCategories)[];
+const sections = order.map((key) => ({
+  key,
+  name: directoryCategories[key][0],
+  blurb: directoryCategories[key][1],
+  short: directoryCategories[key][2],
+  entries: data.directory.filter((entry) => entry.categories.includes(key)),
+}));
+const crossListed = data.directory.filter((entry) => entry.categories.length > 1).length;
+const hosted = data.directory.filter((entry) => entry.url.includes('github.com/')).length;
+const stats = [
+  ['Entries', data.directory.length],
+  ['Categories', sections.length],
+  ['Code repositories', hosted],
+  ['Cross-listed', crossListed],
+] as const;
+
+function sourceOf(url: string) {
+  const parsed = new URL(url);
+  const host = parsed.hostname.replace(/^www\./, '');
+  if (host !== 'github.com') return host;
+  const segments = parsed.pathname.split('/').filter(Boolean).slice(0, 2);
+  return `github.com/${segments.join('/')}`;
+}
+---
+<BaseLayout accent="cyan" title="Directory" description="A categorised inventory of AI security tooling: offensive agents, commercial platforms, MCP servers, models, benchmarks and guardrails." updated={reviewed}>
+  <div data-list id="directory">
+    <div class="dir-summary">
+      <p>
+        Every entry was reviewed on <time datetime={reviewed}>4 December 2026</time>. Descriptions are condensed from each
+        project's own README, repository about text or website metadata, so they repeat an author's claims rather than an
+        assessment. Inclusion is descriptive, not an endorsement, and listing a dual-use tool here implies nothing about
+        quality or legality. Links were last resolved on the same date.
+      </p>
+      <dl class="dir-stats">
+        {stats.map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    </div>
+    <nav class="dir-jump" aria-label="Directory categories">
+      {sections.map((section) => (
+        <a href={`#cat-${section.key}`}>{section.short}<span>{section.entries.length}</span></a>
+      ))}
+    </nav>
+    <Filters label="Search the directory" filters={[
+      { key: 'category', label: 'Category', options: sections.map((section) => [section.key, section.name] as [string, string]) },
+    ]} />
+    {sections.map((section) => (
+      <section class="dir-group" id={`cat-${section.key}`} data-group aria-labelledby={`cat-${section.key}-heading`}>
+        <header class="dir-group-head">
+          <h2 id={`cat-${section.key}-heading`}>{section.name}<span class="dir-count">{section.entries.length}</span></h2>
+          <p>{section.blurb}</p>
+        </header>
+        <div class="dir-grid">
+          {section.entries.map((entry) => {
+            const others = entry.categories.filter((key) => key !== section.key);
+            return (
+              <article
+                class="record dir-card"
+                id={`${entry.id}--${section.key}`}
+                data-record={[entry.name, entry.description, entry.url, ...others.map((key) => directoryCategories[key][0])].join(' ')}
+                data-fields={JSON.stringify({ category: section.key })}
+              >
+                <h3 class="dir-name">
+                  <a href={entry.url}>{entry.name}<Icon name="external" /></a>
+                </h3>
+                <p class="dir-desc">{entry.description}</p>
+                <div class="meta dir-meta"><span>{sourceOf(entry.url)}</span></div>
+                {others.length > 0 && (
+                  <p class="dir-also">
+                    Also filed under
+                    {others.map((key) => <a href={`#cat-${key}`}>{directoryCategories[key][0]}</a>)}
+                  </p>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+    <Empty />
+  </div>
+</BaseLayout>
+
+<style>
+  .dir-summary {
+    border: 1px solid var(--border);
+    border-radius: .85rem;
+    background: var(--wash);
+    padding: 1rem 1.1rem;
+    margin-bottom: 1rem;
+  }
+  .dir-summary p { color: var(--muted); font-size: .86rem; line-height: 1.7; max-width: 78ch; margin: 0; }
+  .dir-summary time { color: var(--heading); }
+  .dir-stats { display: flex; flex-wrap: wrap; gap: .55rem 1.6rem; margin: .9rem 0 0; }
+  .dir-stats div { display: grid; gap: .1rem; }
+  .dir-stats dt { color: var(--muted); font: 650 .72rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .dir-stats dd { margin: 0; color: var(--accent); font: 700 1.25rem/1.2 var(--font-display, inherit); }
+  .dir-jump { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+  .dir-jump a {
+    display: inline-flex; align-items: center; gap: .4rem;
+    border: 1px solid var(--border); border-radius: 999px; padding: .28rem .6rem;
+    color: var(--muted); font-size: .76rem; text-decoration: none;
+  }
+  .dir-jump a:hover { color: var(--heading); border-color: var(--link); background: var(--wash); }
+  .dir-jump span { color: var(--accent); font: 650 .7rem var(--font-mono); }
+  .dir-group { margin-top: 1.75rem; scroll-margin-top: 1rem; }
+  .dir-group[hidden] { display: none; }
+  .dir-group-head { border-bottom: 1px solid var(--border); padding-bottom: .6rem; margin-bottom: .9rem; }
+  .dir-group-head h2 { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
+  .dir-group-head p { color: var(--muted); font-size: .84rem; margin: .3rem 0 0; max-width: 78ch; }
+  .dir-count {
+    color: var(--accent); background: var(--wash); border: 1px solid var(--border);
+    border-radius: .4rem; padding: .05rem .4rem; font: 650 .72rem var(--font-mono);
+  }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: .6rem; }
+  .dir-card { margin: 0; display: grid; gap: .35rem; align-content: start; }
+  .dir-name { font-size: .95rem; line-height: 1.35; }
+  .dir-name a { color: var(--heading); }
+  .dir-name :global(.ui-icon) { margin-left: .3rem; color: var(--accent); font-size: .7em; vertical-align: baseline; }
+  .dir-desc { color: var(--muted); font-size: .82rem; line-height: 1.6; margin: 0; }
+  .dir-meta { font: .72rem/1.4 var(--font-mono); }
+  .dir-also { color: var(--muted); font-size: .72rem; margin: .1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem; }
+  .dir-also a { color: var(--link); }
+</style>

@@ -46,6 +46,109 @@ function keys<K extends string>(labels: Record<K, unknown>) {
   return Object.keys(labels) as [K, ...K[]];
 }
 
+export const directoryCategories = {
+  'ai-pentesting': [
+    'AI pentesting and autonomous offensive security agents',
+    'Agents and multi-agent frameworks that plan, run and report penetration tests, from recon through exploitation.',
+    'AI pentesting',
+  ],
+  'commercial': [
+    'Commercial AI cybersecurity products',
+    'Commercial platforms, freemium products, and commercial offerings with open-source components.',
+    'Commercial',
+  ],
+  'commercial-china': [
+    'Chinese commercial AI security products',
+    'AI security platforms, autonomous pentesting products and vendor research published in China.',
+    'China commercial',
+  ],
+  'skills': [
+    'Cybersecurity agent skills and plugins',
+    'Skill packs, plugins and prompts that give coding agents offensive or defensive security capability.',
+    'Agent skills',
+  ],
+  'mcp': [
+    'Cybersecurity MCP servers',
+    'Model Context Protocol servers that expose security tooling, telemetry or analysis to an agent.',
+    'MCP servers',
+  ],
+  'models': [
+    'Cybersecurity-specific AI models',
+    'Models fine-tuned or trained for offensive security, vulnerability research and defensive analysis.',
+    'AI models',
+  ],
+  'vulnerability-discovery': [
+    'AI vulnerability discovery, SAST and code auditing',
+    'LLM-assisted static analysis, code auditing and vulnerability discovery, including conventional scanners with AI features.',
+    'Vulnerability discovery',
+  ],
+  'recon': [
+    'AI reconnaissance, OSINT and threat intelligence',
+    'Attack-surface mapping, OSINT collection and threat intelligence enrichment driven by models or agents.',
+    'Recon & OSINT',
+  ],
+  'soc-dfir': [
+    'AI-assisted SOC, DFIR and threat detection',
+    'Detection engineering, triage, incident response and threat hunting platforms that put an agent in the loop.',
+    'SOC & DFIR',
+  ],
+  'reversing': [
+    'AI-assisted reverse engineering',
+    'Disassembler and decompiler integrations, binary triage and agent tooling for reverse engineering.',
+    'Reverse engineering',
+  ],
+  'fuzzing': [
+    'AI fuzzing and autonomous cyber reasoning systems',
+    'Fuzzing harnesses and cyber reasoning systems that find, triage and patch vulnerabilities autonomously.',
+    'Fuzzing & CRS',
+  ],
+  'llm-red-teaming': [
+    'AI red teaming and LLM security testing',
+    'Tools that attack or assess AI systems rather than using AI against conventional systems.',
+    'LLM red teaming',
+  ],
+  'agent-scanners': [
+    'AI agent, MCP and skill security scanners',
+    'Scanners and linters for agent skills, MCP servers, A2A endpoints and the credentials they can reach.',
+    'Agent scanners',
+  ],
+  'runtime-guardrails': [
+    'AI agent runtime protection, sandboxing and guardrails',
+    'Sandboxes, policy gateways, proxies and guardrail libraries that constrain what an agent can do at run time.',
+    'Runtime guardrails',
+  ],
+  'supply-chain': [
+    'AI/ML model and software supply chain security',
+    'Model provenance, serialization safety, malicious package detection and ML supply chain tooling.',
+    'Supply chain',
+  ],
+  'honeypots': [
+    'AI honeypots and deception',
+    'Honeypots and deception surfaces built on language models.',
+    'Honeypots',
+  ],
+  'benchmarks': [
+    'AI CTF agents and cybersecurity benchmarks',
+    'Capture-the-flag agents, cyber ranges and evaluation harnesses for offensive and defensive models.',
+    'CTF & benchmarks',
+  ],
+  'frameworks': [
+    'Agentic AI frameworks and orchestration',
+    'General-purpose agent frameworks that cybersecurity projects build on.',
+    'Frameworks',
+  ],
+  'reporting': [
+    'Pentest reporting and supporting tools',
+    'Engagement management, reporting and delivery tooling that supports AI-assisted testing.',
+    'Reporting',
+  ],
+  'awesome-lists': [
+    'Additional awesome lists and project inventories',
+    'Curated indexes for discovering projects beyond this directory.',
+    'Awesome lists',
+  ],
+} as const;
+
 const indicatorChecks = {
   ipv4: (value: string) => isIP(value) === 4,
   ipv6: (value: string) => isIP(value) === 6 && !value.includes('%'),
@@ -99,6 +202,10 @@ export const schemas = {
     id, name: text, aliases: words, motivation: text.optional(), services: words,
     usage: text, evidence_type: z.enum(keys(evidence)), first_reported: date,
     campaigns: words, articles: ids, references: links,
+  }),
+  directory: z.strictObject({
+    id, name: text, url, description: text,
+    categories: z.array(z.enum(keys(directoryCategories))).min(1),
   }),
   detections: z.strictObject({
     id, name: text, description: text, format: z.enum(keys(formats)),
