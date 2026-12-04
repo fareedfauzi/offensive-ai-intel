@@ -62,6 +62,7 @@ export const schemas = {
   articles: z.strictObject({
     id, title: text, date, publisher: text, url, description: text,
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
+    section: z.enum(['intelligence', 'knowledge']).optional(),
     sectors: words, industries: words, threat_actors: words, ai_tools: words,
     actors: ids, tools: ids,
     affected_countries: z.array(z.string().refine(isCountryCode, 'Expected an ISO 3166-1 alpha-2 country code'))

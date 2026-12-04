@@ -4,7 +4,7 @@ The [Zod definitions](../src/lib/schemas.ts) and [cross-record checks](../src/li
 
 | YAML file | Required fields in addition to ID | Optional fields |
 | --- | --- | --- |
-| `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `sectors[]`, `industries[]`, `threat_actors[]`, `ai_tools[]`, `actors[]`, `tools[]`, `affected_countries[]` |
+| `articles.yaml` | `title`, `date`, `publisher`, `url`, `description`, `category`, `evidence_type` | `section`, `sectors[]`, `industries[]`, `threat_actors[]`, `ai_tools[]`, `actors[]`, `tools[]`, `affected_countries[]` |
 | `infrastructure.yaml` | `name`, `description`, `tool`, `platform`, `query`, `reference`, `last_verified`, `notes`, `scope` | |
 | `iocs.yaml` | `indicator`, `type`, `date_added`, `reference` | `campaign`, `actor`, `tool`, `article`, `first_seen`, `notes` |
 | `tools.yaml` | `name`, `description`, `category`, `url`, `first_documented`, `usage`, `references[]` | `articles[]` |

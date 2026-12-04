@@ -5,11 +5,21 @@ import Empty from '../components/Empty.astro';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import ArticleTimeline from '../components/ArticleTimeline.astro';
 import { loadData } from '../lib/data-loader';
-import { lastUpdated } from '../lib/utils';
+import { lastUpdated, path } from '../lib/utils';
+import { knowledgeRoute } from '../lib/routes';
 const data = loadData();
-const { articles } = data;
+const articles = data.articles.filter((article) => article.section !== 'knowledge');
+const knowledgeIds = data.articles.filter((article) => article.section === 'knowledge').map(({ id }) => id);
+const knowledgePath = path(knowledgeRoute);
 ---
-<BaseLayout accent="purple" title="Articles" description="Tracking the evolution of AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+<BaseLayout accent="purple" title="Articles" description="Incident reports and threat intelligence on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+  <script define:vars={{ knowledgeIds, knowledgePath }}>
+    function redirectKnowledgeEntry() {
+      if (knowledgeIds.includes(location.hash.slice(1))) location.replace(knowledgePath + location.hash);
+    }
+    redirectKnowledgeEntry();
+    window.addEventListener('hashchange', redirectKnowledgeEntry);
+  </script>
   <div data-list data-query-filters>
     <Filters label="Search articles" filters={articleFilterOptions(articles)} dateRange />
     <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />

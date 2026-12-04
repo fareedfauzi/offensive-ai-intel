@@ -228,6 +228,7 @@
   description: Insikt Group examines reported breaches in Japan and assesses whether AI helped lower barriers for attackers.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   sectors: [Technology, Media, Transportation, Retail]
   industries: [Cloud hosting, Publishing, Rail, Car rental]
   ai_tools: [ARTEX]
@@ -253,6 +254,7 @@
   description: Guardz reviews ARTEX capabilities and discusses how defenders can assess the risks of agentic intrusion tooling.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
@@ -267,6 +269,7 @@
   description: AhnLab reviews October incidents in South Korea and Japan and discusses the exposure of peripheral services.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Education, Technology]
   industries: [Banking, Higher education, Enterprise software]
   ai_tools: [ARTEX, DeepSeek, GLM, Grok]
@@ -307,6 +310,7 @@
   description: AhnLab reviews October breaches and discusses AI-assisted vulnerability discovery and offensive tooling.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Education, Technology]
   industries: [Banking, Higher education, Enterprise software]
   ai_tools: [ARTEX, DeepSeek, GLM, Grok]
@@ -362,6 +366,7 @@
   description: Florian Roth discusses how reported agentic intrusions change the amount of operator time needed to sustain an attack.
   category: agentic
   evidence_type: reported
+  section: knowledge
   ai_tools: [ARTEX, Cairn]
 - id: hunt-io-11-04-artex-south-korea-bank-infrastructure
   title: "ARTEX Exposed: Infrastructure Behind the South Korea Bank Hack"
@@ -416,6 +421,7 @@
   description: Censys measures exposed ARTEX consoles and discusses how exposure data should be interpreted.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   sectors: [Financial services]
   industries: [Banking]
   ai_tools: [ARTEX]
@@ -440,6 +446,7 @@
   description: Cloud Security Alliance reviews public reporting on agentic intrusions and recommends controls for financial API environments.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology]
   industries: [Banking, Fintech, Payments, Enterprise software]
   threat_actors: [CRAFTY FALCON, Storm-0940]
@@ -465,6 +472,7 @@
   description: ScanMalware discusses how it tracks exposed framework instances and distinguishes related variants.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX, CyberStrikeAI]
   sectors: [Education]
 - id: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
@@ -497,6 +505,7 @@
   description: Unit 42 assesses agentic red-team tools and discusses how defenders can recognize misuse.
   category: agentic
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX, CyberStrikeAI, DeepSeek]
 - id: gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
   title: "AntiFox: ARTEX AI Fork Targets AWS Credentials"
@@ -530,6 +539,7 @@
   description: SOCRadar reports measurements of exposed ARTEX consoles in the United States.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX]
 - id: stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
   title: "ARTEX: Attackers Adopted This AI Pentesting Tool in Three Months. Leaked Secrets Are Its Fastest Way In."
@@ -539,6 +549,7 @@
   description: StepSecurity reviews attacker adoption of ARTEX and discusses the importance of protecting secrets in software projects.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology, Government, Defense, Energy]
   industries: [Banking, Fintech, Enterprise software, Aerospace]
   threat_actors: [Storm-0940, VAPOR PANDA, Storm-3358, CRAFTY FALCON]
@@ -565,6 +576,7 @@
   description: MalwareMustDie publishes a defensive signature pack and explains how it was updated as new reporting emerged.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
@@ -590,6 +602,7 @@
   description: Cloudflare discusses ways to adapt security controls to adversaries using AI-based orchestration.
   category: agentic
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX, Cairn]
 - id: cisco-talos-11-13-artex-and-beyond
   title: "ARTEX and beyond: AI-enabled penetration testing platforms"
@@ -599,6 +612,7 @@
   description: Cisco Talos reviews AI-enabled penetration testing platforms and their relevance to defenders.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Technology, Financial services, Government, Defense, Healthcare]
   industries: [Enterprise software, Banking, Cryptocurrency, Telecommunications, Pharmaceuticals, Semiconductors]
   ai_tools: [ARTEX]
@@ -612,6 +626,7 @@
   description: Elastic Security Labs analyzes common behavior across agentic attack frameworks from a detection perspective.
   category: agentic
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX, CyberStrikeAI, Cairn, PentAGI, HexStrike]
   threat_actors: [UNC7228]
   actors: [unc7228]
@@ -661,6 +676,7 @@
   description: ThreatDefence discusses detection and hunting for activity associated with ARTEX.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software, Public administration]
   threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
@@ -675,6 +691,7 @@
   description: Previdian reports on network traffic associated with ARTEX and describes limits on interpreting the telemetry.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX]
 - id: jeffrey-appel-11-16-artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up
   title: ARTEX Old Attacks at Speed, and how Microsoft Defender keeps up
@@ -684,6 +701,7 @@
   description: Jeffrey Appel discusses how Microsoft Defender telemetry can help investigate behaviors associated with ARTEX.
   category: agentic
   evidence_type: research
+  section: knowledge
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940, Storm-3358]
@@ -722,6 +740,7 @@
   description: Gabriel Abdelgawad describes visibility gaps found while testing how a SIEM records ARTEX activity.
   category: agentic
   evidence_type: research
+  section: knowledge
   ai_tools: [ARTEX, Claude Sonnet, Qwen]
 - id: youtube-11-24-watch
   title: "The Death of TTPs: Fully Autonomous Cyber Attacks in the Wild"
@@ -751,6 +770,7 @@
   description: Florian Roth’s slides cover agentic offensive frameworks and a defensive minimalism approach.
   category: uncategorized
   evidence_type: research
+  section: knowledge
   sectors: [Retail, Technology, Defense]
   industries: [E-commerce, Semiconductors, Enterprise software]
   threat_actors: [Storm-0940, VAPOR PANDA]

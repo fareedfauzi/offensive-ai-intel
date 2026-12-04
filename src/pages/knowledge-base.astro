@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Filters from '../components/Filters.astro';
+import Empty from '../components/Empty.astro';
+import ArticleTimeline from '../components/ArticleTimeline.astro';
+import { articleFilterOptions } from '../lib/article-filter-options';
+import { loadData } from '../lib/data-loader';
+import { lastUpdated } from '../lib/utils';
+
+const data = loadData();
+const articles = data.articles.filter((article) => article.section === 'knowledge');
+const filters = articleFilterOptions(articles).filter(({ key }) => ['year', 'evidence', 'tool'].includes(key));
+---
+<BaseLayout title="Knowledge Base" description="Research, practitioner insights, and defensive lessons on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+  <div data-list data-query-filters>
+    <Filters label="Search knowledge base" filters={filters} />
+    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
+    <Empty message={!articles.length && 'No knowledge base entries have been published yet.'} />
+  </div>
+</BaseLayout>

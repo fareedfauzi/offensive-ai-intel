@@ -13,12 +13,12 @@ import { categories, evidence } from '../lib/schemas';
 import { articleLink, lastUpdated, path } from '../lib/utils';
 
 const data = loadData();
-const { articles } = data;
+const articles = data.articles.filter((article) => article.section !== 'knowledge');
 const rows = articles.map(articleFields);
 const options = articleFilterOptions(articles);
 const countries = countArticleValues(articles, 'affected_countries');
 const articlesWithCountries = rows.filter(({ country }) => country.length).length;
-const legacyArticleIds = articles.map(({ id }) => id);
+const legacyArticleIds = data.articles.map(({ id }) => id);
 const legacyArticleFilters = ['year', 'month', 'category', 'country', 'evidence', 'from', 'to', ...articleBreakdowns.map(({ filter }) => filter)];
 const articlesPath = articleLink();
 const cards = [
