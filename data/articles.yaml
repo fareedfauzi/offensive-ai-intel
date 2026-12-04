@@ -8,7 +8,7 @@
   evidence_type: observed
   threat_actors: [Charcoal Typhoon, Salmon Typhoon, Crimson Sandstorm, Emerald Sleet, Forest Blizzard]
   ai_tools: [OpenAI services]
-  actors: [forest-blizzard]
+  actors: [forest-blizzard, charcoal-typhoon, salmon-typhoon, crimson-sandstorm, emerald-sleet]
 - id: microsoft-threat-actors-2024
   title: Staying ahead of threat actors in the age of AI
   date: '2024-02-14'
@@ -21,7 +21,7 @@
   ai_tools: [OpenAI services]
   sectors: [Government, Nonprofit]
   industries: [Think tanks]
-  actors: [forest-blizzard]
+  actors: [forest-blizzard, charcoal-typhoon, salmon-typhoon, crimson-sandstorm, emerald-sleet]
 - id: openai-abuse-october-2025
   title: 'Disrupting malicious uses of AI: October 2025'
   date: '2025-10-07'
@@ -46,7 +46,7 @@
   threat_actors: [Forest Blizzard, MuddyWater, UNC1069, UNC4899]
   ai_tools: [Google Gemini, PROMPTSTEAL (LAMEHUG), Qwen2.5-Coder, Hugging Face Inference API]
   affected_countries: [UA]
-  actors: [forest-blizzard]
+  actors: [forest-blizzard, muddywater, unc1069, unc4899]
   tools: [promptsteal]
 - id: sssc-ip-lamehug-july-2025
   title: APT28 Targets Security and Defence Sector with AI-Powered Software
@@ -167,6 +167,7 @@
   sectors: [Financial services]
   industries: [Banking]
   threat_actors: [TAG-217]
+  actors: [tag-217]
   ai_tools: [ARTEX, Claude Code, DeepSeek, Grok, GLM]
   affected_countries: [KR]
 - id: crowdstrike-10-20-agentic-ai-adversary-operations
@@ -192,6 +193,7 @@
   sectors: [Technology, Government, Defense, Energy, Financial services, Manufacturing, Professional services, Media, Nonprofit]
   industries: [Enterprise software, Managed IT services, Aerospace, Automotive, Chemicals, Semiconductors, Legal services, Think tanks, Public administration]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
   ai_tools: [ARTEX]
 - id: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
   title: Inside a Global AI-Assisted Hacking Campaign
@@ -216,6 +218,7 @@
   sectors: [Technology]
   industries: [Managed IT services, Enterprise software]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
   ai_tools: [ARTEX]
 - id: recorded-future-10-22-japan-cyber-crisis-warnings
   title: Behind Japan’s Warnings of a Cyber Crisis
@@ -240,6 +243,7 @@
   sectors: [Technology]
   industries: [Enterprise software, IT services]
   threat_actors: [Storm-0940 (overlap assessed)]
+  actors: [storm-0940]
   ai_tools: [ARTEX]
 - id: guardz-10-27-artex-agentic-ai-framework
   title: "ARTEX Unveiled: Key Pillars of Offensive AI"
@@ -252,6 +256,7 @@
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
   ai_tools: [ARTEX, DeepSeek, GLM, Grok, Claude Code, Claude Opus]
   affected_countries: [JP, KR]
 - id: ahnlab-asec-10-28-96188
@@ -277,6 +282,7 @@
   sectors: [Financial services, Technology, Energy, Defense, Telecommunications]
   industries: [Cryptocurrency, Software development, Oil and gas, Recruitment]
   threat_actors: [Sapphire Sleet, Jade Sleet, Coral Sleet, Jasper Sleet, Diamond Sleet, Onyx Sleet, Pearl Sleet, Emerald Sleet]
+  actors: [sapphire-sleet, jade-sleet, coral-sleet, jasper-sleet, diamond-sleet, onyx-sleet, pearl-sleet, emerald-sleet]
   ai_tools: [Cursor]
   affected_countries: [KR]
 - id: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
@@ -290,6 +296,7 @@
   sectors: [Government, Technology, Defense, Healthcare, Financial services, Energy]
   industries: [Public administration, Telecommunications, Semiconductors, Pharmaceuticals, Nuclear energy]
   threat_actors: [VAPOR PANDA]
+  actors: [vapor-panda]
   ai_tools: [ARTEX, DeepSeek]
   affected_countries: [BE, PH, US]
 - id: ahnlab-10-29-36367
@@ -315,6 +322,7 @@
   sectors: [Government, Technology, Manufacturing]
   industries: [Enterprise software, Industrial automation, Semiconductors, Telecommunications]
   threat_actors: [UNC7228]
+  actors: [unc7228]
   ai_tools: [ARTEX, Cairn, CyberStrikeAI, PentAGI]
   affected_countries: [US]
 - id: kaspersky-securelist-11-02-121715
@@ -388,6 +396,7 @@
   industries: [Cloud services, Managed IT services]
   ai_tools: [ARTEX]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
 - id: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
   title: "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns"
   date: '2026-11-05'
@@ -421,6 +430,7 @@
   sectors: [Financial services]
   industries: [Banking]
   threat_actors: [Storm-3358]
+  actors: [storm-3358]
   ai_tools: [ARTEX]
 - id: cloud-security-alliance-11-06-csa-research-note-agentic-intrusion-financial-api-abuse-2026
   title: "ARTEX-Class Agentic Intrusions Against Financial APIs: Security Implications and Guidance"
@@ -433,6 +443,7 @@
   sectors: [Financial services, Technology]
   industries: [Banking, Fintech, Payments, Enterprise software]
   threat_actors: [CRAFTY FALCON, Storm-0940]
+  actors: [crafty-falcon, storm-0940]
   ai_tools: [ARTEX]
   affected_countries: [IN, KR]
 - id: brandefense-11-06-agentic-ai-exposed-secrets
@@ -509,6 +520,7 @@
   sectors: [Technology, Financial services]
   industries: [Enterprise software, Cloud services, Banking]
   threat_actors: [Storm-0940, Storm-3358]
+  actors: [storm-0940, storm-3358]
   ai_tools: [ARTEX]
 - id: socradar-11-12-artex-ai-pentest-consoles-us
   title: "ARTEX: 916 Exposed AI Pentest Consoles Mapped in the U.S."
@@ -530,6 +542,7 @@
   sectors: [Financial services, Technology, Government, Defense, Energy]
   industries: [Banking, Fintech, Enterprise software, Aerospace]
   threat_actors: [Storm-0940, VAPOR PANDA, Storm-3358, CRAFTY FALCON]
+  actors: [storm-0940, vapor-panda, storm-3358, crafty-falcon]
   ai_tools: [ARTEX, DeepSeek]
   affected_countries: [IN, KR]
 - id: fbi-ic3-11-13-261113-pdf
@@ -555,6 +568,7 @@
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
   ai_tools: [ARTEX, Claude Code, DeepSeek, GLM, Grok, OpenAI Codex]
   affected_countries: [KR]
 - id: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
@@ -589,6 +603,7 @@
   industries: [Enterprise software, Banking, Cryptocurrency, Telecommunications, Pharmaceuticals, Semiconductors]
   ai_tools: [ARTEX]
   threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
+  actors: [storm-0940, storm-3358, vapor-panda]
 - id: elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
   title: "Inside the loop: Five AI attack frameworks that never ask permission"
   date: '2026-11-13'
@@ -599,6 +614,7 @@
   evidence_type: research
   ai_tools: [ARTEX, CyberStrikeAI, Cairn, PentAGI, HexStrike]
   threat_actors: [UNC7228]
+  actors: [unc7228]
 - id: sentinelone-11-13-artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage
   title: ARTEX Unmasked | The Rise of AI-Powered ARTEX in Cybercrime & Espionage
   date: '2026-11-13'
@@ -610,6 +626,7 @@
   sectors: [Government, Technology, Defense, Healthcare, Financial services, Energy]
   industries: [Public administration, Semiconductors, Pharmaceuticals, Banking, Nuclear energy]
   threat_actors: [VAPOR PANDA, Storm-0940, Storm-3358]
+  actors: [vapor-panda, storm-0940, storm-3358]
   ai_tools: [ARTEX]
   affected_countries: [US]
 - id: etugen-11-13-staging-server-llm-token-heist
@@ -634,6 +651,7 @@
   industries: [Cloud services, Publishing, Entertainment, Cryptocurrency]
   ai_tools: [ARTEX, Cairn, CyberStrikeAI, PentAGI, Google Gemini]
   threat_actors: [CALANQUE ION, LEAKY CASTLE, MIDNIGHT NEPTUNE (suspected)]
+  actors: [calanque-ion, leaky-castle, midnight-neptune]
   affected_countries: [FR]
 - id: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
   title: "ARTEX Agentic Attack Framework: Detection and Hunting"
@@ -646,6 +664,7 @@
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software, Public administration]
   threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
+  actors: [storm-0940, storm-3358, vapor-panda]
   ai_tools: [ARTEX, DeepSeek]
   affected_countries: [KR, US]
 - id: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
@@ -668,6 +687,7 @@
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940, Storm-3358]
+  actors: [storm-0940, storm-3358]
   ai_tools: [ARTEX, DeepSeek]
 - id: canadian-centre-for-cyber-security-11-21-cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks
   title: Cyber threat actors increasingly use automated and AI-enabled tools in cyber attacks
@@ -680,6 +700,7 @@
   sectors: [Government]
   industries: [Public administration]
   threat_actors: [Storm-0940]
+  actors: [storm-0940]
   ai_tools: [ARTEX]
   affected_countries: [CA]
 - id: wiz-11-23-agentic-attacks-artex-offensive-ai-frameworks
@@ -733,6 +754,7 @@
   sectors: [Retail, Technology, Defense]
   industries: [E-commerce, Semiconductors, Enterprise software]
   threat_actors: [Storm-0940, VAPOR PANDA]
+  actors: [storm-0940, vapor-panda]
   ai_tools: [ARTEX, Cairn, CyberStrikeAI, HexStrike, GLM, DeepSeek]
 - id: microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
   title: What defenders need to know about ARTEX, the agentic AI framework threat actors abuse
@@ -745,6 +767,7 @@
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon]
+  actors: [storm-0940, storm-3358, onyx-sleet, pearl-sleet, crystal-typhoon, salt-typhoon]
   ai_tools: [ARTEX]
 - id: cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
   title: Defending Against Malicious Use of Agentic Offensive Frameworks

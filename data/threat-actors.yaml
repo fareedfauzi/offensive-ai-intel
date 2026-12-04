@@ -1,13 +1,400 @@
-- id: forest-blizzard
-  name: Forest Blizzard
-  aliases: [APT28, Fancy Bear]
-  services: [OpenAI services, 'Qwen2.5-Coder via Hugging Face']
-  usage: Microsoft and OpenAI observed accounts associated with Forest Blizzard using language models to research satellite communications and radar imaging and assist with scripting tasks. Google later attributed the use of PROMPTSTEAL in Ukraine to APT28.
+- id: calanque-ion
+  name: CALANQUE ION
+  aliases:
+  - APT42
+  services:
+  - Google Gemini
+  usage: Google observed the actor using Gemini for reconnaissance and targeted social engineering.
+  evidence_type: observed
+  first_reported: '2026-11-16'
+  campaigns: []
+  articles:
+  - google-threat-intelligence-group-11-16-agentic-threat-activity-crosses-a-significant-threshold
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+- id: charcoal-typhoon
+  name: Charcoal Typhoon
+  aliases: []
+  services:
+  - OpenAI services
+  usage: OpenAI and Microsoft observed the actor using language models for research, translation, scripting assistance and
+    work on social engineering material.
   evidence_type: observed
   first_reported: '2024-02-14'
-  campaigns: [PROMPTSTEAL activity against Ukraine]
-  articles: [openai-state-affiliated-actors-2024, microsoft-threat-actors-2024, gtig-ai-threat-tracker-november-2025]
+  campaigns: []
+  articles:
+  - openai-state-affiliated-actors-2024
+  - microsoft-threat-actors-2024
   references:
-    - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
-    - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
-    - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+- id: coral-sleet
+  name: Coral Sleet
+  aliases: []
+  services:
+  - Cursor
+  usage: Microsoft reported AI-assisted development of tooling for compromising source code repositories and assessed that
+    platforms such as Cursor likely supported development.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: crafty-falcon
+  name: CRAFTY FALCON
+  aliases: []
+  services:
+  - ARTEX
+  usage: Cloud Security Alliance summarized CERT-In reporting on AI-assisted payment fraud targeting Indian financial organizations.
+    CERT-In listed ARTEX among the actor’s tools, with tool use at individual stages of the transfers unspecified.
+  evidence_type: reported
+  first_reported: '2026-11-06'
+  campaigns: []
+  articles:
+  - cloud-security-alliance-11-06-csa-research-note-agentic-intrusion-financial-api-abuse-2026
+  - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  references:
+  - https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-intrusion-financial-api-abuse-2026/
+  - https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+- id: crimson-sandstorm
+  name: Crimson Sandstorm
+  aliases: []
+  services:
+  - OpenAI services
+  usage: OpenAI and Microsoft reported language model use for scripting assistance, research and drafting phishing material.
+  evidence_type: observed
+  first_reported: '2024-02-14'
+  campaigns: []
+  articles:
+  - openai-state-affiliated-actors-2024
+  - microsoft-threat-actors-2024
+  references:
+  - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+- id: crystal-typhoon
+  name: Crystal Typhoon
+  aliases: []
+  services:
+  - ARTEX
+  usage: Microsoft identified the actor among groups observed abusing ARTEX. The report summarizes behavior across the groups.
+  evidence_type: observed
+  first_reported: '2026-11-25'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: diamond-sleet
+  name: Diamond Sleet
+  aliases: []
+  services: []
+  usage: Microsoft reported AI-assisted development of personas and front-company material to support targeted operations.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: emerald-sleet
+  name: Emerald Sleet
+  aliases: []
+  services:
+  - OpenAI services
+  usage: OpenAI and Microsoft observed language model use for research on experts and organizations, phishing-related drafts
+    and technical assistance. Microsoft later identified possible synthetic voice and video generation.
+  evidence_type: observed
+  first_reported: '2024-02-14'
+  campaigns: []
+  articles:
+  - openai-state-affiliated-actors-2024
+  - microsoft-threat-actors-2024
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: forest-blizzard
+  name: Forest Blizzard
+  aliases:
+  - APT28
+  - Fancy Bear
+  services:
+  - OpenAI services
+  - Qwen2.5-Coder via Hugging Face
+  usage: Microsoft and OpenAI observed accounts associated with Forest Blizzard using language models to research satellite
+    communications and radar imaging and assist with scripting tasks. Google later attributed the use of PROMPTSTEAL in Ukraine
+    to APT28. CERT-UA’s reporting on the Ukrainian activity used suspected attribution.
+  evidence_type: observed
+  first_reported: '2024-02-14'
+  campaigns:
+  - PROMPTSTEAL activity against Ukraine
+  articles:
+  - openai-state-affiliated-actors-2024
+  - microsoft-threat-actors-2024
+  - gtig-ai-threat-tracker-november-2025
+  - sssc-ip-lamehug-july-2025
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+  - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  - https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
+- id: jade-sleet
+  name: Jade Sleet
+  aliases: []
+  services:
+  - Cursor
+  usage: Microsoft reported AI-assisted creation of front-company material and assessed that tools such as Cursor likely supported
+    development work.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: jasper-sleet
+  name: Jasper Sleet
+  aliases: []
+  services: []
+  usage: Microsoft reported AI tooling supporting communications and work across fraudulent IT worker personas.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: leaky-castle
+  name: LEAKY CASTLE
+  aliases: []
+  services: []
+  usage: Google reported LLM-assisted analysis and translation of exfiltrated data by the contractor. The report leaves the
+    model unnamed.
+  evidence_type: observed
+  first_reported: '2026-11-16'
+  campaigns: []
+  articles:
+  - google-threat-intelligence-group-11-16-agentic-threat-activity-crosses-a-significant-threshold
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+- id: midnight-neptune
+  name: MIDNIGHT NEPTUNE
+  aliases: []
+  services: []
+  usage: Google assessed a suspected MIDNIGHT NEPTUNE cluster combined AI-assisted social engineering with abuse of organizations’
+    AI tooling. Attribution remains suspected.
+  evidence_type: reported
+  first_reported: '2026-11-16'
+  campaigns: []
+  articles:
+  - google-threat-intelligence-group-11-16-agentic-threat-activity-crosses-a-significant-threshold
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+- id: muddywater
+  name: MuddyWater
+  aliases:
+  - TEMP.Zagros
+  - MUDDYCOAST
+  services:
+  - Google Gemini
+  usage: Google observed the actor using Gemini to research and support custom malware development.
+  evidence_type: observed
+  first_reported: '2025-11-05'
+  campaigns: []
+  articles:
+  - gtig-ai-threat-tracker-november-2025
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+- id: onyx-sleet
+  name: Onyx Sleet
+  aliases: []
+  services:
+  - ARTEX
+  usage: Microsoft assessed that rapid generation of tailored lures likely involved AI and later identified the actor among
+    groups observed abusing ARTEX.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: pearl-sleet
+  name: Pearl Sleet
+  aliases: []
+  services:
+  - Cursor
+  - ARTEX
+  usage: Microsoft assessed that AI-assisted development platforms such as Cursor likely supported tooling development and
+    later identified the actor among groups observed abusing ARTEX.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: salmon-typhoon
+  name: Salmon Typhoon
+  aliases: []
+  services:
+  - OpenAI services
+  usage: OpenAI and Microsoft reported use of language models for translation, technical research and coding assistance.
+  evidence_type: observed
+  first_reported: '2024-02-14'
+  campaigns: []
+  articles:
+  - openai-state-affiliated-actors-2024
+  - microsoft-threat-actors-2024
+  references:
+  - https://openai.com/index/disrupting-malicious-uses-of-ai-by-state-affiliated-threat-actors/
+  - https://www.microsoft.com/en-us/security/blog/2024/02/14/staying-ahead-of-threat-actors-in-the-age-of-ai/
+- id: salt-typhoon
+  name: Salt Typhoon
+  aliases: []
+  services:
+  - ARTEX
+  usage: Microsoft identified the actor among groups observed abusing ARTEX. The report summarizes behavior across the groups.
+  evidence_type: observed
+  first_reported: '2026-11-25'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: sapphire-sleet
+  name: Sapphire Sleet
+  aliases: []
+  services:
+  - Cursor
+  usage: Microsoft assessed that AI-assisted development platforms such as Cursor likely supported the actor’s tooling development.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-29-tracking-ai-adoption-in-north-korean-threat-actor-tradecraft
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/29/tracking-ai-adoption-in-north-korean-threat-actor-tradecraft/
+- id: storm-0940
+  name: Storm-0940
+  aliases: []
+  services:
+  - ARTEX
+  usage: Microsoft attributed ARTEX-assisted activity following a compromise of ConnectWise Cloud Backup application credentials
+    to Storm-0940. Wiz separately assessed overlap with that activity.
+  evidence_type: observed
+  first_reported: '2026-10-21'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  - expel-10-21-storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups
+  - wiz-10-22-artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  - microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  - https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/
+  - https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  - https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: storm-3358
+  name: Storm-3358
+  aliases: []
+  services:
+  - ARTEX
+  usage: Microsoft observed ARTEX use in financially motivated activity targeting financial organizations, primarily in Southeast
+    Asia.
+  evidence_type: observed
+  first_reported: '2026-11-06'
+  campaigns: []
+  articles:
+  - microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  - microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse
+  references:
+  - https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  - https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+- id: tag-217
+  name: TAG-217
+  aliases: []
+  services:
+  - ARTEX
+  - Claude Code
+  - DeepSeek
+  - Grok
+  - GLM
+  usage: Recorded Future tracked a campaign against South Korean banks as TAG-217 and summarized the use of ARTEX and supporting
+    AI tools reported in the investigation.
+  evidence_type: reported
+  first_reported: '2026-10-16'
+  campaigns: []
+  articles:
+  - recorded-future-10-16-tag-217-artex-south-korean-banks
+  references:
+  - https://www.recordedfuture.com/blog/tag-217-artex-south-korean-banks
+- id: unc1069
+  name: UNC1069
+  aliases:
+  - MASAN
+  services:
+  - Google Gemini
+  usage: Google observed Gemini use for cryptocurrency research and reconnaissance, along with attempts to obtain assistance
+    with credential and cryptocurrency theft.
+  evidence_type: observed
+  first_reported: '2025-11-05'
+  campaigns: []
+  articles:
+  - gtig-ai-threat-tracker-november-2025
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+- id: unc4899
+  name: UNC4899
+  aliases:
+  - PUKCHONG
+  services:
+  - Google Gemini
+  usage: Google observed Gemini use for coding assistance, exploit research and improvements to the actor’s tooling.
+  evidence_type: observed
+  first_reported: '2025-11-05'
+  campaigns: []
+  articles:
+  - gtig-ai-threat-tracker-november-2025
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+- id: unc7228
+  name: UNC7228
+  aliases: []
+  services:
+  - ARTEX
+  usage: Google tracked an ARTEX-associated campaign reported by Wiz as UNC7228. Elastic cited the case in its analysis of
+    how operators adapt when blocked.
+  evidence_type: observed
+  first_reported: '2026-10-30'
+  campaigns: []
+  articles:
+  - google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
+  - elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
+  references:
+  - https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+  - https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+- id: vapor-panda
+  name: VAPOR PANDA
+  aliases: []
+  services:
+  - ARTEX
+  - DeepSeek
+  usage: CrowdStrike attributed a global espionage campaign to VAPOR PANDA and reported ARTEX use with DeepSeek and an unidentified
+    second model.
+  evidence_type: observed
+  first_reported: '2026-10-29'
+  campaigns: []
+  articles:
+  - crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  references:
+  - https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/

@@ -54,7 +54,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                   <div>
                     <dt>{label}</dt>
                     <dd>{values.length ? values.map((value, index) => {
-                      const href = links?.get(value) ?? links?.get(value.replace(/ \(suspected\)$/, ''));
+                      const href = links?.get(value) ?? links?.get(value.replace(/ \((?:suspected|overlap assessed)\)$/, ''));
                       return <>{index > 0 && ', '}{href ? <a href={href}>{value}</a> : value}</>;
                     }) : '-'}</dd>
                   </div>
