@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { directoryCategories, type Intelligence } from '../lib/schemas';
+import { path } from '../lib/utils';
+import { directoryCategoryRoute } from '../lib/routes';
+
+interface Props {
+  entry: Intelligence['directory'][number];
+  current: keyof typeof directoryCategories;
+}
+
+const { entry, current } = Astro.props;
+const others = entry.categories.filter((key) => key !== current);
+const parsed = new URL(entry.url);
+const host = parsed.hostname.replace(/^www\./, '');
+const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').filter(Boolean).slice(0, 2).join('/')}` : host;
+---
+<article
+  class="record dir-card"
+  id={`${entry.id}--${current}`}
+  data-record={[entry.name, entry.description, entry.url, ...others.map((key) => directoryCategories[key][0])].join(' ')}
+  data-fields={JSON.stringify({ category: current })}
+>
+  <h3 class="dir-name"><a href={entry.url}>{entry.name}<Icon name="external" /></a></h3>
+  <p class="dir-desc">{entry.description}</p>
+  <div class="meta dir-meta"><span>{source}</span></div>
+  {others.length > 0 && (
+    <p class="dir-also">
+      Also in
+      {others.map((key) => <a href={path(directoryCategoryRoute(key))}>{directoryCategories[key][2]}</a>)}
+    </p>
+  )}
+</article>
+
+<style>
+  .dir-card { margin: 0; display: grid; gap: .35rem; align-content: start; }
+  .dir-name { font-size: .95rem; line-height: 1.35; }
+  .dir-name a { color: var(--heading); }
+  .dir-name :global(.ui-icon) { margin-left: .3rem; color: var(--accent); font-size: .7em; vertical-align: baseline; }
+  .dir-desc { color: var(--muted); font-size: .82rem; line-height: 1.6; margin: 0; }
+  .dir-meta { font: .72rem/1.4 var(--font-mono); }
+  .dir-also { color: var(--muted); font-size: .72rem; margin: .1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem; align-items: baseline; }
+  .dir-also a { color: var(--link); }
+</style>

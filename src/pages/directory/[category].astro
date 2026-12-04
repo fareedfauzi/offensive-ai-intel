@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Filters from '../../components/Filters.astro';
+import Empty from '../../components/Empty.astro';
+import DirectoryCard from '../../components/DirectoryCard.astro';
+import Icon from '../../components/Icon.astro';
+import { loadData } from '../../lib/data-loader';
+import { directoryCategories } from '../../lib/schemas';
+import { directoryCategoryRoute } from '../../lib/routes';
+import { path } from '../../lib/utils';
+
+export function getStaticPaths() {
+  const order = Object.keys(directoryCategories) as (keyof typeof directoryCategories)[];
+  return order.map((key, index) => ({
+    params: { category: key },
+    props: { key, previous: order[index - 1], next: order[index + 1] },
+  }));
+}
+
+const data = loadData();
+const { key, previous, next } = Astro.props as {
+  key: keyof typeof directoryCategories;
+  previous?: keyof typeof directoryCategories;
+  next?: keyof typeof directoryCategories;
+};
+const [name, blurb, short] = directoryCategories[key];
+const entries = data.directory.filter((entry) => entry.categories.includes(key));
+const reviewed = '2026-12-04';
+const neighbours = [
+  previous && { key: previous, dir: 'Previous', short: directoryCategories[previous][2] },
+  next && { key: next, dir: 'Next', short: directoryCategories[next][2] },
+].filter(Boolean) as { key: keyof typeof directoryCategories; dir: string; short: string }[];
+---
+<BaseLayout accent="cyan" title={`${short} · Directory`} heading={name} description={blurb} updated={reviewed}>
+  <div data-list id={`directory-${key}`}>
+    <nav class="dir-breadcrumb" aria-label="Breadcrumb">
+      <a href={path('directory/')}><Icon name="grid" />Directory</a>
+      <span aria-hidden="true">/</span>
+      <span>{short}</span>
+    </nav>
+    <p class="dir-blurb">{blurb}</p>
+    <Filters label={`Search ${short}`} />
+    <div class="dir-grid">
+      {entries.map((entry) => <DirectoryCard entry={entry} current={key} />)}
+    </div>
+    <Empty />
+    <nav class="dir-pager" aria-label="Directory categories">
+      {neighbours.map((neighbour) => (
+        <a class={`dir-pager-link dir-pager-${neighbour.dir.toLowerCase()}`} href={path(directoryCategoryRoute(neighbour.key))}>
+          <span>{neighbour.dir}</span>
+          {neighbour.short}
+        </a>
+      ))}
+    </nav>
+  </div>
+</BaseLayout>
+
+<style>
+  .dir-breadcrumb { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .76rem; margin-bottom: .7rem; }
+  .dir-breadcrumb a { display: inline-flex; align-items: center; gap: .3rem; color: var(--link); }
+  .dir-breadcrumb :global(.ui-icon) { font-size: .85em; }
+  .dir-blurb { color: var(--muted); font-size: .86rem; line-height: 1.65; max-width: 80ch; margin: 0 0 .9rem; border-bottom: 1px solid var(--border); padding-bottom: .8rem; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: .6rem; }
+  .dir-pager { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: space-between; margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: .9rem; }
+  .dir-pager-link { display: grid; gap: .1rem; max-width: 48%; border: 1px solid var(--border); border-radius: .6rem; padding: .5rem .7rem; color: var(--heading); font-size: .84rem; text-decoration: none; }
+  .dir-pager-next { text-align: right; margin-left: auto; }
+  .dir-pager-link span { color: var(--muted); font: 650 .68rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .07em; }
+  .dir-pager-link:hover { border-color: var(--link); background: var(--wash); text-decoration: none; }
+</style>

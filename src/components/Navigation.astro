@@ -3,9 +3,14 @@ import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 import { navigation } from '../lib/routes';
 const icons = ['chart', 'article', 'book', 'binoculars', 'grid', 'actor', 'shield'] as const;
+const currentPath = Astro.url.pathname;
+const isCurrent = (route: string) => {
+  const target = path(route);
+  return route === '' ? currentPath === target : currentPath.startsWith(target);
+};
 ---
 <nav aria-label="Primary">
   {navigation.map(([label, route], index) => (
-    <a href={path(route)} aria-current={Astro.url.pathname === path(route) ? 'page' : undefined}><Icon name={icons[index]} /> {label}</a>
+    <a href={path(route)} aria-current={isCurrent(route) ? 'page' : undefined}><Icon name={icons[index]} /> {label}</a>
   ))}
 </nav>
