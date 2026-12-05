@@ -1,3 +1,5 @@
+import type { FeedAnalytics } from './feed-charts';
+
 const stale = (value: string | undefined) => value && Date.now() - Date.parse(value) > 48 * 3600000;
 const freshness = document.querySelector<HTMLElement>('[data-catalog-freshness]');
 if (freshness && stale(freshness.dataset.catalogFreshness)) freshness.hidden = false;
@@ -6,17 +8,19 @@ for (const status of document.querySelectorAll<HTMLElement>('[data-feed-health][
   else if (status.dataset.sourceDay && Date.now() - Date.parse(status.dataset.sourceDay) > 72 * 3600000) status.textContent = 'Older source data';
 }
 
-const target = document.querySelector<HTMLElement>('[data-feed-history-chart]');
-const form = document.querySelector<HTMLFormElement>('[data-catalog-history-filters]');
-const empty = document.querySelector<HTMLElement>('[data-feed-history-empty]');
-const raw = document.getElementById('feed-history-data')?.textContent;
-if (target && form && empty && raw) {
-  const elements = { target, form, empty };
-  const series = JSON.parse(raw) as { name: string; points: [string, number][] }[];
+
+const raw = document.getElementById('feed-analytics-data')?.textContent;
+if (raw) {
+  const data = JSON.parse(raw) as FeedAnalytics;
+  const plots = document.querySelectorAll<HTMLElement>('[data-feed-plot]');
+  let module: Promise<typeof import('./feed-charts')> | undefined;
   const observer = new IntersectionObserver((entries) => {
-    if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
-    observer.disconnect();
-    void import('./feed-history-chart').then(({ drawFeedHistory }) => drawFeedHistory(elements, series));
-  }, { rootMargin: '160px' });
-  observer.observe(target);
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      module ??= import('./feed-charts');
+      void module.then(({ renderFeedChart }) => renderFeedChart(entry.target.querySelector<HTMLElement>('[data-feed-plot]')!, data));
+    }
+  }, { rootMargin: '140px' });
+  for (const plot of plots) observer.observe(plot.parentElement!);
 }

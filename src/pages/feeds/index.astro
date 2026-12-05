@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import Empty from '../../components/Empty.astro';
 import Filters from '../../components/Filters.astro';
-import DashboardPanel from '../../components/DashboardPanel.astro';
 import { feedCatalog, feedCategories } from '../../lib/feed-catalog';
 import { classifications, sources } from '../../lib/infrastructure-feeds';
 import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
@@ -25,52 +24,52 @@ const formatter = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone:
 const day = (value: string) => formatter.format(new Date(value.slice(0, 10)));
 const number = (value?: number) => value?.toLocaleString('en') ?? '—';
 const kpis = [
-  ['Listed sources', feeds.length, `${synchronized} successfully checked`],
-  ['Recently observed hosts', agency?.activeHosts, 'offensive.agency'],
-  ['Historical hosts', agency?.historicalHosts, 'offensive.agency'],
-  ['Reported threat indicators', wiz?.indicators, 'Wiz Research'],
+  ['Listed sources', feeds.length, `${synchronized} successfully checked`, 'link'],
+  ['Recently observed hosts', agency?.activeHosts, 'offensive.agency', 'globe'],
+  ['Historical hosts', agency?.historicalHosts, 'offensive.agency', 'chart'],
+  ['Reported threat indicators', wiz?.indicators, 'Wiz Research', 'crosshairs'],
 ] as const;
 const hostRows = feeds.flatMap(({ provider, summary, state }) => {
   const count = summary?.activeHosts ?? summary?.reportedHosts;
   const scope = state.id === 'offensive-agency' ? '7-day active window'
     : state.id === 'artex-and-friends' ? 'Provider live snapshot' : 'Feed snapshot';
-  return count === undefined ? [] : [{ name: provider.name, count, scope }];
+  return count === undefined ? [] : [{ id: state.id, name: provider.name, count, scope }];
 }).sort((a, b) => b.count - a.count);
 const coverage = [['artex', 'ARTEX'], ['cyberstrikeai', 'CyberStrikeAI'], ['cairn', 'Cairn']].map(([id, name]) => ({
   name,
-  rows: feeds.flatMap(({ provider, summary }) => {
+  rows: feeds.flatMap(({ state, provider, summary }) => {
     const row = summary?.frameworks?.find((item) => item.id === id);
     const count = row?.active ?? row?.reported;
-    return count === undefined ? [] : [{ name: provider.name, count, scope: row?.active !== undefined ? 'Recent' : 'Reported' }];
+    return count === undefined ? [] : [{ id: state.id, name: provider.name, count, scope: row?.active !== undefined ? 'Recent' : 'Reported' }];
   }).sort((a, b) => b.count - a.count),
 }));
-const maxHost = Math.max(1, ...hostRows.map(({ count }) => count));
-const maxFramework = Math.max(1, ...coverage.flatMap(({ rows }) => rows.map(({ count }) => count)));
 const history = feeds.flatMap(({ state, provider }) => {
   const points = state.history.flatMap(({ date, activeHosts, reportedHosts }) => {
     const count = activeHosts ?? reportedHosts;
     return count === undefined ? [] : [[date, count] as [string, number]];
   });
-  return points.length ? [{ name: provider.name, points }] : [];
+  return points.length ? [{ id: state.id, name: provider.name, points }] : [];
 });
 const historyReady = history.some(({ points }) => points.length > 1);
-const historyJson = JSON.stringify(history).replaceAll('<', '\\u003c');
+const chartJson = JSON.stringify({ hostRows, coverage, history: historyReady ? history : [] }).replaceAll('<', '\\u003c');
 const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Awaiting collection', source_only: 'Source only' };
 ---
 <BaseLayout title="Intelligence Feeds" accent="cyan" description="Discover intelligence feeds tracking offensive AI infrastructure, adversarial activity and threat indicators.">
   <div class="catalog-meta" slot="heading-actions">
-    <span><Icon name="link" /> {feeds.length} listed sources</span>
     <span><Icon name="chart" /> Daily collection</span>
     {lastCheck && <span><Icon name="check" /> Last successful check <time datetime={lastCheck} title={lastCheck}>{day(lastCheck)}</time> UTC</span>}
     {lastCheck && <span hidden data-catalog-freshness={lastCheck}><Icon name="warning" /> Last refresh is over 48 hours old</span>}
   </div>
 
   <dl class="catalog-kpis" aria-label="Feed coverage">
-    {kpis.map(([label, value, from]) => <div><dt>{label}</dt><dd>{number(value)}<small class="catalog-muted">{from}</small></dd></div>)}
+    {kpis.map(([label, value, from, icon]) => <div class="catalog-kpi">
+      <dt><span>{label}</span><span class="catalog-icon"><Icon name={icon} /></span></dt>
+      <dd><strong>{number(value)}</strong><small>{from}</small></dd>
+    </div>)}
   </dl>
-  <section data-list data-query-filters data-result-label="feed" aria-labelledby="feed-catalog-title">
+  <section class="catalog-section" data-list data-query-filters data-result-label="feed" aria-labelledby="feed-catalog-title">
     <h2 id="feed-catalog-title">Feed catalog</h2>
-    <Filters label="Search feed catalog" filters={[
+    <Filters label="Search feeds" filters={[
       { key: 'category', label: 'Category', options: Object.entries(feedCategories) },
       { key: 'framework', label: 'Framework', options: options(feeds.flatMap(({ frameworks }) => frameworks)) },
       { key: 'format', label: 'Format', options: options(feeds.flatMap(({ meta }) => meta.formats)) },
@@ -83,31 +82,41 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
           ['Endpoints', summary?.endpoints], ['Indicators', summary?.indicators],
           ['Frameworks', summary?.frameworks?.length],
         ] as const;
+        const [primary, ...secondary] = metrics.filter(([, value]) => value !== undefined);
         return <article class="catalog-card" id={state.id} data-record={[provider.name, meta.description, ...meta.formats, ...frameworks].join(' ')}
           data-fields={JSON.stringify({ category: meta.categories, framework: frameworks, format: meta.formats })}>
-          <header>
+          <header class="provider-head">
             <span class="catalog-icon"><Icon name={meta.categories.includes('infrastructure') ? 'binoculars' : 'shield'} /></span>
-            <small data-feed-health={state.checkedAt} data-source-day={summary?.publishedAt?.slice(0, 10)} data-status={state.status}>{state.status === 'error' && summary ? 'Stale snapshot' : health[state.status]}</small>
+            <div>
+              <h3><a href={provider.url}>{provider.name}</a></h3>
+              <p class="catalog-category">{meta.categories.map((item) => feedCategories[item]).join(' · ')}</p>
+            </div>
+            <small class="provider-health" data-feed-health={state.checkedAt} data-source-day={summary?.publishedAt?.slice(0, 10)} data-status={state.status}>{state.status === 'error' && summary ? 'Stale snapshot' : health[state.status]}</small>
           </header>
-          <div>
-            <h3><a href={provider.url}>{provider.name}</a></h3>
-            <p class="catalog-category">{meta.categories.map((item) => feedCategories[item]).join(' · ')}</p>
+          <p class="provider-description">{meta.description}</p>
+          <div class="provider-coverage">
+            {primary ? <dl class="catalog-counts">
+              <div class="provider-primary"><dt>{primary[0]}</dt><dd>{number(primary[1])}</dd></div>
+              {secondary.map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
+            </dl> : <p class="provider-source-note">{state.status === 'source_only' ? 'Available from the provider' : 'Coverage data unavailable'}</p>}
           </div>
-          <p>{meta.description}</p>
-          {summary && <dl class="catalog-counts">
-            {metrics.filter(([, value]) => value !== undefined).map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
-          </dl>}
-          <p class="catalog-muted">{meta.formats.join(' · ')}{summary?.indicatorTypes?.length ? ` · ${summary.indicatorTypes.map(({ type }) => type).join(', ')}` : ''}</p>
-          {summary?.publishedAt && <p class="catalog-muted">Source update <time datetime={summary.publishedAt} title={summary.publishedAt}>{day(summary.publishedAt)}</time></p>}
-          <footer>
-            <a class="button" href={provider.url}>Open source <Icon name="external" /></a>
-            {meta.reference && <a href={meta.reference[1]}>{meta.reference[0]}</a>}
+          <div class="provider-formats" aria-label="Formats">
+            {meta.formats.map((format) => <span>{format}</span>)}
+            {summary?.indicatorTypes?.map(({ type }) => <span>{type}</span>)}
+          </div>
+          <footer class="provider-actions">
+            <a class="provider-open" href={provider.url}>Open original source <Icon name="external" /></a>
+            <details>
+              <summary>Source details</summary>
+              <div class="provider-detail">
+                <p>{classifications[provider.classification]} · {provider.lineage}</p>
+                {summary?.publishedAt && <p>Source update <time datetime={summary.publishedAt} title={summary.publishedAt}>{day(summary.publishedAt)}</time></p>}
+                {state.error && <p>{state.error}</p>}
+                <p>{provider.context}</p>
+                {meta.reference && <a href={meta.reference[1]}>{meta.reference[0]} <Icon name="external" /></a>}
+              </div>
+            </details>
           </footer>
-          <details>
-            <summary>Attribution and methodology</summary>
-            <p>{classifications[provider.classification]} · {provider.lineage}</p>
-            <p>{provider.context}</p>
-          </details>
         </article>;
       })}
     </div>
@@ -117,36 +126,45 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
   <section class="feed-analytics" aria-labelledby="feed-analytics-title">
     <h2 id="feed-analytics-title">Feed analytics</h2>
     <div class="feed-analytics-grid">
-      <DashboardPanel id="feed-coverage" title="Source coverage comparison" description="Host counts only. Providers use different windows and may report overlapping infrastructure.">
-        <ol class="feed-bars">
-          {hostRows.map(({ name, count, scope }) => <li><span>{name} <small>· {scope}</small></span><strong>{number(count)}</strong><meter min="0" max={maxHost} value={count} aria-hidden="true"></meter></li>)}
-        </ol>
-        {!hostRows.length && <p class="dashboard-note">No cached host coverage is available.</p>}
-      </DashboardPanel>
-      <DashboardPanel id="feed-frameworks" title="Framework coverage by source" description="Recent or reported hosts per framework. Sources may count the same host.">
-        {coverage.map(({ name, rows }) => <div class="framework-group">
-          <h4>{name}</h4>
-          {rows.length ? <ol class="feed-bars">{rows.map(({ name, count, scope }) => <li><span>{name} <small>· {scope}</small></span><strong>{number(count)}</strong><meter min="0" max={maxFramework} value={count} aria-hidden="true"></meter></li>)}</ol>
-            : <p class="dashboard-note">No comparable host count in the cache.</p>}
-        </div>)}
-      </DashboardPanel>
+      <section class="feed-plot">
+        <h3>Infrastructure coverage</h3>
+        <p>Observed hosts by source. Observation windows vary and host counts may overlap.</p>
+        {hostRows.length ? <>
+          <div class="feed-plot-area feed-plot-ranked" data-feed-plot="hosts" role="img" aria-label="Ranked infrastructure host counts" hidden></div>
+          <details class="plot-values" open data-feed-values>
+            <summary>View host counts</summary>
+            <ul>{hostRows.map(({ name, count, scope }) => <li>{name} · {number(count)} hosts · {scope}</li>)}</ul>
+          </details>
+        </> : <p>No cached host coverage is available.</p>}
+      </section>
+      <section class="feed-plot">
+        <h3>Framework coverage by source</h3>
+        <p>Recent or reported hosts by framework. Each series shows one provider.</p>
+        {coverage.some(({ rows }) => rows.length) ? <>
+          <div class="feed-plot-area feed-plot-grouped" data-feed-plot="frameworks" role="img" aria-label="Grouped framework host counts by source" hidden></div>
+          <details class="plot-values" open data-feed-values>
+            <summary>View framework counts</summary>
+            {coverage.map(({ name, rows }) => <p><strong>{name}</strong> · {rows.length ? rows.map((row) => `${row.name} ${number(row.count)} (${row.scope.toLowerCase()})`).join(' · ') : 'Unavailable'}</p>)}
+          </details>
+        </> : <p>No cached framework counts are available.</p>}
+      </section>
     </div>
-    <DashboardPanel id="feed-history" title="Historical feed growth" description="Daily cached host totals by provider. Each point uses that provider’s own observation window.">
-      {historyReady ? <>
-        <form class="catalog-history-filters" data-catalog-history-filters>
-          <label>Source <select name="source"><option value="">All sources</option>{history.map(({ name }) => <option>{name}</option>)}</select></label>
-          <label>From <input type="date" name="from" /></label>
-          <label>Through <input type="date" name="through" /></label>
-        </form>
-        <div data-feed-history-chart class="catalog-history-chart" role="img" aria-label="Daily feed host coverage"></div>
-        <p data-feed-history-empty class="dashboard-note" hidden>No snapshots in the selected date range.</p>
-        <script is:inline type="application/json" id="feed-history-data" set:html={historyJson}></script>
-      </> : <p class="dashboard-note">Historical trends will appear once at least one provider has two daily snapshots.</p>}
-    </DashboardPanel>
+    {historyReady ? <section class="feed-plot history-plot">
+      <h3>Historical feed growth</h3>
+      <p>Daily cached host totals by provider.</p>
+      <form class="catalog-history-filters" data-catalog-history-filters>
+        <label>Source <select name="source"><option value="">All sources</option>{history.map(({ name }) => <option>{name}</option>)}</select></label>
+        <label>From <input type="date" name="from" /></label>
+        <label>Through <input type="date" name="through" /></label>
+      </form>
+      <div data-feed-plot="history" class="catalog-history-chart" role="img" aria-label="Daily feed host coverage"></div>
+      <p data-feed-history-empty hidden>No snapshots in the selected date range.</p>
+    </section> : <p class="history-note"><Icon name="chart" /> Historical trends will appear after a provider has two daily snapshots.</p>}
+    <script is:inline type="application/json" id="feed-analytics-data" set:html={chartJson}></script>
   </section>
   <section class="catalog-method">
     <h2>Source attribution</h2>
-    <p>Framework exposure and research-associated indicators have different meanings. Expand a feed’s methodology for its scope and source lineage. All coverage figures come from the site’s daily cache.</p>
+    <p>Coverage figures come from daily cached snapshots. See source details for each provider’s observation scope, attribution, and licensing.</p>
   </section>
 </BaseLayout>
 <script>
