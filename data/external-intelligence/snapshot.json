@@ -1,0 +1,457 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "offensive-agency",
+      "status": "ok",
+      "attemptedAt": "2026-12-05T12:37:02.770Z",
+      "checkedAt": "2026-12-05T12:37:02.770Z",
+      "httpStatus": 200,
+      "etag": "W/\"4c4ec5b56d0a8cb80a20\"",
+      "lastGood": {
+        "collectedAt": "2026-12-05T12:37:02.770Z",
+        "summary": {
+          "publishedAt": "2026-12-05",
+          "activeSince": "2026-11-29",
+          "activeHosts": 5853,
+          "historicalHosts": 14905,
+          "newHosts": 1894,
+          "frameworks": [
+            {
+              "id": "agenticpentest",
+              "name": "AgenticPentest",
+              "active": 1,
+              "historical": 3
+            },
+            {
+              "id": "aida",
+              "name": "AIDA",
+              "active": 6,
+              "historical": 11
+            },
+            {
+              "id": "airecon",
+              "name": "AIRecon",
+              "active": 2,
+              "historical": 2
+            },
+            {
+              "id": "aiscan-n",
+              "name": "AiScan-N",
+              "active": 0,
+              "historical": 1
+            },
+            {
+              "id": "artex",
+              "name": "ARTEX",
+              "active": 3964,
+              "historical": 10497
+            },
+            {
+              "id": "artex-cc",
+              "name": "ARTEX-CC",
+              "active": 0,
+              "historical": 1
+            },
+            {
+              "id": "autocve",
+              "name": "AutoCVE",
+              "active": 233,
+              "historical": 258
+            },
+            {
+              "id": "bugtraceai",
+              "name": "BugTraceAI",
+              "active": 3,
+              "historical": 6
+            },
+            {
+              "id": "cairn",
+              "name": "Cairn",
+              "active": 37,
+              "historical": 123
+            },
+            {
+              "id": "chufeng-agent-core",
+              "name": "Chufeng Agent Core",
+              "active": 2,
+              "historical": 4
+            },
+            {
+              "id": "cyberstrike",
+              "name": "CyberStrike",
+              "active": 16,
+              "historical": 33
+            },
+            {
+              "id": "cyberstrikeai",
+              "name": "CyberStrikeAI",
+              "active": 770,
+              "historical": 2058
+            },
+            {
+              "id": "decepticon",
+              "name": "Decepticon",
+              "active": 3,
+              "historical": 6
+            },
+            {
+              "id": "deepaudit",
+              "name": "DeepAudit",
+              "active": 69,
+              "historical": 100
+            },
+            {
+              "id": "hermes-agent",
+              "name": "Hermes Agent",
+              "active": 279,
+              "historical": 798
+            },
+            {
+              "id": "hexstrike",
+              "name": "HexStrike AI",
+              "active": 486,
+              "historical": 496
+            },
+            {
+              "id": "jiutouniao",
+              "name": "Jiutouniao",
+              "active": 0,
+              "historical": 0
+            },
+            {
+              "id": "luan1aoagent",
+              "name": "LuaN1aoAgent",
+              "active": 1,
+              "historical": 3
+            },
+            {
+              "id": "muteki",
+              "name": "Muteki",
+              "active": 4,
+              "historical": 6
+            },
+            {
+              "id": "neurosploit",
+              "name": "NeuroSploit",
+              "active": 0,
+              "historical": 1
+            },
+            {
+              "id": "nyxstrike",
+              "name": "NyxStrike",
+              "active": 0,
+              "historical": 1
+            },
+            {
+              "id": "open-kritt",
+              "name": "open-kritt",
+              "active": 2,
+              "historical": 4
+            },
+            {
+              "id": "pentagi",
+              "name": "PentAGI",
+              "active": 205,
+              "historical": 1052
+            },
+            {
+              "id": "pentestcode",
+              "name": "PentestCode",
+              "active": 0,
+              "historical": 0
+            },
+            {
+              "id": "pentestswarm",
+              "name": "Pentest-Swarm-AI",
+              "active": 2,
+              "historical": 3
+            },
+            {
+              "id": "redamon",
+              "name": "RedAmon",
+              "active": 28,
+              "historical": 87
+            },
+            {
+              "id": "redcell",
+              "name": "REDCELL",
+              "active": 2,
+              "historical": 4
+            },
+            {
+              "id": "sapper-v2",
+              "name": "sapper-v2",
+              "active": 1,
+              "historical": 4
+            },
+            {
+              "id": "strikeagent-atkbrain",
+              "name": "StrikeAgent AtkBrain-Flash",
+              "active": 21,
+              "historical": 32
+            },
+            {
+              "id": "strix",
+              "name": "Strix",
+              "active": 18,
+              "historical": 48
+            },
+            {
+              "id": "t3mp3st",
+              "name": "T3MP3ST",
+              "active": 2,
+              "historical": 5
+            },
+            {
+              "id": "viper",
+              "name": "Viper",
+              "active": 310,
+              "historical": 345
+            },
+            {
+              "id": "vulnclaw",
+              "name": "VulnClaw",
+              "active": 41,
+              "historical": 41
+            },
+            {
+              "id": "vulnerator-ai",
+              "name": "Vulnerator AI",
+              "active": 1,
+              "historical": 110
+            },
+            {
+              "id": "wormxgpt",
+              "name": "WormXGPT",
+              "active": 2,
+              "historical": 4
+            },
+            {
+              "id": "xalgorix",
+              "name": "Xalgorix",
+              "active": 10,
+              "historical": 19
+            },
+            {
+              "id": "z3r0",
+              "name": "Z3r0",
+              "active": 3,
+              "historical": 7
+            }
+          ],
+          "countries": [
+            {
+              "code": "HK",
+              "count": 1410
+            },
+            {
+              "code": "US",
+              "count": 1405
+            },
+            {
+              "code": "CN",
+              "count": 1042
+            },
+            {
+              "code": "SG",
+              "count": 282
+            },
+            {
+              "code": "JP",
+              "count": 274
+            },
+            {
+              "code": "DE",
+              "count": 211
+            },
+            {
+              "code": "NL",
+              "count": 206
+            },
+            {
+              "code": "FR",
+              "count": 204
+            },
+            {
+              "code": "KR",
+              "count": 117
+            },
+            {
+              "code": "CA",
+              "count": 80
+            },
+            {
+              "code": "ID",
+              "count": 69
+            },
+            {
+              "code": "BR",
+              "count": 59
+            },
+            {
+              "code": "GB",
+              "count": 54
+            },
+            {
+              "code": "FI",
+              "count": 43
+            },
+            {
+              "code": "TH",
+              "count": 41
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "activeHosts": 5853
+        }
+      ]
+    },
+    {
+      "id": "threatbook-artex",
+      "status": "ok",
+      "attemptedAt": "2026-12-05T12:37:02.770Z",
+      "checkedAt": "2026-12-05T12:37:02.770Z",
+      "httpStatus": 200,
+      "etag": "W/\"cae79ab383d91cc940cf304ada8ebbf2\"",
+      "lastGood": {
+        "collectedAt": "2026-12-05T12:37:02.770Z",
+        "summary": {
+          "publishedAt": "2026-12-05T10:00:01",
+          "reportedHosts": 499,
+          "endpoints": 601,
+          "records": 601,
+          "invalid": 0,
+          "frameworks": [
+            {
+              "id": "artex",
+              "name": "ARTEX",
+              "reported": 499,
+              "endpoints": 601
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "reportedHosts": 499
+        }
+      ]
+    },
+    {
+      "id": "threatbook-cyberstrikeai",
+      "status": "ok",
+      "attemptedAt": "2026-12-05T12:37:02.770Z",
+      "checkedAt": "2026-12-05T12:37:02.770Z",
+      "httpStatus": 200,
+      "etag": "W/\"cf9126268a4ac22a3be70569f8bdc96a\"",
+      "lastGood": {
+        "collectedAt": "2026-12-05T12:37:02.770Z",
+        "summary": {
+          "publishedAt": "2026-12-05T10:00:01",
+          "reportedHosts": 603,
+          "endpoints": 673,
+          "records": 673,
+          "invalid": 0,
+          "frameworks": [
+            {
+              "id": "cyberstrikeai",
+              "name": "CyberStrikeAI",
+              "reported": 603,
+              "endpoints": 673
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "reportedHosts": 603
+        }
+      ]
+    },
+    {
+      "id": "artex-and-friends",
+      "status": "ok",
+      "attemptedAt": "2026-12-05T12:37:02.770Z",
+      "checkedAt": "2026-12-05T12:37:02.770Z",
+      "httpStatus": 200,
+      "etag": "W/\"e13f709f7de33e4ec44df4606cb6069fb4e9872a39b649bccb916380985bac9d\"",
+      "lastGood": {
+        "collectedAt": "2026-12-05T12:37:02.770Z",
+        "summary": {
+          "publishedAt": "2026-12-05T04:09:59",
+          "activeHosts": 3398,
+          "historicalHosts": 4066,
+          "frameworks": [
+            {
+              "id": "artex",
+              "name": "ARTEX",
+              "active": 3041,
+              "historical": 3588,
+              "endpoints": 3541
+            },
+            {
+              "id": "cairn",
+              "name": "Cairn",
+              "active": 34,
+              "historical": 46,
+              "endpoints": 36
+            },
+            {
+              "id": "cyberstrikeai",
+              "name": "CyberStrikeAI",
+              "active": 371,
+              "historical": 505,
+              "endpoints": 391
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "activeHosts": 3398
+        }
+      ]
+    },
+    {
+      "id": "wiz",
+      "status": "ok",
+      "attemptedAt": "2026-12-05T12:37:02.770Z",
+      "checkedAt": "2026-12-05T12:37:02.770Z",
+      "httpStatus": 200,
+      "etag": "W/\"60628c5f58bcd4562daaccc9ae38388fc6536ea62361d1b8d9a337998c6e6dd6\"",
+      "lastGood": {
+        "collectedAt": "2026-12-05T12:37:02.770Z",
+        "summary": {
+          "indicators": 74,
+          "records": 74,
+          "invalid": 0,
+          "indicatorTypes": [
+            {
+              "type": "IPv4",
+              "count": 74
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-05",
+          "indicators": 74
+        }
+      ]
+    },
+    {
+      "id": "defensive-networks",
+      "status": "source_only",
+      "history": []
+    }
+  ]
+}

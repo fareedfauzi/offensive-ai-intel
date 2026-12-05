@@ -4,12 +4,25 @@ import { directoryCategories, type Intelligence } from '../lib/schemas';
 import { path } from '../lib/utils';
 import { directoryCategoryRoute } from '../lib/routes';
 
+import { loadInfrastructureSnapshot } from '../lib/infrastructure-snapshot';
+
+const exposureFrameworks: Record<string, string> = {
+  'vxcontrol-pentagi': 'pentagi',
+  'baarai-artex': 'artex',
+  'aipentest-cyberstrikeai': 'cyberstrikeai',
+  'oritera-cairn': 'cairn',
+};
+
 interface Props {
   entry: Intelligence['directory'][number];
   current: keyof typeof directoryCategories;
 }
 
 const { entry, current } = Astro.props;
+const framework = exposureFrameworks[entry.id];
+const exposure = framework ? loadInfrastructureSnapshot().sources.filter(({ lastGood }) =>
+  lastGood?.summary.frameworks?.some(({ id }) => id === framework)) : [];
+const latest = exposure.flatMap(({ lastGood }) => lastGood?.summary.publishedAt ?? []).sort().at(-1);
 const others = entry.categories.filter((key) => key !== current);
 const parsed = new URL(entry.url);
 const host = parsed.hostname.replace(/^www\./, '');
@@ -24,6 +37,10 @@ const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').
   <h3 class="dir-name"><a href={entry.url}>{entry.name}<Icon name="external" /></a></h3>
   <p class="dir-desc">{entry.description}</p>
   <div class="meta dir-meta"><span>{source}</span></div>
+  {exposure.length > 0 && <p class="dir-also">
+    <a href={`${path('infrastructure/exposure/')}?framework=${framework}#exposure-frameworks`}>Exposure from {exposure.length} {exposure.length === 1 ? 'source' : 'sources'}</a>
+    {latest && <span>· Updated {latest.slice(0, 10)}</span>}
+  </p>}
   {others.length > 0 && (
     <p class="dir-also">
       Also in

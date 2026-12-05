@@ -1,0 +1,9 @@
+Type,Value,Description
+IP Address,203[.]0[.]113[.]42,"Test record, with quoted text
+on multiple lines"
+IPv4,203.0.113.42,Deduplicated row
+Domain,EXAMPLE[.]COM.,Reported system
+URL,hxxps://example[.]com/Path,Reported path
+CIDR,203.0.113.42/24,Network report
+CIDR,203.0.113.0/24,Canonical network match
+IPv6,2001:db8::1,Test address

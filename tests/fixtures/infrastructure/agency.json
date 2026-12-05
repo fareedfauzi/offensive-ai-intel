@@ -1,0 +1,10 @@
+{
+  "meta": { "ref_day": "2026-12-05", "active_since": "2026-11-29" },
+  "data": {
+    "hosts_active": 8,
+    "hosts_new": 3,
+    "hosts_total": 15,
+    "agents": { "artex": { "name": "ARTEX", "active": 8, "total": 15 } },
+    "top": { "countries": [{ "value": "US", "count": 7 }] }
+  }
+}

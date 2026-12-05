@@ -1,0 +1,13 @@
+---
+import { path } from '../lib/utils';
+const { current } = Astro.props as { current: 'queries' | 'exposure' };
+---
+<nav class="infra-tabs" aria-label="Infrastructure views">
+  <a href={path('infrastructure/')} aria-current={current === 'queries' ? 'page' : undefined}>Hunting Queries</a>
+  <a href={path('infrastructure/exposure/')} aria-current={current === 'exposure' ? 'page' : undefined}>Infrastructure Exposure</a>
+</nav>
+<style>
+  .infra-tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 1px solid var(--border); margin-bottom: 1.4rem; }
+  .infra-tabs a { padding: .55rem .8rem; color: var(--muted); border-bottom: 2px solid transparent; }
+  .infra-tabs a:hover, .infra-tabs a[aria-current="page"] { color: var(--heading); border-image: var(--gradient) 1; }
+</style>

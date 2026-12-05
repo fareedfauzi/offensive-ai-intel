@@ -5,7 +5,14 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  schedule:
+    - cron: '17 11 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate live collection without committing or deploying
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,12 +20,52 @@ permissions:
 env:
   ASTRO_TELEMETRY_DISABLED: '1'
 
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  sync:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.snapshot.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Collect and validate feed summaries
+        run: npm run sync:infrastructure -- --require-success
+      - name: Verify static output before committing
+        run: npm run build
+      - name: Save validated snapshot
+        id: snapshot
+        if: "!inputs.dry_run"
+        run: |
+          git add -- data/external-intelligence/snapshot.json
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure feed summaries'
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: sync
+    if: ${{ always() && !cancelled() && !inputs.dry_run && (needs.sync.result == 'success' || needs.sync.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ needs.sync.outputs.sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
@@ -38,9 +85,6 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: github-pages
-      cancel-in-progress: true
     permissions:
       pages: write
       id-token: write

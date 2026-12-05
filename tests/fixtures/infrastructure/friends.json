@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-05T04:09:59",
+  "total": { "live_ips": 2, "total_ips_ever": 10 },
+  "frameworks": {
+    "artex": {
+      "name": "ARTEX", "last_run": "2026-12-05", "complete": true,
+      "live_ips": 2, "total_ips_ever": 10, "live_services": 3
+    }
+  }
+}

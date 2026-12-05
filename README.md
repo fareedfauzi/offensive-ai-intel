@@ -54,3 +54,7 @@ In the project repository, choose **Settings → Pages → Build and deployment 
 The project publishes its own sitemap and a project-path `robots.txt`. Crawlers read robots policies at the host root, which is controlled by the personal blog.
 
 See the [implementation plan](IMPLEMENTATION_PLAN.md) and the [future automation plan](docs/AUTOMATION_PLAN.md).
+
+## Infrastructure exposure feeds
+
+Infrastructure Hunting includes a passive Exposure view with per-source statistics, freshness, and attribution. The Pages workflow refreshes it daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.

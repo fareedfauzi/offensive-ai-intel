@@ -1,0 +1,176 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import InfrastructureTabs from '../../components/InfrastructureTabs.astro';
+import { classifications, publicSummary } from '../../lib/infrastructure-feeds';
+import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
+import { countryName } from '../../lib/countries';
+import { path } from '../../lib/utils';
+
+const dataset = publicSummary(loadInfrastructureSnapshot());
+const rows = dataset.sources.flatMap((source) => (source.lastGood?.summary.frameworks ?? []).map((framework) => ({
+  ...framework, sourceId: source.id, sourceName: source.name, classification: source.classification,
+  published: source.lastGood?.summary.publishedAt ?? '—',
+})));
+const frameworks = [...new Map(rows.map(({ id, name }) => [id, name])).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+const latest = dataset.sources.flatMap(({ checkedAt }) => checkedAt ?? []).sort().at(-1);
+const measure = new Intl.NumberFormat('en');
+const number = (value?: number) => value === undefined ? '—' : measure.format(value);
+const health = { ok: 'Synced', error: 'Collection failed', source_only: 'Source only', not_collected: 'Awaiting collection' };
+---
+
+<BaseLayout accent="cyan" title="Infrastructure Exposure" description="Passive reporting on offensive AI software exposure and related infrastructure intelligence." updated={latest?.slice(0, 10) ?? '—'}>
+  <InfrastructureTabs current="exposure" />
+  <p class="exposure-notice">{dataset.notice}</p>
+  <section aria-labelledby="exposure-sources">
+    <div class="section-heading">
+      <h2 id="exposure-sources">Source coverage</h2>
+      <a href={path('downloads/infrastructure-summary.json')} download>Download summary JSON</a>
+    </div>
+    <div class="source-grid">
+      {dataset.sources.map((source) => {
+        const summary = source.lastGood?.summary;
+        const counts = [
+          ['Recently observed hosts', summary?.activeHosts],
+          ['Historical hosts', summary?.historicalHosts],
+          ['New hosts reported', summary?.newHosts],
+          ['Reported hosts', summary?.reportedHosts],
+          ['Reported endpoints', summary?.endpoints],
+          ['Distinct reported indicators', summary?.indicators],
+        ] as const;
+        return (
+          <article class="record source-card" id={source.id}>
+            <div class="source-title">
+              <h3><a href={source.url}>{source.name}</a></h3>
+              <span class:list={['source-status', { stale: source.status === 'error' }]}>{source.status === 'error' && summary ? 'Stale snapshot' : health[source.status]}</span>
+            </div>
+            <p class="source-context">{source.context}</p>
+            {summary && <dl class="source-counts">
+              {counts.filter(([, value]) => value !== undefined).map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
+            </dl>}
+            <dl class="source-meta">
+              <div><dt>Classification</dt><dd>{classifications[source.classification]}</dd></div>
+              <div><dt>Data lineage</dt><dd>{source.lineage}</dd></div>
+              {summary?.publishedAt && <div><dt>Source update</dt><dd>{summary.publishedAt}</dd></div>}
+              {summary?.activeSince && <div><dt>Active since</dt><dd>{summary.activeSince}</dd></div>}
+              {source.lastGood && <div><dt>Snapshot collected UTC</dt><dd>{source.lastGood.collectedAt}</dd></div>}
+              {source.checkedAt && <div><dt>Last checked UTC</dt><dd>{source.checkedAt}</dd></div>}
+              {source.attemptedAt && <div><dt>Attempt UTC</dt><dd>{source.attemptedAt}</dd></div>}
+              {summary?.records !== undefined && <div><dt>Rows read / invalid</dt><dd>{number(summary.records)} / {number(summary.invalid)}</dd></div>}
+              {source.error && <div><dt>Collection error</dt><dd>{source.error}</dd></div>}
+            </dl>
+            {source.id === 'defensive-networks' && <p class="source-links"><a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md">Data license</a><a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/docs/METHODOLOGY.md">Methodology</a></p>}
+            {source.id === 'wiz' && <p class="source-links"><a href="https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks">Wiz research report</a></p>}
+            {summary?.indicatorTypes?.length && <p class="source-context">{summary.indicatorTypes.map(({ type, count }) => `${type}: ${number(count)}`).join(' · ')}</p>}
+            {summary?.countries?.length && <details>
+              <summary>Infrastructure by country</summary>
+              <ul class="rank-list">{summary.countries.map(({ code, count }) => <li><span>{countryName(code)}</span><strong>{number(count)}</strong></li>)}</ul>
+            </details>}
+            {source.history.length > 0 && <details>
+              <summary>Daily snapshot history</summary>
+              <div class="table-scroll" tabindex="0" role="region" aria-label={`${source.name} history`}>
+                <table>
+                  <thead><tr><th scope="col">Date</th><th scope="col">{summary?.activeHosts !== undefined ? 'Recent hosts' : summary?.reportedHosts !== undefined ? 'Reported hosts' : 'Indicators'}</th></tr></thead>
+                  <tbody>{[...source.history].reverse().map(({ date, activeHosts, reportedHosts, indicators }) => <tr><td>{date}</td><td>{number(activeHosts ?? reportedHosts ?? indicators)}</td></tr>)}</tbody>
+                </table>
+              </div>
+            </details>}
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section aria-labelledby="exposure-frameworks">
+    <div class="section-heading"><h2 id="exposure-frameworks">Framework distribution</h2></div>
+    <p class="muted">Providers use different observation windows. Counts describe each provider’s own reporting.</p>
+    <form class="exposure-filters" data-exposure-filters hidden>
+      <label>Search frameworks <input type="search" name="q" /></label>
+      <label>Framework <select name="framework"><option value="">All frameworks</option>{frameworks.map(([id, name]) => <option value={id}>{name}</option>)}</select></label>
+      <label>Source <select name="source"><option value="">All sources</option>{dataset.sources.filter(({ id }) => rows.some((row) => row.sourceId === id)).map(({ id, name }) => <option value={id}>{name}</option>)}</select></label>
+      <label>Classification <select name="classification"><option value="">All classifications</option>{[...new Set(rows.map(({ classification }) => classification))].map((key) => <option value={key}>{classifications[key]}</option>)}</select></label>
+      <button type="reset">Reset</button>
+    </form>
+    <p class="muted" data-exposure-count aria-live="polite"></p>
+    <div class="table-scroll distribution" tabindex="0" role="region" aria-label="Framework distribution">
+      <table>
+        <thead><tr><th scope="col">Framework</th><th scope="col">Source</th><th scope="col">Recent hosts</th><th scope="col">Historical hosts</th><th scope="col">Reported hosts</th><th scope="col">Endpoints</th><th scope="col">Source update</th></tr></thead>
+        <tbody>
+          {rows.sort((a, b) => (b.active ?? b.reported ?? 0) - (a.active ?? a.reported ?? 0)).map((row) => (
+            <tr data-exposure-row data-framework={row.id} data-source={row.sourceId} data-classification={row.classification}>
+              <th scope="row">{row.name}</th><td><a href={`#${row.sourceId}`}>{row.sourceName}</a></td><td>{number(row.active)}</td><td>{number(row.historical)}</td><td>{number(row.reported)}</td><td>{number(row.endpoints)}</td><td>{row.published}</td>
+            </tr>
+          ))}
+          <tr data-exposure-empty hidden={rows.length > 0}><td colspan="7">No framework observations match the selected filters.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-exposure-filters]');
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('[data-exposure-row]'));
+  const empty = document.querySelector<HTMLTableRowElement>('[data-exposure-empty]');
+  const count = document.querySelector('[data-exposure-count]');
+  if (form && empty && count) {
+    const url = new URL(location.href);
+    for (const input of form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select')) {
+      const value = url.searchParams.get(input.name);
+      if (value && (input instanceof HTMLInputElement || Array.from(input.options).some((option) => option.value === value))) input.value = value;
+    }
+    const filter = () => {
+      const values = new FormData(form);
+      const q = String(values.get('q') ?? '').trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        row.hidden = !(!q || row.textContent?.toLowerCase().includes(q))
+          || ['framework', 'source', 'classification'].some((key) => values.get(key) && row.dataset[key] !== values.get(key));
+        if (!row.hidden) visible++;
+      }
+      empty.hidden = visible > 0;
+      count.textContent = `${visible} matching framework and source ${visible === 1 ? 'entry' : 'entries'}`;
+      for (const [key, value] of values) {
+        if (value) url.searchParams.set(key, String(value));
+        else url.searchParams.delete(key);
+      }
+      history.replaceState(null, '', `${url.pathname}${url.search}${location.hash}`);
+    };
+    form.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('input', filter);
+    form.addEventListener('reset', () => requestAnimationFrame(filter));
+    filter();
+  }
+</script>
+
+<style>
+  .exposure-notice { border-inline-start: 3px solid var(--accent); background: var(--wash); padding: .75rem 1rem; margin: 0 0 1.4rem; }
+  .section-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .45rem 1rem; margin: 1.25rem 0 .6rem; }
+  .section-heading h2 { margin: 0; }
+  .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .65rem; }
+  .source-card { margin: 0; min-width: 0; scroll-margin-top: 6rem; }
+  .source-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem; }
+  .source-title h3 { margin: 0; font-size: 1rem; }
+  .source-status { border: 1px solid var(--border); border-radius: .3rem; color: var(--muted); padding: .1rem .4rem; font-size: .72rem; }
+  .source-status.stale { border-color: var(--accent); }
+  .source-context, .source-meta, .muted, .source-links { color: var(--muted); font-size: .83rem; }
+  .source-meta div { display: flex; justify-content: space-between; gap: .6rem; padding: .14rem 0; }
+  .source-meta dd { text-align: end; overflow-wrap: anywhere; }
+  .source-counts { display: flex; flex-wrap: wrap; gap: .6rem 1.1rem; }
+  .source-counts dt { color: var(--muted); font-size: .75rem; }
+  .source-counts dd { color: var(--heading); font: 700 1.1rem var(--font-mono); margin: .2rem 0 0; }
+  .source-links { display: flex; gap: 1rem; }
+  .source-card details { border-top: 1px solid var(--border); margin-top: .55rem; padding-top: .45rem; font-size: .83rem; }
+  summary { cursor: pointer; }
+  .rank-list { list-style: none; padding: 0; max-height: 15rem; overflow: auto; }
+  .rank-list li { display: flex; justify-content: space-between; gap: .5rem; padding: .2rem .25rem; }
+  .exposure-filters { display: flex; flex-wrap: wrap; gap: .55rem; align-items: flex-end; margin: .8rem 0; }
+  .exposure-filters label { display: grid; gap: .25rem; flex: 1 1 8rem; font-size: .8rem; min-width: 0; }
+  .exposure-filters :is(input, select, button) { min-height: 2.25rem; max-width: 100%; }
+  .table-scroll { overflow: auto; max-height: 23rem; }
+  .distribution { max-height: 36rem; border: 1px solid var(--border); border-radius: .5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  :is(th, td) { text-align: start; padding: .4rem .6rem; border-bottom: 1px solid var(--border); }
+  thead { position: sticky; top: 0; background: var(--panel); }
+  [hidden] { display: none !important; }
+</style>
