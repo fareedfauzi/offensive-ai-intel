@@ -1,330 +1,106 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Filters from '../components/Filters.astro';
-import Empty from '../components/Empty.astro';
 import Icon from '../components/Icon.astro';
-import CodeBlock from '../components/CodeBlock.astro';
-import { loadData } from '../lib/data-loader';
-import { packFormats, packStatus } from '../lib/schemas';
-import { lastUpdated } from '../lib/utils';
+import { loadDetectionLibrary } from '../lib/detection-library-data';
+import { path } from '../lib/utils';
 
-const data = loadData();
-const packs = data['detection-packs'];
-type Status = keyof typeof packStatus;
-const statusOrder = Object.keys(packStatus) as Status[];
-const statusLabel = packStatus;
-
-const ruleCount = (rules: Record<string, number | undefined>) => Object.values(rules).reduce<number>((n, value) => n + (value ?? 0), 0);
-const frameworkLine = (framework: (typeof packs)[number]['frameworks'][number]) => {
-  const parts: string[] = [];
-  if (framework.rules) {
-    for (const [key, value] of Object.entries(framework.rules)) {
-      if (value) parts.push(`${value} ${key}`);
-    }
-  }
-  if (framework.indicators) parts.push(`${framework.indicators} indicators`);
-  return parts.join(' · ');
-};
-const sorted = (frameworks: (typeof packs)[number]['frameworks']) =>
-  [...frameworks].sort((a, b) =>
-    statusOrder.indexOf(a.status as Status) - statusOrder.indexOf(b.status as Status)
-    || (b.exposed_active ?? -1) - (a.exposed_active ?? -1)
-    || ruleCount(b.rules ?? {}) - ruleCount(a.rules ?? {})
-    || a.name.localeCompare(b.name));
-
-const statusOptions: [string, string][] = statusOrder
-  .filter((status) => packs.some((pack) => pack.frameworks.some((framework) => framework.status === status)))
-  .map((status): [string, string] => [status, statusLabel[status]]);
-const totals = [
-  ['Packs', packs.length, 'indexed'],
-  ['Frameworks', packs.reduce((n, pack) => n + pack.frameworks.length, 0), 'with rules or coverage'],
-  ['Rule formats', new Set(packs.flatMap((pack) => pack.formats.map(({ format }) => format))).size, 'across both packs'],
-  ['Indicators', packs.reduce((n, pack) => n + (pack.indicators ?? 0), 0), 'published with the rules'],
+const { repositories, rules } = loadDetectionLibrary();
+const controls = [
+  { key: 'format', label: 'Language', values: [...new Set(rules.map(({ format }) => format))].sort() },
+  { key: 'platform', label: 'Platform', values: [...new Set(rules.map(({ platform }) => platform))].sort() },
+  { key: 'category', label: 'Category', values: [...new Set(rules.map(({ category }) => category))].sort() },
 ] as const;
+const base = path('downloads/detection-library/');
 ---
-<BaseLayout
-  accent="amber"
-  title="Detections"
-  description="Community detection packs for agentic attacks: what each one covers, which frameworks it names, and how to deploy it."
-  updated={lastUpdated(data)}
->
-  <div data-list id="detections">
-    <dl class="det-kpis">
-      {totals.map(([label, value, note]) => (
-        <div>
-          <dt>{label}</dt>
-          <dd>{value.toLocaleString('en-GB')}</dd>
-          <span class="det-kpi-note">{note}</span>
+<BaseLayout accent="amber" title="Detections" heading="Threat Hunting Library"
+  description="Search defensive detection rules and hunting queries from ThreatDefence and MalwareMustDie.">
+  <div class="hunting-library" data-detection-library data-base={base}>
+    <div class="hunting-results">
+      <form class="hunting-filters" data-hunting-filters>
+        <div class="hunting-search">
+          <label>
+            <span class="sr-only">Search rules and queries</span>
+            <input type="search" name="q" placeholder="Search rules, frameworks, or techniques" />
+          </label>
+          <button type="submit" class="button hunting-primary">Search</button>
         </div>
+        <div class="hunting-filter-grid">
+          {controls.map(({ key, label, values }) => (
+            <label><span>{label}</span><select name={key}>
+              <option value="">All</option>
+              {values.map((value) => <option>{value}</option>)}
+            </select></label>
+          ))}
+          <label><span>Repository</span><select name="repository">
+            <option value="">All</option>
+            {repositories.map(({ id, name }) => <option value={id}>{name}</option>)}
+          </select></label>
+        </div>
+      </form>
+      <p class="hunting-count" data-hunting-count role="status">{rules.length.toLocaleString()} entries</p>
+      <div class="hunting-grid" data-hunting-grid></div>
+      <p class="empty" data-hunting-empty hidden>No rules match these filters.</p>
+      <noscript><p class="empty">Open a repository to browse the rules without JavaScript.</p></noscript>
+      <nav class="hunting-pagination" aria-label="Results pages" data-hunting-pagination hidden>
+        <button type="button" class="button" data-hunting-prev>Previous</button>
+        <span data-hunting-page></span>
+        <button type="button" class="button" data-hunting-next>Next</button>
+      </nav>
+    </div>
+    <aside class="hunting-repos" aria-labelledby="hunting-repos-heading">
+      <h2 id="hunting-repos-heading">Repositories</h2>
+      {repositories.map((repo) => (
+        <section>
+          <h3><a href={repo.url}>{repo.name} <Icon name="external" /></a></h3>
+          <p>{rules.filter(({ sources }) => sources.some(({ repository }) => repository === repo.id)).length.toLocaleString()} entries</p>
+          <p><a href={path(`licenses/detection-library-${repo.id}.txt`)}>{repo.license}</a> <code>{repo.commit.slice(0, 8)}</code></p>
+          <button type="button" class="button" data-hunting-repository={repo.id}>Browse rules</button>
+        </section>
       ))}
-    </dl>
-    <p class="det-note">
-      This site does not write its own rules. It indexes the projects that do, because what an attacking agent leaves
-      behind is tool-specific and changes with every fork. Counts are as each project publishes them, read at the
-      commit recorded below each pack.
-    </p>
-    <Filters label="Search packs, frameworks or formats" filters={[{ key: 'status', label: 'Framework seen in', options: statusOptions }]} />
-    {packs.map((pack) => {
-      const frameworks = sorted(pack.frameworks);
-      const seen = frameworks.filter((framework) => framework.status === 'attacks').length;
-      const most = Math.max(...pack.formats.map(({ count }) => count ?? 0));
-      const totalRules = pack.formats.reduce((n, { count, format }) => n + (['yara', 'sigma', 'suricata', 'snort', 'osquery'].includes(format) ? count ?? 0 : 0), 0);
-      const search = [
-        pack.name, pack.publisher, pack.summary, pack.scope, pack.license,
-        ...pack.formats.map(({ format, note }) => `${packFormats[format]} ${note} ${format}`),
-        ...pack.highlights, ...pack.tiers.map(({ tier, meaning }) => `${tier} ${meaning}`),
-        ...frameworks.map((framework) => `${framework.name} ${framework.summary} ${framework.seen_in ?? ''}`),
-      ].join(' ');
-      return (
-        <article class="det-pack" id={pack.id} data-record={search} data-fields={JSON.stringify({ status: frameworks.map((framework) => framework.status) })}>
-          <header class="det-head">
-            <div>
-              <h2>{pack.name}</h2>
-              <p class="det-byline">{pack.publisher}</p>
-              <ul class="det-tags">
-                <li>v{pack.version}</li>
-                <li>{pack.released}</li>
-                <li>{pack.license}</li>
-                <li>{frameworks.length} frameworks</li>
-                <li>{totalRules.toLocaleString('en-GB')} rules</li>
-              </ul>
-            </div>
-            <div class="det-links">
-              <a class="button" href={pack.url} target="_blank" rel="noreferrer noopener">Repository <Icon name="external" /></a>
-              {pack.writeup && <a class="button" href={pack.writeup} target="_blank" rel="noreferrer noopener">Write-up <Icon name="external" /></a>}
-            </div>
-          </header>
-
-          <p class="det-summary">{pack.summary}</p>
-          <p class="det-scope">{pack.scope}</p>
-
-          <h3 class="det-label">What is in it</h3>
-          <ul class="det-formats">
-            {pack.formats.map(({ format, count, note }) => (
-              <li>
-                <span class="det-format-name">{packFormats[format]}</span>
-                <span class="det-format-count">{count !== undefined ? count.toLocaleString('en-GB') : ''}</span>
-                <span class="det-format-bar" aria-hidden="true">
-                  <span style={`width: ${count !== undefined ? Math.max(4, Math.round((count / most) * 100)) : 0}%`}></span>
-                </span>
-                <span class="det-format-note">{note}</span>
-              </li>
-            ))}
-          </ul>
-
-          {pack.highlights.length > 0 && (
-            <>
-              <h3 class="det-label">Why it is worth running</h3>
-              <ul class="det-highlights">
-                {pack.highlights.map((highlight) => <li>{highlight}</li>)}
-              </ul>
-            </>
-          )}
-
-          {pack.tiers.length > 0 && (
-            <>
-              <h3 class="det-label">Confidence tiers</h3>
-              <table class="det-tiers">
-                <thead>
-                  <tr><th scope="col">Tier</th><th scope="col">What it means</th><th scope="col">What to do</th></tr>
-                </thead>
-                <tbody>
-                  {pack.tiers.map(({ tier, meaning, action }) => (
-                    <tr>
-                      <th scope="row"><span class="det-tier" data-tier={tier}>{tier}</span></th>
-                      <td>{meaning}</td>
-                      <td>{action}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-
-          <h3 class="det-label">How to deploy it</h3>
-          <dl class="det-deploy">
-            {pack.deploy.map(({ target, how }) => (
-              <div><dt>{target}</dt><dd>{how}</dd></div>
-            ))}
-          </dl>
-
-          {pack.quickstart && (
-            <details class="det-fold">
-              <summary>Quick start: copy the commands</summary>
-              <CodeBlock code={pack.quickstart} language="generic" label="Copy commands" />
-            </details>
-          )}
-
-          <details class="det-fold" open={frameworks.length <= 5}>
-            <summary>
-              <span class="det-fold-title">{pack.frameworks.length} frameworks covered</span>
-              <span class="det-fold-meta">
-                {seen} seen in attacks
-                {pack.exposure_as_of ? ` · exposure counted to ${pack.exposure_as_of}` : ''}
-              </span>
-            </summary>
-            <ul class="det-frameworks">
-              {frameworks.map((framework) => (
-                <li id={`${pack.id}-${framework.id}`} data-in-frameworks>
-                  <div class="det-fw-head">
-                    <a class="det-fw-name" href={framework.url} target="_blank" rel="noreferrer noopener">{framework.name}</a>
-                    <span class="det-fw-status" data-status={framework.status}>{statusLabel[framework.status]}</span>
-                    {framework.exposed_active !== undefined && (
-                      <span class="det-fw-exposure" title={`${(framework.exposed_30d ?? framework.exposed_active).toLocaleString('en-GB')} seen in the past 30 days`}>
-                        {framework.exposed_active.toLocaleString('en-GB')} consoles live
-                      </span>
-                    )}
-                  </div>
-                  <p class="det-fw-summary">{framework.summary}</p>
-                  {framework.seen_in && <p class="det-fw-seen">Seen in {framework.seen_in}</p>}
-                  {frameworkLine(framework) && <p class="det-fw-rules">{frameworkLine(framework)}</p>}
-                </li>
-              ))}
-            </ul>
-          </details>
-        </article>
-      );
-    })}
-    <Empty message={!packs.length && 'No detection packs have been indexed yet.'} />
+    </aside>
+    <template data-hunting-card>
+      <article class="hunting-card">
+        <button type="button" data-hunting-open>
+          <span class="hunting-card-top"><span class="hunting-badge" data-hunting-format></span><span data-hunting-platform></span></span>
+          <span class="hunting-title" data-hunting-title></span>
+          <span class="hunting-preview" data-hunting-preview></span>
+          <span class="hunting-card-footer"><span data-hunting-category></span><span data-hunting-sources></span></span>
+        </button>
+      </article>
+    </template>
+    <dialog class="hunting-dialog" data-hunting-dialog aria-labelledby="hunting-rule-title">
+      <header>
+        <button type="button" class="button hunting-close" data-hunting-close aria-label="Close rule"><Icon name="xmark" /></button>
+        <p data-rule-badge></p>
+        <h2 id="hunting-rule-title" data-rule-title>Detection rule</h2>
+        <p data-rule-description></p>
+      </header>
+      <dl class="hunting-rule-meta">
+        <div><dt>Platform</dt><dd data-rule-platform></dd></div>
+        <div><dt>Category</dt><dd data-rule-category></dd></div>
+        <div><dt>Telemetry</dt><dd data-rule-telemetry></dd></div>
+      </dl>
+      <section class="hunting-rule-code" aria-labelledby="hunting-rule-code-title">
+        <div class="hunting-code-toolbar">
+          <h3 id="hunting-rule-code-title">Source rule or query</h3>
+          <div>
+            <button type="button" class="button" data-rule-copy disabled><Icon name="copy" /> Copy</button>
+            <a class="button" data-rule-download hidden download>Download</a>
+          </div>
+        </div>
+        <p data-rule-status role="status"></p>
+        <pre tabindex="0"><code data-rule-code></code></pre>
+      </section>
+      <section class="hunting-provenance" aria-labelledby="hunting-provenance-title">
+        <h3 id="hunting-provenance-title">Original sources</h3>
+        <ul data-rule-sources></ul>
+      </section>
+    </dialog>
   </div>
 </BaseLayout>
-
-<style>
-  .det-kpis {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
-    gap: .5rem;
-    margin: 0 0 .8rem;
-  }
-  .det-kpis div {
-    border: 1px solid var(--border);
-    border-radius: .7rem;
-    background: var(--panel);
-    padding: .7rem .8rem;
-    display: grid;
-    gap: .15rem;
-  }
-  .det-kpis dt { color: var(--muted); font: 650 .7rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; }
-  .det-kpis dd { margin: 0; color: var(--accent); font: 700 1.6rem/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
-  .det-kpi-note { color: var(--muted); font-size: .72rem; line-height: 1.3; }
-  .det-note { color: var(--muted); font-size: .82rem; line-height: 1.65; max-width: 82ch; margin: 0 0 .9rem; }
-
-  .det-pack {
-    border: 1px solid var(--border);
-    border-radius: .9rem;
-    background: var(--panel);
-    padding: 0 1.1rem 1.1rem;
-    margin-bottom: 1rem;
-    overflow-wrap: anywhere;
-    scroll-margin-top: 1rem;
-  }
-  .det-head {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .6rem 1rem;
-    align-items: flex-start;
-    justify-content: space-between;
-    margin: 0 -1.1rem .9rem;
-    padding: .9rem 1.1rem;
-    border-bottom: 1px solid var(--border);
-    border-radius: .9rem .9rem 0 0;
-    background: var(--wash);
-  }
-  .det-head h2 { margin: 0; font-size: 1.25rem; }
-  .det-byline { margin: .1rem 0 0; color: var(--muted); font-size: .82rem; }
-  .det-tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .55rem 0 0; padding: 0; }
-  .det-tags li {
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--panel);
-    padding: .2rem .6rem;
-    color: var(--text);
-    font: 600 .72rem/1.4 var(--font-mono);
-  }
-  .det-links { display: flex; flex-wrap: wrap; gap: .4rem; }
-  .det-links .button { display: inline-flex; align-items: center; gap: .3rem; text-decoration: none; min-height: 2.2rem; padding-block: .3rem; }
-  .det-links :global(.ui-icon) { font-size: .75em; }
-  .det-summary { margin: 0 0 .5rem; font-size: .9rem; line-height: 1.7; max-width: 86ch; }
-  .det-scope { margin: 0; color: var(--muted); font-size: .8rem; line-height: 1.6; max-width: 88ch; }
-
-  .det-label {
-    display: flex;
-    align-items: center;
-    gap: .7rem;
-    margin: 1.5rem 0 .6rem;
-    color: var(--heading);
-    font: 700 .74rem/1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: .12em;
-  }
-  .det-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-
-  .det-formats { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .45rem .9rem; margin: 0; padding: 0; }
-  .det-formats li {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    align-content: start;
-    gap: .35rem .5rem;
-    padding: .5rem .6rem .55rem;
-    border: 1px solid var(--border);
-    border-radius: .5rem;
-    background: var(--bg);
-  }
-  .det-format-name { color: var(--heading); font-size: .82rem; font-weight: 650; line-height: 1.3; }
-  .det-format-count { color: var(--text); font: 600 .82rem/1 var(--font-mono); font-variant-numeric: tabular-nums; justify-self: end; }
-  .det-format-bar { grid-column: 1 / -1; display: block; height: .2rem; border-radius: 999px; background: var(--border); overflow: hidden; }
-  .det-format-bar > span { display: block; height: 100%; border-radius: 999px; background: var(--accent); }
-  .det-format-note { grid-column: 1 / -1; color: var(--muted); font-size: .74rem; line-height: 1.5; }
-
-  .det-highlights { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: .45rem 1.2rem; }
-  .det-highlights li { position: relative; padding-left: 1rem; color: var(--muted); font-size: .82rem; line-height: 1.6; }
-  .det-highlights li::before { content: '▸'; position: absolute; left: 0; top: .05em; color: var(--accent); font-size: .9em; }
-
-  .det-tiers { width: 100%; border-collapse: collapse; font-size: .8rem; }
-  .det-tiers thead th { text-align: left; color: var(--muted); font: 650 .68rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; padding: 0 .5rem .35rem 0; }
-  .det-tiers tbody th, .det-tiers td { text-align: left; vertical-align: top; padding: .4rem .5rem .4rem 0; border-top: 1px solid var(--border); font-weight: 400; }
-  .det-tiers td:first-of-type { color: var(--heading); }
-  .det-tiers td:last-child { color: var(--muted); }
-  .det-tier { display: inline-block; min-width: 2rem; text-align: center; border-radius: .3rem; padding: .1rem .3rem; background: var(--accent); color: var(--bg); font: 700 .72rem/1.4 var(--font-mono); }
-  .det-tier[data-tier='T3'], .det-tier[data-tier='T4'] { background: var(--border); color: var(--heading); }
-
-  .det-deploy { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: .45rem .9rem; margin: 0; }
-  .det-deploy div { border-left: 2px solid var(--border); padding-left: .6rem; }
-  .det-deploy dt { color: var(--link); font: 650 .78rem/1.4 var(--font-mono); }
-  .det-deploy dd { margin: .1rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.55; }
-
-  .det-fold { margin-top: 1.1rem; border-top: 1px solid var(--border); padding-top: .6rem; }
-  .det-fold > summary {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: .15rem .6rem;
-    cursor: pointer;
-    color: var(--link);
-    font-size: .84rem;
-    font-weight: 600;
-  }
-  .det-fold > summary:hover { text-decoration: underline; }
-  .det-fold-title { color: var(--link); }
-  .det-fold-meta { color: var(--muted); font-size: .76rem; font-weight: 400; }
-
-  .det-frameworks { list-style: none; margin: .65rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); gap: .45rem; }
-  .det-frameworks li { border: 1px solid var(--border); border-radius: .5rem; padding: .5rem .6rem; background: var(--bg); scroll-margin-top: 1rem; }
-  .det-frameworks li:target { border-color: var(--link); }
-  .det-fw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .45rem; }
-  .det-fw-name { color: var(--heading); font-size: .84rem; font-weight: 650; }
-  .det-fw-status { font: 600 .64rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; border: 1px solid var(--border); border-radius: .3rem; padding: .16rem .3rem; color: var(--muted); }
-  .det-fw-status[data-status='attacks'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
-  .det-fw-exposure { margin-left: auto; color: var(--muted); font: 600 .66rem/1 var(--font-mono); white-space: nowrap; }
-  .det-fw-summary { margin: .2rem 0 0; color: var(--muted); font-size: .76rem; line-height: 1.5; }
-  .det-fw-seen { margin: .15rem 0 0; color: var(--muted); font-size: .72rem; line-height: 1.45; font-style: italic; }
-  .det-fw-rules { margin: .2rem 0 0; color: var(--link); font: 600 .7rem/1.4 var(--font-mono); }
-
-  @media (max-width: 640px) {
-    .det-pack { padding-inline: .8rem; }
-    .det-head { margin-inline: -.8rem; padding-inline: .8rem; }
-    .det-tiers { font-size: .74rem; }
-    .det-fw-exposure { margin-left: 0; }
-  }
+<script>
+  import '../lib/detection-library-client';
+</script>
+<style is:global>
+  @import '../styles/detection-library.css';
 </style>

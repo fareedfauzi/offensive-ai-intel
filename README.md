@@ -43,7 +43,9 @@ Astro renders the content at build time. Tailwind and shared CSS handle presenta
 
 Edit the relevant YAML list in `data/`, validate it, and open a pull request. Stable IDs connect related records. See the [content guide](docs/CONTENT_GUIDE.md), [data schema](docs/DATA_SCHEMA.md), and [contribution guide](CONTRIBUTING.md).
 
-The infrastructure directory starts empty pending editorial review. Downloads contain the same defanged indicators as the public listing. The Detections page at `/detections/` indexes community detection packs rather than in-house rules: it lists each pack's formats and rule counts, how to deploy it, its confidence tiers and the frameworks it covers, with the upstream commit the numbers were read from.
+The Detections page at `/detections/` catalogs individual community rules and queries. Open a card to copy or download its content and review pinned source links, authors, and licenses.
+
+Refresh the catalog from local checkouts of the two repositories using `node scripts/import-detection-library.mjs /path/to/agentic-attack-detections /path/to/malwaremustdie`. The importer merges identical copies, retains distinct engine variants and links to deployment bundles through their source files. Indicator feeds, STIX bundles, test fixtures, and exposure scanners are excluded.
 
 ## Deploy
 

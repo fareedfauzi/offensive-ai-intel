@@ -1,0 +1,65 @@
+main:has(.hunting-library) .page-heading { padding: 1rem 1.2rem; }
+main:has(.hunting-library) .page-heading h1 { font-size: clamp(2rem, 4vw, 3.2rem); }
+.hunting-library { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 1rem; align-items: start; }
+.hunting-filters, .hunting-repos, .hunting-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+.hunting-filters { display: grid; gap: .65rem; padding: .85rem; }
+.hunting-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+.hunting-primary { background: var(--accent); color: var(--bg); font-weight: 750; }
+.hunting-primary:hover { background: var(--heading); color: var(--bg); }
+.hunting-filter-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+.hunting-filter-grid label { min-width: 0; }
+.hunting-filter-grid label span { display: block; color: var(--muted); font-size: .75rem; margin-bottom: .2rem; }
+.hunting-count { margin: .8rem 0 .55rem; font-size: .8rem; color: var(--muted); }
+.hunting-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: .6rem; }
+.hunting-card button {
+  width: 100%; height: 100%; min-width: 0; min-height: 9.3rem; display: grid;
+  grid-template-rows: auto auto 1fr auto; align-content: start; gap: .44rem;
+  text-align: left; padding: .78rem; cursor: pointer; border-radius: inherit;
+}
+.hunting-card:hover { border-color: var(--accent); }
+.hunting-card-top, .hunting-card-footer { display: flex; align-items: baseline; justify-content: space-between; gap: .45rem; flex-wrap: wrap; color: var(--muted); font-size: .7rem; }
+.hunting-badge { color: var(--accent); background: var(--wash); border: 1px solid var(--border); padding: .12rem .35rem; border-radius: .25rem; font: 650 .7rem var(--font-mono); }
+.hunting-title { color: var(--heading); font: 700 1rem/1.25 var(--font-display); overflow-wrap: anywhere; }
+.hunting-preview {
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  overflow: hidden; color: var(--muted); font: .74rem/1.45 var(--font-mono); overflow-wrap: anywhere;
+}
+.hunting-repos { padding: .9rem; }
+.hunting-repos h2 { font-size: 1.1rem; }
+.hunting-repos section { border-top: 1px solid var(--border); margin-top: .65rem; padding-top: .65rem; }
+.hunting-repos section p { margin: .2rem 0; color: var(--muted); font-size: .75rem; }
+.hunting-repos section p code { margin-left: .35rem; }
+.hunting-repos section .button { margin-top: .35rem; min-height: 2rem; padding: .25rem .5rem; }
+.hunting-pagination { display: flex; justify-content: center; align-items: center; gap: .65rem; margin-top: .9rem; }
+.hunting-pagination :disabled { opacity: .5; cursor: default; }
+.hunting-dialog {
+  position: fixed; inset: 0; margin: auto; width: min(54rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 2rem);
+  overflow: auto; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: .9rem;
+}
+.hunting-dialog::backdrop { background: #080c19bc; backdrop-filter: blur(3px); }
+.hunting-dialog header, .hunting-rule-meta, .hunting-rule-code, .hunting-provenance { padding: .9rem 1.12rem; }
+.hunting-dialog header { position: relative; padding-right: 4rem; background: linear-gradient(120deg, var(--wash), var(--panel)); }
+.hunting-close { position: absolute; top: .7rem; right: .7rem; }
+.hunting-dialog h2 { font-size: clamp(1.25rem, 4vw, 1.8rem); margin-block: .3rem; }
+.hunting-dialog header p { color: var(--muted); font-size: .86rem; max-width: 75ch; overflow-wrap: anywhere; }
+.hunting-dialog header p:first-of-type { color: var(--accent); font: .75rem var(--font-mono); }
+.hunting-rule-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.hunting-rule-meta > div { padding-left: .6rem; border-left: 1px solid var(--border); overflow-wrap: anywhere; }
+.hunting-rule-meta dt { color: var(--muted); font-size: .72rem; }
+.hunting-rule-meta dd { font-size: .83rem; font-weight: 650; }
+.hunting-rule-code, .hunting-rule-meta, .hunting-provenance { border-top: 1px solid var(--border); }
+.hunting-code-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.hunting-code-toolbar div { display: flex; gap: .4rem; }
+.hunting-rule-code pre {
+  max-height: min(36vh, 24rem); overflow: auto; margin-top: .55rem; padding: .75rem; background: var(--bg);
+  border: 1px solid var(--border); border-radius: .5rem; font: .78rem/1.55 var(--font-mono);
+}
+.hunting-rule-code [data-rule-status] { color: var(--muted); font-size: .8rem; margin-top: .3rem; }
+.hunting-provenance li { padding: .5rem 0; overflow-wrap: anywhere; font-size: .84rem; }
+.hunting-provenance li span { display: block; font-size: .73rem; color: var(--muted); }
+@media (max-width: 880px) { .hunting-library { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .hunting-filter-grid, .hunting-rule-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
