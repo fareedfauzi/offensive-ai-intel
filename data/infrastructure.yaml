@@ -1,120 +1,394 @@
-- id: artex-shodan-console
-  name: Console title and web assets
-  description: Review the console title and web assets together when assessing an ARTEX-family match.
+- id: ai-artex-shodan-title
+  name: Console title and Next.js assets
+  family: ARTEX family
   tool: artex
   platform: Shodan
-  signal: HTTP title and application assets
-  notes: Forks can inherit the same assets. A match does not identify a particular variant or establish malicious use.
-  reference: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
-  last_verified: '2026-12-05'
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
   scope: exposed software
-- id: artex-shodan-icon
-  name: Shared console icon
-  description: Compare the console icon with other ARTEX-family artifacts in an existing observation.
+- id: ai-artex-shodan-template
+  name: Rebrand-resistant title template
+  family: ARTEX family
   tool: artex
   platform: Shodan
-  signal: Favicon fingerprint
-  notes: The icon can be shared by multiple forks.
-  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
   scope: exposed software
-- id: artex-fofa-console
-  name: Console title and application assets
-  description: Review paired HTTP title and body observations associated with the ARTEX console.
+- id: ai-artex-shodan-favicon
+  name: Shared family favicon MMH3
+  family: ARTEX family
+  tool: artex
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-artex-fofa-title
+  name: Console title
+  family: ARTEX family
   tool: artex
   platform: FOFA
-  signal: HTTP title and application assets
-  notes: Confirm multiple indicators before assigning the framework family.
-  reference: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
-  last_verified: '2026-12-05'
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
   scope: exposed software
-- id: artex-censys-console
-  name: Console title across observations
-  description: Compare page titles and common web assets across host and web-property records.
+- id: ai-artex-censys-console
+  name: Console title and Next.js assets
+  family: ARTEX family
   tool: artex
   platform: Censys
-  signal: HTTP title and application assets
-  notes: Host and web-property records can have different observation times.
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
   reference: https://censys.com/blog/artex-agentic-asbestos
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: artex-urlscan-title
-  name: Historical console title
-  description: Review whether an existing historical page capture showed an ARTEX console.
+- id: ai-artex-urlscan-title
+  name: Historical page title
+  family: ARTEX family
   tool: artex
   platform: urlscan
-  signal: Archived page title
-  notes: A historical capture does not establish current exposure.
-  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
   scope: exposed software
-- id: cyberstrikeai-shodan-console
+- id: ai-cyberstrike-shodan-title
   name: Console title
-  description: Compare the console title with the product family reported by Kaspersky.
+  family: CyberStrikeAI
   tool: cyberstrikeai
   platform: Shodan
-  signal: HTTP title
-  notes: Rebranded or relabeled builds may present a different title.
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: cyberstrikeai-shodan-certificate
+- id: ai-cyberstrike-shodan-cert
   name: Default certificate issuer
-  description: Review certificate issuer metadata as a corroborating signal for CyberStrikeAI.
+  family: CyberStrikeAI
   tool: cyberstrikeai
   platform: Shodan
-  signal: TLS certificate issuer
-  notes: A default certificate can be replaced or reused elsewhere.
+  signal: Certificate metadata
+  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: cyberstrikeai-netlas-certificate
+- id: ai-cyberstrike-shodan-favicon
+  name: Console favicon MMH3
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cyberstrike-fofa-cert
+  name: Certificate issuer
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: FOFA
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cyberstrike-netlas-cert
   name: Certificate subject
-  description: Review certificate subject metadata when the page title has changed.
+  family: CyberStrikeAI
   tool: cyberstrikeai
   platform: Netlas
-  signal: TLS certificate subject
-  notes: Corroborate with web observations before assigning the tool.
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: cyberstrikeai-urlscan-title
-  name: Historical console title
-  description: Review the titles of previously captured CyberStrikeAI pages.
+- id: ai-cyberstrike-urlscan-title
+  name: Historical page title
+  family: CyberStrikeAI
   tool: cyberstrikeai
   platform: urlscan
-  signal: Archived page title
-  notes: A scan documents what was seen at the time of capture.
-  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: 2026-12-05
   scope: exposed software
-- id: pentagi-shodan-certificate
-  name: Default TLS certificate
-  description: Compare the observed certificate issuer with other PentAGI service artifacts.
+- id: ai-pentagi-shodan-cert
+  name: Default TLS CA
+  family: PentAGI
   tool: pentagi
   platform: Shodan
-  signal: TLS certificate issuer
-  notes: Deployments with custom TLS settings can lack the default certificate.
+  signal: Certificate metadata
+  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: pentagi-fofa-certificate
-  name: Default TLS certificate
-  description: Review issuer data in a known PentAGI observation.
+- id: ai-pentagi-shodan-title
+  name: Console title
+  family: PentAGI
+  tool: pentagi
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-pentagi-shodan-favicon
+  name: Console favicon MMH3
+  family: PentAGI
+  tool: pentagi
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-pentagi-fofa-cert
+  name: Default TLS CA
+  family: PentAGI
   tool: pentagi
   platform: FOFA
-  signal: TLS certificate issuer
-  notes: Treat issuer metadata as corroboration rather than unique identification.
+  signal: Certificate metadata
+  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
   scope: exposed software
-- id: strix-shodan-results
-  name: Optional results viewer
-  description: Review the title of the optional Strix results viewer in an existing observation.
+- id: ai-strix-shodan-title
+  name: Optional results viewer title
+  family: Strix
   tool: strix
   platform: Shodan
-  signal: HTTP title
-  notes: The viewer represents one deployment component. Some installations have no exposed viewer.
+  signal: Optional results interface
+  notes: This signal concerns the viewer component. It may be absent in other installations.
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
-  last_verified: '2026-12-05'
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-strix-shodan-favicon
+  name: Viewer favicon MMH3
+  family: Strix
+  tool: strix
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-strix-fofa-title
+  name: Optional results viewer title
+  family: Strix
+  tool: strix
+  platform: FOFA
+  signal: Optional results interface
+  notes: This signal concerns the viewer component. It may be absent in other installations.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-scopeweaver-shodan-title
+  name: ARTEX-derived console title
+  family: ScopeWeaver
+  tool: scopeweaver
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-scopeweaver-shodan-body
+  name: Console description
+  family: ScopeWeaver
+  tool: scopeweaver
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-agentzero-shodan-login
+  name: Login title
+  family: Agent Zero
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-agentzero-fofa-login
+  name: Login title
+  family: Agent Zero
+  platform: FOFA
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-redamon-shodan-title
+  name: Console title
+  family: RedAmon
+  tool: redamon
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-redamon-shodan-body
+  name: Dashboard description
+  family: RedAmon
+  tool: redamon
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-redamon-shodan-favicon
+  name: Console favicon MMH3
+  family: RedAmon
+  tool: redamon
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cairn-shodan-body
+  name: Distinct UI class
+  family: Cairn
+  tool: cairn
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cairn-shodan-favicon
+  name: Console favicon MMH3
+  family: Cairn
+  tool: cairn
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-xalgorix-shodan-body
+  name: Distinct UI theme
+  family: Xalgorix
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-xalgorix-shodan-title
+  name: Console title
+  family: Xalgorix
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-decepticon-shodan-body
+  name: Platform page phrase
+  family: Decepticon
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-decepticon-shodan-title
+  name: Console title
+  family: Decepticon
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-artex-zoomeye-title
+  name: Console title
+  family: ARTEX family
+  tool: artex
+  platform: ZoomEye
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cyberstrike-zoomeye-title
+  name: Console title
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: ZoomEye
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-pentagi-zoomeye-title
+  name: Console title
+  family: PentAGI
+  tool: pentagi
+  platform: ZoomEye
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-strix-zoomeye-viewer
+  name: Optional results viewer title
+  family: Strix
+  tool: strix
+  platform: ZoomEye
+  signal: Optional results interface
+  notes: This signal concerns the viewer component. It may be absent in other installations.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-scopeweaver-zoomeye-title
+  name: Console title
+  family: ScopeWeaver
+  tool: scopeweaver
+  platform: ZoomEye
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cyberstrike-shodan-panel
+  name: Title and icon asset
+  family: CyberStrike
+  platform: Shodan
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-cyberstrike-fofa-panel
+  name: Title and icon asset
+  family: CyberStrike
+  platform: FOFA
+  signal: HTTP icon artifact
+  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-redcell-shodan-theme
+  name: Console theme marker
+  family: redcell
+  platform: Shodan
+  signal: Interface content or styling
+  notes: Check the product context. Shared templates and derivatives may show similar content.
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: ai-redcell-shodan-title
+  name: Console title
+  family: redcell
+  platform: Shodan
+  signal: HTTP page metadata
+  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  last_verified: 2026-12-05
   scope: exposed software

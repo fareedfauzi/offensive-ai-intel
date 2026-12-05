@@ -11,8 +11,7 @@ const { infrastructure, tools } = data;
 const toolById = new Map(tools.map((tool) => [tool.id, tool]));
 const engines = options(infrastructure.map(({ platform }) => platform));
 const counts = Map.groupBy(infrastructure, ({ platform }) => platform);
-const toolOptions = [...new Set(infrastructure.map(({ tool }) => tool))]
-  .map((id): [string, string] => [id, toolById.get(id)!.name])
+const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?? family, family]))]
   .sort((a, b) => a[1].localeCompare(b[1]));
 ---
 <BaseLayout accent="cyan" title="Infrastructure Hunting" description="An AI red-team infrastructure catalog organized by search engine and framework. Exposure is a lead for investigation." updated={lastUpdated(data)}>
@@ -33,22 +32,21 @@ const toolOptions = [...new Set(infrastructure.map(({ tool }) => tool))]
     </div>
     <div class="catalog-grid">
       {infrastructure.map((row) => {
-        const tool = toolById.get(row.tool)!;
+        const tool = row.tool ? toolById.get(row.tool) : undefined;
         return (
           <article class="record catalog-card" id={row.id}
-            data-record={`${Object.values(row).join(' ')} ${tool.name}`}
-            data-fields={JSON.stringify({ platform: row.platform, tool: row.tool })}>
+            data-record={Object.values(row).join(' ')}
+            data-fields={JSON.stringify({ platform: row.platform, tool: row.tool ?? row.family })}>
             <div class="catalog-labels">
               <span>{row.platform}</span>
-              <a href={toolLink(tool)}>{tool.name}</a>
+              {tool ? <a href={toolLink(tool)}>{row.family}</a> : <span>{row.family}</span>}
             </div>
             <h2 class="record-title">{row.name}</h2>
-            <p>{row.description}</p>
             <p class="catalog-signal">{row.signal}</p>
             <p class="catalog-note">{row.notes}</p>
             <div class="catalog-footer">
               <span>{row.scope}</span>
-              <a href={row.reference}>Source <Icon name="external" /></a>
+              {row.reference && <a href={row.reference}>Related reporting <Icon name="external" /></a>}
             </div>
           </article>
         );
