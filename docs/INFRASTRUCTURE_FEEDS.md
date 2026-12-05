@@ -51,3 +51,9 @@ The static JSON download omits transport cache metadata. Defensive Networks is l
 - [artex-and-friends and its Shodan collection methodology](https://github.com/brunomarx/artex-and-friends)
 - [Wiz Research report](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) and [published source CSV](https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/agentic_attacks_in_the_wild_iocs.csv)
 - [Defensive Networks methodology](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/docs/METHODOLOGY.md), [sources](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/docs/SOURCES.md), and [data license](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md)
+
+## Feeds interface
+
+The top-level Feeds module has separate Infrastructure, Threat IOCs, and Sources views. Infrastructure shows provider coverage in source-specific units and links to the original providers. Full exposure analytics are in the Dashboard. The previous /infrastructure/exposure/ route redirects to /feeds/.
+
+Threat IOCs uses the existing curated malware hash records and displays their cited research context. The search, detail panel, pagination and filtered CSV, JSON and TXT exports run in the browser using the built page. TXT contains hashes only. CSV and JSON retain source and research fields. Source coverage, attribution and redistribution terms sit in the Sources table. Wiz remains aggregate-only and Defensive Networks remains source-only. The daily workflow and its committed last-good snapshots serve all feed views.

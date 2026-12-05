@@ -1,0 +1,40 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { loadInfrastructureSnapshot } from '../lib/infrastructure-snapshot';
+import { path } from '../lib/utils';
+import '../styles/feeds.css';
+
+const { current } = Astro.props as { current: 'infrastructure' | 'iocs' | 'sources' };
+const tabs = [
+  ['infrastructure', 'feeds/', 'Infrastructure', 'binoculars'],
+  ['iocs', 'feeds/iocs/', 'Threat IOCs', 'crosshairs'],
+  ['sources', 'feeds/sources/', 'Sources', 'link'],
+] as const;
+const { sources } = loadInfrastructureSnapshot();
+const latest = sources.flatMap(({ checkedAt }) => checkedAt ?? []).sort().at(-1);
+const date = (value: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
+const cached = sources.filter(({ lastGood }) => lastGood).length;
+const failed = sources.filter(({ status }) => status === 'error').length;
+---
+<BaseLayout accent="cyan" title={current === 'infrastructure' ? 'Intelligence Feeds' : `Intelligence Feeds · ${current === 'iocs' ? 'Threat IOCs' : 'Sources'}`}
+  heading="Intelligence Feeds" description="Track, search and correlate offensive AI infrastructure and reported threat indicators.">
+  <div class="feed-status" slot="heading-actions">
+    <span><Icon name="chart" /> Daily collection</span>
+    <span><Icon name="link" /> {sources.length} sources · {cached} cached</span>
+    {latest && <span><Icon name="check" /> Last successful check <time datetime={latest} title={latest}>{date(latest)}</time> UTC</span>}
+    <span data-feed-stale data-check={latest} hidden><Icon name="warning" /> Last check is over 48 hours old</span>
+    {failed > 0 && <a href={path('feeds/sources/')}><Icon name="warning" /> {failed} collection {failed === 1 ? 'failure' : 'failures'}</a>}
+  </div>
+  <nav class="feed-tabs" aria-label="Feed views">
+    {tabs.map(([key, route, label, icon]) => (
+      <a href={path(route)} aria-current={current === key ? 'page' : undefined}><Icon name={icon} /> {label}</a>
+    ))}
+  </nav>
+  <slot />
+</BaseLayout>
+
+<script>
+  const age = document.querySelector<HTMLElement>('[data-feed-stale]');
+  if (age?.dataset.check) age.hidden = Date.now() - Date.parse(age.dataset.check) <= 48 * 3600000;
+</script>

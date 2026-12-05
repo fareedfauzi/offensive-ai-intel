@@ -1,5 +1,4 @@
 ---
-import InfrastructureTabs from '../components/InfrastructureTabs.astro';
 import Icon from '../components/Icon.astro';
 import CopyButton from '../components/CopyButton.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -26,7 +25,6 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
   .sort((a, b) => a[1].localeCompare(b[1]));
 ---
 <BaseLayout accent="cyan" title="Infrastructure Hunting" description="An AI red-team infrastructure catalog organized by search engine and framework. Matches can identify exposed software and need corroboration before attribution." updated={lastUpdated(data)}>
-  <InfrastructureTabs current="queries" />
   <div data-list data-query-filters>
     <fieldset class="engine-panel" data-engines hidden>
       <legend>Target engine</legend>

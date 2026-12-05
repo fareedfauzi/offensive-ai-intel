@@ -38,7 +38,7 @@ const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').
   <p class="dir-desc">{entry.description}</p>
   <div class="meta dir-meta"><span>{source}</span></div>
   {exposure.length > 0 && <p class="dir-also">
-    <a href={`${path('infrastructure/exposure/')}?framework=${framework}#exposure-frameworks`}>Exposure from {exposure.length} {exposure.length === 1 ? 'source' : 'sources'}</a>
+    <a href={`${path('dashboard/infrastructure/')}?framework=${framework}`}>Exposure from {exposure.length} {exposure.length === 1 ? 'source' : 'sources'}</a>
     {latest && <span>· Updated {latest.slice(0, 10)}</span>}
   </p>}
   {others.length > 0 && (
