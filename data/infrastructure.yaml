@@ -1,46 +1,120 @@
-- id: artex-local-container-launch
-  name: ARTEX name in local container launch telemetry
-  description: Review container launches that mention ARTEX on managed endpoints.
+- id: artex-shodan-console
+  name: Console title and web assets
+  description: Review the console title and web assets together when assessing an ARTEX-family match.
   tool: artex
-  platform: Microsoft Defender XDR
-  scope: internal telemetry
-  last_verified: '2026-12-05'
+  platform: Shodan
+  signal: HTTP title and application assets
+  notes: Forks can inherit the same assets. A match does not identify a particular variant or establish malicious use.
   reference: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
-  notes: Requires DeviceProcessEvents. Review the image source, process ancestry, account, and approved testing scope. Renamed images and managed container platforms can evade this name-based search. Schema-reviewed only.
-  query: |
-    DeviceProcessEvents
-    | where Timestamp > ago(7d)
-    | where FileName in~ ("docker", "docker.exe", "podman", "podman.exe")
-    | where ProcessCommandLine has "artex"
-    | project Timestamp, DeviceName, AccountName, FileName,
-        InitiatingProcessFileName, ProcessCommandLine
-- id: cairn-local-process
-  name: Cairn name in endpoint process telemetry
-  description: Surface Cairn-named processes for review against authorized red-team activity.
-  tool: cairn
-  platform: Microsoft Defender XDR
-  scope: internal telemetry
   last_verified: '2026-12-05'
-  reference: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
-  notes: Requires DeviceProcessEvents. A name match is a triage lead. Check the file path, parent process, signer or hash, and whether the device belongs to an approved test environment. Schema-reviewed only.
-  query: |
-    DeviceProcessEvents
-    | where Timestamp > ago(7d)
-    | where FileName in~ ("cairn", "cairn.exe")
-    | project Timestamp, DeviceName, AccountName, FileName, FolderPath,
-        InitiatingProcessFileName, SHA256
-- id: cyberstrikeai-local-network-activity
-  name: CyberStrikeAI name in endpoint network telemetry
-  description: Identify outbound activity attributed to a CyberStrikeAI-named process on a managed endpoint.
+  scope: exposed software
+- id: artex-shodan-icon
+  name: Shared console icon
+  description: Compare the console icon with other ARTEX-family artifacts in an existing observation.
+  tool: artex
+  platform: Shodan
+  signal: Favicon fingerprint
+  notes: The icon can be shared by multiple forks.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: artex-fofa-console
+  name: Console title and application assets
+  description: Review paired HTTP title and body observations associated with the ARTEX console.
+  tool: artex
+  platform: FOFA
+  signal: HTTP title and application assets
+  notes: Confirm multiple indicators before assigning the framework family.
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: artex-censys-console
+  name: Console title across observations
+  description: Compare page titles and common web assets across host and web-property records.
+  tool: artex
+  platform: Censys
+  signal: HTTP title and application assets
+  notes: Host and web-property records can have different observation times.
+  reference: https://censys.com/blog/artex-agentic-asbestos
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: artex-urlscan-title
+  name: Historical console title
+  description: Review whether an existing historical page capture showed an ARTEX console.
+  tool: artex
+  platform: urlscan
+  signal: Archived page title
+  notes: A historical capture does not establish current exposure.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: cyberstrikeai-shodan-console
+  name: Console title
+  description: Compare the console title with the product family reported by Kaspersky.
   tool: cyberstrikeai
-  platform: Microsoft Defender XDR
-  scope: internal telemetry
+  platform: Shodan
+  signal: HTTP title
+  notes: Rebranded or relabeled builds may present a different title.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
   last_verified: '2026-12-05'
-  reference: https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
-  notes: Requires DeviceNetworkEvents. Review process provenance and the organization's authorized test inventory. Generic wrappers or renamed binaries can hide the original process name. Schema-reviewed only.
-  query: |
-    DeviceNetworkEvents
-    | where Timestamp > ago(7d)
-    | where InitiatingProcessFileName in~ ("cyberstrikeai", "cyberstrikeai.exe")
-    | project Timestamp, DeviceName, InitiatingProcessAccountName,
-        InitiatingProcessFileName, RemoteUrl, RemoteIP, RemotePort, ActionType
+  scope: exposed software
+- id: cyberstrikeai-shodan-certificate
+  name: Default certificate issuer
+  description: Review certificate issuer metadata as a corroborating signal for CyberStrikeAI.
+  tool: cyberstrikeai
+  platform: Shodan
+  signal: TLS certificate issuer
+  notes: A default certificate can be replaced or reused elsewhere.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: cyberstrikeai-netlas-certificate
+  name: Certificate subject
+  description: Review certificate subject metadata when the page title has changed.
+  tool: cyberstrikeai
+  platform: Netlas
+  signal: TLS certificate subject
+  notes: Corroborate with web observations before assigning the tool.
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: cyberstrikeai-urlscan-title
+  name: Historical console title
+  description: Review the titles of previously captured CyberStrikeAI pages.
+  tool: cyberstrikeai
+  platform: urlscan
+  signal: Archived page title
+  notes: A scan documents what was seen at the time of capture.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: pentagi-shodan-certificate
+  name: Default TLS certificate
+  description: Compare the observed certificate issuer with other PentAGI service artifacts.
+  tool: pentagi
+  platform: Shodan
+  signal: TLS certificate issuer
+  notes: Deployments with custom TLS settings can lack the default certificate.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: pentagi-fofa-certificate
+  name: Default TLS certificate
+  description: Review issuer data in a known PentAGI observation.
+  tool: pentagi
+  platform: FOFA
+  signal: TLS certificate issuer
+  notes: Treat issuer metadata as corroboration rather than unique identification.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software
+- id: strix-shodan-results
+  name: Optional results viewer
+  description: Review the title of the optional Strix results viewer in an existing observation.
+  tool: strix
+  platform: Shodan
+  signal: HTTP title
+  notes: The viewer represents one deployment component. Some installations have no exposed viewer.
+  reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
+  last_verified: '2026-12-05'
+  scope: exposed software

@@ -192,9 +192,9 @@ export const schemas = {
       .refine((codes) => new Set(codes).size === codes.length, 'Duplicate affected country').default([]),
   }),
   infrastructure: z.strictObject({
-    id, name: text, description: text, tool: id, platform: text, query: text,
+    id, name: text, description: text, tool: id, platform: text, signal: text,
     reference: url, last_verified: date, notes: text,
-    scope: z.enum(['exposed software', 'confirmed malicious infrastructure', 'internal telemetry']),
+    scope: z.enum(['exposed software', 'confirmed malicious infrastructure']),
   }),
   iocs: z.strictObject({
     id, indicator: text, type: z.enum(keys(iocTypes)), campaign: text.optional(),

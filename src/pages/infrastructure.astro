@@ -3,32 +3,120 @@ import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
-import CodeBlock from '../components/CodeBlock.astro';
 import { loadData } from '../lib/data-loader';
-import { dateLabel, lastUpdated, options, toolLink } from '../lib/utils';
+import { lastUpdated, options, toolLink } from '../lib/utils';
+
 const data = loadData();
 const { infrastructure, tools } = data;
 const toolById = new Map(tools.map((tool) => [tool.id, tool]));
+const engines = options(infrastructure.map(({ platform }) => platform));
+const counts = Map.groupBy(infrastructure, ({ platform }) => platform);
+const toolOptions = [...new Set(infrastructure.map(({ tool }) => tool))]
+  .map((id): [string, string] => [id, toolById.get(id)!.name])
+  .sort((a, b) => a[1].localeCompare(b[1]));
 ---
-<BaseLayout accent="cyan" title="Infrastructure Hunting" description="Hunting rules for identifying AI red-team framework activity in your own security telemetry." updated={lastUpdated(data)}>
-  <div data-list>
-    <Filters label="Search hunting rules" filters={[
-      { key: 'platform', label: 'Platform', options: options(infrastructure.map((row) => row.platform)) },
-      { key: 'tool', label: 'Tool', options: [...new Set(infrastructure.map((row) => row.tool))].map((id) => [id, toolById.get(id)!.name]) },
-    ]} />
-    {infrastructure.map((row) => (
-      <article class="record" id={row.id} data-record={`${Object.values(row).join(' ')} ${toolById.get(row.tool)!.name}`}
-        data-fields={JSON.stringify({ platform: row.platform, tool: row.tool })}>
-        <h2 class="record-title">{row.name}</h2>
-        <div class="meta">
-          <span>{row.platform}</span><a href={toolLink(toolById.get(row.tool)!)}>{toolById.get(row.tool)!.name}</a>
-          <span>{row.scope}</span><span>Reviewed <time datetime={row.last_verified}>{dateLabel(row.last_verified)}</time></span>
-        </div>
-        <p>{row.description}</p><p>{row.notes}</p>
-        <CodeBlock code={row.query} label="Copy query" />
-        <p><a href={row.reference}>Original reference <Icon name="external" /></a></p>
-      </article>
-    ))}
-    <Empty message={!infrastructure.length && 'No infrastructure fingerprints have been published yet.'} />
+<BaseLayout accent="cyan" title="Infrastructure Hunting" description="An AI red-team infrastructure catalog organized by search engine and framework. Exposure is a lead for investigation." updated={lastUpdated(data)}>
+  <div data-list data-query-filters>
+    <fieldset class="engine-panel" data-engines hidden>
+      <legend>Target engine</legend>
+      {[['', 'All engines'], ...engines].map(([value, label]) => (
+        <button type="button" data-engine={value} aria-pressed={value === ''}>
+          {label} <span>{value ? counts.get(value)?.length : infrastructure.length}</span>
+        </button>
+      ))}
+    </fieldset>
+    <div class="catalog-controls">
+      <Filters label="Search catalog" filters={[
+        { key: 'platform', label: 'Engine', options: engines },
+        { key: 'tool', label: 'Framework', options: toolOptions },
+      ]} />
+    </div>
+    <div class="catalog-grid">
+      {infrastructure.map((row) => {
+        const tool = toolById.get(row.tool)!;
+        return (
+          <article class="record catalog-card" id={row.id}
+            data-record={`${Object.values(row).join(' ')} ${tool.name}`}
+            data-fields={JSON.stringify({ platform: row.platform, tool: row.tool })}>
+            <div class="catalog-labels">
+              <span>{row.platform}</span>
+              <a href={toolLink(tool)}>{tool.name}</a>
+            </div>
+            <h2 class="record-title">{row.name}</h2>
+            <p>{row.description}</p>
+            <p class="catalog-signal">{row.signal}</p>
+            <p class="catalog-note">{row.notes}</p>
+            <div class="catalog-footer">
+              <span>{row.scope}</span>
+              <a href={row.reference}>Source <Icon name="external" /></a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <Empty message={!infrastructure.length && 'No infrastructure catalog entries have been published yet.'} />
   </div>
 </BaseLayout>
+<script>
+  const engines = document.querySelector<HTMLElement>('[data-engines]')!;
+  const select = document.querySelector<HTMLSelectElement>('[data-filter=platform]')!;
+  const buttons = [...engines.querySelectorAll<HTMLButtonElement>('[data-engine]')];
+  function syncButtons() {
+    for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.engine === select.value));
+  }
+  if (buttons.length > 1) engines.hidden = false;
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      select.value = button.dataset.engine ?? '';
+      select.dispatchEvent(new Event('change'));
+    });
+  }
+  select.addEventListener('change', syncButtons);
+  syncButtons();
+</script>
+<style>
+  :global(main:has(.catalog-grid) .page-heading) { padding: 1rem 1.2rem; }
+  :global(main:has(.catalog-grid) .page-heading h1) { font-size: clamp(1.9rem, 4vw, 3rem); }
+  .catalog-controls :global(label:has([data-filter='platform'])) { display: none; }
+  .engine-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .8rem;
+    padding: .65rem .85rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    background: var(--panel);
+  }
+  .engine-panel legend { padding-inline: .35rem; color: var(--muted); font-size: .78rem; }
+  .engine-panel button {
+    padding: .37rem .63rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: .8rem;
+  }
+  .engine-panel button span { margin-left: .2rem; color: var(--muted); font-family: var(--font-mono); }
+  .engine-panel button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--wash); }
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: .75rem;
+  }
+  .catalog-card { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: .85rem; }
+  .catalog-card p { margin: 0; font-size: .83rem; }
+  .catalog-labels { display: flex; flex-wrap: wrap; gap: .35rem; font-size: .75rem; font-weight: 700; }
+  .catalog-labels > * { padding: .12rem .4rem; border-radius: .3rem; background: var(--wash); }
+  .catalog-labels > span { color: var(--accent); }
+  .catalog-card .catalog-signal {
+    padding: .48rem .55rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: .4rem;
+    font-family: var(--font-mono);
+  }
+  .catalog-note, .catalog-footer { color: var(--muted); }
+  .catalog-footer { display: flex; justify-content: space-between; gap: .55rem; margin-top: auto; padding-top: .45rem; font-size: .77rem; }
+</style>
