@@ -51,13 +51,17 @@ function setRuleText(key: string, value: string) {
 function filter(refresh = true) {
   const data = new FormData(form);
   const value = (key: string) => String(data.get(key) ?? '');
+  const selectedRepository = value('repository');
+  for (const button of root.querySelectorAll<HTMLButtonElement>('[data-hunting-repository]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.huntingRepository === selectedRepository));
+  }
   const terms = normalization(value('q')).split(/\s+/).filter(Boolean);
   matches = indexed.filter((row) =>
     (!value('format') || row.format === value('format')) &&
     (!value('platform') || row.platform === value('platform')) &&
     (!value('category') || row.category === value('category')) &&
     (!value('family') || familyKey(row.family) === value('family')) &&
-    (!value('repository') || row.repositories.includes(value('repository'))) &&
+    (!selectedRepository || row.repositories.includes(selectedRepository)) &&
     terms.every((term) => row.search.includes(term)),
   );
   if (refresh) {
@@ -200,9 +204,12 @@ form.addEventListener('submit', (event) => { event.preventDefault(); filter(); }
 form.addEventListener('change', (event) => { if (event.target instanceof HTMLSelectElement) filter(); });
 previous.addEventListener('click', () => movePage(-1));
 next.addEventListener('click', () => movePage(1));
-for (const button of root.querySelectorAll<HTMLButtonElement>('[data-hunting-repository]')) {
+const repositoryButtons = root.querySelectorAll<HTMLButtonElement>('[data-hunting-repository]');
+for (const button of repositoryButtons) {
   button.addEventListener('click', () => {
-    (form.elements.namedItem('repository') as HTMLSelectElement).value = button.dataset.huntingRepository!;
+    const field = form.elements.namedItem('repository') as HTMLSelectElement;
+    const id = button.dataset.huntingRepository!;
+    field.value = field.value === id ? '' : id;
     filter();
   });
 }
@@ -227,6 +234,7 @@ void readJson<Index>('index').then(({ repositories, rules }) => {
   }
   page = Number.parseInt(params.get('page') ?? '1', 10) || 1;
   filter(false);
+  for (const button of repositoryButtons) button.disabled = false;
   const summary = ruleSummaryById.get(params.get('rule') ?? '');
   if (summary) void openRule(summary);
 }, () => {

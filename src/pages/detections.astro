@@ -14,6 +14,12 @@ const controls = [
 ] as const;
 const families = detectionAnalytics().frameworks.filter(({ generic }) => !generic);
 const base = path('downloads/detection-library/');
+const repositoryCounts = new Map<string, number>();
+for (const rule of rules) {
+  for (const id of new Set(rule.sources.map(({ repository }) => repository))) {
+    repositoryCounts.set(id, (repositoryCounts.get(id) ?? 0) + 1);
+  }
+}
 ---
 <BaseLayout accent="amber" title="Detections" heading="Threat Hunting Library"
   description="Search defensive detection rules and hunting queries and explore related upstream hunting packs.">
@@ -56,30 +62,43 @@ const base = path('downloads/detection-library/');
       </nav>
     </div>
     <aside class="hunting-repos" aria-labelledby="hunting-repos-heading">
-      <h2 id="hunting-repos-heading">Repositories</h2>
-      {repositories.map((repo) => (
-        <section>
-          <h3><a href={repo.url}>{repo.name} <Icon name="external" /></a></h3>
-          <p>{rules.filter(({ sources }) => sources.some(({ repository }) => repository === repo.id)).length.toLocaleString()} entries</p>
-          <p><a href={path(`licenses/detection-library-${repo.id}.txt`)}>{repo.license}</a> <code>{repo.commit.slice(0, 8)}</code></p>
-          <button type="button" class="button" data-hunting-repository={repo.id}>Browse rules</button>
-        </section>
-      ))}
-      <h2>Linked hunting packs</h2>
-      {detectionReferences.map(({ name, repo, commit, description, artifacts }) => (
-        <section id={repo.split('/')[0]}>
-          <h3><a href={`https://github.com/${repo}`}>{name} <Icon name="external" /></a></h3>
-          <p>{description}</p>
-          <details>
-            <summary>Browse {artifacts.length} linked rules, queries and templates</summary>
-            <ul>
-              {artifacts.map(({ title, path: file, kind }) => <li>
-                <a href={`https://github.com/${repo}/blob/${commit}/${file}`}>{title}</a> <small>· {kind}</small>
-              </li>)}
-            </ul>
-          </details>
-        </section>
-      ))}
+      <header class="repo-heading">
+        <span class="repo-heading-icon"><Icon name="github" /></span>
+        <h2 id="hunting-repos-heading">Repositories</h2>
+        <span class="repo-total" aria-label={`${repositories.length + detectionReferences.length} repositories`}>{repositories.length + detectionReferences.length}</span>
+      </header>
+      <div class="repo-list">
+        {repositories.map((repo) => {
+          const count = repositoryCounts.get(repo.id) ?? 0;
+          return <section class="repo-card" id={`repo-${repo.id}`}>
+            <div class="repo-identity">
+              <h3><a href={repo.url}>{repo.name} <Icon name="external" /></a></h3>
+            </div>
+            <p class="repo-scope"><strong>{count.toLocaleString('en')}</strong> indexed {count === 1 ? 'entry' : 'entries'}</p>
+            <div class="repo-actions">
+              <button type="button" class="repo-browse" data-hunting-repository={repo.id} aria-pressed="false" disabled>Browse detections <Icon name="chevron" /></button>
+              <a class="repo-license" href={path(`licenses/detection-library-${repo.id}.txt`)} title={`Licence at commit ${repo.commit.slice(0, 8)}`}>{repo.license}</a>
+            </div>
+          </section>;
+        })}
+        {detectionReferences.map(({ name, repo, commit, description, artifacts }) => (
+          <section class="repo-card repo-card-linked" id={repo.split('/')[0]}>
+            <div class="repo-identity">
+              <h3><a href={`https://github.com/${repo}`}>{name} <Icon name="external" /></a></h3>
+            </div>
+            <p class="repo-scope"><strong>{artifacts.length}</strong> upstream links</p>
+            <details class="repo-links">
+              <summary class="repo-browse">Browse upstream files <Icon name="chevron" /></summary>
+              <p>{description}</p>
+              <ul>
+                {artifacts.map(({ title, path: file, kind }) => <li>
+                  <a href={`https://github.com/${repo}/blob/${commit}/${file}`}>{title}</a><small>{kind}</small>
+                </li>)}
+              </ul>
+            </details>
+          </section>
+        ))}
+      </div>
     </aside>
     <template data-hunting-card>
       <article class="hunting-card">
