@@ -24,6 +24,7 @@ const { label, filters = [], dateRange = false } = Astro.props;
     <label><span>From date</span><input type="date" data-filter="from" /></label>
     <label><span>To date</span><input type="date" data-filter="to" /></label>
   </>}
+  <slot />
 </div>
 <p class="results" data-count role="status" hidden></p>
 <script>

@@ -1,20 +1,224 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
-import Empty from '../components/Empty.astro';
-import ArticleTimeline from '../components/ArticleTimeline.astro';
+import Icon from '../components/Icon.astro';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import { loadData } from '../lib/data-loader';
-import { lastUpdated } from '../lib/utils';
+import { researchCategories } from '../lib/knowledge-categories';
+import { evidence } from '../lib/schemas';
+import { dateLabel, lastUpdated, options } from '../lib/utils';
 
 const data = loadData();
-const articles = data.articles.filter((article) => article.section === 'knowledge');
-const filters = articleFilterOptions(articles).filter(({ key }) => ['year', 'evidence', 'tool'].includes(key));
+const articles = data.articles.filter(({ section }) => section === 'knowledge').sort((a, b) => b.date.localeCompare(a.date));
+const research = Object.entries(researchCategories).map(([id, category]) => ({
+  id: id as keyof typeof researchCategories, ...category,
+}));
+const categories = [
+  { id: '', label: 'All Research', icon: 'book' as const, count: articles.length },
+  ...research.map((entry) => ({
+    ...entry, count: articles.filter(({ research_categories }) => research_categories?.includes(entry.id)).length,
+  })),
+];
+const filters = [
+  { key: 'research', label: 'Category', options: research.map(({ id, label }): [string, string] => [id, label]) },
+  { key: 'topic', label: 'Topic', options: options(articles.flatMap(({ topics }) => topics ?? [])) },
+  ...articleFilterOptions(articles).filter(({ key }) => ['tool', 'year', 'evidence'].includes(key))
+    .map((filter) => filter.key === 'tool' ? { ...filter, label: 'AI tool or model' } : filter),
+];
 ---
-<BaseLayout title="Knowledge Base" description="Research, practitioner insights, and defensive lessons on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
-  <div data-list data-query-filters>
-    <Filters label="Search knowledge base" filters={filters} />
-    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
-    <Empty message={!articles.length && 'No knowledge base entries have been published yet.'} />
+<BaseLayout title="Knowledge Base" description="Research and defensive analysis on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+  <div class="research-library" data-list data-query-filters data-result-label="publication">
+    <nav class="research-categories" aria-label="Research categories" data-research-categories hidden>
+      {categories.map(({ id, label, icon, count }) => (
+        <button type="button" class="research-category" data-category={id} data-research-pick={id} aria-pressed={id === ''}>
+          <span class="category-icon"><Icon name={icon} /></span>
+          <strong>{count}</strong>
+          <span>{label}</span>
+        </button>
+      ))}
+    </nav>
+    <div class="research-filters">
+      <Filters label="Search research" filters={filters}>
+        <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
+      </Filters>
+    </div>
+    <div class="research-grid">
+      {articles.map((article) => {
+        const classification = article.research_categories ?? [];
+        const topics = [...new Set(article.topics ?? [])];
+        const tools = [...new Set(article.ai_tools)];
+        return (
+          <article class="record research-card" id={article.id} data-category={classification[0]}
+            data-record={[article.title, article.publisher, article.description, article.date, evidence[article.evidence_type],
+              ...classification.map((id) => researchCategories[id].label), ...topics, ...tools].join(' ')}
+            data-fields={JSON.stringify({ research: classification, topic: topics, tool: tools,
+              year: article.date.slice(0, 4), evidence: article.evidence_type })}>
+            <div class="research-card-categories">
+              {classification.map((id) => <span data-category={id}>{researchCategories[id].label}</span>)}
+            </div>
+            <h2 class="record-title">{article.title}</h2>
+            <div class="meta"><span>{article.publisher}</span><time datetime={article.date}>{dateLabel(article.date)}</time></div>
+            <p class="research-description">{article.description}</p>
+            {tools.length > 0 && <p class="research-tools"><strong>AI tools and models</strong> {tools.join(', ')}</p>}
+            {topics.length > 0 && <div class="research-topics" aria-label="Research topics">
+              {topics.map((topic) => (
+                <button type="button" data-topic-pick={topic} aria-pressed="false">{topic}</button>
+              ))}
+            </div>}
+            <footer class="research-card-footer">
+              <span>{evidence[article.evidence_type]}</span>
+              <a href={article.url} aria-label={`Read original research: ${article.title}`}>Read research <Icon name="external" /></a>
+            </footer>
+          </article>
+        );
+      })}
+    </div>
+    {!articles.length && <p class="empty">No research publications have been added yet.</p>}
+    <p class="empty" data-no-results hidden>No research matches these filters. Try another topic or reset the filters.</p>
   </div>
 </BaseLayout>
+<script>
+  const library = document.querySelector<HTMLElement>('.research-library')!;
+  const categories = library.querySelector<HTMLElement>('[data-research-categories]')!;
+  const categoryFilter = library.querySelector<HTMLSelectElement>('[data-filter=research]')!;
+  const topicFilter = library.querySelector<HTMLSelectElement>('[data-filter=topic]')!;
+  const search = library.querySelector<HTMLInputElement>('[data-search]')!;
+  const categoryButtons = [...library.querySelectorAll<HTMLButtonElement>('[data-research-pick]')];
+  const topicButtons = [...library.querySelectorAll<HTMLButtonElement>('[data-topic-pick]')];
+  const params = new URLSearchParams(location.search);
+
+  function syncButtons() {
+    for (const button of categoryButtons) button.setAttribute('aria-pressed', String(button.dataset.researchPick === categoryFilter.value));
+    for (const button of topicButtons) button.setAttribute('aria-pressed', String(button.dataset.topicPick === topicFilter.value));
+  }
+
+  function select(filter: HTMLSelectElement, value: string) {
+    filter.value = value;
+    filter.dispatchEvent(new Event('change'));
+  }
+
+  for (const button of categoryButtons) button.addEventListener('click', () => select(categoryFilter, button.dataset.researchPick ?? ''));
+  for (const button of topicButtons) {
+    button.addEventListener('click', () => {
+      const topic = button.dataset.topicPick ?? '';
+      select(topicFilter, topicFilter.value === topic ? '' : topic);
+    });
+  }
+  categoryFilter.addEventListener('change', syncButtons);
+  topicFilter.addEventListener('change', syncButtons);
+  search.addEventListener('input', () => {
+    const url = new URL(location.href);
+    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  });
+  library.querySelector('[data-research-reset]')!.addEventListener('click', () => {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    for (const filter of library.querySelectorAll<HTMLSelectElement>('[data-filter]')) filter.value = '';
+    categoryFilter.dispatchEvent(new Event('change'));
+  });
+  if (params.has('q')) {
+    search.value = params.get('q') ?? '';
+    search.dispatchEvent(new Event('input'));
+  }
+  categories.hidden = false;
+  syncButtons();
+</script>
+<style>
+  .research-library {
+    --research-violet: #c4b5fd;
+    --research-sky: #7dd3fc;
+    --research-pink: #f9a8d4;
+    --research-teal: #5eead4;
+    --research-amber: #fcd47d;
+  }
+  :global([data-theme='light']) .research-library {
+    --research-violet: #673ab3;
+    --research-sky: #08648c;
+    --research-pink: #a03375;
+    --research-teal: #087568;
+    --research-amber: #805000;
+  }
+  [data-category='frameworks'] { --research-color: var(--research-violet); }
+  [data-category='capabilities'] { --research-color: var(--research-sky); }
+  [data-category='tradecraft'] { --research-color: var(--research-pink); }
+  [data-category='defense'] { --research-color: var(--research-teal); }
+  [data-category='hunting'] { --research-color: var(--research-amber); }
+  .research-categories {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .65rem;
+    margin-bottom: .9rem;
+  }
+  .research-category {
+    --category-color: var(--research-color, var(--accent));
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .5rem;
+    align-items: center;
+    text-align: left;
+    padding: .7rem;
+    min-width: 0;
+    color: var(--heading);
+    background: linear-gradient(145deg, color-mix(in srgb, var(--category-color) 12%, var(--panel)), var(--panel));
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    cursor: pointer;
+  }
+  .research-category:hover, .research-category[aria-pressed='true'] { border-color: var(--category-color); }
+  .research-category[aria-pressed='true'] { box-shadow: inset 0 -2px 0 var(--category-color); }
+  .research-category strong { color: var(--category-color); font: 700 1.35rem var(--font-display); }
+  .research-category > span:last-child { grid-column: 1 / -1; font-size: .78rem; font-weight: 720; }
+  .category-icon {
+    display: grid;
+    place-items: center;
+    width: 1.85rem;
+    height: 1.85rem;
+    color: var(--category-color);
+    background: color-mix(in srgb, var(--category-color) 11%, var(--panel));
+    border-radius: .45rem;
+  }
+  .research-filters :global(label:has([data-filter='research'])) { display: none; }
+  .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .research-card { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: 1rem; }
+  .research-card h2 { font-size: 1.18rem; line-height: 1.25; }
+  .research-card p { margin: 0; }
+  .research-card-categories, .research-topics { display: flex; flex-wrap: wrap; gap: .32rem; }
+  .research-card-categories:empty { display: none; }
+  .research-card-categories span {
+    color: var(--research-color, var(--accent));
+    background: color-mix(in srgb, var(--research-color, var(--accent)) 8%, var(--panel));
+    padding: .13rem .4rem;
+    border-radius: .3rem;
+    font-size: .71rem;
+    font-weight: 700;
+  }
+  .research-description { font-size: .88rem; }
+  .research-card .research-tools { margin-block: .12rem; color: var(--muted); font-size: .76rem; }
+  .research-tools strong { color: var(--heading); margin-right: .3rem; }
+  .research-topics button {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: .24rem .48rem;
+    color: var(--link);
+    font: .72rem var(--font-mono);
+    cursor: pointer;
+  }
+  .research-topics button:hover, .research-topics button[aria-pressed='true'] { background: var(--wash); border-color: var(--link); }
+  .research-card-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    padding-top: .38rem;
+    margin-top: auto;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+  .research-card-footer a { font-weight: 700; }
+  @media (max-width: 850px) { .research-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 620px) { .research-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 440px) { .research-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

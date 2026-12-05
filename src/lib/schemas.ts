@@ -1,6 +1,7 @@
 import { isIP } from 'node:net';
 import { z } from 'zod';
 import { isCountryCode } from './countries';
+import { researchCategories } from './knowledge-categories';
 
 const text = z.string().trim().min(1);
 export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -186,6 +187,8 @@ export const schemas = {
     id, title: text, date, publisher: text, url, description: text,
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
     section: z.enum(['intelligence', 'knowledge']).optional(),
+    research_categories: z.array(z.enum(keys(researchCategories))).optional(),
+    topics: z.array(text).optional(),
     sectors: words, industries: words, threat_actors: words, ai_tools: words,
     actors: ids, tools: ids,
     affected_countries: z.array(z.string().refine(isCountryCode, 'Expected an ISO 3166-1 alpha-2 country code'))

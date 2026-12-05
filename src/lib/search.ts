@@ -21,6 +21,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
   const counter = list.querySelector<HTMLElement>('[data-count]');
   const empty = list.querySelector<HTMLElement>('[data-no-results]');
   const controls = list.querySelector<HTMLElement>('[data-controls]');
+  const resultLabel = list.dataset.resultLabel ?? 'record';
 
   function update() {
     const words = normalize(search?.value ?? '').trim().split(/\s+/).filter(Boolean);
@@ -32,7 +33,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
       if (matches) visible++;
     }
     for (const group of groups) group.hidden = !group.querySelector('[data-record]:not([hidden])');
-    if (counter) counter.textContent = `${visible} ${visible === 1 ? 'record' : 'records'}`;
+    if (counter) counter.textContent = `${visible} ${resultLabel}${visible === 1 ? '' : 's'}`;
     if (empty) empty.hidden = visible !== 0 || records.length === 0;
   }
 

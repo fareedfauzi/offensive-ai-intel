@@ -229,6 +229,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ capabilities, tradecraft ]
+  topics: [ ARTEX, AI Adoption ]
   sectors: [Technology, Media, Transportation, Retail]
   industries: [Cloud hosting, Publishing, Rail, Car rental]
   ai_tools: [ARTEX]
@@ -255,6 +257,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, capabilities, defense ]
+  topics: [ ARTEX, Agent Orchestration, LLM Capabilities ]
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
@@ -270,6 +274,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ tradecraft, defense ]
+  topics: [ ARTEX, Exposure Management ]
   sectors: [Financial services, Education, Technology]
   industries: [Banking, Higher education, Enterprise software]
   ai_tools: [ARTEX, DeepSeek, GLM, Grok]
@@ -311,6 +317,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ capabilities, tradecraft ]
+  topics: [ ARTEX, Vulnerability Discovery ]
   sectors: [Financial services, Education, Technology]
   industries: [Banking, Higher education, Enterprise software]
   ai_tools: [ARTEX, DeepSeek, GLM, Grok]
@@ -367,6 +375,8 @@
   category: agentic
   evidence_type: reported
   section: knowledge
+  research_categories: [ capabilities, tradecraft ]
+  topics: [ ARTEX, Autonomous Operations, Agent Orchestration ]
   ai_tools: [ARTEX, Cairn]
 - id: hunt-io-11-04-artex-south-korea-bank-infrastructure
   title: "ARTEX Exposed: Infrastructure Behind the South Korea Bank Hack"
@@ -422,6 +432,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, hunting ]
+  topics: [ ARTEX, Exposure Measurement ]
   sectors: [Financial services]
   industries: [Banking]
   ai_tools: [ARTEX]
@@ -447,6 +459,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ defense, tradecraft ]
+  topics: [ ARTEX, API Security ]
   sectors: [Financial services, Technology]
   industries: [Banking, Fintech, Payments, Enterprise software]
   threat_actors: [CRAFTY FALCON, Storm-0940]
@@ -473,6 +487,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, hunting ]
+  topics: [ ARTEX, CyberStrikeAI, Framework Rebrands, Exposure Measurement ]
   ai_tools: [ARTEX, CyberStrikeAI]
   sectors: [Education]
 - id: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
@@ -506,6 +522,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, defense, hunting ]
+  topics: [ ARTEX, CyberStrikeAI, AI Red Teaming ]
   ai_tools: [ARTEX, CyberStrikeAI, DeepSeek]
 - id: gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
   title: "AntiFox: ARTEX AI Fork Targets AWS Credentials"
@@ -540,6 +558,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, hunting ]
+  topics: [ ARTEX, Exposure Measurement ]
   ai_tools: [ARTEX]
 - id: stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
   title: "ARTEX: Attackers Adopted This AI Pentesting Tool in Three Months. Leaked Secrets Are Its Fastest Way In."
@@ -550,6 +570,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ tradecraft, defense ]
+  topics: [ ARTEX, Secrets Exposure ]
   sectors: [Financial services, Technology, Government, Defense, Energy]
   industries: [Banking, Fintech, Enterprise software, Aerospace]
   threat_actors: [Storm-0940, VAPOR PANDA, Storm-3358, CRAFTY FALCON]
@@ -577,6 +599,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting, defense ]
+  topics: [ ARTEX, Detection Engineering, AI Coding Agents ]
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940]
@@ -603,6 +627,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ defense, frameworks ]
+  topics: [ ARTEX, Agent Orchestration, Exposure Management ]
   ai_tools: [ARTEX, Cairn]
 - id: cisco-talos-11-13-artex-and-beyond
   title: "ARTEX and beyond: AI-enabled penetration testing platforms"
@@ -613,6 +639,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, tradecraft ]
+  topics: [ ARTEX, AI Red Teaming ]
   sectors: [Technology, Financial services, Government, Defense, Healthcare]
   industries: [Enterprise software, Banking, Cryptocurrency, Telecommunications, Pharmaceuticals, Semiconductors]
   ai_tools: [ARTEX]
@@ -627,6 +655,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting, frameworks, tradecraft ]
+  topics: [ ARTEX, CyberStrikeAI, Detection Engineering, Agent Orchestration ]
   ai_tools: [ARTEX, CyberStrikeAI, Cairn, PentAGI, HexStrike]
   threat_actors: [UNC7228]
   actors: [unc7228]
@@ -677,6 +707,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting, defense ]
+  topics: [ ARTEX, Detection Engineering ]
   sectors: [Financial services, Technology, Government]
   industries: [Banking, Enterprise software, Public administration]
   threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
@@ -692,6 +724,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting ]
+  topics: [ ARTEX, Network Telemetry ]
   ai_tools: [ARTEX]
 - id: jeffrey-appel-11-16-artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up
   title: ARTEX Old Attacks at Speed, and how Microsoft Defender keeps up
@@ -702,6 +736,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting, defense ]
+  topics: [ ARTEX, Endpoint Telemetry, Detection Engineering ]
   sectors: [Financial services, Technology]
   industries: [Banking, Enterprise software]
   threat_actors: [Storm-0940, Storm-3358]
@@ -741,6 +777,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ hunting, defense ]
+  topics: [ ARTEX, SIEM Visibility, Detection Engineering ]
   ai_tools: [ARTEX, Claude Sonnet, Qwen]
 - id: youtube-11-24-watch
   title: "The Death of TTPs: Fully Autonomous Cyber Attacks in the Wild"
@@ -771,6 +809,8 @@
   category: uncategorized
   evidence_type: research
   section: knowledge
+  research_categories: [ defense, frameworks ]
+  topics: [ ARTEX, CyberStrikeAI, Defensive Minimalism ]
   sectors: [Retail, Technology, Defense]
   industries: [E-commerce, Semiconductors, Enterprise software]
   threat_actors: [Storm-0940, VAPOR PANDA]
@@ -798,6 +838,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ frameworks, capabilities, defense ]
+  topics: [ ARTEX, Agent Orchestration, Guardrails, Framework Rebrands ]
   ai_tools: [ARTEX]
   tools: [artex]
 - id: nebusec-11-28-artexpot-honeypots-that-hack-artex-back
@@ -809,6 +851,8 @@
   category: agentic
   evidence_type: research
   section: knowledge
+  research_categories: [ defense, capabilities ]
+  topics: [ ARTEX, Honeypots, LLM Capabilities ]
   ai_tools: [ARTEX, DeepSeek, GPT-5.6]
   tools: [artex]
 - id: cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
