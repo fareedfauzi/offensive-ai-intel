@@ -10,13 +10,13 @@ import { lastUpdated, options, path, toolLink } from '../lib/utils';
 const data = loadData();
 const { infrastructure, tools } = data;
 const toolById = new Map(tools.map((tool) => [tool.id, tool]));
-const services: Record<string, { logo: string; url: string }> = {
-  Shodan: { logo: 'shodan', url: 'https://www.shodan.io/' },
-  FOFA: { logo: 'fofa', url: 'https://en.fofa.info/' },
-  ZoomEye: { logo: 'zoomeye', url: 'https://www.zoomeye.ai/' },
-  urlscan: { logo: 'urlscan', url: 'https://urlscan.io/' },
-  Censys: { logo: 'censys', url: 'https://search.censys.io/' },
-  Netlas: { logo: 'netlas', url: 'https://app.netlas.io/' },
+const services: Record<string, { logo: string; searchUrl: (query: string) => string }> = {
+  Shodan: { logo: 'shodan', searchUrl: (query) => `https://www.shodan.io/search?query=${encodeURIComponent(query)}` },
+  FOFA: { logo: 'fofa', searchUrl: (query) => `https://fofa.info/result?qbase64=${encodeURIComponent(Buffer.from(query, 'utf8').toString('base64'))}` },
+  ZoomEye: { logo: 'zoomeye', searchUrl: (query) => `https://www.zoomeye.ai/searchResult?q=${encodeURIComponent(query)}` },
+  urlscan: { logo: 'urlscan', searchUrl: (query) => `https://urlscan.io/search/#${encodeURIComponent(query)}` },
+  Censys: { logo: 'censys', searchUrl: (query) => `https://platform.censys.io/search?q=${encodeURIComponent(query)}` },
+  Netlas: { logo: 'netlas', searchUrl: (query) => `https://app.netlas.io/responses/?q=${encodeURIComponent(query)}` },
 };
 const logoPath = (logo: string) => path(`images/engines/${logo}.png`);
 const engines = options(infrastructure.map(({ platform }) => platform));
@@ -56,18 +56,18 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
               {tool ? <a href={toolLink(tool)}>{row.family}</a> : <span>{row.family}</span>}
             </div>
             <h2 class="record-title">{row.name}</h2>
-            <p class="catalog-signal">{row.signal}</p>
+            <pre class="catalog-signal" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
             <p class="catalog-note">{row.notes}</p>
             <div class="catalog-footer">
               <span>{row.scope}</span>
               {row.reference && <a href={row.reference}>Related reporting <Icon name="external" /></a>}
             </div>
             <div class="catalog-actions">
-              <CopyButton value={row.signal} label="Copy signal" />
+              <CopyButton value={row.query} label="Copy query" />
               {service && (
-                <a class="button" href={service.url} target="_blank" rel="noopener noreferrer"
-                  aria-label={`Open ${row.platform} in a new tab`}>
-                  Open service <Icon name="external" />
+                <a class="button" href={service.searchUrl(row.query)} target="_blank" rel="noopener noreferrer"
+                  aria-label={`Open query in ${row.platform} in a new tab`}>
+                  Open query <Icon name="external" />
                 </a>
               )}
             </div>
@@ -143,6 +143,9 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
   .catalog-actions :global(.button) { min-height: 2rem; padding: .32rem .55rem; }
   .catalog-labels > span { color: var(--accent); }
   .catalog-card .catalog-signal {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .82rem;
     padding: .48rem .55rem;
     background: var(--bg);
     border: 1px solid var(--border);
