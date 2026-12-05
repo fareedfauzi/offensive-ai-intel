@@ -16,7 +16,7 @@
 | ThreatBook CyberStrikeAI | Same parsing and interpretation as ARTEX | Reported infrastructure with unclear operational role. |
 | artex-and-friends | Published Shodan-derived current and historical statistics | Exposed software. Some source statistics count sightings over a rolling window. No bulk redistribution license was identified. |
 | Wiz Research | Counts of validated distinct indicators by type | Reported attack context. The source includes mixed roles and confidence levels. The aggregate describes reporting and assigns no malicious verdict. |
-| Defensive Networks | Excluded from public output | Retained as an uncollected source in the internal registry. The feed data uses CC BY-NC 4.0, separate from the code license. Review permission before importing it. |
+| Defensive Networks | Catalog link and licence | Source-only. The feed data uses CC BY-NC 4.0, separate from the code license. Review permission before importing it. |
 
 Counts are reported per source. Providers use different scopes and can draw on the same underlying data. These counts cannot be added to obtain a unique global host total. Loss of a sighting does not establish that a service shut down. Exposed offensive AI software does not necessarily indicate malicious activity.
 
@@ -41,7 +41,7 @@ Collection requests use fixed HTTPS URLs and reject redirects. Each request has 
 
 `data/external-intelligence/snapshot.json` is a versioned object with one entry per source. Each entry has a health state, attempted and successful check times, HTTP status where available, and up to 90 daily aggregate points. The last good observation contains the source update time when provided, collection time, and supported counts by type, country, or framework. A no-data value is distinct from a published zero. The two ThreatBook feeds retain the address/port pairing during counting so multiple ports on one address contribute separate endpoints exactly once. Wiz counts canonical indicators by type internally. The snapshots and exports contain aggregate counts, source lineage and reporting context. They carry no raw indicators, host listings, or original row descriptions.
 
-The static JSON download omits transport cache metadata. Defensive Networks is excluded from the export and Sources page. Curated indicators remain separately managed in `data/iocs.yaml`. Exposure data is unsuitable as an automatic blocklist. Archive sources or newly onboarded collectors must have their licence, reporting context and field semantics reviewed before being added. Add any new endpoint to the fixed source registry alongside a schema, local fixture and provenance notes.
+The static JSON download omits transport cache metadata. The export excludes source-only entries such as Defensive Networks. Curated indicators remain separately managed in `data/iocs.yaml`. Exposure data is unsuitable as an automatic blocklist. Archive sources or newly onboarded collectors must have their licence, reporting context and field semantics reviewed before being added. Add any new endpoint to the fixed source registry alongside a schema, local fixture and provenance notes.
 
 ## Source documentation
 
