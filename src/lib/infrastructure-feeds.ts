@@ -74,6 +74,7 @@ export const sources: Record<SourceId, Source> = {
   },
 };
 
+export const historyDays = 365;
 export const count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
 const frameworkId = z.string().regex(/^[a-z0-9][a-z0-9_-]{0,63}$/);
 const timestamp = z.iso.datetime({ offset: true });
@@ -122,7 +123,8 @@ export const snapshotSchema = z.strictObject({
       activeHosts: count.optional(),
       reportedHosts: count.optional(),
       indicators: count.optional(),
-    })).max(90),
+      frameworks: z.record(frameworkId, count).refine((values) => Object.keys(values).length <= 500).optional(),
+    })).max(historyDays),
   })).length(sourceIds.length).refine((rows) => new Set(rows.map(({ id }) => id)).size === sourceIds.length)
     .refine((rows) => rows.every((row) => sources[row.id].endpoint
       ? row.status !== 'source_only' && (row.status !== 'ok' || Boolean(row.lastGood))

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardPanel from '../../components/DashboardPanel.astro';
+import Empty from '../../components/Empty.astro';
+import Icon from '../../components/Icon.astro';
+import ActorCard from '../../components/adversaries/ActorCard.astro';
+import { countValues, documentedTools, motivationLabels, operationLabels, profiles, typeLabels, useLabels } from '../../lib/adversaries';
+import { countryName } from '../../lib/countries';
+import { loadData } from '../../lib/data-loader';
+import { lastUpdated } from '../../lib/utils';
+
+const data = loadData();
+const rows = profiles(data);
+const actors = data['threat-actors'];
+
+const countries = [...new Set(rows.flatMap(({ actor }) => actor.countries))]
+  .sort((a, b) => countryName(a).localeCompare(countryName(b)));
+const types = [...new Set(rows.map(({ actor }) => actor.actor_type).filter((type) => !!type))] as (keyof typeof typeLabels)[];
+const motivations = [...new Set(rows.map(({ actor }) => actor.motivation).filter((value) => !!value))] as (keyof typeof motivationLabels)[];
+const operations = [...new Set(rows.map(({ operation }) => operation).filter((value) => !!value))] as (keyof typeof operationLabels)[];
+const tools = [...documentedTools(rows)].sort();
+const uses = countValues(rows, ({ categories }) => categories as string[]).map(([key]) => key as keyof typeof useLabels);
+const toolsByCount = countValues(rows, ({ tools: list }) => list);
+
+const stats = [
+  ['Tracked adversaries', actors.length, 'with a documented AI record'],
+  ['State-linked', rows.filter(({ actor }) => actor.actor_type === 'state-linked').length, 'attribution stated in the reporting'],
+  ['AI tools observed', tools.length, 'named in the cited reporting'],
+  ['Countries attributed', countries.length, 'where the source states one'],
+  ['Reports linked', rows.reduce((sum, { reports }) => sum + reports, 0), 'articles carrying an actor relationship'],
+] as const;
+
+const payload = JSON.stringify({
+  actors: rows.map(({ actor, operation, first, latest, reports, tools: list, categories }) => ({
+    id: actor.id, name: actor.name, country: actor.countries, type: actor.actor_type ?? '',
+    motivation: actor.motivation ?? '', operation: operation ?? '', tools: list, use: categories,
+    first, latest: latest ?? '', reports,
+  })),
+  labels: { type: typeLabels, motivation: motivationLabels, use: useLabels, operation: operationLabels },
+  countries: Object.fromEntries(countries.map((code) => [code, countryName(code)])),
+  tools: toolsByCount,
+}).replaceAll('<', '\\u003c');
+---
+<BaseLayout
+  accent="pink"
+  title="Adversaries"
+  heading="Adversary Intelligence"
+  description="Tracking threat actors leveraging artificial intelligence in offensive cyber operations."
+  updated={lastUpdated(data)}
+>
+  <section class="adv-stats" aria-label="Adversary statistics">
+    {stats.map(([label, value, note]) => (
+      <div>
+        <span class="adv-stat-label">{label}</span>
+        <span class="adv-stat-value">{value}</span>
+        <span class="adv-stat-note">{note}</span>
+      </div>
+    ))}
+  </section>
+
+  <div class="adv-directory" data-adversary>
+    <script type="application/json" data-adversary-data set:html={payload}></script>
+
+    <div class="adv-toolbar" data-adv-toolbar>
+      <label class="adv-search">
+        <Icon name="binoculars" />
+        <input type="search" data-adv-search placeholder="Search actors, aliases, tools" aria-label="Search actors, aliases and AI tools" />
+      </label>
+      <select data-adv-filter="country" aria-label="Filter by attributed country">
+        <option value="">All countries</option>
+        {countries.map((code) => <option value={code}>{countryName(code)}</option>)}
+      </select>
+      <select data-adv-filter="type" aria-label="Filter by actor classification">
+        <option value="">All classifications</option>
+        {types.map((type) => <option value={type}>{typeLabels[type]}</option>)}
+      </select>
+      {motivations.length > 1 && (
+        <select data-adv-filter="motivation" aria-label="Filter by motivation">
+          <option value="">All motivations</option>
+          {motivations.map((value) => <option value={value}>{motivationLabels[value]}</option>)}
+        </select>
+      )}
+      <select data-adv-filter="tool" aria-label="Filter by AI tool">
+        <option value="">All AI tools</option>
+        {tools.map((tool) => <option value={tool}>{tool}</option>)}
+      </select>
+      <select data-adv-filter="use" aria-label="Filter by AI usage category">
+        <option value="">All AI uses</option>
+        {uses.map((key) => <option value={key}>{useLabels[key]}</option>)}
+      </select>
+      <select data-adv-filter="operation" aria-label="Filter by operation class">
+        <option value="">All operations</option>
+        {operations.map((key) => <option value={key}>{operationLabels[key]}</option>)}
+      </select>
+      <select data-adv-sort aria-label="Sort adversaries">
+        <option value="first-desc">Newest documentation</option>
+        <option value="first-asc">Earliest documentation</option>
+        <option value="latest-desc">Latest AI activity</option>
+        <option value="reports-desc">Most reports</option>
+        <option value="name-asc">Alphabetical</option>
+      </select>
+      <div class="adv-view" role="group" aria-label="Result layout">
+        <button type="button" data-adv-view="grid" aria-pressed="true" title="Grid view"><Icon name="grid" /><span>Grid</span></button>
+        <button type="button" data-adv-view="list" aria-pressed="false" title="Compact list view"><Icon name="list" /><span>List</span></button>
+      </div>
+    </div>
+
+    <div class="adv-status">
+      <p class="adv-count" data-adv-count role="status" aria-live="polite">{actors.length} adversaries</p>
+      <button type="button" class="adv-reset" data-adv-reset hidden>Clear filters</button>
+    </div>
+
+    <div class="adv-grid" data-adversary-list data-view="grid">
+      {rows.map((profile) => <ActorCard profile={profile} />)}
+    </div>
+    <Empty message={!actors.length && 'No adversary profiles have been published yet.'} />
+    <p class="empty" data-adv-empty hidden>No adversaries match your search and filters.</p>
+  </div>
+
+  <section class="adv-analytics" aria-label="Adversary analytics">
+    <h2>Directory analytics</h2>
+    <p class="adv-analytics-note">
+      Counts cover every tracked adversary. Click a bar to filter the directory above. Motivation is charted only where
+      the cited reporting states one, so the operation mix is shown instead of a mostly empty attribution split.
+    </p>
+    <div class="adv-panels">
+      <DashboardPanel id="adv-operation" title="Operation class" description="How the documented AI activity is characterised" chart />
+      <DashboardPanel id="adv-tools" title="Most abused AI tooling" description="Actors per named tool or model" chart />
+      <DashboardPanel id="adv-use" title="Documented AI use" description="Actors per AI usage category" chart />
+      <DashboardPanel id="adv-timeline" title="Adversaries over time" description="First documented AI activity, by quarter" chart />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .adv-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+    gap: .5rem;
+    margin-bottom: 1rem;
+  }
+  .adv-stats > div {
+    display: grid;
+    gap: .1rem;
+    padding: .7rem .8rem;
+    border: 1px solid var(--border);
+    border-radius: .7rem;
+    background:
+      linear-gradient(160deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+      var(--panel);
+  }
+  .adv-stat-label { color: var(--muted); font: 650 .62rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .adv-stat-value { color: var(--heading); font: 700 1.5rem/1.1 var(--font-mono); font-variant-numeric: tabular-nums; }
+  .adv-stat-note { color: var(--muted); font-size: .68rem; line-height: 1.35; }
+
+  .adv-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+    padding: .55rem;
+    border: 1px solid var(--border);
+    border-radius: .75rem;
+    background: var(--wash);
+  }
+  .adv-toolbar select,
+  .adv-toolbar input {
+    min-height: 2.35rem;
+    padding: .3rem .5rem;
+    font-size: .8rem;
+    border-radius: .45rem;
+  }
+  .adv-toolbar select { flex: 0 1 9.5rem; width: auto; }
+  .adv-search {
+    position: relative;
+    flex: 1 1 15rem;
+    display: flex;
+    align-items: center;
+  }
+  .adv-search :global(.ui-icon) {
+    position: absolute;
+    left: .55rem;
+    color: var(--muted);
+    font-size: .8rem;
+    pointer-events: none;
+  }
+  .adv-search input { width: 100%; padding-left: 1.8rem; }
+  .adv-view { display: flex; margin-left: auto; border: 1px solid var(--border); border-radius: .45rem; overflow: hidden; }
+  .adv-view button {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-height: 2.35rem;
+    padding: .3rem .55rem;
+    border: 0;
+    background: var(--bg);
+    color: var(--muted);
+    font-size: .76rem;
+    cursor: pointer;
+  }
+  .adv-view button + button { border-left: 1px solid var(--border); }
+  .adv-view button[aria-pressed='true'] { background: var(--panel); color: var(--accent); }
+  .adv-view :global(.ui-icon) { font-size: .78em; }
+
+  .adv-status { display: flex; align-items: center; gap: .75rem; margin: .7rem 0 .55rem; }
+  .adv-count { margin: 0; color: var(--muted); font: .76rem var(--font-mono); }
+  .adv-reset {
+    border: 1px solid var(--border);
+    border-radius: .4rem;
+    background: var(--panel);
+    color: var(--link);
+    padding: .2rem .55rem;
+    font-size: .74rem;
+    cursor: pointer;
+  }
+  .adv-reset:hover { border-color: var(--link); }
+
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .6rem;
+    align-items: stretch;
+  }
+  .adv-grid[data-view='list'] { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+
+  .adv-analytics { margin-top: 2rem; }
+  .adv-analytics h2 { font-size: 1.35rem; letter-spacing: -.02em; }
+  .adv-analytics-note { color: var(--muted); font-size: .8rem; line-height: 1.6; max-width: 78ch; margin: .3rem 0 1rem; }
+  .adv-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .75rem; }
+
+  @media (max-width: 1020px) {
+    .adv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .adv-grid { grid-template-columns: minmax(0, 1fr); }
+    .adv-toolbar select { flex: 1 1 8rem; }
+    .adv-view { margin-left: 0; }
+    .adv-view button span { display: none; }
+  }
+</style>
+
+<script>
+  import '../../lib/adversary-directory';
+</script>

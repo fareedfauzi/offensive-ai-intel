@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CountryFlag from '../../components/CountryFlag.astro';
+import Icon from '../../components/Icon.astro';
+import ActorMark from '../../components/adversaries/ActorMark.astro';
+import { motivationLabels, operationLabels, profiles, typeLabels, useLabels } from '../../lib/adversaries';
+import { countryName } from '../../lib/countries';
+import { loadData } from '../../lib/data-loader';
+import { categories as articleCategories, evidence, iocTypes } from '../../lib/schemas';
+import { knowledgeRoute } from '../../lib/routes';
+import { articleLink, dateLabel, defang, path } from '../../lib/utils';
+
+export function getStaticPaths() {
+  const data = loadData();
+  const ordered = profiles(data).sort((a, b) => a.actor.name.localeCompare(b.actor.name));
+  return ordered.map((profile, index) => ({
+    params: { actor: profile.actor.id },
+    props: {
+      profile,
+      previous: ordered[index - 1]?.actor ?? null,
+      next: ordered[index + 1]?.actor ?? null,
+    },
+  }));
+}
+
+const { profile, previous, next } = Astro.props;
+const data = loadData();
+const { actor, events, knowledge, tools, categories, operation, first, latest, reports } = profile;
+const indicators = data.iocs.filter((ioc) => ioc.actor === actor.id);
+const relatedDetections = data.detections.filter((rule) => rule.article && actor.articles.includes(rule.article));
+const nonKnowledge = events.filter(({ section }) => section !== 'knowledge');
+const leads = nonKnowledge.at(-1) ?? events.at(-1);
+---
+<BaseLayout
+  accent="pink"
+  title={actor.name}
+  heading={actor.name}
+  description={actor.usage}
+>
+  <nav class="adv-crumbs" aria-label="Breadcrumb">
+    <a href={path('adversaries/')}><Icon name="chevron" /> All adversaries</a>
+  </nav>
+
+  <div class="adv-profile">
+    <section class="adv-overview" aria-labelledby="adv-overview">
+      <div class="adv-identity">
+        <ActorMark name={actor.name} type={actor.actor_type} />
+        <div>
+          <p class="adv-kicker" id="adv-overview">Actor overview</p>
+          <ul class="adv-chips">
+            {actor.countries.map((code) => (
+              <li class="adv-country"><CountryFlag code={code} decorative /> {countryName(code)}</li>
+            ))}
+            {actor.actor_type && <li>{typeLabels[actor.actor_type]}</li>}
+            {actor.motivation && <li>{motivationLabels[actor.motivation]}</li>}
+            <li data-evidence={actor.evidence_type}>{evidence[actor.evidence_type]}</li>
+          </ul>
+        </div>
+      </div>
+
+      {actor.aliases.length > 0 && (
+        <p class="adv-aliases"><span>Also tracked as</span> {actor.aliases.join(' · ')}</p>
+      )}
+
+      <p class="adv-summary">{actor.usage}</p>
+
+      {actor.campaigns.length > 0 && (
+        <p class="adv-campaigns"><span>Campaigns</span> {actor.campaigns.join(' · ')}</p>
+      )}
+
+      <dl class="adv-facts">
+        <div><dt>First documented AI use</dt><dd><time datetime={first}>{dateLabel(first)}</time></dd></div>
+        {latest && <div><dt>Latest documented AI use</dt><dd><time datetime={latest}>{dateLabel(latest)}</time></dd></div>}
+        <div><dt>Linked reports</dt><dd>{reports}</dd></div>
+      </dl>
+    </section>
+
+    <section class="adv-usage" aria-labelledby="adv-usage">
+      <h2 id="adv-usage">AI usage</h2>
+      <div class="adv-usage-grid">
+        <div>
+          <h3>Tools and models</h3>
+          {tools.length > 0
+            ? <ul class="adv-tools">{tools.map((tool) => <li>{tool}</li>)}</ul>
+            : <p class="adv-unknown">The reporting does not name a tool or model for this actor.</p>}
+        </div>
+        <div>
+          <h3>Observed capabilities</h3>
+          {categories.length > 0
+            ? <ul class="adv-tools">{categories.map((key) => <li>{useLabels[key]}</li>)}</ul>
+            : <p class="adv-unknown">No AI use category is documented for this actor.</p>}
+        </div>
+        <div>
+          <h3>Operation class</h3>
+          {operation
+            ? <p class="adv-operation">{operationLabels[operation]}<span>classified from the reporting linked below</span></p>
+            : <p class="adv-unknown">The linked reporting does not classify the activity.</p>}
+        </div>
+      </div>
+      <p class="adv-note">
+        Capabilities are assigned only where the cited reporting describes the activity. A missing tool, country or
+        capability means the sources do not state one, not that the actor has none.
+      </p>
+    </section>
+
+    <section class="adv-timeline" aria-labelledby="adv-timeline">
+      <h2 id="adv-timeline">AI activity timeline</h2>
+      <p class="adv-note">
+        Every entry is a dated report that carries an explicit relationship to this actor. Dates are publication dates:
+        the dataset records no separate observation date, so none is claimed.
+      </p>
+      {events.length > 0
+        ? (
+          <ol class="adv-events">
+            {events.map((event) => (
+              <li>
+                <div class="adv-event-date">
+                  <span class="adv-event-kind">Reported</span>
+                  <time datetime={event.date}>{dateLabel(event.date)}</time>
+                </div>
+                <div class="adv-event-body">
+                  <h3>
+                    <a href={event.section === 'knowledge' ? path(`${knowledgeRoute}#${event.id}`) : articleLink(`#${event.id}`)}>{event.title}</a>
+                  </h3>
+                  <p class="adv-event-meta">
+                    <span>{event.publisher}</span>
+                    <span>{articleCategories[event.category]}</span>
+                    <span>{evidence[event.evidence_type]}</span>
+                    {event.section === 'knowledge' && <span>Knowledge base</span>}
+                  </p>
+                  <p class="adv-event-copy">{event.description}</p>
+                  {event.ai_tools.length > 0 && (
+                    <p class="adv-event-tools">AI tooling · {event.ai_tools.join(' · ')}</p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        )
+        : <p class="adv-unknown">No dated reports are linked to this actor.</p>}
+    </section>
+
+    <section class="adv-related" aria-labelledby="adv-related">
+      <h2 id="adv-related">Related intelligence</h2>
+      <ul class="adv-related-lists">
+        {nonKnowledge.length > 0 && (
+          <li>
+            <h3>Articles</h3>
+            <ul>{nonKnowledge.map(({ id, title, date, publisher }) => (
+              <li><a href={articleLink(`#${id}`)}>{title}</a><span>{publisher} · {dateLabel(date)}</span></li>
+            ))}</ul>
+          </li>
+        )}
+        {knowledge.length > 0 && (
+          <li>
+            <h3>Knowledge base</h3>
+            <ul>{knowledge.map(({ id, title, date, publisher }) => (
+              <li><a href={path(`${knowledgeRoute}#${id}`)}>{title}</a><span>{publisher} · {dateLabel(date)}</span></li>
+            ))}</ul>
+          </li>
+        )}
+        {indicators.length > 0 && (
+          <li>
+            <h3>Indicators</h3>
+            <ul>{indicators.map(({ indicator, type }) => (
+              <li><code>{defang(indicator, type)}</code><span>{iocTypes[type]} · exported in full in the downloads</span></li>
+            ))}</ul>
+          </li>
+        )}
+        {relatedDetections.length > 0 && (
+          <li>
+            <h3>Detections</h3>
+            <ul>{relatedDetections.map(({ id, name }) => (
+              <li><a href={path(`detections/#${id}`)}>{name}</a><span>Rule</span></li>
+            ))}</ul>
+          </li>
+        )}
+      </ul>
+      {relatedDetections.length === 0 && (
+        <p class="adv-note">
+          The detection packs indexed on this site are organised by attack framework rather than by actor, so no rule is
+          attributed to {actor.name} here. Detections are listed only where a rule record carries an explicit
+          relationship.
+        </p>
+      )}
+    </section>
+
+    <section class="adv-references" aria-labelledby="adv-references">
+      <h2 id="adv-references">References</h2>
+      <ol class="adv-refs">
+        {actor.references.map((reference) => (
+          <li><a href={reference} target="_blank" rel="noreferrer noopener">{reference.replace(/^https?:\/\//, '')}</a></li>
+        ))}
+      </ol>
+      {leads && <p class="adv-note">Attribution, tools and dates on this page follow the sources above.</p>}
+    </section>
+  </div>
+
+  <nav class="adv-pager" aria-label="Adversary profile navigation">
+    {previous
+      ? <a href={path(`adversaries/${previous.id}/`)}><span>Previous</span>{previous.name}</a>
+      : <span></span>}
+    {next
+      ? <a class="adv-pager-next" href={path(`adversaries/${next.id}/`)}><span>Next</span>{next.name}</a>
+      : <span></span>}
+  </nav>
+</BaseLayout>
+
+<style>
+  .adv-crumbs { margin-bottom: .75rem; }
+  .adv-crumbs a {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    color: var(--muted);
+    font-size: .78rem;
+    text-decoration: none;
+  }
+  .adv-crumbs a:hover { color: var(--accent); }
+  .adv-crumbs :global(.ui-icon) { transform: rotate(180deg); font-size: .7em; }
+
+  .adv-profile { display: grid; gap: 1rem; }
+  .adv-profile section {
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+    background: var(--panel);
+    padding: 1rem 1.1rem;
+  }
+  .adv-profile h2 { font-size: 1.15rem; letter-spacing: -.015em; margin-bottom: .35rem; }
+  .adv-profile h3 { font-size: .86rem; }
+  .adv-kicker { margin: 0 0 .35rem; color: var(--muted); font: 650 .68rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .09em; }
+
+  .adv-identity { display: flex; gap: .8rem; align-items: center; }
+  .adv-chips { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: 0; padding: 0; }
+  .adv-chips li {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--bg);
+    padding: .12rem .5rem;
+    color: var(--muted);
+    font-size: .74rem;
+  }
+  .adv-chips .adv-country { color: var(--heading); }
+  .adv-chips li[data-evidence='observed'] { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+
+  .adv-aliases, .adv-campaigns { margin: .7rem 0 0; color: var(--heading); font-size: .82rem; }
+  .adv-aliases span, .adv-campaigns span {
+    color: var(--muted);
+    font: 650 .62rem/1 var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-right: .4rem;
+  }
+  .adv-summary { margin: .7rem 0 0; font-size: .9rem; line-height: 1.7; max-width: 84ch; }
+
+  .adv-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .5rem; margin: .9rem 0 0; }
+  .adv-facts div { border: 1px solid var(--border); border-radius: .55rem; background: var(--bg); padding: .45rem .55rem; }
+  .adv-facts dt { color: var(--muted); font: 600 .6rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+  .adv-facts dd { margin: .15rem 0 0; color: var(--heading); font: 600 .78rem/1.3 var(--font-mono); }
+
+  .adv-usage-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .8rem; margin-top: .6rem; }
+  .adv-usage-grid h3 { margin: 0 0 .35rem; color: var(--muted); font: 650 .64rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .adv-tools { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0; }
+  .adv-tools li {
+    border: 1px solid var(--border);
+    border-radius: .35rem;
+    background: var(--bg);
+    padding: .15rem .45rem;
+    color: var(--heading);
+    font-size: .76rem;
+  }
+  .adv-operation { margin: 0; color: var(--accent); font-weight: 650; font-size: .88rem; }
+  .adv-operation span { display: block; margin-top: .15rem; color: var(--muted); font-size: .72rem; font-weight: 400; }
+  .adv-unknown { color: var(--muted); font-size: .8rem; font-style: italic; margin: 0; }
+  .adv-note { color: var(--muted); font-size: .78rem; line-height: 1.6; max-width: 84ch; margin: .7rem 0 0; }
+
+  .adv-events { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; gap: .6rem; }
+  .adv-events > li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: .8rem;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .adv-events > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .adv-event-date { display: grid; align-content: start; gap: .15rem; }
+  .adv-event-kind { color: var(--muted); font: 600 .6rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .07em; }
+  .adv-event-date time { color: var(--accent); font: 650 .78rem/1.3 var(--font-mono); }
+  .adv-event-body h3 { margin: 0; font-size: .92rem; line-height: 1.35; }
+  .adv-event-body h3 a { color: var(--heading); }
+  .adv-event-meta { display: flex; flex-wrap: wrap; gap: .25rem .6rem; margin: .2rem 0 0; color: var(--muted); font: .72rem/1.4 var(--font-mono); }
+  .adv-event-copy { margin: .25rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; max-width: 80ch; }
+  .adv-event-tools { margin: .25rem 0 0; color: var(--link); font: .72rem/1.4 var(--font-mono); }
+
+  .adv-related-lists { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; margin: .6rem 0 0; padding: 0; }
+  .adv-related-lists h3 { margin: 0 0 .3rem; color: var(--muted); font: 650 .64rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .adv-related-lists ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+  .adv-related-lists li { display: grid; gap: .1rem; font-size: .8rem; line-height: 1.45; }
+  .adv-related-lists li span { color: var(--muted); font: .7rem/1.4 var(--font-mono); }
+
+  .adv-refs { margin: .5rem 0 0; padding-left: 1.1rem; display: grid; gap: .25rem; font: .78rem/1.5 var(--font-mono); }
+  .adv-refs a { color: var(--link); overflow-wrap: anywhere; }
+
+  .adv-pager { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.2rem; }
+  .adv-pager a {
+    display: grid;
+    gap: .1rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: .6rem;
+    background: var(--panel);
+    color: var(--heading);
+    font-size: .82rem;
+    text-decoration: none;
+  }
+  .adv-pager a:hover { border-color: var(--link); }
+  .adv-pager span { color: var(--muted); font: 600 .6rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
+  .adv-pager-next { text-align: right; margin-left: auto; }
+
+  @media (max-width: 680px) {
+    .adv-events > li { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
+    .adv-event-date { display: flex; align-items: baseline; gap: .4rem; }
+  }
+</style>

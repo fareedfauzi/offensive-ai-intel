@@ -1,10 +1,10 @@
 import { readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
-import { emptySnapshot, snapshotSchema, sources, type Snapshot, type SourceState } from '../../src/lib/infrastructure-feeds';
+import { emptySnapshot, historyDays, snapshotSchema, sources, type Snapshot, type SourceState, type Summary } from '../../src/lib/infrastructure-feeds';
 import { parseSource } from './parse';
 import { agencyPanels, type AgencyPanels } from '../../src/lib/agency-analytics';
-import { parseGeography, parseTimeline, parseAsns } from './agency-analytics';
+import { parseAsns, parseC2, parseClusters, parseFacets, parseGeography, parseTimeline } from './agency-analytics';
 
 const snapshotFile = new URL("../../data/external-intelligence/snapshot.json", import.meta.url);
 const maxBytes = 2 * 1024 * 1024;
@@ -65,6 +65,22 @@ async function request(url: string, etag: string | undefined, fetcher: typeof fe
   }
 }
 
+export function recordHistory(history: SourceState['history'], summary: Summary, now: string): SourceState['history'] {
+  const { activeHosts, newHosts, reportedHosts, indicators } = summary;
+  const date = (summary.publishedAt ?? now).slice(0, 10);
+  const counted = (summary.frameworks ?? []).flatMap(({ id, active, reported }) => {
+    const value = active ?? reported;
+    return value === undefined ? [] : [[id, value] as const];
+  });
+  const frameworks = counted.length ? Object.fromEntries(counted) : undefined;
+  return [
+    ...history.filter((point) => point.date !== date),
+    { date, ...(activeHosts === undefined ? {} : { activeHosts }), ...(newHosts === undefined ? {} : { newHosts }),
+      ...(reportedHosts === undefined ? {} : { reportedHosts }), ...(indicators === undefined ? {} : { indicators }),
+      ...(frameworks ? { frameworks } : {}) },
+  ].sort((a, b) => a.date.localeCompare(b.date)).slice(-historyDays);
+}
+
 async function syncSource(state: SourceState, now: string, fetcher: typeof fetch, retryDelay: number): Promise<SourceState> {
   const { id } = state;
   const endpoint = sources[id].endpoint;
@@ -76,7 +92,8 @@ async function syncSource(state: SourceState, now: string, fetcher: typeof fetch
   try {
     const result = await request(endpoint, state.etag, fetcher, retryDelay);
     if (result.status === 304) {
-      return { ...state, status: 'ok', attemptedAt, checkedAt: onSameDay(state.checkedAt), httpStatus: 304, error: undefined };
+      const history = state.lastGood ? recordHistory(state.history, state.lastGood.summary, now) : state.history;
+      return { ...state, status: 'ok', attemptedAt, checkedAt: onSameDay(state.checkedAt), httpStatus: 304, error: undefined, history };
     }
     let summary;
     try {
@@ -86,12 +103,7 @@ async function syncSource(state: SourceState, now: string, fetcher: typeof fetch
     }
     const lastGood = state.lastGood && JSON.stringify(summary) === JSON.stringify(state.lastGood.summary)
       ? state.lastGood : { collectedAt: now, summary };
-    const { activeHosts, newHosts, reportedHosts, indicators } = summary;
-    const date = (summary.publishedAt ?? now).slice(0, 10);
-    const history = [
-      ...state.history.filter((point) => point.date !== date),
-      { date, activeHosts, newHosts, reportedHosts, indicators },
-    ].sort((a, b) => a.date.localeCompare(b.date)).slice(-90);
+    const history = recordHistory(state.history, summary, now);
     return { id, status: 'ok', attemptedAt, checkedAt: onSameDay(state.checkedAt), httpStatus: 200, etag: result.etag, lastGood, history };
   } catch (error) {
     return {
@@ -128,12 +140,15 @@ async function syncPanel<T>(endpoint: string, prior: AgencyCache<T> | undefined,
 }
 
 export async function syncAgencyPanels(prior: AgencyPanels = {}, now: string, fetcher = fetch, retryDelay = 1500) {
-  const [geography, timeline, asns] = await Promise.all([
+  const [geography, timeline, asns, facets, c2, clusters] = await Promise.all([
     syncPanel(agencyPanels.geography, prior.geography, parseGeography, now, fetcher, retryDelay),
     syncPanel(agencyPanels.timeline, prior.timeline, parseTimeline, now, fetcher, retryDelay),
     syncPanel(agencyPanels.asns, prior.asns, parseAsns, now, fetcher, retryDelay),
+    syncPanel(agencyPanels.facets, prior.facets, parseFacets, now, fetcher, retryDelay),
+    syncPanel(agencyPanels.c2, prior.c2, parseC2, now, fetcher, retryDelay),
+    syncPanel(agencyPanels.clusters, prior.clusters, parseClusters, now, fetcher, retryDelay),
   ]);
-  return { geography, timeline, asns };
+  return { geography, timeline, asns, facets, c2, clusters };
 }
 
 export async function syncSources(snapshot: Snapshot, now: string, fetcher = fetch, retryDelay = 1500) {

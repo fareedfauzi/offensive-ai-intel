@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import CopyButton from './CopyButton.astro';
 import { iocTypes, type Intelligence } from '../lib/schemas';
+import { actorRoute } from '../lib/routes';
 import { articleLink, dateLabel, defang, path, toolLink } from '../lib/utils';
 const { data } = Astro.props as { data: Intelligence };
 const actors = new Map(data['threat-actors'].map((actor) => [actor.id, actor.name]));
@@ -22,7 +23,7 @@ const tools = new Map(data.tools.map((tool) => [tool.id, tool]));
             <td>{iocTypes[row.type]}</td>
             <td>
               {row.campaign && <div>{row.campaign}</div>}
-              {row.actor && <div><a href={path(`threat-actors/#${row.actor}`)}>{actor}</a></div>}
+              {row.actor && <div><a href={path(actorRoute(row.actor))}>{actor}</a></div>}
               {tool && <div><a href={toolLink(tool)}>{tool.name}</a></div>}
               {row.notes && <div>{row.notes}</div>}
             </td>

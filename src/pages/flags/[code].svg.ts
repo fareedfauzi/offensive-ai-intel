@@ -7,7 +7,11 @@ import { loadData } from '../../lib/data-loader';
 export const getStaticPaths = (() => {
   const require = createRequire(import.meta.url);
   const flags = join(dirname(require.resolve('flag-icons/package.json')), 'flags', '4x3');
-  const codes = new Set(loadData().articles.flatMap((article) => article.affected_countries));
+  const data = loadData();
+  const codes = new Set([
+    ...data.articles.flatMap((article) => article.affected_countries),
+    ...data['threat-actors'].flatMap((actor) => actor.countries),
+  ]);
   return [...codes].map((country) => {
     const code = country.toLowerCase();
     return {

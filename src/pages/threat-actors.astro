@@ -1,53 +1,21 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Filters from '../components/Filters.astro';
-import Empty from '../components/Empty.astro';
-import RelatedArticles from '../components/RelatedArticles.astro';
-import { loadData } from '../lib/data-loader';
-import { evidence } from '../lib/schemas';
-import { lastUpdated, dateLabel } from '../lib/utils';
-const data = loadData();
-const actors = data['threat-actors'];
+import { path } from '../lib/utils';
+const target = path('adversaries/');
 ---
-<BaseLayout accent="pink" title="Threat Actors" description="Public reporting on how tracked threat actors have used AI in cyber operations." updated={lastUpdated(data)}>
-  <div data-list>
-    <Filters label="Search threat actors" />
-    {actors.map((actor) => (
-      <article class="record" id={actor.id} data-record={`${Object.values(actor).join(' ')} ${evidence[actor.evidence_type]}`}>
-        <h2 class="record-title">{actor.name}</h2>
-        <div class="meta">
-          {actor.aliases.length > 0 && <span>{actor.aliases.join(', ')}</span>}
-          <span>{evidence[actor.evidence_type]}</span>
-          <span>First reported <time datetime={actor.first_reported}>{dateLabel(actor.first_reported)}</time></span>
-        </div>
-        <p>{actor.usage}</p>
-        {actor.campaigns.length > 0 && <p>Campaigns · {actor.campaigns.join(', ')}</p>}
-        {actor.motivation && <p>Motivation · {actor.motivation}</p>}
-        <div class="actor-sources">
-          {actor.services.length > 0 && <p class="actor-tools"><strong>AI tools:</strong> {actor.services.join(', ')}</p>}
-          <RelatedArticles ids={actor.articles} articles={data.articles} />
-        </div>
-      </article>
-    ))}
-    <Empty message={!actors.length && 'No threat actor profiles have been published yet.'} />
-  </div>
-</BaseLayout>
-
-<style>
-  .actor-sources {
-    margin-top: .65rem;
-    padding-top: .45rem;
-    border-top: 1px solid var(--border);
-    font: 500 .9rem/1.5 var(--font-display);
-  }
-
-  .actor-sources .actor-tools {
-    color: var(--muted);
-    font: .8rem/1.55 var(--font-mono);
-  }
-
-  .actor-tools strong {
-    color: var(--accent);
-    font-weight: 650;
-  }
-</style>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Adversaries have moved | Offensive AI Threat Intelligence</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={new URL(target, Astro.site)} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>
+      location.replace(target + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <p>Threat actor profiles moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>

@@ -55,7 +55,7 @@ try {
   await call('Page.navigate', { url: site }, first);
   await wait(first, 'document.querySelector("[data-dashboard]")');
   assert.equal(await read(first, 'Boolean(document.getElementById("infra-dashboard-data"))'), false);
-  await read(first, `document.querySelector('nav[aria-label="Dashboard views"] a:last-child').click()`);
+  await read(first, `document.querySelector('nav[aria-label="Dashboard views"] a[data-view="infrastructure"]').click()`);
   await wait(first, 'document.querySelector("[data-infra-filters]:not([hidden])")');
   await wait(first, 'document.querySelector(".infra-kpi strong")?.textContent !== "—"');
   await read(first, `(() => {

@@ -1,10 +1,10 @@
 import { init, use, type EChartsCoreOption, type EChartsType } from 'echarts/core';
-import { BarChart, PieChart } from 'echarts/charts';
+import { BarChart, LineChart, PieChart } from 'echarts/charts';
 import { GraphicComponent, GridComponent, TooltipComponent } from 'echarts/components';
 import { SVGRenderer } from 'echarts/renderers';
 import type { Filters } from './article-filters';
 
-use([BarChart, PieChart, GraphicComponent, GridComponent, TooltipComponent, SVGRenderer]);
+use([BarChart, LineChart, PieChart, GraphicComponent, GridComponent, TooltipComponent, SVGRenderer]);
 
 export type PlotValue = { name: string; value: number; filters?: Filters; reveal?: string; itemStyle?: { color: string } };
 type PlotOptions = EChartsCoreOption;
@@ -172,6 +172,31 @@ export function sankey(nodes: FlowNode[], links: FlowLink[]): PlotOptions {
       links, lineStyle: { color: 'gradient', opacity: 0.32, curveness: 0.48 },
       emphasis: { focus: 'trajectory' },
       label: { color: chartColors().text, fontSize: 10, width: 112, overflow: 'truncate', formatter: (params: { name: string }) => labels.get(params.name) ?? params.name },
+    }],
+  };
+}
+
+export function line(labels: string[], values: number[], color: string, unit = 'actors'): PlotOptions {
+  const colors = chartColors();
+  return {
+    tooltip: { ...tooltip, trigger: 'axis', formatter: `{b}\n{c} ${unit}` },
+    grid: { top: 12, left: 34, right: 16, bottom: 28 },
+    xAxis: {
+      type: 'category', data: labels, boundaryGap: false,
+      axisTick: { show: false }, axisLine: { lineStyle: { color: colors.grid } },
+      axisLabel: { color: colors.text, hideOverlap: true },
+    },
+    yAxis: {
+      type: 'value', minInterval: 1,
+      axisLabel: { color: colors.text },
+      splitLine: { lineStyle: { color: colors.grid } },
+    },
+    series: [{
+      type: 'line', data: values, smooth: 0.2, symbol: 'circle', symbolSize: 7,
+      lineStyle: { color, width: 2 },
+      itemStyle: { color, borderColor: colors.surface, borderWidth: 2 },
+      areaStyle: { color: { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+        colorStops: [{ offset: 0, color: `${color}59` }, { offset: 1, color: `${color}00` }] } },
     }],
   };
 }

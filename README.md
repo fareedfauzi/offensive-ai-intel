@@ -30,20 +30,20 @@ The production build validates all YAML and produces HTML, downloads, and a site
 | Path | Purpose |
 | --- | --- |
 | `data/` | Editorial records grouped by dataset |
-| `src/pages/` | Articles, Dashboard, five intelligence sections, the Directory, and static endpoints |
+| `src/pages/` | Articles, Dashboard, six intelligence sections, the Directory, and static endpoints |
 | `src/components/`, `src/layouts/` | Shared Astro presentation and progressive enhancement |
 | `src/lib/` | Zod schemas, validation, search, and export formatting |
 | `scripts/`, `tests/` | Validation CLI and regression checks |
 | `docs/` | Editorial guidelines, schema reference, and future collection design |
 | `.github/workflows/deploy.yml` | Build, validation, and GitHub Pages deployment |
 
-Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. The Directory at `/directory/` collects AI security tooling into categories: offensive agents, commercial platforms, MCP servers, models, benchmarks and guardrails. The index shows the categories with their sizes and opens one page per category, so no single page has to carry the full inventory. It is an inventory rather than an assessment: descriptions are condensed from each project's own README, repository about text or site metadata, inclusion is not an endorsement, and an entry can sit in more than one category. Font licenses are in [public/licenses](public/licenses). The Dashboard is the homepage and summarizes published article metadata with interactive charts. Filters run in the browser. Dashboard links open matching articles with shareable query parameters. Counts represent articles or metadata mentions, and correlation charts report article-level co-occurrence. The article timeline is at `/articles/` under the project base path. There is no database, backend, visitor tracking, external font service, or live scanning.
+Astro renders the content at build time. Tailwind and shared CSS handle presentation. Small browser scripts enhance pages with filtering, tabs, and clipboard controls. The Directory at `/directory/` collects AI security tooling into categories: offensive agents, commercial platforms, MCP servers, models, benchmarks and guardrails. The index shows the categories with their sizes and opens one page per category, so no single page has to carry the full inventory. It is an inventory rather than an assessment: descriptions are condensed from each project's own README, repository about text or site metadata, inclusion is not an endorsement, and an entry can sit in more than one category. Font licenses are in [public/licenses](public/licenses). The Dashboard has three views: Threat Activity on the homepage, Infrastructure Intelligence at `/dashboard/infrastructure/`, and Feed Intelligence at `/dashboard/feeds/`. Each is a separate static page with its own URL, so loading one never renders the others, and the tab strip plus the `#threat`, `#infrastructure` and `#feeds` aliases move between them. Filters run in the browser, and dashboard links open matching articles with shareable query parameters. Counts represent articles or metadata mentions, and correlation charts report article-level co-occurrence. The article timeline is at `/articles/` under the project base path. There is no database, backend, visitor tracking, external font service, or live scanning.
 
 ## Add intelligence
 
 Edit the relevant YAML list in `data/`, validate it, and open a pull request. Stable IDs connect related records. See the [content guide](docs/CONTENT_GUIDE.md), [data schema](docs/DATA_SCHEMA.md), and [contribution guide](CONTRIBUTING.md).
 
-The Detections page at `/detections/` catalogs individual community rules and queries. Open a card to copy or download its content and review pinned source links, authors, and licenses.
+The Adversary directory at `/adversaries/` lists every tracked threat actor with the AI tooling and usage categories its cited reporting documents, and opens a profile page per actor at `/adversaries/<id>/` with an overview, the documented AI use, a dated activity timeline, related articles and knowledge base entries, and references. Country, classification and motivation are shown only where a source states them, and the operation class is derived from the linked reporting. `/threat-actors/` now redirects there. The Detections page at `/detections/` catalogs individual community rules and queries. Open a card to copy or download its content and review pinned source links, authors, and licenses.
 
 Refresh the catalog from local checkouts of the two repositories using `node scripts/import-detection-library.mjs /path/to/agentic-attack-detections /path/to/malwaremustdie`. The importer merges identical copies, retains distinct engine variants and links to deployment bundles through their source files. Indicator feeds, STIX bundles, test fixtures, and exposure scanners are excluded.
 
@@ -57,7 +57,7 @@ See the [implementation plan](IMPLEMENTATION_PLAN.md) and the [future automation
 
 ## Infrastructure exposure feeds
 
-The Feeds catalog brings together provider links, per-source coverage, freshness, and attribution. The Pages workflow refreshes it daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.
+The Feeds catalog brings together provider links, published formats, terms and attribution, and links to the Feed Intelligence view for cross-source analytics. The Pages workflow refreshes the cached snapshot daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.
 
 ## Detection catalog updates
 

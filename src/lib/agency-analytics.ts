@@ -19,10 +19,24 @@ export const timelineSchema = z.strictObject({
 }).refine((data) => data.rollingDays.length === data.uniqueHosts.length
   && Object.values(data.frameworks).every((values) => values.length === data.days.length), 'Timeline series must align with dates');
 export const asnSchema = z.array(rankSchema).max(15);
+export const facetsSchema = z.strictObject({
+  hosts: count, kind: z.array(rankSchema).max(20), level: z.array(rankSchema).max(20),
+});
+export const c2Schema = z.strictObject({
+  hosts: count,
+  rows: z.array(z.strictObject({ name: z.string().min(1).max(120), hosts: count, frameworks: z.record(slug, count) })).max(60),
+});
+export const clustersSchema = z.array(z.strictObject({
+  slug, name: z.string().min(1).max(120), framework: slug, hosts: count, firstSeen: day.optional(),
+  summary: z.string().max(600).optional(),
+})).max(100);
 export const agencyPanels = {
   geography: 'https://www.offensive.agency/api/v1/map',
   timeline: 'https://www.offensive.agency/api/v1/timeline',
   asns: 'https://www.offensive.agency/api/v1/facets?by=asn&top=15',
+  facets: 'https://www.offensive.agency/api/v1/facets?by=kind,level&top=20',
+  c2: 'https://www.offensive.agency/api/v1/c2',
+  clusters: 'https://www.offensive.agency/api/v1/clusters',
 } as const;
 
 const panel = <T extends z.ZodType>(data: T) => z.strictObject({
@@ -33,6 +47,7 @@ const panel = <T extends z.ZodType>(data: T) => z.strictObject({
 
 export const agencyPanelsSchema = z.strictObject({
   geography: panel(mapSchema).optional(), timeline: panel(timelineSchema).optional(), asns: panel(asnSchema).optional(),
+  facets: panel(facetsSchema).optional(), c2: panel(c2Schema).optional(), clusters: panel(clustersSchema).optional(),
 });
 export type AgencyPanels = z.infer<typeof agencyPanelsSchema>;
 

@@ -1,4 +1,5 @@
 import { countryName } from './countries';
+import { whenInView } from './visible';
 import { freshnessHours, hostMovements, isStale, mapCounts, type AgencyPanels } from './agency-analytics';
 
 type Payload = {
@@ -77,15 +78,12 @@ if (root && form && raw) {
   const changes = root.querySelector<HTMLElement>('[data-infra-chart="changes"]');
   const { timeline, names, priority } = payload;
   if (trend && changes && timeline) {
-    const start = new IntersectionObserver((entries) => {
-      if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
-      start.disconnect();
+    whenInView([trend], () => {
       const datedChanges = hostMovements(timeline.rollingDays, timeline.uniqueHosts);
       void import('./infrastructure-dashboard-charts').then(({ charts }) => {
         renderCharts = charts(trend, changes, timeline, names, priority, datedChanges);
         update();
       });
-    }, { rootMargin: '180px' });
-    start.observe(trend);
+    }, 180);
   }
 }

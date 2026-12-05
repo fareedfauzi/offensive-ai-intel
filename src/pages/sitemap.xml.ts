@@ -1,10 +1,16 @@
 import type { APIRoute } from 'astro';
-import { directoryCategoryRoute, navigation } from '../lib/routes';
+import { actorRoute, directoryCategoryRoute, navigation } from '../lib/routes';
 import { directoryCategories } from '../lib/schemas';
+import { loadData } from '../lib/data-loader';
 import { path } from '../lib/utils';
 
 export const GET: APIRoute = ({ site }) => {
-  const routes = ['dashboard/infrastructure/', ...navigation.map(([, route]) => route), ...Object.keys(directoryCategories).map(directoryCategoryRoute)];
+  const routes = [
+    'dashboard/infrastructure/', 'dashboard/feeds/',
+    ...navigation.map(([, route]) => route),
+    ...Object.keys(directoryCategories).map(directoryCategoryRoute),
+    ...loadData()['threat-actors'].map(({ id }) => actorRoute(id)),
+  ];
   const urls = routes.map((route) => `<url><loc>${new URL(path(route), site)}</loc></url>`);
   return new Response(
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,

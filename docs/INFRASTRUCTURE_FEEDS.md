@@ -54,6 +54,8 @@ The static JSON download omits transport cache metadata. The export excludes sou
 
 ## Feed catalog
 
-The /feeds/ route lists all six providers and their published formats. The previous feed tabs and infrastructure exposure URL redirect to the catalog. Cache-derived metrics, filters and figures work without upstream browser requests. Host comparisons use source-specific scopes. Historical charts appear after two daily snapshots for a provider and use host counts only.
+The /feeds/ route lists all six providers and their published formats. The previous feed tabs and infrastructure exposure URL redirect to the catalog. Cache-derived metrics, filters and figures work without upstream browser requests. Host comparisons use source-specific scopes.
+
+Cross-source analytics live at `/dashboard/feeds/`, reached from the catalog with **View Feed Analytics**. Provider counts are shown in their own unit and observation window and are never summed. Only frameworks that two or more sources report are compared, and a source that does not report a framework shows an em dash instead of a zero. Trend and day-over-day charts appear after a source has two daily snapshots, and a gap between snapshots is never drawn as one-day movement. The page states the empty case instead of drawing a flat line. Collection health lists each source's last success, last attempt, data day and retained snapshots.
 
 Defensive Networks is linked as a source-only reference under its separate CC BY-NC 4.0 data licence. Its observations are excluded from the cache and summary export. The catalog makes no new collection requests and reuses the existing daily workflow.

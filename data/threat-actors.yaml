@@ -2,8 +2,18 @@
   name: CALANQUE ION
   aliases:
   - APT42
+  motivation: espionage
+  countries:
+  - IR
+  actor_type: state-linked
   services:
   - Google Gemini
+  ai_use:
+  - reconnaissance
+  - social-engineering
+  - translation
+  - research
+  - agent-orchestration
   usage: Google observed the actor using Gemini for reconnaissance and targeted social engineering.
   evidence_type: observed
   first_reported: '2026-11-16'
@@ -15,8 +25,15 @@
 - id: charcoal-typhoon
   name: Charcoal Typhoon
   aliases: []
+  countries:
+  - CN
+  actor_type: state-linked
   services:
   - OpenAI services
+  ai_use:
+  - research
+  - scripting
+  - social-engineering
   usage: OpenAI and Microsoft observed the actor using language models for research, translation, scripting assistance and
     work on social engineering material.
   evidence_type: observed
@@ -31,8 +48,14 @@
 - id: coral-sleet
   name: Coral Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Cursor
+  ai_use:
+  - tooling-development
+  - scripting
   usage: Microsoft reported AI-assisted development of tooling for compromising source code repositories and assessed that
     platforms such as Cursor likely supported development.
   evidence_type: observed
@@ -45,8 +68,14 @@
 - id: crafty-falcon
   name: CRAFTY FALCON
   aliases: []
+  motivation: financial
+  countries: []
+  actor_type: criminal
   services:
   - ARTEX
+  ai_use:
+  - fraud
+  - agent-orchestration
   usage: Cloud Security Alliance summarized CERT-In reporting on AI-assisted payment fraud targeting Indian financial organizations.
     CERT-In listed ARTEX among the actor’s tools, with tool use at individual stages of the transfers unspecified.
   evidence_type: reported
@@ -61,8 +90,15 @@
 - id: crimson-sandstorm
   name: Crimson Sandstorm
   aliases: []
+  countries:
+  - IR
+  actor_type: state-linked
   services:
   - OpenAI services
+  ai_use:
+  - scripting
+  - social-engineering
+  - evasion
   usage: OpenAI and Microsoft reported language model use for scripting assistance, research and drafting phishing material.
   evidence_type: observed
   first_reported: '2024-02-14'
@@ -76,8 +112,11 @@
 - id: crystal-typhoon
   name: Crystal Typhoon
   aliases: []
+  countries: []
   services:
   - ARTEX
+  ai_use:
+  - agent-orchestration
   usage: Microsoft identified the actor among groups observed abusing ARTEX. The report summarizes behavior across the groups.
   evidence_type: observed
   first_reported: '2026-11-25'
@@ -89,7 +128,12 @@
 - id: diamond-sleet
   name: Diamond Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services: []
+  ai_use:
+  - social-engineering
   usage: Microsoft reported AI-assisted development of personas and front-company material to support targeted operations.
   evidence_type: observed
   first_reported: '2026-10-29'
@@ -101,8 +145,16 @@
 - id: emerald-sleet
   name: Emerald Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - OpenAI services
+  ai_use:
+  - research
+  - social-engineering
+  - scripting
+  - media-generation
   usage: OpenAI and Microsoft observed language model use for research on experts and organizations, phishing-related drafts
     and technical assistance. Microsoft later identified possible synthetic voice and video generation.
   evidence_type: observed
@@ -121,9 +173,17 @@
   aliases:
   - APT28
   - Fancy Bear
+  motivation: espionage
+  countries:
+  - RU
+  actor_type: state-linked
   services:
   - OpenAI services
   - Qwen2.5-Coder via Hugging Face
+  ai_use:
+  - research
+  - scripting
+  - malware-ai-integration
   usage: Microsoft and OpenAI observed accounts associated with Forest Blizzard using language models to research satellite
     communications and radar imaging and assist with scripting tasks. Google later attributed the use of PROMPTSTEAL in Ukraine
     to APT28. CERT-UA’s reporting on the Ukrainian activity used suspected attribution.
@@ -144,8 +204,14 @@
 - id: jade-sleet
   name: Jade Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Cursor
+  ai_use:
+  - social-engineering
+  - tooling-development
   usage: Microsoft reported AI-assisted creation of front-company material and assessed that tools such as Cursor likely supported
     development work.
   evidence_type: observed
@@ -158,7 +224,12 @@
 - id: jasper-sleet
   name: Jasper Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services: []
+  ai_use:
+  - social-engineering
   usage: Microsoft reported AI tooling supporting communications and work across fraudulent IT worker personas.
   evidence_type: observed
   first_reported: '2026-10-29'
@@ -170,7 +241,11 @@
 - id: leaky-castle
   name: LEAKY CASTLE
   aliases: []
+  countries: []
   services: []
+  ai_use:
+  - data-analysis
+  - translation
   usage: Google reported LLM-assisted analysis and translation of exfiltrated data by the contractor. The report leaves the
     model unnamed.
   evidence_type: observed
@@ -183,7 +258,11 @@
 - id: midnight-neptune
   name: MIDNIGHT NEPTUNE
   aliases: []
+  countries: []
   services: []
+  ai_use:
+  - social-engineering
+  - agent-orchestration
   usage: Google assessed a suspected MIDNIGHT NEPTUNE cluster combined AI-assisted social engineering with abuse of organizations’
     AI tooling. Attribution remains suspected.
   evidence_type: reported
@@ -198,8 +277,14 @@
   aliases:
   - TEMP.Zagros
   - MUDDYCOAST
+  countries:
+  - IR
+  actor_type: state-linked
   services:
   - Google Gemini
+  ai_use:
+  - research
+  - malware-development
   usage: Google observed the actor using Gemini to research and support custom malware development.
   evidence_type: observed
   first_reported: '2025-11-05'
@@ -211,8 +296,14 @@
 - id: onyx-sleet
   name: Onyx Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - ARTEX
+  ai_use:
+  - social-engineering
+  - agent-orchestration
   usage: Microsoft assessed that rapid generation of tailored lures likely involved AI and later identified the actor among
     groups observed abusing ARTEX.
   evidence_type: observed
@@ -227,9 +318,15 @@
 - id: pearl-sleet
   name: Pearl Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Cursor
   - ARTEX
+  ai_use:
+  - tooling-development
+  - agent-orchestration
   usage: Microsoft assessed that AI-assisted development platforms such as Cursor likely supported tooling development and
     later identified the actor among groups observed abusing ARTEX.
   evidence_type: observed
@@ -244,8 +341,15 @@
 - id: salmon-typhoon
   name: Salmon Typhoon
   aliases: []
+  countries:
+  - CN
+  actor_type: state-linked
   services:
   - OpenAI services
+  ai_use:
+  - translation
+  - research
+  - scripting
   usage: OpenAI and Microsoft reported use of language models for translation, technical research and coding assistance.
   evidence_type: observed
   first_reported: '2024-02-14'
@@ -259,8 +363,11 @@
 - id: salt-typhoon
   name: Salt Typhoon
   aliases: []
+  countries: []
   services:
   - ARTEX
+  ai_use:
+  - agent-orchestration
   usage: Microsoft identified the actor among groups observed abusing ARTEX. The report summarizes behavior across the groups.
   evidence_type: observed
   first_reported: '2026-11-25'
@@ -272,8 +379,13 @@
 - id: sapphire-sleet
   name: Sapphire Sleet
   aliases: []
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Cursor
+  ai_use:
+  - tooling-development
   usage: Microsoft assessed that AI-assisted development platforms such as Cursor likely supported the actor’s tooling development.
   evidence_type: observed
   first_reported: '2026-10-29'
@@ -285,8 +397,12 @@
 - id: storm-0940
   name: Storm-0940
   aliases: []
+  countries: []
   services:
   - ARTEX
+  ai_use:
+  - agent-orchestration
+  - credentials
   usage: Microsoft attributed ARTEX-assisted activity following a compromise of ConnectWise Cloud Backup application credentials
     to Storm-0940. Wiz separately assessed overlap with that activity.
   evidence_type: observed
@@ -307,8 +423,13 @@
 - id: storm-3358
   name: Storm-3358
   aliases: []
+  motivation: financial
+  countries: []
+  actor_type: criminal
   services:
   - ARTEX
+  ai_use:
+  - agent-orchestration
   usage: Microsoft observed ARTEX use in financially motivated activity targeting financial organizations, primarily in Southeast
     Asia.
   evidence_type: observed
@@ -323,12 +444,15 @@
 - id: tag-217
   name: TAG-217
   aliases: []
+  countries: []
   services:
   - ARTEX
   - Claude Code
   - DeepSeek
   - Grok
   - GLM
+  ai_use:
+  - agent-orchestration
   usage: Recorded Future tracked a campaign against South Korean banks as TAG-217 and summarized the use of ARTEX and supporting
     AI tools reported in the investigation.
   evidence_type: reported
@@ -342,8 +466,17 @@
   name: UNC1069
   aliases:
   - MASAN
+  motivation: financial
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Google Gemini
+  ai_use:
+  - reconnaissance
+  - credentials
+  - social-engineering
+  - translation
   usage: Google observed Gemini use for cryptocurrency research and reconnaissance, along with attempts to obtain assistance
     with credential and cryptocurrency theft.
   evidence_type: observed
@@ -357,8 +490,16 @@
   name: UNC4899
   aliases:
   - PUKCHONG
+  countries:
+  - KP
+  actor_type: state-linked
   services:
   - Google Gemini
+  ai_use:
+  - scripting
+  - vulnerability-research
+  - exploit-development
+  - tooling-development
   usage: Google observed Gemini use for coding assistance, exploit research and improvements to the actor’s tooling.
   evidence_type: observed
   first_reported: '2025-11-05'
@@ -370,8 +511,11 @@
 - id: unc7228
   name: UNC7228
   aliases: []
+  countries: []
   services:
   - ARTEX
+  ai_use:
+  - agent-orchestration
   usage: Google tracked an ARTEX-associated campaign reported by Wiz as UNC7228. Elastic cited the case in its analysis of
     how operators adapt when blocked.
   evidence_type: observed
@@ -386,9 +530,13 @@
 - id: vapor-panda
   name: VAPOR PANDA
   aliases: []
+  motivation: espionage
+  countries: []
   services:
   - ARTEX
   - DeepSeek
+  ai_use:
+  - agent-orchestration
   usage: CrowdStrike attributed a global espionage campaign to VAPOR PANDA and reported ARTEX use with DeepSeek and an unidentified
     second model.
   evidence_type: observed

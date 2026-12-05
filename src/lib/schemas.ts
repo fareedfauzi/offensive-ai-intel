@@ -67,6 +67,44 @@ function keys<K extends string>(labels: Record<K, unknown>) {
   return Object.keys(labels) as [K, ...K[]];
 }
 
+export const actorTypes = {
+  'state-linked': 'State-linked',
+  criminal: 'Cybercriminal',
+  hacktivist: 'Hacktivist',
+  researcher: 'Security researcher',
+} as const;
+export const motivations = {
+  espionage: 'Espionage',
+  financial: 'Financial gain',
+  hacktivism: 'Hacktivism',
+  influence: 'Influence operation',
+} as const;
+export const aiUseCategories = {
+  reconnaissance: 'Reconnaissance',
+  'vulnerability-research': 'Vulnerability research',
+  'exploit-development': 'Exploit development',
+  'malware-development': 'Malware development',
+  scripting: 'Scripting assistance',
+  'social-engineering': 'Social engineering',
+  translation: 'Translation',
+  credentials: 'Credential theft',
+  automation: 'Operational automation',
+  'agent-orchestration': 'Agent orchestration',
+  'post-exploitation': 'Post-exploitation',
+  'data-analysis': 'Data analysis',
+  'media-generation': 'Synthetic media',
+  research: 'Technical research',
+  'tooling-development': 'Tooling development',
+  evasion: 'Defence evasion',
+  fraud: 'Fraud operations',
+  'malware-ai-integration': 'AI inside malware',
+} as const;
+export const aiOperations = {
+  assisted: 'AI-assisted',
+  agentic: 'Agentic',
+  mixed: 'Mixed',
+} as const;
+
 export const directoryCategories = {
   'ai-pentesting': [
     'AI pentesting and autonomous offensive security agents',
@@ -222,7 +260,11 @@ export const schemas = {
     id, name: text, description: text, category: text, url, rss: url.optional(), tags: words,
   }),
   'threat-actors': z.strictObject({
-    id, name: text, aliases: words, motivation: text.optional(), services: words,
+    id, name: text, aliases: words, motivation: z.enum(keys(motivations)).optional(),
+    countries: z.array(z.string().refine(isCountryCode, 'Expected an ISO 3166-1 alpha-2 country code'))
+      .refine((codes) => new Set(codes).size === codes.length, 'Duplicate attributed country').default([]),
+    actor_type: z.enum(keys(actorTypes)).optional(),
+    services: words, ai_use: z.array(z.enum(keys(aiUseCategories))).default([]),
     usage: text, evidence_type: z.enum(keys(evidence)), first_reported: date,
     campaigns: words, articles: ids, references: links,
   }),

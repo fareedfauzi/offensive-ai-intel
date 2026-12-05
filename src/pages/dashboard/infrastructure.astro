@@ -5,24 +5,20 @@ import InfrastructureMap from '../../components/InfrastructureMap.astro';
 import InfrastructureRanking from '../../components/InfrastructureRanking.astro';
 import { path } from '../../lib/utils';
 import Icon from '../../components/Icon.astro';
-import { freshnessHours, mapCounts } from '../../lib/agency-analytics';
+import { freshnessHours } from '../../lib/agency-analytics';
 import { countryName } from '../../lib/countries';
+import { agencyAttribution, agencyIntel } from '../../lib/intelligence-data';
 import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
 
 const snapshot = loadInfrastructureSnapshot();
-const stats = snapshot.sources.find(({ id }) => id === 'offensive-agency');
-const summary = stats?.lastGood?.summary;
-const panels = snapshot.agency;
-const geo = panels?.geography?.lastGood?.data;
-const timeline = panels?.timeline?.lastGood?.data;
-const date = geo?.days.at(-1) ?? '';
-const hosting = geo ? mapCounts(geo, date, '') : [];
+const intel = agencyIntel(snapshot);
+const { summary, geo, timeline, facets, c2, clusters, frameworks, names, hosting, freshness } = intel;
 const locations = Object.keys(geo?.countries ?? {}).sort((a, b) => countryName(a).localeCompare(countryName(b)));
-const frameworks = summary?.frameworks ?? [];
-const names = Object.fromEntries(frameworks.map(({ id, name }) => [id, name]));
 const choices = [...new Set([...Object.keys(timeline?.frameworks ?? {}), ...Object.values(geo?.frameworks ?? {}).flatMap(Object.keys)])]
   .sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b));
 const ranked = (key: 'active' | 'historical') => frameworks.flatMap((item) => item[key] ? [{ label: item.name, count: item[key]! }] : []);
+const activeRanks = [...ranked('active')].sort((a, b) => b.count - a.count);
+const frameworkShare = activeRanks.slice(0, 8);
 const cards = [
   { label: 'Active hosts', value: summary?.activeHosts, icon: 'binoculars' },
   { label: 'Tracked frameworks', value: frameworks.length || undefined, icon: 'chip' },
@@ -30,27 +26,39 @@ const cards = [
   { label: 'Hosting countries and territories', value: geo ? hosting.length : undefined, icon: 'globe' },
   { label: 'Hosts with C2 co-hosting', value: summary?.c2Hosts, icon: 'shield' },
   { label: 'Associated domains', value: summary?.domains, icon: 'external' },
+  { label: 'Deployment clusters', value: clusters?.length, icon: 'grid' },
+  { label: 'Ranks observed (ASNs)', value: intel.asns.length || undefined, icon: 'industry' },
 ] as const;
-const freshness = [
-  { label: 'Overview', checked: stats?.checkedAt, attempted: stats?.attemptedAt, day: summary?.publishedAt, status: stats?.status },
-  ...([['Geography', panels?.geography], ['Trends', panels?.timeline], ['ASN ranking', panels?.asns]] as const)
-    .map(([label, state]) => ({ label, checked: state?.checkedAt, attempted: state?.attemptedAt, day: state?.lastGood?.refDay, status: state?.status })),
-];
-const entriesByDay = new Map((stats?.history ?? []).flatMap(({ date, newHosts }) =>
+const entriesByDay = new Map((intel.state?.history ?? []).flatMap(({ date, newHosts }) =>
   newHosts === undefined ? [] : [[date, newHosts] as const]));
-if (summary?.publishedAt && summary.newHosts !== undefined) entriesByDay.set(summary.publishedAt, summary.newHosts);
-const newHostRanks = [...entriesByDay].sort(([a], [b]) => b.localeCompare(a)).slice(0, 14)
-  .map(([label, count]) => ({ label, count }));
+if (summary?.publishedAt && summary.newHosts !== undefined) entriesByDay.set(summary.publishedAt.slice(0, 10), summary.newHosts);
+const newHostRanks = [...entriesByDay].sort(([a], [b]) => b.localeCompare(a)).slice(0, 14).map(([label, count]) => ({ label, count }));
+
+// C2 co-hosting matrix: rows are C2 names, columns the frameworks running beside them.
+const c2Frameworks = [...new Set((c2?.rows ?? []).flatMap(({ frameworks: row }) => Object.keys(row)))]
+  .map((id) => ({ id, name: names[id] ?? id, total: (c2?.rows ?? []).reduce((sum, row) => sum + (row.frameworks[id] ?? 0), 0) }))
+  .sort((a, b) => b.total - a.total).slice(0, 8);
+const c2Rows = [...(c2?.rows ?? [])].sort((a, b) => b.hosts - a.hosts).slice(0, 10)
+  .map(({ name, hosts, frameworks: row }) => ({ name, hosts, cells: c2Frameworks.map(({ id }) => row[id] ?? 0) }));
+const clusterRows = [...(clusters ?? [])].sort((a, b) => b.hosts - a.hosts);
 const json = JSON.stringify({ geo, timeline, names,
   priority: [...frameworks].sort((a, b) => (b.active ?? 0) - (a.active ?? 0)).map(({ id }) => id),
+}).replaceAll('<', '\\u003c');
+const chartJson = JSON.stringify({
+  kind: facets?.kind,
+  level: facets?.level,
+  asns: intel.asns,
+  frameworkShare,
+  c2: c2Rows.length ? { frameworks: c2Frameworks.map(({ id, name }) => ({ id, name })), rows: c2Rows } : undefined,
+  clusters: clusterRows.map(({ name, framework, hosts, firstSeen }) => ({ name, framework: names[framework] ?? framework, hosts, firstSeen })),
 }).replaceAll('<', '\\u003c');
 ---
 <BaseLayout accent="cyan" title="Infrastructure Intelligence" description="Exposure, hosting and observation trends for offensive AI frameworks." updated={summary?.publishedAt}>
   <DashboardTabs current="infrastructure" />
   <div class="infra-analytics" data-infra-dashboard>
     <section class="dashboard-panel infra-freshness" aria-label="Source and freshness">
-      <p><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a> · Daily collection</p>
-      <p><a href={path("feeds/")}>All infrastructure feeds and source health</a></p>
+      <p><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a> · {agencyAttribution} · Daily collection</p>
+      <p><a href={path("dashboard/feeds/")}>Cross-source feed analytics and collection health</a></p>
       <p>Exposed offensive AI software does not necessarily indicate malicious activity.</p>
       <details>
         <summary>Data freshness and observation dates</summary>
@@ -65,7 +73,7 @@ const json = JSON.stringify({ geo, timeline, names,
     <div class="infra-kpis">
       {cards.map(({ label, value, icon }) => <div class="dashboard-panel infra-kpi"><Icon name={icon} /><strong>{value?.toLocaleString('en') ?? '—'}</strong><span>{label}</span></div>)}
     </div>
-    <p class="dashboard-note">Overview scope {summary?.activeSince && summary.publishedAt ? `${summary.activeSince} through ${summary.publishedAt}` : 'unavailable'}. Host figures count observed IP addresses. Geography uses its own data date.</p>
+    <p class="dashboard-note">Overview scope {summary?.activeSince && summary.publishedAt ? `${summary.activeSince} through ${summary.publishedAt}` : 'unavailable'}. Host figures count observed IP addresses; a host running several frameworks counts once per framework. Geography, network classification and clusters use their own data dates.</p>
     <form data-infra-filters class="infra-filters" hidden>
       <label>Framework <select name="framework"><option value="">All frameworks</option>{choices.map((id) => <option value={id}>{names[id] ?? id}</option>)}</select></label>
       {geo && <label>Map date <select name="mapDate">{[...geo.days].reverse().map((day) => <option value={day}>{day}</option>)}</select></label>}
@@ -91,26 +99,25 @@ const json = JSON.stringify({ geo, timeline, names,
       <p>Hosts seen per framework on each observation day. The same host can appear in multiple framework series.</p>
       {timeline ? <div data-infra-chart="trends" class="infra-chart" role="img" aria-label="Line chart of daily framework sightings"></div> : <p>Timeline data is unavailable.</p>}
     </section>
+
     <div class="infra-grid">
       <section class="dashboard-panel">
         <h2>Framework exposure distribution</h2>
         <p>Percentages use host-framework associations. Hosts running multiple frameworks contribute to each.</p>
-        <details open><summary>Active window</summary><InfrastructureRanking rows={ranked('active')} total={ranked('active').reduce((sum, row) => sum + row.count, 0)} /></details>
+        <details open><summary>Active window</summary><InfrastructureRanking rows={activeRanks} total={activeRanks.reduce((sum, row) => sum + row.count, 0)} /></details>
         <details><summary>All history</summary><InfrastructureRanking rows={ranked('historical')} total={ranked('historical').reduce((sum, row) => sum + row.count, 0)} /></details>
       </section>
       <section class="dashboard-panel">
         <h2>Top hosting providers and ASNs</h2>
         <p>Ranks use active observed hosts. Organization and ASN counts are independent.</p>
         <details open><summary>Hosting organizations</summary><InfrastructureRanking rows={summary?.organizations ?? []} /></details>
-        <details><summary>Autonomous systems</summary><InfrastructureRanking rows={panels?.asns?.lastGood?.data ?? []} /></details>
+        <details><summary>Autonomous systems</summary><InfrastructureRanking rows={intel.asns} /></details>
       </section>
       <section class="dashboard-panel">
         <h2>Infrastructure observation changes</h2>
         <p>Day-to-day net movement in complete rolling host totals. Negative values can reflect sightings aging out of the window. They are not shutdown counts.</p>
         {timeline ? <div data-infra-chart="changes" class="infra-chart" role="img" aria-label="Diverging bar chart of changes in rolling host totals"></div> : <p>Change data is unavailable.</p>}
-        <details><summary>Source-reported new hosts</summary>
-          <InfrastructureRanking rows={newHostRanks} />
-        </details>
+        <details><summary>Source-reported new hosts</summary><InfrastructureRanking rows={newHostRanks} /></details>
       </section>
       <section class="dashboard-panel">
         <h2>Offensive AI and C2 co-hosting</h2>
@@ -118,17 +125,82 @@ const json = JSON.stringify({ geo, timeline, names,
         <InfrastructureRanking rows={summary?.c2 ?? []} />
       </section>
     </div>
+
+    <h2 class="infra-section-title">Network and deployment shape</h2>
+    <div class="infra-grid">
+      <section class="dashboard-panel">
+        <h2>Network classification</h2>
+        <p>How the hosting network of active hosts is classified. Categories are mutually exclusive per host.</p>
+        <div class="infra-chart infra-chart-pie" data-intel-chart="network" role="img" aria-label="Donut chart of hosting network classification"></div>
+        <details data-intel-values><summary>View values</summary>
+          <InfrastructureRanking rows={facets?.kind ?? []} total={facets?.hosts} />
+        </details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Detection confidence</h2>
+        <p>Framework detections split by upstream confidence level. A host can carry detections at more than one level.</p>
+        <div class="infra-chart" data-intel-chart="confidence" role="img" aria-label="Bar chart of framework detection confidence"></div>
+        <details data-intel-values><summary>View values</summary>
+          <InfrastructureRanking rows={facets?.level ?? []} total={facets?.level.reduce((sum, { count }) => sum + count, 0)} />
+        </details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Leading framework hosts</h2>
+        <p>Active hosts per framework, from the overview snapshot.</p>
+        <div class="infra-chart" data-intel-chart="framework-share" role="img" aria-label="Bar chart of active hosts per framework"></div>
+        <details data-intel-values><summary>View values</summary>
+          <InfrastructureRanking rows={frameworkShare} />
+        </details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Autonomous system ranking</h2>
+        <p>Active hosts per autonomous system, latest cached ranking.</p>
+        <div class="infra-chart" data-intel-chart="asns" role="img" aria-label="Bar chart of active hosts per autonomous system"></div>
+        <details data-intel-values><summary>View values</summary>
+          <InfrastructureRanking rows={intel.asns} />
+        </details>
+      </section>
+      <section class="dashboard-panel infra-wide">
+        <h2>C2 co-hosting by framework</h2>
+        <p>Counts are host-framework C2 associations, so a host running several frameworks appears in several cells. Co-hosting is not attribution.</p>
+        {c2Rows.length ? <div class="infra-chart infra-chart-tall" data-intel-chart="c2" role="img" aria-label="Heatmap of C2 names against frameworks"></div>
+          : <p class="dashboard-note">No C2 co-hosting is currently observed.</p>}
+        <details data-intel-values><summary>View C2 totals</summary>
+          <InfrastructureRanking rows={[...(c2?.rows ?? [])].map(({ name, hosts }) => ({ label: name, count: hosts }))} />
+        </details>
+      </section>
+      <section class="dashboard-panel infra-wide">
+        <h2>Deployment clusters</h2>
+        <p>Clusters group hosts that share a deployment detail, such as a reused certificate or page title. A cluster is not an attribution.</p>
+        {clusterRows.length ? <div class="infra-chart infra-chart-tall" data-intel-chart="clusters" role="img" aria-label="Treemap of deployment clusters by host count"></div>
+          : <p class="dashboard-note">Deployment cluster data is unavailable.</p>}
+        <details data-intel-values><summary>View clusters</summary>
+          <ul class="infra-cluster-list">
+            {clusterRows.map(({ name, framework, hosts, firstSeen, summary: note }) => <li>
+              <strong>{name}</strong> · {hosts.toLocaleString('en')} hosts (all history) · {names[framework] ?? framework}
+              {firstSeen && ` · first seen ${firstSeen}`}
+              {note && <p>{note}</p>}
+            </li>)}
+          </ul>
+        </details>
+      </section>
+    </div>
     <script is:inline type="application/json" id="infra-dashboard-data" set:html={json}></script>
+    <script is:inline type="application/json" id="infra-intel-data" set:html={chartJson}></script>
   </div>
 </BaseLayout>
 
 <script>
   import '../../lib/infrastructure-dashboard-client';
+  import { lazyIntelCharts } from '../../lib/intel-charts';
+
+  lazyIntelCharts(document, 'infra-intel-data');
 </script>
 
 <style>
   .infra-analytics { display: grid; gap: .85rem; }
   .infra-analytics h2 { margin-bottom: .35rem; }
+  .infra-section-title { font-size: 1.35rem; margin: .85rem 0 -.15rem; }
   .infra-analytics :is(p,li,label,summary) { font-size: .85rem; }
   .infra-analytics p { margin: .35rem 0; }
   .infra-analytics summary { cursor: pointer; margin-top: .55rem; }
@@ -145,10 +217,18 @@ const json = JSON.stringify({ geo, timeline, names,
   .infra-map-rank li { margin-block: .36rem; }
   .infra-map-rank li strong { float: inline-end; color: var(--heading); }
   .infra-chart { min-height: 245px; }
+  .infra-chart-pie { min-height: 265px; }
+  .infra-chart-tall { min-height: 320px; }
+  .infra-cluster-list { display: grid; gap: .6rem; padding-inline-start: 0; list-style: none; }
+  .infra-cluster-list li { color: var(--muted); }
+  .infra-cluster-list strong { color: var(--heading); }
+  .infra-cluster-list p { margin: .2rem 0 0; }
   .infra-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem .85rem; }
   .infra-filters label { display: grid; min-width: 0; gap: .2rem; }
   .infra-filters select { max-width: min(100%, 18rem); }
   .infra-filters p { flex-basis: 100%; }
   [hidden] { display: none !important; }
+  @media(max-width: 1020px) { .infra-wide { grid-column: span 1; } }
+  @media(min-width: 1021px) { .infra-wide { grid-column: span 2; } }
   @media(max-width: 680px) { .infra-map-layout { grid-template-columns: minmax(0,1fr); } }
 </style>

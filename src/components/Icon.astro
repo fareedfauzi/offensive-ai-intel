@@ -1,11 +1,11 @@
 ---
-import { faArrowUpRightFromSquare, faCheck, faCopy, faDownload, faTriangleExclamation, faXmark, faChartSimple, faBookOpen, faMoon, faSun, faLink, faBinoculars, faChevronRight, faCrosshairs, faTableCellsLarge, faGlobe, faIndustry, faMicrochip, faNewspaper, faShieldHalved, faUserSecret } from '@fortawesome/free-solid-svg-icons';
+import { faArrowUpRightFromSquare, faCheck, faCopy, faDownload, faTriangleExclamation, faXmark, faChartSimple, faBookOpen, faMoon, faSun, faLink, faBinoculars, faChevronRight, faCrosshairs, faTableCellsLarge, faList, faGlobe, faIndustry, faMicrochip, faNewspaper, faShieldHalved, faUserSecret } from '@fortawesome/free-solid-svg-icons';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
 const icons = { copy: faCopy, download: faDownload, check: faCheck, warning: faTriangleExclamation, xmark: faXmark, external: faArrowUpRightFromSquare, chevron: faChevronRight, crosshairs: faCrosshairs, github: faGithub,
   globe: faGlobe, industry: faIndustry, chip: faMicrochip, article: faNewspaper,
   chart: faChartSimple, book: faBookOpen, moon: faMoon, sun: faSun, link: faLink, binoculars: faBinoculars,
-  shield: faShieldHalved, actor: faUserSecret, grid: faTableCellsLarge,
+  shield: faShieldHalved, actor: faUserSecret, grid: faTableCellsLarge, list: faList,
 };
 const { name } = Astro.props as { name: keyof typeof icons };
 const [width, height, , , path] = icons[name].icon;

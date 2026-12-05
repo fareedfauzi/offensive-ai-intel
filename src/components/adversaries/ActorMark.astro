@@ -1,0 +1,33 @@
+---
+/** Two-letter monogram in a ring; the ring colour encodes the actor classification. */
+const { name, type } = Astro.props as { name: string; type?: string };
+const words = name.replace(/([a-z])([A-Z])/g, '$1 $2').split(/[^A-Za-z]+/).filter(Boolean);
+const initials = (words.length > 1
+  ? words[0][0] + words[1][0]
+  : (words[0] ?? name).slice(0, 2)).toUpperCase();
+---
+<span class="actor-mark" data-type={type ?? 'unclassified'} aria-hidden="true">{initials}</span>
+
+<style>
+  .actor-mark {
+    --mark: var(--border);
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid color-mix(in srgb, var(--mark) 55%, var(--border));
+    background:
+      radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--mark) 26%, transparent), transparent 70%),
+      color-mix(in srgb, var(--panel) 85%, var(--mark));
+    box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--bg) 65%, transparent);
+    color: var(--heading);
+    font: 700 .95rem/1 var(--font-mono);
+    letter-spacing: .04em;
+  }
+  .actor-mark[data-type='state-linked'] { --mark: #f9a8d4; }
+  .actor-mark[data-type='criminal'] { --mark: #fcd47d; }
+  .actor-mark[data-type='hacktivist'] { --mark: #67e8f9; }
+  .actor-mark[data-type='researcher'] { --mark: #5eead4; }
+</style>
