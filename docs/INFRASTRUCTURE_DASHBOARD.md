@@ -13,6 +13,7 @@
 | Threat Activity | `/` | Published article metadata, actors and detections |
 | Infrastructure Intelligence | `/dashboard/infrastructure/` | offensive.agency aggregates with a country map, framework trends, network classification, detection confidence, C2 co-hosting, deployment clusters and ASN ranks |
 | Feed Intelligence | `/dashboard/feeds/` | Cross-source provider coverage, framework comparison, history and collection health |
+| Detection Intelligence | `/dashboard/detections/` | Library coverage analytics; see [DETECTION_DASHBOARD.md](DETECTION_DASHBOARD.md) |
 
 `src/lib/intelligence-data.ts` builds both intelligence view models at build time, and `src/lib/intel-charts.ts` renders their charts. Each page embeds one JSON payload and imports the chart bundle on first use. Chart modules load when a panel nears the viewport, so the tab row never renders every view at once.
 

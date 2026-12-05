@@ -5,6 +5,7 @@ import { emptySnapshot, historyDays, snapshotSchema, sources, type Snapshot, typ
 import { parseSource } from './parse';
 import { agencyPanels, type AgencyPanels } from '../../src/lib/agency-analytics';
 import { parseAsns, parseC2, parseClusters, parseFacets, parseGeography, parseTimeline } from './agency-analytics';
+import { detectionStats, recordDetectionHistory } from '../../src/lib/detection-analytics';
 
 const snapshotFile = new URL("../../data/external-intelligence/snapshot.json", import.meta.url);
 const maxBytes = 2 * 1024 * 1024;
@@ -167,7 +168,8 @@ async function main() {
   }
   const now = new Date().toISOString();
   const [sync, agency] = await Promise.all([syncSources(old, now), syncAgencyPanels(old.agency, now)]);
-  const snapshot = snapshotSchema.parse({ ...sync, agency });
+  const detections = { history: recordDetectionHistory(old.detections?.history, detectionStats(now)) };
+  const snapshot = snapshotSchema.parse({ ...sync, agency, detections });
   const temporary = new URL(`./snapshot.${process.pid}.tmp`, snapshotFile);
   try {
     const { agency: analytics, ...feeds } = snapshot;
@@ -182,6 +184,7 @@ async function main() {
   }
   for (const state of snapshot.sources) console.log(`${state.id}: ${state.status}${state.error ? ` (${state.error})` : ''}`);
   for (const [key, panel] of Object.entries(agency)) console.log(`offensive-agency/${key}: ${panel.status}`);
+  console.log(`detection library: ${detections.history.at(-1)?.unique} unique detections recorded`);
   if (process.argv.includes('--require-success') && !snapshot.sources.some(({ status }) => status === 'ok')) process.exitCode = 1;
 }
 

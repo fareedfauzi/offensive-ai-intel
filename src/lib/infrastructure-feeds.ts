@@ -130,6 +130,19 @@ export const snapshotSchema = z.strictObject({
       ? row.status !== 'source_only' && (row.status !== 'ok' || Boolean(row.lastGood))
       : row.status === 'source_only' && !row.lastGood && row.history.length === 0 && !row.etag),
     'Source-only entries must contain no collected data'),
+  detections: z.strictObject({
+    history: z.array(z.strictObject({
+      date: z.iso.date(),
+      entries: count,
+      unique: count,
+      rules: count,
+      hunts: count,
+      signatures: count,
+      frameworks: count,
+      languages: count,
+      techniques: count,
+    })).max(historyDays),
+  }).optional(),
 });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export type SourceState = Snapshot['sources'][number];

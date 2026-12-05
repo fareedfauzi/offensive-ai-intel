@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardTabs from '../../components/DashboardTabs.astro';
+import Icon from '../../components/Icon.astro';
+import { detectionAnalytics } from '../../lib/detection-analytics';
+import { loadDetectionLibrary } from '../../lib/detection-library-data';
+import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
+import { agencyIntel } from '../../lib/intelligence-data';
+import { loadData } from '../../lib/data-loader';
+import { path } from '../../lib/utils';
+
+const analytics = detectionAnalytics();
+const { repositories, rules } = loadDetectionLibrary();
+const packs = loadData()['detection-packs'];
+const snapshot = loadInfrastructureSnapshot();
+const intel = agencyIntel(snapshot);
+const growth = snapshot.detections?.history ?? [];
+const number = (value: number) => value.toLocaleString('en');
+const share = (value: number) => `${Math.round((value / analytics.unique) * 100)}%`;
+const det = (params: Record<string, string>) => `${path('detections/')}?${new URLSearchParams(params)}`;
+const liveEntries = analytics.entries - analytics.retired;
+const kinds = analytics.kinds.filter(({ id }) => id !== 'converted');
+const conversions = analytics.kinds.find(({ id }) => id === 'converted');
+const namedFrameworks = analytics.frameworks.filter(({ generic }) => !generic);
+const tracked = namedFrameworks.filter(({ infra }) => infra);
+const withDirectory = namedFrameworks.filter(({ directory }) => directory);
+const declaredTelemetry = analytics.telemetry.filter(({ implied }) => !implied);
+const impliedTelemetry = analytics.telemetry.filter(({ implied }) => implied);
+const impliedDetections = impliedTelemetry.reduce((sum, { detections }) => sum + detections, 0);
+const untracked = namedFrameworks.filter(({ infra }) => !infra);
+/* Every unique group, including converted copies that carry no source link: the ATT&CK and telemetry rates use this denominator. */
+const denominator = analytics.unique + analytics.unmatched;
+
+/* One row per framework the upstream provider tracks, so a zero in the library is visible. */
+const exposureRows = (intel.summary?.frameworks ?? []).map(({ id, name, active, historical }) => {
+  const library = namedFrameworks.find(({ infra, name: label }) =>
+    infra?.id === id || label.toLowerCase() === name.toLowerCase());
+  return {
+    id, name, active: active ?? 0, historical: historical ?? 0,
+    detections: library?.detections ?? 0,
+    rules: library?.kinds.rule ?? 0,
+    hunts: library?.kinds.hunt ?? 0,
+    signatures: library?.kinds.signature ?? 0,
+    href: library ? det({ family: library.id }) : undefined,
+  };
+}).sort((a, b) => b.active - a.active);
+
+const cards = [
+  { label: 'Unique detections', value: number(analytics.unique), note: `${number(liveEntries)} imported entries collapse into these`, icon: 'shield' },
+  { label: 'Detection rules', value: number(kinds.find(({ id }) => id === 'rule')?.detections ?? 0), note: `${share(kinds.find(({ id }) => id === 'rule')?.detections ?? 0)} of unique content`, icon: 'book' },
+  { label: 'Hunting queries', value: number(kinds.find(({ id }) => id === 'hunt')?.detections ?? 0), note: 'Hypothesis-driven, not alerting', icon: 'binoculars' },
+  { label: 'Languages', value: String(analytics.languages.length), note: `${analytics.languages.slice(0, 3).map(({ id }) => id).join(', ')} lead`, icon: 'list' },
+  { label: 'Frameworks covered', value: String(namedFrameworks.length), note: `${tracked.length} also tracked as exposed infrastructure`, icon: 'grid' },
+  { label: 'Detection sources', value: String(repositories.length), note: repositories.map(({ name }) => name).join(' · '), icon: 'github' },
+  { label: 'Detection packs', value: String(packs.length), note: packs.map(({ publisher }) => publisher).join(' · '), icon: 'link' },
+  { label: 'ATT&CK techniques', value: String(analytics.attack.techniques.length), note: `${analytics.attack.coverage}% of detections map explicitly`, icon: 'crosshairs' },
+] as const;
+
+/* Heatmap: the twelve best-covered frameworks against the ten largest languages. */
+const matrixFrameworks = namedFrameworks.slice(0, 12);
+const matrixLanguages = analytics.languages.slice(0, 10);
+const frameworkIndex = new Map(matrixFrameworks.map(({ id }, index) => [id, index]));
+const languageIndex = new Map(matrixLanguages.map(({ id }, index) => [id, index]));
+const cells = analytics.frameworkLanguages.flatMap(({ framework, format, entries }) => {
+  const y = frameworkIndex.get(framework);
+  const x = languageIndex.get(format);
+  return y === undefined || x === undefined ? [] : [[x, y, entries] as [number, number, number]];
+});
+
+const payload = {
+  detection: {
+    languages: analytics.languages.map(({ id, name, entries }) => ({ label: name, count: entries, href: det({ format: id }) })),
+    kindByLanguage: analytics.languages.slice(0, 8).map(({ id, name, kinds }) => ({ label: name, href: det({ format: id }), values: kinds })),
+    frameworks: matrixFrameworks.map(({ id, name, detections, kinds, }) => ({ label: name, total: detections, href: det({ family: id }), values: kinds })),
+    matrix: {
+      rows: matrixFrameworks.map(({ id, name }) => ({ id, label: name, href: det({ family: id }) })),
+      cols: matrixLanguages.map(({ id, name }) => ({ id, label: name })),
+      cells,
+    },
+    scatter: exposureRows.filter(({ detections }) => detections > 0).map(({ name, active, detections, href }) => ({ name, hosts: active, detections, href })),
+    tactics: analytics.attack.tactics.map(({ name, detections }) => ({ label: name, count: detections })),
+    techniques: analytics.attack.techniques.slice(0, 15).map(({ id, name, detections }) => ({ label: `${id} ${name}`, count: detections })),
+    telemetry: declaredTelemetry.map(({ name, detections }) => ({ label: name, count: detections })),
+    sources: repositories.map(({ id, name }) => ({
+      label: name, count: rules.filter(({ sources }) => sources.some(({ repository }) => repository === id)).length,
+    })),
+    growth: growth.map(({ date, unique, rules, hunts }) => ({ date, unique, rules, hunts, signatures: 0 })),
+  },
+};
+const payloadJson = JSON.stringify(payload).replaceAll('<', '\\u003c');
+const latest = growth.at(-1);
+---
+
+<BaseLayout accent="amber" title="Detection Intelligence"
+  description="Coverage analytics for the defensive detection library: content mix, framework and language coverage, MITRE ATT&CK mappings, telemetry gaps and research opportunities."
+  updated={latest?.date}>
+  <DashboardTabs current="detection" />
+  <div class="det-intel">
+    <section class="dashboard-panel det-intro" aria-label="Scope and method">
+      <p><strong>Defensive analytics, built from the committed library.</strong> Every figure is computed at build time from
+        <a href={path('detections/')}>{number(analytics.entries)} imported entries</a>. Loading this page fetches nothing from a provider or an API.</p>
+      <p><strong>Two units, never mixed.</strong> An <em>entry</em> is one imported artefact and is what the Detections explorer lists.
+        A <em>detection</em> is one unique piece of content; {number(analytics.parallel)} detections are published in more than one language and are
+        counted once, using <code>originalId</code> where the importer recorded it. {number(conversions?.detections ?? 0)} converted entries carry no
+        source link, so they are excluded from unique counts and shown separately.</p>
+      <p><strong>What this page will not do.</strong> The library records no severity, status, author or date per entry, so those distributions are absent rather than estimated.
+        Framework names are the upstream repository folders, ATT&amp;CK techniques appear only where a rule states one explicitly, and coverage here measures content,
+        not detection quality or production deployment.</p>
+    </section>
+
+    <div class="det-kpis">
+      {cards.map(({ label, value, note, icon }) => <div class="dashboard-panel det-kpi">
+        <Icon name={icon} />
+        <strong>{value}</strong>
+        <span>{label}</span>
+        <small>{note}</small>
+      </div>)}
+    </div>
+
+    <div class="det-grid">
+      <section class="dashboard-panel">
+        <h2>Detection language distribution</h2>
+        <p>Imported entries per language. A rule converted into several query languages adds an entry to each, which is why these sum to the entry count.</p>
+        <div class="det-chart det-chart-pie det-linked" data-intel-chart="det-languages" role="img" aria-label="Donut chart of imported entries by detection language"></div>
+        <details data-intel-values><summary>View values</summary>
+          <table class="det-table">
+            <thead><tr><th scope="col">Language</th><th scope="col">Entries</th><th scope="col">Unique detections</th><th scope="col">Browse</th></tr></thead>
+            <tbody>{analytics.languages.map(({ id, name, entries, detections, note }) => <tr>
+              <th scope="row">{name}<small>{note}</small></th>
+              <td>{number(entries)}</td><td>{number(detections)}</td>
+              <td><a href={det({ format: id })}>Filter</a></td>
+            </tr>)}</tbody>
+          </table>
+        </details>
+      </section>
+
+      <section class="dashboard-panel">
+        <h2>Detection rules versus hunting queries</h2>
+        <p>Unique detections by kind, split by the language they are written in. Detection rules and analytics or correlation rules alert; hunting queries are run by an analyst.</p>
+        <div class="det-chart" data-intel-chart="det-kinds" role="img" aria-label="Stacked bars of unique detections per language by content kind"></div>
+        <ul class="det-chips">
+          {kinds.map(({ id, name, detections }) => <li>
+            {id === 'rule' || id === 'hunt'
+              ? <a href={det({ category: id === 'rule' ? 'Detection rule' : 'Hunting query' })}>{name} <strong>{number(detections)}</strong></a>
+              : <span>{name} <strong>{number(detections)}</strong></span>}
+          </li>)}
+        </ul>
+        <p class="dashboard-note">Network and file signatures ({number(kinds.find(({ id }) => id === 'signature')?.detections ?? 0)}) are the largest group: they describe traffic or file content rather than a query run in a SIEM.
+          Converted copies without a source link ({number(conversions?.detections ?? 0)}) are left out of the unique total.</p>
+      </section>
+
+      <section class="dashboard-panel det-wide">
+        <h2>Framework detection coverage</h2>
+        <p>Unique detections per framework, split by kind. Framework names come from the repository folder that carried the content; they are normalised for casing and spacing only.</p>
+        <div class="det-chart det-chart-tall" data-intel-chart="det-frameworks" role="img" aria-label="Stacked bars of unique detections per framework by content kind"></div>
+        <details data-intel-values><summary>View every framework ({namedFrameworks.length})</summary>
+          <div class="det-table-wrap">
+            <table class="det-table">
+              <thead><tr><th scope="col">Framework</th><th scope="col">Detections</th><th scope="col">Rules</th><th scope="col">Hunting</th><th scope="col">Signatures</th><th scope="col">Languages</th><th scope="col">Links</th></tr></thead>
+              <tbody>{namedFrameworks.map(({ id, name, detections, kinds, languages, infra, directory }) => <tr>
+                <th scope="row">{name}{infra ? <small>{number(infra.active ?? 0)} active hosts upstream</small> : <small>Not tracked upstream</small>}</th>
+                <td>{number(detections)}</td><td>{number(kinds.rule)}</td><td>{number(kinds.hunt)}</td><td>{number(kinds.signature)}</td>
+                <td>{languages}</td>
+                <td class="det-links"><a href={det({ family: id })}>Detections</a>{directory && <a href={path(directory.href)}>Directory</a>}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+        <p class="dashboard-note">{untracked.length} of {namedFrameworks.length} covered frameworks have no exposure entry in the infrastructure snapshot;
+          {withDirectory.length} have a matching Directory record. Neither is a judgement about the framework, only about what the two datasets observe.</p>
+      </section>
+
+      <section class="dashboard-panel det-wide">
+        <h2>Framework × language coverage</h2>
+        <p>Imported entries for the twelve best-covered frameworks against the ten largest languages. Cells count entries, so a framework with one rule converted into four languages shows four.</p>
+        <form class="det-filters" data-intel-filters="matrix" aria-label="Matrix filters">
+          <label>Framework <select name="framework"><option value="">All frameworks</option>{matrixFrameworks.map(({ id, name }) => <option value={id}>{name}</option>)}</select></label>
+          <label>Language <select name="language"><option value="">All languages</option>{matrixLanguages.map(({ id, name }) => <option value={id}>{name}</option>)}</select></label>
+          <button type="reset" class="button">Reset</button>
+          <p class="dashboard-note">Filtering hides matrix rows and columns only; the values themselves are never recalculated.</p>
+        </form>
+        <div class="det-scroll">
+          <div class="det-chart det-chart-tall det-linked det-matrix-chart" data-intel-chart="det-matrix" data-intel-form="matrix" role="img" aria-label="Heatmap of entries per framework and language"></div>
+        </div>
+        <p class="det-table-hint">On narrow screens the matrix labels are abbreviated; use the framework table above for exact figures.</p>
+      </section>
+
+      <section class="dashboard-panel det-wide">
+        <h2>Detection research opportunities</h2>
+        <p>Frameworks with upstream exposure but little or no detection content. Exposure is active hosts in the cached offensive.agency snapshot; coverage is unique detections in this library.
+          The chart plots only frameworks that have both; the table lists every framework the provider tracks.</p>
+        <div class="det-chart" data-intel-chart="det-scatter" role="img" aria-label="Scatter plot of upstream active hosts against unique detections"></div>
+        <p class="det-table-hint">Labels mark frameworks with 400+ active hosts; hover any point for its exact values. One outlier compresses the origin, so read precise
+          host-to-detection figures from the table below rather than from the cluster shape.</p>
+        <div class="det-table-wrap">
+          <table class="det-table det-sortable" data-sortable>
+            <caption>Sort by any column. “Gap” is the ratio of active hosts to unique detections, shown only where both exist.</caption>
+            <thead><tr>
+              <th scope="col" data-sort="text">Framework</th>
+              <th scope="col" data-sort="number">Active hosts</th>
+              <th scope="col" data-sort="number">All-time hosts</th>
+              <th scope="col" data-sort="number">Detections</th>
+              <th scope="col" data-sort="number">Rules</th>
+              <th scope="col" data-sort="number">Hosts per detection</th>
+              <th scope="col">Browse</th>
+            </tr></thead>
+            <tbody>{exposureRows.map(({ name, active, historical, detections, rules, href }) => <tr>
+              <th scope="row">{name}</th>
+              <td data-value={active}>{number(active)}</td>
+              <td data-value={historical}>{number(historical)}</td>
+              <td data-value={detections}>{detections ? number(detections) : <span class="det-zero">none</span>}</td>
+              <td data-value={rules}>{rules ? number(rules) : <span class="det-zero">none</span>}</td>
+              <td data-value={detections ? Math.round(active / detections) : -1}>{detections ? `${number(Math.round(active / detections))} : 1` : '—'}</td>
+              <td>{href ? <a href={href}>Detections</a> : <a href={path('dashboard/infrastructure/')}>Exposure</a>}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p class="dashboard-note">A high host-to-detection ratio is a prompt to look, not proof that detection is thin: a framework may be covered by a generic rule rather than a named one.
+          Exposure counts hosts, not victims, and does not say whether the framework was used maliciously.</p>
+      </section>
+
+      <section class="dashboard-panel">
+        <h2>MITRE ATT&amp;CK tactics</h2>
+        <p>Tactics reached by explicit technique mappings. A detection that names techniques in two tactics is counted in both, so these do not sum to the mapped total.</p>
+        <div class="det-chart" data-intel-chart="det-tactics" role="img" aria-label="Bar chart of unique detections per ATT&CK tactic"></div>
+        <p class="dashboard-note">{number(analytics.attack.mapped)} of {number(denominator)} detections state at least one technique
+          ({analytics.attack.coverage}%). Tactic names and technique identifiers come from the vendored ATT&amp;CK Enterprise taxonomy, fetched {analytics.attack.taxonomy.fetched}.</p>
+      </section>
+
+      <section class="dashboard-panel">
+        <h2>Most-mapped ATT&amp;CK techniques</h2>
+        <p>The fifteen techniques named most often across unique detections. Identifiers are read from Sigma <code>attack.t*</code> tags, <code>ATT&amp;CK:</code> annotations and mitre.org links.</p>
+        <div class="det-chart" data-intel-chart="det-techniques" role="img" aria-label="Bar chart of the most frequently mapped ATT&CK techniques"></div>
+        <details data-intel-values><summary>View all {analytics.attack.techniques.length} techniques</summary>
+          <ul class="det-values" data-attack-techniques>{analytics.attack.techniques.map(({ id, name, detections, tactics }) => <li>
+            <a href={`https://attack.mitre.org/techniques/${id.replace('.', '/')}/`}>{id}</a> <strong>{name}</strong> — {number(detections)} <small>{tactics.join(', ')}</small>
+          </li>)}</ul>
+        </details>
+      </section>
+
+      <section class="dashboard-panel">
+        <h2>Telemetry and log sources</h2>
+        <p>Log sources a detection declares, from Sigma <code>logsource</code> blocks and collected telemetry fields. Counted per unique detection.</p>
+        <div class="det-chart" data-intel-chart="det-telemetry" role="img" aria-label="Bar chart of declared log sources"></div>
+        <p class="dashboard-note">{number(analytics.declared)} of {number(denominator)} detections declare a log source.
+          {number(analytics.indeterminate)} do not, so a missing bar is a gap in metadata, not evidence that the content needs no telemetry.</p>
+        <p class="dashboard-note">A further {number(impliedDetections)} signatures need only the medium their language implies:
+          {impliedTelemetry.map(({ name, detections }) => `${name} ${number(detections)}`).join(' · ')}. Those are not counted above because the rule does not name a log source.</p>
+      </section>
+
+      <section class="dashboard-panel">
+        <h2>Source distribution</h2>
+        <p>Imported entries per repository, with the licence each is redistributed under. Packs are linked upstream rather than mirrored.</p>
+        <div class="det-chart det-chart-short" data-intel-chart="det-sources" role="img" aria-label="Bar chart of imported entries per repository"></div>
+        <ul class="det-values">
+          {repositories.map((repo) => <li><a href={repo.url}>{repo.name}</a> — {number(rules.filter(({ sources }) => sources.some(({ repository }) => repository === repo.id)).length)} entries,
+            <a href={path(`licenses/detection-library-${repo.id}.txt`)}>{repo.license}</a>, commit <code>{repo.commit.slice(0, 8)}</code></li>)}
+        </ul>
+        <ul class="det-values">{packs.map(({ id, name, publisher, url, license, formats, version }) => <li>
+          <a href={url}>{name}</a> — {publisher}, {formats.length} formats, v{version}, {license}
+          <small>Not mirrored: <a href={path(`detections/#${id}`)}>linked from the Detections page</a></small>
+        </li>)}</ul>
+      </section>
+
+      <section class="dashboard-panel det-wide">
+        <h2>Library growth</h2>
+        {growth.length > 1
+          ? <p>Unique detections recorded by the daily collection workflow. The series begins when growth recording was added, so it does not describe the library's full history.</p>
+          : <p>The daily collection workflow records one aggregate row per collection day. Only {growth.length === 1 ? 'one day is recorded so far' : 'no day is recorded yet'}, so there is no
+              line to draw: a single point would describe the snapshot, not growth.</p>}
+        {growth.length > 1 && <div class="det-chart det-chart-short" data-intel-chart="det-growth" role="img" aria-label="Line chart of library size over collection days"></div>}
+        {growth.length > 1 && <details data-intel-values><summary>View values</summary>
+          <table class="det-table">
+            <thead><tr><th scope="col">Day</th><th scope="col">Unique</th><th scope="col">Rules</th><th scope="col">Hunting</th><th scope="col">Signatures</th><th scope="col">Frameworks</th><th scope="col">Techniques</th></tr></thead>
+            <tbody>{growth.map((row) => <tr><th scope="row">{row.date}</th><td>{number(row.unique)}</td><td>{number(row.rules)}</td><td>{number(row.hunts)}</td>
+              <td>{number(row.signatures)}</td><td>{number(row.frameworks)}</td><td>{number(row.techniques)}</td></tr>)}</tbody>
+          </table>
+        </details>}
+      </section>
+    </div>
+
+    <section class="dashboard-panel det-intro" aria-label="Method">
+      <p><strong>Method.</strong> Groups are formed on <code>originalId</code> when the importer recorded one, otherwise on the entry identifier; retired entries are excluded.
+        Framework and language totals are computed from the same groups, so the sections agree with each other. Counts describe the library as committed, not what any organisation runs.</p>
+      <p><strong>Related views.</strong> <a href={path('detections/')}>Browse the detection library</a> ·
+        <a href={path('dashboard/infrastructure/')}>Infrastructure Intelligence</a> for the exposure figures used above ·
+        <a href={path('dashboard/feeds/')}>Feed Intelligence</a> for collection health.</p>
+    </section>
+  </div>
+  <script type="application/json" id="det-payload" set:html={payloadJson} />
+  <script>
+    import { lazyIntelCharts } from '../../lib/intel-charts';
+
+    lazyIntelCharts(document, 'det-payload');
+
+    const table = document.querySelector<HTMLTableElement>('[data-sortable]');
+    table?.querySelectorAll<HTMLTableCellElement>('th[data-sort]').forEach((header, index) => {
+      header.tabIndex = 0;
+      header.setAttribute('role', 'button');
+      const sort = () => {
+        const body = table.tBodies[0];
+        const ascending = header.getAttribute('aria-sort') !== 'ascending';
+        table.querySelectorAll('th[data-sort]').forEach((other) => other.removeAttribute('aria-sort'));
+        header.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
+        [...body.rows].sort((a, b) => {
+          const left = a.cells[index].dataset.value ?? a.cells[index].textContent ?? '';
+          const right = b.cells[index].dataset.value ?? b.cells[index].textContent ?? '';
+          const numeric = header.dataset.sort === 'number';
+          const result = numeric ? Number(left) - Number(right) : left.localeCompare(right);
+          return ascending ? result : -result;
+        }).forEach((row) => body.append(row));
+      };
+      header.addEventListener('click', sort);
+      header.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); sort(); }
+      });
+    });
+  </script>
+  <style>
+    .det-intel { display: grid; gap: .9rem; }
+    .det-intro p { margin: 0 0 .45rem; color: var(--muted); font-size: .87rem; line-height: 1.6; max-width: 95ch; }
+    .det-intro p:last-child { margin-bottom: 0; }
+    .det-intro strong { color: var(--heading); }
+    .det-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+    .det-kpi { display: grid; gap: .18rem; padding: .8rem .95rem; border-left: 2px solid color-mix(in srgb, var(--accent) 62%, transparent); }
+    .det-kpi .ui-icon { color: var(--accent); }
+    .det-kpi strong { color: var(--accent); font: 700 clamp(1.5rem, 2.6vw, 2rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+    .det-kpi span { color: var(--heading); font-size: .82rem; font-weight: 650; }
+    .det-kpi small { color: var(--muted); font-size: .72rem; line-height: 1.45; }
+    .det-grid { display: grid; gap: .8rem; grid-template-columns: minmax(0, 1fr); align-items: start; }
+    @media (min-width: 56rem) { .det-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .det-wide { grid-column: 1 / -1; }
+    .det-chart { min-height: 250px; }
+    .det-chart-tall { min-height: 300px; }
+    .det-chart-short { min-height: 180px; }
+    .det-chart-pie { height: 300px; }
+    .det-scroll { overflow-x: auto; }
+    @media (max-width: 760px) { .det-matrix-chart { min-width: 34rem; } }
+    .det-linked { cursor: pointer; }
+    .det-filters { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: end; margin: .6rem 0 .2rem; }
+    .det-filters label { display: grid; gap: .2rem; font-size: .78rem; color: var(--muted); flex: 0 1 12rem; min-width: 8rem; }
+    .det-filters select { min-height: 2.4rem; background: var(--panel); }
+    .det-filters button { flex: 0 0 auto; }
+    .det-filters .dashboard-note { flex-basis: 100%; margin: 0; }
+    .det-table-wrap { overflow-x: auto; margin-top: .5rem; }
+    .det-table { border-collapse: collapse; width: 100%; }
+    .det-table caption { caption-side: top; text-align: start; color: var(--muted); font-size: .75rem; padding-bottom: .35rem; }
+    .det-table th, .det-table td { border-bottom: 1px solid var(--border); padding: .42rem .5rem; text-align: start; vertical-align: top; }
+    .det-table td { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .det-table thead th { color: var(--heading); font-size: .74rem; text-transform: uppercase; letter-spacing: .04em; white-space: nowrap; }
+    .det-table thead th[data-sort] { cursor: pointer; }
+    .det-table thead th[aria-sort] { color: var(--accent); }
+    .det-table tbody th { color: var(--heading); font-weight: 600; }
+    .det-table small { display: block; color: var(--muted); font-size: .7rem; font-weight: 400; }
+    .det-links { display: flex; flex-wrap: wrap; gap: .15rem .6rem; }
+    .det-zero { color: color-mix(in srgb, var(--accent) 70%, var(--muted)); }
+    .det-chips { display: flex; flex-wrap: wrap; gap: .3rem .45rem; list-style: none; padding: 0; margin: .6rem 0 0; }
+    .det-chips a, .det-chips span { display: inline-flex; gap: .35rem; align-items: baseline; padding: .2rem .5rem; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--heading); font-size: .74rem; text-decoration: none; }
+    .det-chips a:hover, .det-chips a:focus-visible { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); }
+    .det-chips strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+    .det-chips span { color: var(--muted); }
+    .det-values { display: grid; gap: .3rem; margin: .5rem 0 0; padding-inline-start: 0; list-style: none; color: var(--muted); font-size: .8rem; }
+    .det-values strong { color: var(--heading); font-weight: 600; }
+    .det-values small { display: block; color: var(--muted); font-size: .72rem; }
+    .det-table-hint { display: none; color: var(--muted); font-size: .75rem; }
+    .det-intro :global(code) { color: var(--accent); }
+    @media (max-width: 760px) {
+      .det-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .det-kpi strong { font-size: 1.35rem; }
+      .det-filters label { flex: 1 1 8rem; }
+      .det-filters button { flex: 1 1 100%; }
+      .det-table { min-width: 34rem; }
+      .det-table-hint { display: block; }
+    }
+  </style>
+</BaseLayout>

@@ -3,6 +3,7 @@ import detectionReferences from '../../data/detection-references.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { loadDetectionLibrary } from '../lib/detection-library-data';
+import { detectionAnalytics } from '../lib/detection-analytics';
 import { path } from '../lib/utils';
 
 const { repositories, rules } = loadDetectionLibrary();
@@ -11,6 +12,7 @@ const controls = [
   { key: 'platform', label: 'Platform', values: [...new Set(rules.map(({ platform }) => platform))].sort() },
   { key: 'category', label: 'Category', values: [...new Set(rules.map(({ category }) => category))].sort() },
 ] as const;
+const families = detectionAnalytics().frameworks.filter(({ generic }) => !generic);
 const base = path('downloads/detection-library/');
 ---
 <BaseLayout accent="amber" title="Detections" heading="Threat Hunting Library"
@@ -32,13 +34,18 @@ const base = path('downloads/detection-library/');
               {values.map((value) => <option>{value}</option>)}
             </select></label>
           ))}
+          <label><span>Framework</span><select name="family">
+            <option value="">All</option>
+            {families.map(({ id, name }) => <option value={id}>{name}</option>)}
+          </select></label>
           <label><span>Repository</span><select name="repository">
             <option value="">All</option>
             {repositories.map(({ id, name }) => <option value={id}>{name}</option>)}
           </select></label>
         </div>
       </form>
-      <p class="hunting-count" data-hunting-count role="status">{rules.length.toLocaleString()} entries</p>
+      <p class="hunting-count"><span data-hunting-count role="status">{rules.length.toLocaleString()} entries</span>
+        <a class="hunting-insight" href={path('dashboard/detections/')}>View Detection Intelligence <Icon name="chart" /></a></p>
       <div class="hunting-grid" data-hunting-grid></div>
       <p class="empty" data-hunting-empty hidden>No rules match these filters.</p>
       <noscript><p class="empty">Open a repository to browse the rules without JavaScript.</p></noscript>

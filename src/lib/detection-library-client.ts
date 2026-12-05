@@ -13,7 +13,8 @@ const count = element('[data-hunting-count]');
 const pagination = element('[data-hunting-pagination]');
 const previous = element<HTMLButtonElement>('[data-hunting-prev]');
 const next = element<HTMLButtonElement>('[data-hunting-next]');
-const controls = ['q', 'format', 'platform', 'category', 'repository'] as const;
+const controls = ['q', 'format', 'platform', 'category', 'family', 'repository'] as const;
+const familyKey = (value?: string) => (value ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const pageSize = 36;
 const chunks = new Map<number, Promise<DetectionRule[]>>();
 const normalization = (value: string) => value.normalize('NFKC').toLowerCase();
@@ -55,6 +56,7 @@ function filter(refresh = true) {
     (!value('format') || row.format === value('format')) &&
     (!value('platform') || row.platform === value('platform')) &&
     (!value('category') || row.category === value('category')) &&
+    (!value('family') || familyKey(row.family) === value('family')) &&
     (!value('repository') || row.repositories.includes(value('repository'))) &&
     terms.every((term) => row.search.includes(term)),
   );

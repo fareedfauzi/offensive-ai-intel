@@ -1,11 +1,12 @@
 ---
 import { path } from '../lib/utils';
-type View = 'threat' | 'infrastructure' | 'feeds';
+type View = 'threat' | 'infrastructure' | 'feeds' | 'detection';
 const { current } = Astro.props as { current: View };
 const tabs: [View, string, string][] = [
   ['threat', 'Threat Activity', path()],
   ['infrastructure', 'Infrastructure Intelligence', path('dashboard/infrastructure/')],
   ['feeds', 'Feed Intelligence', path('dashboard/feeds/')],
+  ['detection', 'Detection Intelligence', path('dashboard/detections/')],
 ];
 const routes = Object.fromEntries(tabs.map(([id, , href]) => [id, href]));
 ---
@@ -13,7 +14,7 @@ const routes = Object.fromEntries(tabs.map(([id, , href]) => [id, href]));
   {tabs.map(([id, label, href]) => <a href={href} data-view={id} aria-current={current === id ? 'page' : undefined}>{label}</a>)}
 </nav>
 <script is:inline define:vars={{ routes, current }}>
-  // Hash aliases (#threat, #infrastructure, #feeds) resolve to the dedicated view URLs, so only one view is ever rendered.
+  // Hash aliases (#threat, #infrastructure, #feeds, #detection) resolve to the dedicated view URLs, so only one view is ever rendered.
   (() => {
     const go = () => {
       const view = location.hash.slice(1).toLowerCase();

@@ -6,7 +6,7 @@ import { path } from '../lib/utils';
 
 export const GET: APIRoute = ({ site }) => {
   const routes = [
-    'dashboard/infrastructure/', 'dashboard/feeds/',
+    'dashboard/infrastructure/', 'dashboard/feeds/', 'dashboard/detections/',
     ...navigation.map(([, route]) => route),
     ...Object.keys(directoryCategories).map(directoryCategoryRoute),
     ...loadData()['threat-actors'].map(({ id }) => actorRoute(id)),
