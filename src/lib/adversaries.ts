@@ -83,6 +83,7 @@ export function actorSearchText({ actor, events }: ActorProfile) {
     evidence[actor.evidence_type],
     ...actor.services,
     ...actor.ai_use.map((key) => useLabels[key]),
+    actor.usage,
     ...actor.campaigns,
     ...events.map(({ title, description }) => `${title} ${description}`),
   ].filter(Boolean).join(' ');

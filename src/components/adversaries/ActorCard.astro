@@ -1,15 +1,13 @@
 ---
 import CountryFlag from '../CountryFlag.astro';
 import Icon from '../Icon.astro';
-import ActorMark from './ActorMark.astro';
-import { actorFields, actorSearchText, motivationLabels, operationLabels, typeLabels, useLabels } from '../../lib/adversaries';
+import { actorFields, actorSearchText, motivationLabels, typeLabels, useLabels } from '../../lib/adversaries';
 import { countryName } from '../../lib/countries';
 import { path } from '../../lib/utils';
-import { evidence } from '../../lib/schemas';
 import type { ActorProfile } from '../../lib/adversaries';
 
 const { profile, tags = 4 } = Astro.props as { profile: ActorProfile; tags?: number };
-const { actor, tools, categories, operation, first, latest, reports } = profile;
+const { actor, tools, categories, first, latest, reports } = profile;
 const href = path(`adversaries/${actor.id}/`);
 const shown = categories.slice(0, tags);
 const extra = categories.length - shown.length;
@@ -21,14 +19,10 @@ const extra = categories.length - shown.length;
   data-fields={JSON.stringify(actorFields(profile))}
 >
   <div class="actor-card-head">
-    <ActorMark name={actor.name} type={actor.actor_type} />
-    <div class="actor-identity">
-      <h3 class="actor-name"><a href={href}>{actor.name}</a></h3>
-      {actor.aliases.length > 0 && (
-        <p class="actor-aliases">Also tracked as {actor.aliases.join(' · ')}</p>
-      )}
-    </div>
-    <span class="actor-evidence" data-evidence={actor.evidence_type}>{evidence[actor.evidence_type]}</span>
+    <h3 class="actor-name"><a href={href}>{actor.name}</a></h3>
+    {actor.aliases.length > 0 && (
+      <p class="actor-aliases">Also tracked as {actor.aliases.join(' · ')}</p>
+    )}
   </div>
 
   <ul class="actor-attrib">
@@ -37,8 +31,9 @@ const extra = categories.length - shown.length;
     ))}
     {actor.actor_type && <li>{typeLabels[actor.actor_type]}</li>}
     {actor.motivation && <li>{motivationLabels[actor.motivation]}</li>}
-    {operation && <li>{operationLabels[operation]} operations</li>}
   </ul>
+
+  <p class="actor-summary" title={actor.usage}>{actor.usage}</p>
 
   <div class="actor-tools">
     <span class="actor-kicker">AI tooling</span>
@@ -81,28 +76,11 @@ const extra = categories.length - shown.length;
   .actor-card:target { border-color: var(--link); }
   .actor-card[hidden] { display: none; }
 
-  .actor-card-head { display: flex; align-items: flex-start; gap: .65rem; }
-  .actor-identity { min-width: 0; flex: 1 1 auto; display: grid; gap: .15rem; }
+  .actor-card-head { display: grid; gap: .15rem; }
   .actor-name { margin: 0; font-size: 1.02rem; line-height: 1.25; letter-spacing: -.01em; }
   .actor-name a { color: var(--heading); text-decoration: none; }
   .actor-name a:hover { color: var(--accent); text-decoration: underline; }
   .actor-aliases { margin: 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
-  .actor-evidence {
-    flex: 0 0 auto;
-    color: var(--muted);
-    font: 600 .6rem/1 var(--font-mono);
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    border: 1px solid var(--border);
-    border-radius: .3rem;
-    padding: .25rem .35rem;
-    text-align: right;
-    max-width: 7.5rem;
-  }
-  .actor-evidence[data-evidence='observed'] {
-    color: var(--accent);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-  }
 
   .actor-attrib {
     list-style: none;
@@ -125,6 +103,17 @@ const extra = categories.length - shown.length;
   }
   .actor-country { color: var(--heading); }
 
+  .actor-summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.5;
+  }
+
   .actor-tools { display: grid; gap: .2rem; }
   .actor-kicker { color: var(--muted); font: 650 .62rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
   .actor-tool-list { color: var(--heading); font-size: .8rem; line-height: 1.45; }
@@ -146,7 +135,7 @@ const extra = categories.length - shown.length;
     display: flex;
     align-items: flex-end;
     gap: .75rem;
-    margin-top: auto;
+    margin-top: .1rem;
     padding-top: .6rem;
     border-top: 1px solid var(--border);
   }
