@@ -58,3 +58,7 @@ See the [implementation plan](IMPLEMENTATION_PLAN.md) and the [future automation
 ## Infrastructure exposure feeds
 
 Infrastructure Hunting includes a passive Exposure view with per-source statistics, freshness, and attribution. The Pages workflow refreshes it daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.
+
+## Detection catalog updates
+
+The **Check detection catalog updates** workflow runs daily at 11:37 UTC (19:37 Malaysia time) and can also run manually. Its Actions summary compares the cataloged revisions with the current upstream default branches and links to changes for review. The check reads Git references and leaves the published catalog untouched.

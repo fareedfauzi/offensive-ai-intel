@@ -1,0 +1,14 @@
+[
+  {
+    "name": "ARTEX KQL Hunting Playbook",
+    "repo": "mrvcode/artex-kql-hunting-playbook",
+    "commit": "b2541d4fe22d3b1b2261c0325457c64057a3f738",
+    "description": "KQL hunts and templates for Microsoft Sentinel and Defender XDR, plus a Sentinel analytics rule."
+  },
+  {
+    "name": "Secure Data Solutions ARTEX Hunting Pack",
+    "repo": "SecureDataSolutions/artex-hunting-pack",
+    "commit": "9c1ff50be6b2bc6cee5c1cc1d587e42d3d9b9321",
+    "description": "Defensive KQL hunts and Suricata signatures for ARTEX and CyberStrikeAI."
+  }
+]

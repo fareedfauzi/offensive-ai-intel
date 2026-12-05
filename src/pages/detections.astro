@@ -1,4 +1,5 @@
 ---
+import detectionReferences from '../../data/detection-references.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { loadDetectionLibrary } from '../lib/detection-library-data';
@@ -13,7 +14,7 @@ const controls = [
 const base = path('downloads/detection-library/');
 ---
 <BaseLayout accent="amber" title="Detections" heading="Threat Hunting Library"
-  description="Search defensive detection rules and hunting queries from ThreatDefence and MalwareMustDie.">
+  description="Search defensive detection rules and hunting queries and explore related upstream hunting packs.">
   <div class="hunting-library" data-detection-library data-base={base}>
     <div class="hunting-results">
       <form class="hunting-filters" data-hunting-filters>
@@ -55,6 +56,13 @@ const base = path('downloads/detection-library/');
           <p>{rules.filter(({ sources }) => sources.some(({ repository }) => repository === repo.id)).length.toLocaleString()} entries</p>
           <p><a href={path(`licenses/detection-library-${repo.id}.txt`)}>{repo.license}</a> <code>{repo.commit.slice(0, 8)}</code></p>
           <button type="button" class="button" data-hunting-repository={repo.id}>Browse rules</button>
+        </section>
+      ))}
+      <h2>Linked hunting packs</h2>
+      {detectionReferences.map(({ name, repo, description }) => (
+        <section>
+          <h3><a href={`https://github.com/${repo}`}>{name} <Icon name="external" /></a></h3>
+          <p>{description}</p>
         </section>
       ))}
     </aside>
