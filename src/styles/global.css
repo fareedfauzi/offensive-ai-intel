@@ -293,7 +293,6 @@ details[open] > summary > .ui-icon { transform: rotate(90deg); }
   height: auto;
   border-radius: .55rem;
 }
-[data-theme='light'] .brand-wordmark { background: #080c19; }
 @media (max-width: 440px) {
   .brand-wordmark { width: min(100%, 12rem); }
 }
