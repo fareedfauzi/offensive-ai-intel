@@ -1,0 +1,38 @@
+---
+import FeedsLayout from '../../layouts/FeedsLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
+import { sources } from '../../lib/infrastructure-feeds';
+import { path } from '../../lib/utils';
+
+const snapshot = loadInfrastructureSnapshot();
+const coverage = snapshot.sources.filter(({ lastGood }) => lastGood?.summary.frameworks?.length);
+const format = (value?: number) => value?.toLocaleString('en') ?? '—';
+---
+<FeedsLayout current="infrastructure">
+  <section class="feed-panel" aria-labelledby="infrastructure-title">
+    <h2 id="infrastructure-title">Infrastructure observations</h2>
+    <p class="feed-note">The public cache provides source-scoped observations. For individual records, consult the original provider. Exposed software does not establish malicious activity.</p>
+    <div class="feed-actions">
+      <a class="button" href={path('feeds/')}>Browse curated threat IOCs</a>
+      <a href={path('dashboard/infrastructure/')}>Infrastructure analytics <Icon name="chevron" /></a>
+    </div>
+  </section>
+  <div class="feed-table-wrap">
+    <table class="feed-table" aria-label="Infrastructure source coverage">
+      <thead><tr><th scope="col">Source</th><th scope="col">Recent or reported hosts</th><th scope="col" class="feed-wide">Observation context</th><th scope="col">Details</th></tr></thead>
+      <tbody>
+        {coverage.map(({ id, status, lastGood }) => {
+          const summary = lastGood!.summary;
+          return <tr>
+            <th scope="row"><a href={sources[id].url}>{sources[id].name} <Icon name="external" /></a></th>
+            <td>{format(summary.activeHosts ?? summary.reportedHosts)}{status === 'error' && <small> · Stored snapshot</small>}</td>
+            <td class="feed-wide">{sources[id].context}</td>
+            <td><a href={`${path('feeds/sources/')}#${id}`}>Source details</a></td>
+          </tr>;
+        })}
+        {coverage.length === 0 && <tr><td colspan="4">Infrastructure coverage is unavailable.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+</FeedsLayout>

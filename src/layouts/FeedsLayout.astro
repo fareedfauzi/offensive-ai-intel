@@ -7,8 +7,8 @@ import '../styles/feeds.css';
 
 const { current } = Astro.props as { current: 'infrastructure' | 'iocs' | 'sources' };
 const tabs = [
-  ['infrastructure', 'feeds/', 'Infrastructure', 'binoculars'],
-  ['iocs', 'feeds/iocs/', 'Threat IOCs', 'crosshairs'],
+  ['iocs', 'feeds/', 'Threat IOCs', 'crosshairs'],
+  ['infrastructure', 'feeds/infrastructure/', 'Infrastructure', 'binoculars'],
   ['sources', 'feeds/sources/', 'Sources', 'link'],
 ] as const;
 const { sources } = loadInfrastructureSnapshot();
@@ -17,7 +17,7 @@ const date = (value: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medi
 const cached = sources.filter(({ lastGood }) => lastGood).length;
 const failed = sources.filter(({ status }) => status === 'error').length;
 ---
-<BaseLayout accent="cyan" title={current === 'infrastructure' ? 'Intelligence Feeds' : `Intelligence Feeds · ${current === 'iocs' ? 'Threat IOCs' : 'Sources'}`}
+<BaseLayout accent="cyan" title={current === 'iocs' ? 'Intelligence Feeds' : `Intelligence Feeds · ${current === 'infrastructure' ? 'Infrastructure' : 'Sources'}`}
   heading="Intelligence Feeds" description="Track, search and correlate offensive AI infrastructure and reported threat indicators.">
   <div class="feed-status" slot="heading-actions">
     <span><Icon name="chart" /> Daily collection</span>

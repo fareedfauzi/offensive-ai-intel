@@ -54,6 +54,6 @@ The static JSON download omits transport cache metadata. Defensive Networks is l
 
 ## Feeds interface
 
-The top-level Feeds module has separate Infrastructure, Threat IOCs, and Sources views. Infrastructure shows provider coverage in source-specific units and links to the original providers. Full exposure analytics are in the Dashboard. The previous /infrastructure/exposure/ route redirects to /feeds/.
+The top-level Feeds module opens the Threat IOCs list at /feeds/ and has separate Infrastructure and Sources tabs. The previous /feeds/iocs/ route redirects to /feeds/. Infrastructure shows provider coverage in source-specific units and links to the original providers. Full exposure analytics are in the Dashboard. The previous /infrastructure/exposure/ route redirects to /feeds/.
 
 Threat IOCs uses the existing curated malware hash records and displays their cited research context. The search, detail panel, pagination and filtered CSV, JSON and TXT exports run in the browser using the built page. TXT contains hashes only. CSV and JSON retain source and research fields. Source coverage, attribution and redistribution terms sit in the Sources table. Wiz remains aggregate-only and Defensive Networks remains source-only. The daily workflow and its committed last-good snapshots serve all feed views.
