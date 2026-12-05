@@ -193,7 +193,7 @@ export const schemas = {
   }),
   infrastructure: z.strictObject({
     id, name: text, family: text, tool: id.optional(), platform: text, signal: text, query: text,
-    reference: url.optional(), last_verified: date, notes: text,
+    reference: url.optional(), author: text.optional(), license_url: url.optional(), last_verified: date, notes: text,
     scope: z.enum(['exposed software', 'confirmed malicious infrastructure']),
   }),
   iocs: z.strictObject({

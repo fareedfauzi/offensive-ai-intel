@@ -60,6 +60,11 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
               <p class="catalog-note">{row.notes}</p>
             </header>
             <pre class="catalog-query" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
+            {row.author && (
+              <p class="catalog-credit">
+                Athar · {row.author}{row.license_url && <> · <a href={row.license_url}>DRL 1.1</a></>}
+              </p>
+            )}
             <footer class="catalog-actions">
               <CopyButton value={row.query} label="Copy query" iconOnly />
               {service && (
@@ -70,7 +75,8 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
               )}
               {row.reference && (
                 <a class="button" href={row.reference} target="_blank" rel="noopener noreferrer"
-                  aria-label="Open related reporting in a new tab" title="Related reporting">
+                  aria-label={row.author ? "Open original Athar rule in a new tab" : "Open related reporting in a new tab"}
+                  title={row.author ? "Original Athar rule" : "Related reporting"}>
                   <Icon name="book" />
                 </a>
               )}
@@ -104,7 +110,19 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     font-family: 'Infra Query Han';
     src: url('../assets/infra-query-han.woff2') format('woff2');
     font-display: swap;
-    unicode-range: U+81EA, U+4E3B, U+6E17, U+900F, U+6D4B, U+8BD5, U+63A7, U+5236, U+53F0;
+    unicode-range: U+81EA, U+4E3B, U+6E17, U+900F, U+6D4B, U+8BD5, U+63A7, U+5236, U+53F0, U+9A71, U+52A8, U+7684, U+7CFB, U+7EDF, U+5F8B, U+578B;
+  }
+  @font-face {
+    font-family: 'Infra Query Kana';
+    src: url('../assets/infra-query-kana.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+30DA, U+30CD, U+30C8, U+30EC, U+30FC, U+30B7, U+30E7, U+30F3, U+30C6, U+30B9, U+30B3, U+30BD, U+30EB;
+  }
+  @font-face {
+    font-family: 'Infra Query Hangul';
+    src: url('../assets/infra-query-hangul.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+C790, U+C728, U+CE68, U+D22C, U+D14C, U+C2A4, U+D2B8, U+CF58, U+C194;
   }
   :global(main:has(.catalog-grid) .page-heading) { padding: 1rem 1.2rem; }
   :global(main:has(.catalog-grid) .page-heading h1) { font-size: clamp(1.9rem, 4vw, 3rem); }
@@ -172,6 +190,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     background: #f2f5fa;
   }
   .catalog-card .catalog-note { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .catalog-card .catalog-credit { margin: 0; color: var(--muted); font-size: .7rem; }
   .catalog-query {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -179,7 +198,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: .4rem;
-    font: .81rem/1.5 'Infra Query Han', var(--font-mono);
+    font: .81rem/1.5 'Infra Query Han', 'Infra Query Kana', 'Infra Query Hangul', var(--font-mono);
   }
   .catalog-query code {
     font-family: inherit;

@@ -434,3 +434,323 @@
   signal: HTTP page metadata
   query: http.title:"REDCELL"
   notes: Check the redcell theme marker alongside the page title.
+- id: athar-artex-antifox-favicon-nov26-fofa
+  name: Console favicon
+  family: AntiFox
+  tool: antifox
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="-1356779733"
+  notes: Related builds can reuse an icon. Check the console title.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_antifox_favicon_nov26.yml
+  author: Tomoki Murota (@reservoir-cmyk)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-antifox-favicon-nov26-shodan
+  name: Console favicon
+  family: AntiFox
+  tool: antifox
+  platform: Shodan
+  signal: Console favicon
+  query: http.favicon.hash:-1356779733
+  notes: Related builds can reuse an icon. Check the console title.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_antifox_favicon_nov26.yml
+  author: Tomoki Murota (@reservoir-cmyk)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-antifox-nov26-fofa
+  name: Title and product name
+  family: AntiFox
+  tool: antifox
+  platform: FOFA
+  signal: Title and product name
+  query: title="自主渗透测试控制台" && title="AntiFox"
+  notes: Combines an ARTEX-family title with AntiFox branding.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_antifox_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-artex-favicon-nov26-fofa
+  name: Alternate family favicons
+  family: ARTEX family
+  tool: artex
+  platform: FOFA
+  signal: Alternate family favicons
+  query: icon_hash="-576220750" || icon_hash="-1898746557"
+  notes: This matches either of two icons shared by ARTEX builds and derivatives.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_artex_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-artex-favicon-nov26-shodan
+  name: Alternate family favicons
+  family: ARTEX family
+  tool: artex
+  platform: Shodan
+  signal: Alternate family favicons
+  query: http.favicon.hash:-576220750,-1898746557
+  notes: This matches either of two icons shared by ARTEX builds and derivatives.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_artex_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-artex-nov26-fofa
+  name: Title with name or favicon
+  family: ARTEX family
+  tool: artex
+  platform: FOFA
+  signal: Title with name or favicon
+  query: title="自主渗透测试控制台" && (title="ARTEX" || icon_hash="-576220750")
+  notes: A title and a second branding signal make the match more specific.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_artex_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-llm-console-nov26-fofa
+  name: Console interface phrase
+  family: ARTEX family
+  tool: artex
+  platform: FOFA
+  signal: Console interface phrase
+  query: '"LLM 驱动的自主渗透测试系统控制台"'
+  notes: Confirm that the phrase appears on a console. It can also occur in documentation.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_llm_console_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-nov26-shodan
+  name: Localized console titles
+  family: ARTEX family
+  tool: artex
+  platform: Shodan
+  signal: Localized console titles
+  query: title:"自主渗透测试控制台","자율 침투 테스트 콘솔","自律型ペネトレーションテストコンソール"
+  notes: Different releases can use localized titles. Corroborate with interface assets.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-nov26-censys
+  name: Localized console titles
+  family: ARTEX family
+  tool: artex
+  platform: Censys
+  signal: Localized console titles
+  query: host.services.endpoints.http.html_title=~".*自主渗透测试控制台"
+  notes: Different releases can use localized titles. Corroborate with interface assets.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-artex-nov26-fofa
+  name: Localized console titles
+  family: ARTEX family
+  tool: artex
+  platform: FOFA
+  signal: Localized console titles
+  query: title="自主渗透测试控制台"
+  notes: Different releases can use localized titles. Corroborate with interface assets.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_artex_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-autocve-favicon-nov26-fofa
+  name: Console favicon
+  family: AutoCVE
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="1166126950"
+  notes: Confirm that the surrounding interface belongs to AutoCVE.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_autocve_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-autocve-nov26-fofa
+  name: Exact console title
+  family: AutoCVE
+  platform: FOFA
+  signal: Exact console title
+  query: title=="AutoCVE"
+  notes: Check the icon or page content to corroborate the title.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_autocve_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cairn-cert-nov26-urlscan
+  name: Certificate issuer in scan history
+  family: Cairn
+  tool: cairn
+  platform: urlscan
+  signal: Certificate issuer in scan history
+  query: page.tlsIssuer:"Cairn auto-generated TLS certificate"
+  notes: Custom certificates can omit the default Cairn issuer.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cairn_cert_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cairn-cert-org-nov26-shodan
+  name: Certificate organization
+  family: Cairn
+  tool: cairn
+  platform: Shodan
+  signal: Certificate organization
+  query: ssl:"Cairn Platform"
+  notes: Check the organization value alongside other Cairn interface evidence.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cairn_cert_org_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cyber-harness-nov26-shodan
+  name: Workbench title and theme
+  family: cyber-harness
+  platform: Shodan
+  signal: Workbench title and theme
+  query: http.title:"Cyber" http.html:"cyber-theme"
+  notes: The title is generic. The theme marker narrows the match to the workbench.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cyber_harness_nov26.yml
+  author: Marco Pedrinazzi (@pedrinazziM)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cyberstrikeai-favicon-nov26-fofa
+  name: Console favicon
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="-1349384020"
+  notes: The icon is associated with one build. Check console branding for confirmation.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cyberstrikeai_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cyberstrikeai-nov26-fofa
+  name: Exact console title
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: FOFA
+  signal: Exact console title
+  query: title=="CyberStrikeAI"
+  notes: A relabeled console may return a different title.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cyberstrikeai_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-cyberstrikeai-wordmark-nov26-fofa
+  name: Console wordmark markup
+  family: CyberStrikeAI
+  tool: cyberstrikeai
+  platform: FOFA
+  signal: Console wordmark markup
+  query: body="CyberStrike</span><span class=\"brand-wordmark__ai\">AI"
+  notes: The matching markup can persist when the page title differs.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_cyberstrikeai_wordmark_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-deepaudit-favicon-nov26-fofa
+  name: Console favicon
+  family: DeepAudit
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="-757437337"
+  notes: Check the title and page branding before assigning the product.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_deepaudit_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-deepaudit-nov26-fofa
+  name: Exact console title
+  family: DeepAudit
+  platform: FOFA
+  signal: Exact console title
+  query: title=="DeepAudit"
+  notes: Unrelated products can share this title. Corroborate with the icon or UI.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_deepaudit_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-pentagi-cert-nov26-urlscan
+  name: Default CA in scan history
+  family: PentAGI
+  tool: pentagi
+  platform: urlscan
+  signal: Default CA in scan history
+  query: page.tlsIssuer:"PentAGI CA"
+  notes: A custom certificate can omit the default issuer. Check the scan date.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_pentagi_cert_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-pentagi-favicon-nov26-fofa
+  name: Console favicon
+  family: PentAGI
+  tool: pentagi
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="-1596753120"
+  notes: Use the icon alongside other PentAGI service details.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_pentagi_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-pentagi-favicon-sha256-nov26-urlscan
+  name: Favicon SHA-256 in scan history
+  family: PentAGI
+  tool: pentagi
+  platform: urlscan
+  signal: Favicon SHA-256 in scan history
+  query: hash:ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb
+  notes: The digest is tied to exact icon bytes. Changed assets can be absent.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_pentagi_favicon_sha256_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-redamon-favicon-nov26-fofa
+  name: Console favicon
+  family: RedAmon
+  tool: redamon
+  platform: FOFA
+  signal: Console favicon
+  query: icon_hash="964522141"
+  notes: Check the icon alongside the RedAmon title or dashboard description.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_redamon_favicon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
+- id: athar-redamon-nov26-fofa
+  name: Exact console title
+  family: RedAmon
+  tool: redamon
+  platform: FOFA
+  signal: Exact console title
+  query: title=="RedAmon"
+  notes: Use another interface artifact to corroborate the product.
+  reference: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/rules/offensive-tool/aof_redamon_nov26.yml
+  author: Gameel Ali (@MalGamy12)
+  license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
+  last_verified: 2026-12-05
+  scope: exposed software
