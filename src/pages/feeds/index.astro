@@ -1,157 +1,30 @@
 ---
 import FeedsLayout from '../../layouts/FeedsLayout.astro';
-import CopyButton from '../../components/CopyButton.astro';
-import Empty from '../../components/Empty.astro';
-import Filters from '../../components/Filters.astro';
-import Icon from '../../components/Icon.astro';
 import { loadData } from '../../lib/data-loader';
 import { iocTypes } from '../../lib/schemas';
-import { articleLink, dateLabel, options, path, toolLink } from '../../lib/utils';
+import { dateLabel, defang } from '../../lib/utils';
 
-const data = loadData();
-const rows = data.iocs.filter(({ type }) => type === 'md5' || type === 'sha1' || type === 'sha256')
+const rows = loadData().iocs.filter(({ type }) => type === 'md5' || type === 'sha1' || type === 'sha256')
   .sort((a, b) => b.date_added.localeCompare(a.date_added));
-const names = new Map(data['threat-actors'].map(({ id, name }) => [id, name]));
-const tools = new Map(data.tools.map((tool) => [tool.id, tool]));
-const types = [...new Set(rows.map(({ type }) => type))].map((type): [string, string] => [type, iocTypes[type]]);
 ---
 <FeedsLayout current="iocs">
-  <section data-list data-query-filters data-ioc-explorer data-result-label="indicator" aria-labelledby="ioc-title">
+  <section aria-labelledby="ioc-title">
     <h2 id="ioc-title">Research-associated indicators</h2>
-    <p class="feed-note">Curated malware sample hashes with original research context. The added date records catalog entry; observation dates appear when supplied by the source.</p>
-    <Filters label="Search by indicator or context" filters={[
-      { key: 'type', label: 'Type', options: types },
-      { key: 'campaign', label: 'Campaign', options: options(rows.flatMap(({ campaign }) => campaign ?? [])) },
-    ]}>
-      <button class="button" type="button" data-ioc-reset>Reset filters</button>
-    </Filters>
-    {rows.length > 0 && <>
-      <div class="feed-actions" data-export-actions hidden>
-        <span class="feed-note">Export matching indicators</span>
-        {['CSV', 'JSON', 'TXT'].map((format) => <button class="button" type="button" data-ioc-export={format}><Icon name="download" /> {format}</button>)}
-      </div>
-      <div class="feed-table-wrap" data-group>
+    {rows.length ? (
+      <div class="feed-table-wrap">
         <table class="feed-table" aria-label="Curated threat indicators">
-          <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col" class="feed-wide">Research context</th><th scope="col" class="feed-wide">Added</th><th scope="col">Details</th></tr></thead>
+          <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col" class="feed-wide">Added</th></tr></thead>
           <tbody>
-            {rows.map((row) => (
-              <tr data-feed-page data-ioc-entry={JSON.stringify(row)} data-record={[row.indicator, row.campaign, row.notes, row.actor && names.get(row.actor), row.tool && tools.get(row.tool)?.name].join(' ')}
-                data-fields={JSON.stringify({ type: row.type, campaign: row.campaign })}>
-                <th scope="row"><code>{row.indicator}</code></th>
-                <td>{iocTypes[row.type]}</td>
-                <td class="feed-wide">{row.campaign ?? 'Reported malware sample'}</td>
-                <td class="feed-wide"><time datetime={row.date_added}>{dateLabel(row.date_added)}</time></td>
-                <td><button type="button" class="button" data-ioc-detail={row.id} hidden>Investigate</button><noscript><a href={row.reference}>Research</a></noscript></td>
+            {rows.map(({ indicator, type, date_added }) => (
+              <tr>
+                <th scope="row"><code>{defang(indicator, type)}</code></th>
+                <td>{iocTypes[type]}</td>
+                <td class="feed-wide"><time datetime={date_added}>{dateLabel(date_added)}</time></td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <nav class="feed-actions" aria-label="Indicator pages" data-ioc-pagination hidden>
-        <button type="button" class="button" data-page-prev>Previous</button>
-        <span data-page-status aria-live="polite"></span>
-        <button type="button" class="button" data-page-next>Next</button>
-      </nav>
-    </>}
-    <Empty message={!rows.length ? 'No curated malware sample hashes are available.' : undefined} />
+    ) : <p class="empty">No curated indicators are currently listed.</p>}
   </section>
-  {rows.map((row) => {
-    const tool = row.tool ? tools.get(row.tool) : undefined;
-    return <dialog class="feed-dialog" id={row.id} aria-labelledby={`${row.id}-heading`}>
-      <form method="dialog" class="feed-dialog-close"><button type="submit" class="button" aria-label="Close details"><Icon name="xmark" /></button></form>
-      <h2 id={`${row.id}-heading`}>Indicator details</h2>
-      <p><code>{row.indicator}</code></p>
-      <dl>
-        <dt>Type</dt><dd>{iocTypes[row.type]}</dd>
-        <dt>Classification</dt><dd>Reported malware sample</dd>
-        {row.campaign && <><dt>Campaign</dt><dd>{row.campaign}</dd></>}
-        {row.first_seen && <><dt>First seen</dt><dd>{dateLabel(row.first_seen)}</dd></>}
-        {row.actor && <><dt>Related actor</dt><dd><a href={path(`threat-actors/#${row.actor}`)}>{names.get(row.actor)}</a></dd></>}
-        {tool && <><dt>Related tool</dt><dd><a href={toolLink(tool)}>{tool.name}</a></dd></>}
-      </dl>
-      {row.notes && <p>{row.notes}</p>}
-      <div class="feed-actions">
-        <CopyButton value={row.indicator} label="Copy indicator" />
-        <a href={row.reference}>Original research <Icon name="external" /></a>
-        {row.article && <a href={articleLink(`#${row.article}`)}>Related article</a>}
-      </div>
-    </dialog>;
-  })}
 </FeedsLayout>
-
-<script>
-  import { generateExports } from '../../lib/exports';
-  import type { Intelligence } from '../../lib/schemas';
-
-  const root = document.querySelector('[data-ioc-explorer]');
-  if (root) {
-    const records = Array.from(root.querySelectorAll<HTMLTableRowElement>('[data-ioc-entry]'));
-    const search = root.querySelector<HTMLInputElement>('[data-search]');
-    const filters = root.querySelectorAll<HTMLSelectElement>('[data-filter]');
-    const reset = root.querySelector('[data-ioc-reset]');
-    const pageNav = root.querySelector<HTMLElement>('[data-ioc-pagination]');
-    const pageStatus = root.querySelector('[data-page-status]');
-    const prev = root.querySelector<HTMLButtonElement>('[data-page-prev]');
-    const next = root.querySelector<HTMLButtonElement>('[data-page-next]');
-    const exports = root.querySelector<HTMLElement>('[data-export-actions]');
-    const pageSize = 30;
-    let page = 0;
-
-    const matching = () => records.filter((row) => !row.hidden);
-    function renderPage() {
-      const visible = matching();
-      const last = Math.max(0, Math.ceil(visible.length / pageSize) - 1);
-      page = Math.min(page, last);
-      const current = new Set(visible.slice(page * pageSize, (page + 1) * pageSize));
-      for (const row of records) row.classList.toggle('outside-feed-page', !current.has(row));
-      if (pageNav) pageNav.hidden = last === 0;
-      if (pageStatus) pageStatus.textContent = `Page ${page + 1} of ${last + 1}`;
-      if (prev) prev.disabled = page === 0;
-      if (next) next.disabled = page === last;
-      if (exports) exports.hidden = !visible.length;
-    }
-
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-ioc-detail]')) {
-      const dialog = document.getElementById(button.dataset.iocDetail ?? '');
-      if (!(dialog instanceof HTMLDialogElement)) continue;
-      button.hidden = false;
-      button.addEventListener('click', () => dialog.showModal());
-    }
-    const refilter = () => { page = 0; requestAnimationFrame(renderPage); };
-    search?.addEventListener('input', refilter);
-    for (const filter of filters) filter.addEventListener('change', refilter);
-    reset?.addEventListener('click', () => {
-      if (search) {
-        search.value = '';
-        search.dispatchEvent(new Event('input'));
-      }
-      for (const filter of filters) {
-        filter.value = '';
-        filter.dispatchEvent(new Event('change'));
-      }
-    });
-    prev?.addEventListener('click', () => { page--; renderPage(); });
-    next?.addEventListener('click', () => { page++; renderPage(); });
-
-    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-ioc-export]')) {
-      button.addEventListener('click', () => {
-        const selected = matching().map(({ dataset }) => JSON.parse(dataset.iocEntry!) as Intelligence['iocs'][number]);
-        if (!selected.length) return;
-        const format = button.dataset.iocExport?.toLowerCase();
-        const result = generateExports(selected, 'Reported malware sample');
-        const output = format === 'csv' ? result.csv : format === 'json' ? result.json : selected.map(({ indicator }) => indicator).join('\n') + '\n';
-        const file = URL.createObjectURL(new Blob([output], { type: 'text/plain;charset=utf-8' }));
-        const link = document.createElement('a');
-        link.href = file;
-        link.download = `curated-threat-indicators.${format}`;
-        link.click();
-        setTimeout(() => URL.revokeObjectURL(file), 1000);
-      });
-    }
-    requestAnimationFrame(renderPage);
-  }
-</script>
-
-<style>
-  .outside-feed-page { display: none; }
-</style>

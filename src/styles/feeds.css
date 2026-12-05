@@ -11,23 +11,15 @@
 .feed-table :is(th,td) { text-align: start; vertical-align: top; padding: .55rem .65rem; border-bottom: 1px solid var(--border); }
 .feed-table thead { background: var(--wash); }
 .feed-table tbody tr:hover { background: var(--wash); }
-.feed-table code, .feed-dialog code { overflow-wrap: anywhere; }
+.feed-table code { overflow-wrap: anywhere; }
 .feed-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: .55rem; }
 .feed-actions { margin: .7rem 0; }
-.feed-dialog { width: min(42rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); color: var(--heading); background: var(--panel); border: 1px solid var(--border); border-radius: .75rem; padding: 1.25rem; }
-.feed-dialog::backdrop { background: #080c19b8; }
-.feed-dialog h2 { margin: 0 0 .5rem; }
-.feed-dialog dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .4rem .8rem; font-size: .84rem; }
-.feed-dialog dd { margin: 0; }
-.feed-dialog-close { float: inline-end; }
 .feed-source-detail { min-width: 11rem; max-width: 28rem; }
 .feed-source-detail summary { cursor: pointer; }
 .feed-primary { font-weight: 650; }
 .feed-available { white-space: nowrap; }
-[data-feed-page][hidden] { display: none !important; }
 @media (max-width: 680px) {
   .feed-tabs a { padding-inline: .6rem; }
   .feed-table :is(th,td) { padding-inline: .5rem; }
   .feed-table .feed-wide { display: none; }
-  .feed-dialog dl { grid-template-columns: 1fr; }
 }

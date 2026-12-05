@@ -18,7 +18,7 @@ const cached = sources.filter(({ lastGood }) => lastGood).length;
 const failed = sources.filter(({ status }) => status === 'error').length;
 ---
 <BaseLayout accent="cyan" title={current === 'iocs' ? 'Intelligence Feeds' : `Intelligence Feeds · ${current === 'infrastructure' ? 'Infrastructure' : 'Sources'}`}
-  heading="Intelligence Feeds" description="Track, search and correlate offensive AI infrastructure and reported threat indicators.">
+  heading="Intelligence Feeds" description="Browse reported threat indicators, infrastructure observations, and feed sources.">
   <div class="feed-status" slot="heading-actions">
     <span><Icon name="chart" /> Daily collection</span>
     <span><Icon name="link" /> {sources.length} sources · {cached} cached</span>
