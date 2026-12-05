@@ -24,7 +24,7 @@ const counts = Map.groupBy(infrastructure, ({ platform }) => platform);
 const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?? family, family]))]
   .sort((a, b) => a[1].localeCompare(b[1]));
 ---
-<BaseLayout accent="cyan" title="Infrastructure Hunting" description="An AI red-team infrastructure catalog organized by search engine and framework. Exposure is a lead for investigation." updated={lastUpdated(data)}>
+<BaseLayout accent="cyan" title="Infrastructure Hunting" description="An AI red-team infrastructure catalog organized by search engine and framework. Matches can identify exposed software and need corroboration before attribution." updated={lastUpdated(data)}>
   <div data-list data-query-filters>
     <fieldset class="engine-panel" data-engines hidden>
       <legend>Target engine</legend>
@@ -49,28 +49,32 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
           <article class="record catalog-card" id={row.id}
             data-record={Object.values(row).join(' ')}
             data-fields={JSON.stringify({ platform: row.platform, tool: row.tool ?? row.family })}>
-            <div class="catalog-labels">
-              <span class="platform-logo" title={row.platform}>
-                {service ? <img src={logoPath(service.logo)} alt={row.platform} width="17" height="17" /> : row.platform}
-              </span>
-              {tool ? <a href={toolLink(tool)}>{row.family}</a> : <span>{row.family}</span>}
-            </div>
-            <h2 class="record-title">{row.name}</h2>
-            <pre class="catalog-signal" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
-            <p class="catalog-note">{row.notes}</p>
-            <div class="catalog-footer">
-              <span>{row.scope}</span>
-              {row.reference && <a href={row.reference}>Related reporting <Icon name="external" /></a>}
-            </div>
-            <div class="catalog-actions">
-              <CopyButton value={row.query} label="Copy query" />
+            <header class="catalog-heading">
+              <div class="catalog-labels">
+                <span class="platform-logo" title={row.platform}>
+                  {service ? <img src={logoPath(service.logo)} alt={row.platform} width="16" height="16" /> : row.platform}
+                </span>
+                {tool ? <a class="family-label" href={toolLink(tool)}>{row.family}</a> : <span class="family-label">{row.family}</span>}
+                <h2 class="technique-label">{row.name}</h2>
+              </div>
+              <p class="catalog-note">{row.notes}</p>
+            </header>
+            <pre class="catalog-query" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
+            <footer class="catalog-actions">
+              <CopyButton value={row.query} label="Copy query" iconOnly />
               {service && (
                 <a class="button" href={service.searchUrl(row.query)} target="_blank" rel="noopener noreferrer"
-                  aria-label={`Open query in ${row.platform} in a new tab`}>
-                  Open query <Icon name="external" />
+                  aria-label={`Open query in ${row.platform} in a new tab`} title={`Open in ${row.platform}`}>
+                  <Icon name="external" />
                 </a>
               )}
-            </div>
+              {row.reference && (
+                <a class="button" href={row.reference} target="_blank" rel="noopener noreferrer"
+                  aria-label="Open related reporting in a new tab" title="Related reporting">
+                  <Icon name="book" />
+                </a>
+              )}
+            </footer>
           </article>
         );
       })}
@@ -96,6 +100,12 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
   syncButtons();
 </script>
 <style>
+  @font-face {
+    font-family: 'Infra Query Han';
+    src: url('../assets/infra-query-han.woff2') format('woff2');
+    font-display: swap;
+    unicode-range: U+81EA, U+4E3B, U+6E17, U+900F, U+6D4B, U+8BD5, U+63A7, U+5236, U+53F0;
+  }
   :global(main:has(.catalog-grid) .page-heading) { padding: 1rem 1.2rem; }
   :global(main:has(.catalog-grid) .page-heading h1) { font-size: clamp(1.9rem, 4vw, 3rem); }
   .catalog-controls :global(label:has([data-filter='platform'])) { display: none; }
@@ -126,32 +136,65 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
   .engine-panel button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); background: var(--wash); }
   .catalog-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-    gap: .75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
+    gap: .65rem;
+    align-items: start;
   }
-  .catalog-card { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: .85rem; }
-  .catalog-card p { margin: 0; font-size: .83rem; }
-  .catalog-labels { display: flex; flex-wrap: wrap; gap: .35rem; font-size: .75rem; font-weight: 700; }
-  .catalog-labels > * { padding: .12rem .4rem; border-radius: .3rem; background: var(--wash); }
+  .catalog-card {
+    display: grid;
+    gap: .6rem;
+    min-width: 0;
+    margin: 0;
+    padding: .75rem;
+    border-radius: .65rem;
+  }
+  .catalog-heading { display: grid; gap: .4rem; }
+  .catalog-labels { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; }
+  .catalog-labels > * {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    padding: .14rem .38rem;
+    border-radius: .28rem;
+    background: var(--wash);
+    font: 650 .73rem/1.3 var(--font-sans);
+  }
+  .catalog-labels .family-label { color: var(--accent); }
+  .catalog-labels .technique-label {
+    color: var(--muted);
+    background: var(--bg);
+    font-size: .68rem;
+  }
   .platform-logo img, .engine-panel img {
     display: inline-block;
     object-fit: contain;
     border-radius: .2rem;
     background: #f2f5fa;
   }
-  .catalog-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
-  .catalog-actions :global(.button) { min-height: 2rem; padding: .32rem .55rem; }
-  .catalog-labels > span { color: var(--accent); }
-  .catalog-card .catalog-signal {
+  .catalog-card .catalog-note { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
+  .catalog-query {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    font-size: .82rem;
-    padding: .48rem .55rem;
+    padding: .55rem .62rem;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: .4rem;
-    font-family: var(--font-mono);
+    font: .81rem/1.5 'Infra Query Han', var(--font-mono);
   }
-  .catalog-note, .catalog-footer { color: var(--muted); }
-  .catalog-footer { display: flex; justify-content: space-between; gap: .55rem; margin-top: auto; padding-top: .45rem; font-size: .77rem; }
+  .catalog-query code {
+    font-family: inherit;
+  }
+  .catalog-actions { display: flex; justify-content: flex-end; gap: .4rem; }
+  .catalog-actions :global(.button) {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    min-height: 2.25rem;
+    padding: 0;
+    font-size: .95rem;
+  }
+  .catalog-actions :global([data-copy-control] .button) { color: var(--accent); }
+  @media (pointer: coarse) {
+    .catalog-actions :global(.button) { width: 2.75rem; min-height: 2.75rem; }
+  }
 </style>

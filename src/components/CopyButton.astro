@@ -1,8 +1,19 @@
 ---
-const { value, label = 'Copy' } = Astro.props as { value: string; label?: string };
+import Icon from './Icon.astro';
+
+const { value, label = 'Copy', iconOnly = false } = Astro.props as {
+  value: string; label?: string; iconOnly?: boolean;
+};
 ---
 <span class="copy-control" data-copy-control hidden>
-  <button type="button" class="button" data-copy-value={value}>{label}</button>
+  <button type="button" class="button" data-copy-value={value} aria-label={iconOnly ? label : undefined}
+    title={iconOnly ? label : undefined}>
+    {iconOnly ? <>
+      <span data-copy-idle><Icon name="copy" /></span>
+      <span data-copy-success hidden><Icon name="check" /></span>
+      <span data-copy-error hidden><Icon name="warning" /></span>
+    </> : <span data-copy-label>{label}</span>}
+  </button>
   <span class="sr-only" role="status"></span>
 </span>
 <script>
@@ -11,19 +22,35 @@ const { value, label = 'Copy' } = Astro.props as { value: string; label?: string
     const status = control.querySelector<HTMLElement>('[role="status"]')!;
     if (!navigator.clipboard) continue;
     control.hidden = false;
-    const label = button.textContent;
+    const text = button.querySelector('[data-copy-label]');
+    const idle = button.querySelector<HTMLElement>('[data-copy-idle]');
+    const success = button.querySelector<HTMLElement>('[data-copy-success]');
+    const error = button.querySelector<HTMLElement>('[data-copy-error]');
+    const label = button.getAttribute('aria-label') ?? text?.textContent ?? 'Copy';
+
+    function setFeedback(state: 'idle' | 'success' | 'error') {
+      const message = state === 'success' ? 'Copied' : state === 'error' ? 'Copy failed' : label;
+      if (text) text.textContent = message;
+      if (idle && success && error) {
+        idle.hidden = state !== 'idle';
+        success.hidden = state !== 'success';
+        error.hidden = state !== 'error';
+        button.title = message;
+        button.setAttribute('aria-label', message);
+      }
+    }
     let timer: ReturnType<typeof setTimeout>;
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(button.dataset.copyValue ?? '');
-        button.textContent = 'Copied';
+        setFeedback('success');
         status.textContent = 'Copied to clipboard';
       } catch {
-        button.textContent = 'Copy failed';
+        setFeedback('error');
         status.textContent = 'Clipboard unavailable. Select the text to copy it manually.';
       }
       clearTimeout(timer);
-      timer = setTimeout(() => { button.textContent = label; status.textContent = ''; }, 2500);
+      timer = setTimeout(() => { setFeedback('idle'); status.textContent = ''; }, 2500);
     });
   }
 </script>

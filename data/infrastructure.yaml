@@ -8,7 +8,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"ARTEX" http.html:"_next/static"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Pair the console title with its Next.js assets to narrow the match.
 - id: ai-artex-shodan-template
   name: Rebrand-resistant title template
   family: ARTEX family
@@ -19,7 +19,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"自主渗透测试控制台" http.html:"_next/static"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Forks can keep the original title template after changing their branding.
 - id: ai-artex-shodan-favicon
   name: Shared family favicon MMH3
   family: ARTEX family
@@ -30,7 +30,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:-576220750
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: ARTEX derivatives share this icon. The match identifies a possible family, not a specific fork.
 - id: ai-artex-fofa-title
   name: Console title
   family: ARTEX family
@@ -41,7 +41,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="ARTEX" && body="_next/static"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Check that the title and assets belong to the same console.
 - id: ai-artex-censys-console
   name: Console title and Next.js assets
   family: ARTEX family
@@ -53,7 +53,7 @@
   signal: HTTP page metadata
   query: (web.endpoints.http.html_title=~"^ARTEX[ :—]" and web.endpoints.http.body:"_next/static") or
     (host.services.endpoints.http.html_title=~"^ARTEX[ :—]" and host.services.endpoints.http.body:"_next/static")
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: This search covers both Censys host and web-property observations.
 - id: ai-artex-urlscan-title
   name: Historical page title
   family: ARTEX family
@@ -64,7 +64,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: page.title:"ARTEX"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: The page title comes from a past scan. Check the capture date.
 - id: ai-cyberstrike-shodan-title
   name: Console title
   family: CyberStrikeAI
@@ -75,7 +75,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"CyberStrikeAI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: A renamed CyberStrikeAI console may retain its certificate or icon.
 - id: ai-cyberstrike-shodan-cert
   name: Default certificate issuer
   family: CyberStrikeAI
@@ -86,7 +86,7 @@
   scope: exposed software
   signal: Certificate metadata
   query: ssl.cert.issuer.cn:"CyberStrikeAI"
-  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
+  notes: The default self-signed issuer can persist after a console is renamed.
 - id: ai-cyberstrike-shodan-favicon
   name: Console favicon MMH3
   family: CyberStrikeAI
@@ -97,7 +97,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:-1349384020
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Other builds and rebrands may display a different icon.
 - id: ai-cyberstrike-fofa-cert
   name: Certificate issuer
   family: CyberStrikeAI
@@ -108,7 +108,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: cert.issuer.cn="CyberStrikeAI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Check the issuer against the service and certificate subject.
 - id: ai-cyberstrike-netlas-cert
   name: Certificate subject
   family: CyberStrikeAI
@@ -119,7 +119,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: certificate.subject.common_name:"CyberStrikeAI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: A certificate subject can remain stable when the page title changes.
 - id: ai-cyberstrike-urlscan-title
   name: Historical page title
   family: CyberStrikeAI
@@ -130,7 +130,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: page.title:"CyberStrikeAI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Use the capture date to establish when this title was observed.
 - id: ai-pentagi-shodan-cert
   name: Default TLS CA
   family: PentAGI
@@ -141,7 +141,7 @@
   scope: exposed software
   signal: Certificate metadata
   query: ssl.cert.issuer.cn:"PentAGI CA"
-  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
+  notes: The generated CA is a default. Deployments with custom TLS may lack it.
 - id: ai-pentagi-shodan-title
   name: Console title
   family: PentAGI
@@ -152,7 +152,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"PentAGI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Compare the title with PentAGI certificate or icon evidence.
 - id: ai-pentagi-shodan-favicon
   name: Console favicon MMH3
   family: PentAGI
@@ -163,7 +163,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:-1596753120
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Corroborate the icon with another PentAGI artifact.
 - id: ai-pentagi-fofa-cert
   name: Default TLS CA
   family: PentAGI
@@ -174,7 +174,7 @@
   scope: exposed software
   signal: Certificate metadata
   query: cert.issuer.cn="PentAGI CA"
-  notes: Compare certificate evidence with the service observation. Custom TLS can obscure default certificate details.
+  notes: A deployment with its own certificate can be absent from results.
 - id: ai-strix-shodan-title
   name: Optional results viewer title
   family: Strix
@@ -185,7 +185,7 @@
   scope: exposed software
   signal: Optional results interface
   query: http.title:"Strix Results"
-  notes: This signal concerns the viewer component. It may be absent in other installations.
+  notes: This title belongs to the optional Strix results viewer.
 - id: ai-strix-shodan-favicon
   name: Viewer favicon MMH3
   family: Strix
@@ -196,7 +196,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:-566184040
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Some Cybermes builds share this icon. Check the viewer title.
 - id: ai-strix-fofa-title
   name: Optional results viewer title
   family: Strix
@@ -207,7 +207,7 @@
   scope: exposed software
   signal: Optional results interface
   query: title="Strix Results"
-  notes: This signal concerns the viewer component. It may be absent in other installations.
+  notes: This matches the optional viewer when it appears in a scan.
 - id: ai-scopeweaver-shodan-title
   name: ARTEX-derived console title
   family: ScopeWeaver
@@ -218,7 +218,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"ScopeWeaver"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: ScopeWeaver is an ARTEX derivative. The family icon alone cannot distinguish it.
 - id: ai-scopeweaver-shodan-body
   name: Console description
   family: ScopeWeaver
@@ -229,7 +229,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"Console for an LLM-driven autonomous penetration testing system"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: Use the console description to corroborate the title.
 - id: ai-agentzero-shodan-login
   name: Login title
   family: Agent Zero
@@ -238,7 +238,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"Login - Agent Zero"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: This matches the login page title. Check the surrounding service context.
 - id: ai-agentzero-fofa-login
   name: Login title
   family: Agent Zero
@@ -247,7 +247,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="Login - Agent Zero"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Compare the login title with other evidence of an Agent Zero deployment.
 - id: ai-redamon-shodan-title
   name: Console title
   family: RedAmon
@@ -258,7 +258,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"RedAmon"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Use the page description or console icon to corroborate the title.
 - id: ai-redamon-shodan-body
   name: Dashboard description
   family: RedAmon
@@ -269,7 +269,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"Security reconnaissance and vulnerability assessment dashboard"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: This phrase is drawn from the RedAmon dashboard description.
 - id: ai-redamon-shodan-favicon
   name: Console favicon MMH3
   family: RedAmon
@@ -280,7 +280,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:964522141
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Verify the icon against the RedAmon title or dashboard text.
 - id: ai-cairn-shodan-body
   name: Distinct UI class
   family: Cairn
@@ -291,7 +291,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"intentChipGlow"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: The UI class is more specific than the Cairn page title.
 - id: ai-cairn-shodan-favicon
   name: Console favicon MMH3
   family: Cairn
@@ -302,7 +302,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.favicon.hash:762324858
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Check whether the same observation also contains the Cairn UI class.
 - id: ai-xalgorix-shodan-body
   name: Distinct UI theme
   family: Xalgorix
@@ -312,7 +312,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"xalgorix.theme"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: This theme marker comes from the Xalgorix interface.
 - id: ai-xalgorix-shodan-title
   name: Console title
   family: Xalgorix
@@ -322,7 +322,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"Xalgorix"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Compare the title with the console theme before assigning the match.
 - id: ai-decepticon-shodan-body
   name: Platform page phrase
   family: Decepticon
@@ -332,7 +332,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"Autonomous Red Team Platform"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: Other projects can reuse the page phrase. Check the console title too.
 - id: ai-decepticon-shodan-title
   name: Console title
   family: Decepticon
@@ -342,7 +342,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"Decepticon"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Check whether the page content supports the Decepticon title.
 - id: ai-artex-zoomeye-title
   name: Console title
   family: ARTEX family
@@ -353,7 +353,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="ARTEX"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Compare the title with ARTEX-family assets before assigning a variant.
 - id: ai-cyberstrike-zoomeye-title
   name: Console title
   family: CyberStrikeAI
@@ -364,7 +364,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="CyberStrikeAI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Certificate evidence can help assess consoles with changed branding.
 - id: ai-pentagi-zoomeye-title
   name: Console title
   family: PentAGI
@@ -375,7 +375,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="PentAGI"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: The default CA can corroborate the console title when available.
 - id: ai-strix-zoomeye-viewer
   name: Optional results viewer title
   family: Strix
@@ -386,7 +386,7 @@
   scope: exposed software
   signal: Optional results interface
   query: title="Strix Results"
-  notes: This signal concerns the viewer component. It may be absent in other installations.
+  notes: Only deployments with an indexed results viewer can produce this match.
 - id: ai-scopeweaver-zoomeye-title
   name: Console title
   family: ScopeWeaver
@@ -397,7 +397,7 @@
   scope: exposed software
   signal: HTTP page metadata
   query: title="ScopeWeaver"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Assess the title alongside overlapping ARTEX-family interface markers.
 - id: ai-cyberstrike-shodan-panel
   name: Title and icon asset
   family: CyberStrike
@@ -406,7 +406,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: http.title:"CyberStrike" http.html:"favicon-v3.svg"
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: The title and icon asset refer to CyberStrike, a separate project from CyberStrikeAI.
 - id: ai-cyberstrike-fofa-panel
   name: Title and icon asset
   family: CyberStrike
@@ -415,7 +415,7 @@
   scope: exposed software
   signal: HTTP icon artifact
   query: title="CyberStrike" && body="favicon-v3.svg"
-  notes: Corroborate the icon with other service metadata. Related builds can share the same image.
+  notes: Check the HTML asset to distinguish this console from CyberStrikeAI.
 - id: ai-redcell-shodan-theme
   name: Console theme marker
   family: redcell
@@ -424,7 +424,7 @@
   scope: exposed software
   signal: Interface content or styling
   query: http.html:"rc-theme"
-  notes: Check the product context. Shared templates and derivatives may show similar content.
+  notes: Use the theme marker together with the redcell console title.
 - id: ai-redcell-shodan-title
   name: Console title
   family: redcell
@@ -433,4 +433,4 @@
   scope: exposed software
   signal: HTTP page metadata
   query: http.title:"REDCELL"
-  notes: Corroborate a title match with other interface evidence. Labels may change across builds.
+  notes: Check the redcell theme marker alongside the page title.
