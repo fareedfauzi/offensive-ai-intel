@@ -47,7 +47,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
         const service = services[row.platform];
         return (
           <article class="record catalog-card" id={row.id}
-            data-record={Object.values(row).join(' ')}
+            data-record={[row.family, row.name, row.platform, row.signal, row.query].join(' ')}
             data-fields={JSON.stringify({ platform: row.platform, tool: row.tool ?? row.family })}>
             <header>
               <div class="catalog-labels">
@@ -59,24 +59,12 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
               </div>
             </header>
             <pre class="catalog-query" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
-            {row.author && (
-              <p class="catalog-credit">
-                Athar · {row.author}{row.license_url && <> · <a href={row.license_url}>DRL 1.1</a></>}
-              </p>
-            )}
             <footer class="catalog-actions">
               <CopyButton value={row.query} label="Copy query" iconOnly />
               {service && (
                 <a class="button" href={service.searchUrl(row.query)} target="_blank" rel="noopener noreferrer"
                   aria-label={`Open query in ${row.platform} in a new tab`} title={`Open in ${row.platform}`}>
                   <Icon name="external" />
-                </a>
-              )}
-              {row.reference && (
-                <a class="button" href={row.reference} target="_blank" rel="noopener noreferrer"
-                  aria-label={row.author ? "Open original Athar rule in a new tab" : "Open related reporting in a new tab"}
-                  title={row.author ? "Original Athar rule" : "Related reporting"}>
-                  <Icon name="book" />
                 </a>
               )}
             </footer>
@@ -86,6 +74,9 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     </div>
     <Empty message={!infrastructure.length && 'No infrastructure catalog entries have been published yet.'} />
   </div>
+  {infrastructure.some(({ author }) => author) && (
+    <p class="catalog-credits-link"><a href={path('downloads/infra-hunt-credits.txt')}>Rule credits</a></p>
+  )}
 </BaseLayout>
 <script>
   const engines = document.querySelector<HTMLElement>('[data-engines]')!;
@@ -187,7 +178,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     border-radius: .2rem;
     background: #f2f5fa;
   }
-  .catalog-card .catalog-credit { margin: 0; color: var(--muted); font-size: .7rem; }
+  .catalog-credits-link { margin-top: 1rem; font-size: .76rem; }
   .catalog-query {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
