@@ -142,7 +142,7 @@ export function publicSummary(snapshot: Snapshot) {
   return {
     version: snapshot.version,
     notice: 'Exposed offensive AI software does not necessarily indicate malicious activity. Counts are scoped to their source and cannot be added to obtain a global total.',
-    sources: snapshot.sources.map(({ id, status, checkedAt, attemptedAt, httpStatus, error, lastGood, history }) => {
+    sources: snapshot.sources.filter(({ status }) => status !== 'source_only').map(({ id, status, checkedAt, attemptedAt, httpStatus, error, lastGood, history }) => {
       const { name, url, lineage, classification, context } = sources[id];
       return { id, name, url, lineage, classification, context, status, checkedAt, attemptedAt, httpStatus, error, lastGood, history };
     }),

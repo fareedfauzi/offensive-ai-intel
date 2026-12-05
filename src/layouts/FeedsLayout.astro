@@ -1,23 +1,23 @@
 ---
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import { publicSummary } from '../lib/infrastructure-feeds';
 import { loadInfrastructureSnapshot } from '../lib/infrastructure-snapshot';
 import { path } from '../lib/utils';
 import '../styles/feeds.css';
 
-const { current } = Astro.props as { current: 'infrastructure' | 'iocs' | 'sources' };
+const { current } = Astro.props as { current: 'iocs' | 'sources' };
 const tabs = [
   ['iocs', 'feeds/', 'Threat IOCs', 'crosshairs'],
-  ['infrastructure', 'feeds/infrastructure/', 'Infrastructure', 'binoculars'],
   ['sources', 'feeds/sources/', 'Sources', 'link'],
 ] as const;
-const { sources } = loadInfrastructureSnapshot();
+const { sources } = publicSummary(loadInfrastructureSnapshot());
 const latest = sources.flatMap(({ checkedAt }) => checkedAt ?? []).sort().at(-1);
 const date = (value: string) => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value));
 const cached = sources.filter(({ lastGood }) => lastGood).length;
 const failed = sources.filter(({ status }) => status === 'error').length;
 ---
-<BaseLayout accent="cyan" title={current === 'iocs' ? 'Intelligence Feeds' : `Intelligence Feeds · ${current === 'infrastructure' ? 'Infrastructure' : 'Sources'}`}
+<BaseLayout accent="cyan" title={current === 'iocs' ? 'Intelligence Feeds' : 'Intelligence Feeds · Sources'}
   heading="Intelligence Feeds" description="Browse reported threat indicators, infrastructure observations, and feed sources.">
   <div class="feed-status" slot="heading-actions">
     <span><Icon name="chart" /> Daily collection</span>

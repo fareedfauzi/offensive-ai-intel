@@ -35,7 +35,6 @@ const format = (value?: number) => value?.toLocaleString('en') ?? '—';
                 {source.error && <p>{source.error}</p>}
                 <div class="feed-actions">
                   <a href={source.url}>Original source <Icon name="external" /></a>
-                  {source.id === 'defensive-networks' && <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md">Data licence</a>}
                   {source.id === 'wiz' && <a href="https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks">Original research</a>}
                 </div>
               </details>

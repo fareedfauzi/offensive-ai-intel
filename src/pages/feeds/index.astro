@@ -1,30 +1,61 @@
 ---
 import FeedsLayout from '../../layouts/FeedsLayout.astro';
 import { loadData } from '../../lib/data-loader';
+import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
 import { iocTypes } from '../../lib/schemas';
 import { dateLabel, defang } from '../../lib/utils';
 
-const rows = loadData().iocs.filter(({ type }) => type === 'md5' || type === 'sha1' || type === 'sha256')
-  .sort((a, b) => b.date_added.localeCompare(a.date_added));
+const data = loadData();
+const tools = new Map(data.tools.map(({ id, name }) => [id, name]));
+const rows = data.iocs.filter(({ type }) => type === 'md5' || type === 'sha1' || type === 'sha256')
+  .sort((a, b) => (b.first_seen ?? b.date_added).localeCompare(a.first_seen ?? a.date_added));
+const { sources } = loadInfrastructureSnapshot();
+const exposure = sources.find(({ id }) => id === 'offensive-agency')?.lastGood?.summary;
+const wiz = sources.find(({ id }) => id === 'wiz')?.lastGood?.summary;
+const cards = [
+  ['Recent exposure', exposure?.activeHosts],
+  ['Historical hosts', exposure?.historicalHosts],
+  ['New hosts reported', exposure?.newHosts],
+  ['Wiz indicators reported', wiz?.indicators],
+] as const;
 ---
 <FeedsLayout current="iocs">
+  <dl class="ioc-kpis" aria-label="Feed coverage">
+    {cards.map(([label, count]) => <div><dt>{label}</dt><dd>{count?.toLocaleString('en') ?? '—'}</dd></div>)}
+  </dl>
+  <p class="feed-note">Host counts are from offensive.agency. The Wiz figure is its source-reported indicator count.</p>
+
   <section aria-labelledby="ioc-title">
-    <h2 id="ioc-title">Research-associated indicators</h2>
-    {rows.length ? (
-      <div class="feed-table-wrap">
-        <table class="feed-table" aria-label="Curated threat indicators">
-          <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col" class="feed-wide">Added</th></tr></thead>
-          <tbody>
-            {rows.map(({ indicator, type, date_added }) => (
-              <tr>
-                <th scope="row"><code>{defang(indicator, type)}</code></th>
-                <td>{iocTypes[type]}</td>
-                <td class="feed-wide"><time datetime={date_added}>{dateLabel(date_added)}</time></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    ) : <p class="empty">No curated indicators are currently listed.</p>}
+    <h2 id="ioc-title">Threat IOC list</h2>
+    <div class="feed-table-wrap">
+      <table class="feed-table" aria-labelledby="ioc-title">
+        <thead><tr><th scope="col">Indicator</th><th scope="col" class="feed-wide">Framework or tool</th><th scope="col">Source</th><th scope="col" class="feed-wide">First seen</th><th scope="col">Classification</th></tr></thead>
+        <tbody>
+          {rows.map(({ indicator, type, tool, reference, first_seen }) => (
+            <tr>
+              <th scope="row"><code>{defang(indicator, type)}</code> <small>{iocTypes[type]}</small></th>
+              <td class="feed-wide">{(tool && tools.get(tool)) || '—'}</td>
+              <td><a href={reference}>{new URL(reference).hostname.replace(/^www\./, '')}</a></td>
+              <td class="feed-wide">{first_seen ? <time datetime={first_seen}>{dateLabel(first_seen)}</time> : '—'}</td>
+              <td class="ioc-class">Reported malware sample</td>
+            </tr>
+          ))}
+          {rows.length === 0 && <tr><td class="ioc-empty" colspan="5">No curated indicators are currently listed.</td></tr>}
+        </tbody>
+      </table>
+    </div>
   </section>
 </FeedsLayout>
+<style>
+  .ioc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin: 0; }
+  .ioc-kpis div { border: 1px solid var(--border); border-radius: .55rem; background: var(--panel); padding: .65rem .75rem; }
+  .ioc-kpis dt { color: var(--muted); font-size: .8rem; }
+  .ioc-kpis dd { color: var(--link); font: 650 1.2rem var(--font-mono); margin: .25rem 0 0; }
+  .ioc-kpis div:nth-child(2) dd, .ioc-class { color: var(--accent); }
+  .ioc-kpis div:nth-child(3) dd { color: var(--heading); }
+  .ioc-kpis div:nth-child(4) dd { color: var(--muted); }
+  #ioc-title { margin: 1rem 0 .5rem; }
+  .ioc-empty { color: var(--muted); }
+  th small { display: block; color: var(--muted); font-weight: 400; }
+  @media(max-width: 640px) { .ioc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

@@ -120,7 +120,8 @@ test('export contains separate attributed aggregates and excludes cache headers 
   assert.equal(result.sources[1].classification, 'monitoring');
   assert.equal(result.sources[1].lastGood?.summary.endpoints, 3);
   assert.equal(result.sources[2].lastGood?.summary.endpoints, 3);
-  assert.equal(result.sources[5].lastGood, undefined);
+  assert.equal(result.sources.length, 5);
+  assert(!result.sources.some(({ id }) => id === 'defensive-networks'));
   assert.doesNotMatch(JSON.stringify(result), /"etag"|203\.0\.113|8\.8\.8\.8|quoted text/);
   const restricted = snapshot.sources[5];
   assert.throws(() => snapshotSchema.parse({
