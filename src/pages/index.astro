@@ -88,7 +88,7 @@ const payload = JSON.stringify({
         ))}
       </dl>
       <div class="dashboard-grid dashboard-overview-grid">
-        <DashboardPanel id="publication" title="Publication trends" description="Articles published over time. Counts reflect reporting volume." chart>
+        <DashboardPanel id="publication" title="Article publication trends" chart>
           <div slot="controls" class="dashboard-chart-controls">
             <label><span>Interval</span><select data-grain><option value="month">Monthly</option><option value="quarter">Quarterly</option><option value="year">Yearly</option></select></label>
             <label><span>View</span><select data-trend-mode><option value="total">Total</option><option value="stacked">By classification</option></select></label>
@@ -109,20 +109,20 @@ const payload = JSON.stringify({
     <section aria-labelledby="dashboard-breakdowns" class="dashboard-section">
       <h2 id="dashboard-breakdowns">Intelligence breakdowns</h2>
       <div class="dashboard-grid">
-        <DashboardPanel id="tools" title="AI tools observed" description="Rectangle size represents the number of articles reporting the tool." chart>
+        <DashboardPanel id="tools" title="AI tools observed" chart>
           <details data-panel-detail><summary><Icon name="chevron" /> Complete tool ranking</summary><div data-ranked-list="tool"></div></details>
         </DashboardPanel>
-        <DashboardPanel id="sectors" title="Targeted sectors" description="Percentages reflect sector mentions. Articles can report multiple sectors." chart>
+        <DashboardPanel id="sectors" title="Targeted sector mentions" chart>
           <div data-dashboard-legend="sectors"></div>
           <details data-panel-detail><summary><Icon name="chevron" /> Complete sector breakdown</summary><div data-ranked-list="sector"></div></details>
         </DashboardPanel>
-        <DashboardPanel id="actors" title="Threat actors" description="Reported names are counted as written in the dataset.">
+        <DashboardPanel id="actors" title="Threat actors">
           <label slot="controls" class="dashboard-inline-control"><span>View</span><select data-actor-mode><option value="packed">Packed bubbles</option><option value="ranked">Ranked bars</option></select></label>
           <div class="dashboard-bubbles" data-actor-bubbles></div>
           <div data-actor-bars hidden></div>
           <details data-panel-detail><summary><Icon name="chevron" /> Complete actor ranking</summary><div data-ranked-list="actor"></div></details>
         </DashboardPanel>
-        <DashboardPanel id="industries" title="Targeted industries" description="Top 10 industries by number of articles.">
+        <DashboardPanel id="industries" title="Targeted industries">
           <div data-industry-rank></div>
           <details data-panel-detail><summary><Icon name="chevron" /> Complete industry ranking</summary><div data-ranked-list="industry"></div></details>
         </DashboardPanel>
@@ -130,29 +130,29 @@ const payload = JSON.stringify({
     </section>
     <section aria-labelledby="dashboard-correlation" class="dashboard-section">
       <h2 id="dashboard-correlation">Correlation analysis</h2>
-      <p class="dashboard-note">Co-occurrence means the same article reports both entries. It does not establish that an actor used a tool or that a tool targeted a specific sector.</p>
+
       <div class="dashboard-grid">
-        <DashboardPanel id="tool-class" title="AI tools vs attack classifications" description="Article counts by classification for the eight most frequently reported tools." chart wide>
+        <DashboardPanel id="tool-class" title="AI tools vs attack classifications" chart wide>
           <div data-tool-class-legend></div>
           <details data-panel-detail><summary><Icon name="chevron" /> Browse tool and classification counts</summary><div data-tool-class-table></div></details>
         </DashboardPanel>
-        <DashboardPanel id="actor-tools" title="Threat actors vs AI tools" description="Article-level co-occurrence.">
+        <DashboardPanel id="actor-tools" title="Actors × tools by article">
           <label slot="controls" class="dashboard-matrix-control"><input type="checkbox" data-matrix-expand="actor" /> Show all</label>
           <div data-matrix="actor"></div>
         </DashboardPanel>
-        <DashboardPanel id="sector-tools" title="AI tools vs targeted sectors" description="Article-level co-occurrence.">
+        <DashboardPanel id="sector-tools" title="Tools × sectors by article">
           <label slot="controls" class="dashboard-matrix-control"><input type="checkbox" data-matrix-expand="sector" /> Show all</label>
           <div data-matrix="sector"></div>
         </DashboardPanel>
-        <DashboardPanel id="relationships" title="Intelligence relationships" description="AI tools → attack classifications → targeted sectors" chart wide>
-          <p class="dashboard-note">Each link counts an article once for that pair. Articles with multiple tools or sectors can contribute to multiple links. Paths represent reporting relationships, not attack sequences.</p>
+        <DashboardPanel id="relationships" title="Tools, classifications and sectors" chart wide>
+
           <details data-panel-detail><summary><Icon name="chevron" /> Browse relationship counts</summary><div data-relationship-list></div></details>
         </DashboardPanel>
       </div>
     </section>
     <section aria-labelledby="dashboard-evidence" class="dashboard-section">
       <h2 id="dashboard-evidence">Evidence analysis</h2>
-      <DashboardPanel id="evidence" title="Evidence classifications" description="Distribution of the evidence categories assigned to matching articles." chart>
+      <DashboardPanel id="evidence" title="Evidence classifications" chart>
         <div data-dashboard-legend="evidence"></div>
       </DashboardPanel>
     </section>

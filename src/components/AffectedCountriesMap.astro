@@ -35,7 +35,7 @@ const level = (count: number) => count >= 10 ? 4 : count >= 5 ? 3 : count >= 2 ?
 ---
 {countries.length > 0 && <section class="country-map dashboard-panel" data-geography aria-labelledby="country-map-title">
   <h2 id="country-map-title">Countries affected</h2>
-  <p data-geography-summary>{articleCount} articles report victims across {countries.length} countries and territories.</p>
+  <p data-geography-summary>{articleCount} articles with location data · {countries.length} countries and territories.</p>
   <p class="dashboard-empty" data-geography-empty hidden>No matching articles report affected countries.</p>
   <div class="dashboard-map-layout" data-geography-content>
   <div>

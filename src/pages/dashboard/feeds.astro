@@ -16,8 +16,8 @@ const indicatorTypes = indicatorSources.flatMap(({ types }) => types);
 const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Awaiting collection', source_only: 'Source only' } as const;
 const cards = [
   { label: 'Sources tracked', value: feeds.length, note: `${synchronized} collected successfully`, icon: 'link' },
-  { label: 'Hosts across host-counting sources', value: hostRows.length, note: 'Counts overlap between sources', icon: 'binoculars' },
-  { label: 'Frameworks reported by 2+ sources', value: coverage.length, note: 'Comparable, not additive', icon: 'chip' },
+  { label: 'Sources reporting hosts', value: hostRows.length, note: '', icon: 'binoculars' },
+  { label: 'Frameworks reported by 2+ sources', value: coverage.length, note: '', icon: 'chip' },
   { label: 'Indicator feeds', value: indicatorSources.length, note: indicatorSources.length ? indicatorSources.map(({ name, total }) => `${name} ${number(total)}`).join(' · ') : 'none collected', icon: 'crosshairs' },
 ] as const;
 const chartJson = JSON.stringify({
@@ -25,7 +25,7 @@ const chartJson = JSON.stringify({
   history, changes, indicators: indicatorSources,
 }).replaceAll('<', '\\u003c');
 ---
-<BaseLayout accent="cyan" title="Feed Intelligence" description="Cross-source coverage, trend and freshness analytics for the intelligence feeds behind this site." updated={lastCheck}>
+<BaseLayout hideDescription accent="cyan" title="Feed Intelligence" description="Cross-source coverage, trend and freshness analytics for the intelligence feeds behind this site." updated={lastCheck}>
   <DashboardTabs current="feeds" />
   <div class="feed-intel">
     <div class="feed-kpis">
@@ -33,7 +33,7 @@ const chartJson = JSON.stringify({
         <Icon name={icon} />
         <strong>{typeof value === 'number' ? number(value) : value}</strong>
         <span>{label}</span>
-        <small>{note}</small>
+        {note && <small>{note}</small>}
       </div>)}
     </div>
 
@@ -42,13 +42,11 @@ const chartJson = JSON.stringify({
       <label>From <input type="date" name="from" /></label>
       <label>Through <input type="date" name="through" /></label>
       <button type="reset" class="button">Reset</button>
-      <p class="dashboard-note">The date range applies to the trend and change charts. Other panels always use the latest cached snapshot.</p>
     </form>
 
     <div class="feed-grid">
       <section class="dashboard-panel">
         <h2>Infrastructure coverage by source</h2>
-        <p>Primary host or indicator metric per source, with the scope that metric is measured over. Windows differ; bars are not a common denominator.</p>
         <div class="feed-chart" data-intel-chart="hosts" role="img" aria-label="Ranked primary metric per source"></div>
         <details data-intel-values><summary>View values</summary>
           <table class="feed-table">
@@ -59,7 +57,6 @@ const chartJson = JSON.stringify({
       </section>
       <section class="dashboard-panel">
         <h2>Framework coverage across sources</h2>
-        <p>Only frameworks published by two or more sources are compared. Each bar is one provider’s count for that framework.</p>
         <div class="feed-chart feed-chart-grouped" data-intel-chart="frameworks" role="img" aria-label="Grouped bars of framework counts per source"></div>
         <details data-intel-values><summary>View values</summary>
           {coverage.map(({ name, rows }) => <p><strong>{name}</strong> · {rows.map((row) => `${row.name} ${number(row.count)} (${row.scope.toLowerCase()})`).join(' · ')}</p>)}
@@ -69,7 +66,6 @@ const chartJson = JSON.stringify({
 
     <section class="dashboard-panel">
       <h2>Cross-source coverage matrix</h2>
-      <p>One row per source, one column per shared framework. “Recent” counts come from the provider’s active window; “reported” counts are publisher-reported.</p>
       {matrix.frameworks.length ? <div class="feed-matrix-wrap">
         <table class="feed-matrix">
           <caption class="visually-hidden">Framework counts per source</caption>
@@ -80,31 +76,27 @@ const chartJson = JSON.stringify({
             <td>{number(tracked)}</td>
           </tr>)}</tbody>
         </table>
-      </div> : <p class="dashboard-note">No framework is currently reported by more than one source, so there is nothing to compare.</p>}
-      {matrix.frameworks.length > 0 && <p class="feed-table-hint">Scroll the table sideways to reach every framework column.</p>}
+      </div> : <p class="dashboard-note">No shared framework counts available.</p>}
     </section>
 
     <div class="feed-grid">
       {intel.historyReady ? <>
         <section class="dashboard-panel">
           <h2>Historical coverage</h2>
-          <p>Daily cached totals per source. Each series keeps its own unit; lines never combine providers.</p>
           <div class="feed-chart feed-chart-tall" data-intel-chart="trends" data-intel-form="feeds" role="img" aria-label="Line chart of daily coverage per source"></div>
         </section>
         <section class="dashboard-panel">
           <h2>Daily coverage changes</h2>
           {changes.length ? <>
-            <p>Change between consecutive calendar days only. A gap between snapshots is never shown as a one-day movement.</p>
             <div class="feed-chart feed-chart-tall" data-intel-chart="changes" data-intel-form="feeds" role="img" aria-label="Bar chart of daily coverage changes per source"></div>
-          </> : <p class="dashboard-note">No source has two consecutive daily snapshots yet, so no day-over-day movement is claimed.</p>}
+          </> : <p class="dashboard-note">Daily changes require two consecutive snapshots.</p>}
         </section>
       </> : <section class="dashboard-panel feed-wide">
         <h2>Trends and daily changes</h2>
-        <p class="dashboard-note"><Icon name="chart" /> No trend or change chart is drawn yet. Both need two daily snapshots for the same source; the committed snapshot holds one day per source. Units stay separate when the series starts: provider windows differ and are never summed.</p>
+        <p class="dashboard-note"><Icon name="chart" /> Trends require two snapshots per source.</p>
       </section>}
       <section class="dashboard-panel">
         <h2>Per-source framework history</h2>
-        <p>What each daily snapshot records locally, so a later comparison never depends on re-reading the provider.</p>
         <div class="feed-matrix-wrap"><table class="feed-table">
           <thead><tr><th scope="col">Source</th><th scope="col">Snapshots</th><th scope="col">Frameworks</th><th scope="col">Latest day</th></tr></thead>
           <tbody>{feeds.map(({ provider, state }) => {
@@ -117,15 +109,11 @@ const chartJson = JSON.stringify({
             </tr>;
           })}</tbody>
         </table></div>
-        <p class="dashboard-note">Indicator-only sources keep no daily host or framework count, so their history stays empty by design rather than through a failed collection.</p>
       </section>
       <section class="dashboard-panel">
         <h2>Research threat indicators</h2>
-        <p>Indicator types published by research-linked feeds. Only one source currently publishes typed indicators, so no cross-source totals are shown.</p>
-        {indicatorTypes.length > 1
-          ? <div class="feed-chart feed-chart-pie" data-intel-chart="indicators" role="img" aria-label="Donut chart of indicator types"></div>
-          : <p class="dashboard-note">This source publishes {indicatorTypes.length === 1 ? `only ${indicatorTypes[0].type}` : 'no typed'} indicators, so a chart would draw a single 100% slice. The cached values are listed below.</p>}
-        <details data-intel-values><summary>View values</summary>
+        {indicatorTypes.length > 1 && <div class="feed-chart feed-chart-pie" data-intel-chart="indicators" role="img" aria-label="Donut chart of indicator types"></div>}
+        <details data-intel-values open={indicatorTypes.length <= 1}><summary>View values</summary>
           {indicatorSources.length ? <ul class="feed-values">{indicatorSources.map(({ name, total, types }) => <li>
             <strong>{name}</strong> · {number(total)} indicators · {types.map(({ type, count }) => `${type} ${number(count)}`).join(' · ')}
           </li>)}</ul> : <p class="dashboard-note">No indicator-type breakdown is cached.</p>}
@@ -135,7 +123,6 @@ const chartJson = JSON.stringify({
 
     <section class="dashboard-panel">
       <h2>Collection health</h2>
-      <p>Check status per source or panel. A failed check keeps the last good snapshot, so the page keeps rendering the previous collection. “Last success” is when the cached data was collected; “Last attempt” is when the feed was last polled.</p>
       <div class="feed-matrix-wrap">
         <table class="feed-table feed-health">
           <thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Last success</th><th scope="col">Last attempt</th><th scope="col">Data day</th><th scope="col">Snapshots</th></tr></thead>
@@ -194,7 +181,6 @@ const chartJson = JSON.stringify({
   .feed-values { display: grid; gap: .35rem; padding-inline-start: 0; list-style: none; color: var(--muted); }
   .feed-values strong { color: var(--heading); }
   .feed-health td:nth-child(n+3) { white-space: nowrap; }
-  .feed-table-hint { display: none; color: var(--muted); font-size: .75rem; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 680px) {
     .feed-filters label { flex: 1 1 8rem; }
@@ -204,7 +190,6 @@ const chartJson = JSON.stringify({
     /* The coverage matrix keeps its columns and scrolls sideways instead of squeezing. */
     .feed-matrix { min-width: 33rem; }
     .feed-matrix-wrap .feed-table { min-width: 22rem; }
-    .feed-table-hint { display: block; }
     /* Collection health becomes one card per source, so no column is clipped. */
     .feed-health { min-width: 0; }
     .feed-health thead { display: none; }

@@ -164,7 +164,7 @@ async function start(root: HTMLElement) {
     get('[data-geography-empty]').hidden = hasData;
     get('[data-geography-content]').hidden = !hasData;
     get('[data-geography-details]').hidden = !hasData;
-    get('[data-geography-summary]').textContent = `${articleCount(withCountries)} reporting victims across ${countries.length} countries and territories.`;
+    get('[data-geography-summary]').textContent = `${articleCount(withCountries)} with location data · ${countries.length} countries and territories.`;
 
     for (const shape of section.querySelectorAll<SVGElement>('[data-map-code]')) {
       const code = shape.dataset.mapCode!;
