@@ -57,6 +57,7 @@ main:has(.hunting-library) .page-heading h1 { font-size: clamp(2rem, 4vw, 3.2rem
 .hunting-code-toolbar .button { display: inline-grid; place-items: center; width: 2.75rem; padding: 0; font-size: 1rem; }
 .hunting-rule-code pre {
   max-height: min(36vh, 24rem); overflow: auto; margin-top: .55rem; padding: .75rem; background: var(--bg);
+  white-space: pre-wrap; overflow-wrap: anywhere;
   border: 1px solid var(--border); border-radius: .5rem; font: .78rem/1.55 var(--font-mono);
 }
 .hunting-rule-code [data-rule-status] { color: var(--muted); font-size: .8rem; margin-top: .3rem; }
