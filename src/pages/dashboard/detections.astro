@@ -1,4 +1,5 @@
 ---
+import linkedHuntingPacks from '../../../data/detection-references.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DashboardTabs from '../../components/DashboardTabs.astro';
 import Icon from '../../components/Icon.astro';
@@ -96,18 +97,6 @@ const latest = growth.at(-1);
   updated={latest?.date}>
   <DashboardTabs current="detection" />
   <div class="det-intel">
-    <section class="dashboard-panel det-intro" aria-label="Scope and method">
-      <p><strong>Defensive analytics, built from the committed library.</strong> Every figure is computed at build time from
-        <a href={path('detections/')}>{number(analytics.entries)} imported entries</a>. Loading this page fetches nothing from a provider or an API.</p>
-      <p><strong>Two units, never mixed.</strong> An <em>entry</em> is one imported artefact and is what the Detections explorer lists.
-        A <em>detection</em> is one unique piece of content; {number(analytics.parallel)} detections are published in more than one language and are
-        counted once, using <code>originalId</code> where the importer recorded it. {number(conversions?.detections ?? 0)} converted entries carry no
-        source link, so they are excluded from unique counts and shown separately.</p>
-      <p><strong>What this page will not do.</strong> The library records no severity, status, author or date per entry, so those distributions are absent rather than estimated.
-        Framework names are the upstream repository folders, ATT&amp;CK techniques appear only where a rule states one explicitly, and coverage here measures content,
-        not detection quality or production deployment.</p>
-    </section>
-
     <div class="det-kpis">
       {cards.map(({ label, value, note, icon }) => <div class="dashboard-panel det-kpi">
         <Icon name={icon} />
@@ -256,6 +245,10 @@ const latest = growth.at(-1);
           {repositories.map((repo) => <li><a href={repo.url}>{repo.name}</a> — {number(rules.filter(({ sources }) => sources.some(({ repository }) => repository === repo.id)).length)} entries,
             <a href={path(`licenses/detection-library-${repo.id}.txt`)}>{repo.license}</a>, commit <code>{repo.commit.slice(0, 8)}</code></li>)}
         </ul>
+        <ul class="det-values">{linkedHuntingPacks.map(({ name, repo, artifacts }) => <li>
+          <a href={path(`detections/#${repo.split('/')[0]}`)}>{name}</a> · {number(artifacts.length)} linked items
+          <small>Hosted upstream and counted separately from imported detections.</small>
+        </li>)}</ul>
         <ul class="det-values">{packs.map(({ id, name, publisher, url, license, formats, version }) => <li>
           <a href={url}>{name}</a> — {publisher}, {formats.length} formats, v{version}, {license}
           <small>Not mirrored: <a href={path(`detections/#${id}`)}>linked from the Detections page</a></small>

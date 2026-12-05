@@ -3,12 +3,103 @@
     "name": "ARTEX KQL Hunting Playbook",
     "repo": "mrvcode/artex-kql-hunting-playbook",
     "commit": "b2541d4fe22d3b1b2261c0325457c64057a3f738",
-    "description": "KQL hunts and templates for Microsoft Sentinel and Defender XDR, plus a Sentinel analytics rule."
-  },
-  {
-    "name": "Secure Data Solutions ARTEX Hunting Pack",
-    "repo": "SecureDataSolutions/artex-hunting-pack",
-    "commit": "9c1ff50be6b2bc6cee5c1cc1d587e42d3d9b9321",
-    "description": "Defensive KQL hunts and Suricata signatures for ARTEX and CyberStrikeAI."
+    "description": "KQL hunts and templates for Microsoft Sentinel and Defender XDR, plus a Sentinel analytics rule.",
+    "artifacts": [
+      {
+        "path": "analytics-rules/sentinel_spn_mixed_auth_rule.yaml",
+        "title": "Sentinel spn mixed auth rule",
+        "kind": "Analytics rule"
+      },
+      {
+        "path": "queries/endpoint-decoys/Q15_webserver_spawning_shells.kql",
+        "title": "Webserver spawning shells",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/endpoint-decoys/Q16_decoy_honeytoken_identities.kql",
+        "title": "Decoy honeytoken identities",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q02_spn_invalid_secret_then_success.kql",
+        "title": "Spn invalid secret then success",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q03_ip_multiple_spns_mixed_results.kql",
+        "title": "Ip multiple spns mixed results",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q04_spn_multi_plane_token_sweep.kql",
+        "title": "Spn multi plane token sweep",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q05_keyvault_secret_burst.kql",
+        "title": "Keyvault secret burst",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q06_vm_runcommand_by_spn.kql",
+        "title": "Vm runcommand by spn",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q07_app_credential_consent_persistence.kql",
+        "title": "App credential consent persistence",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/identity-cloud/Q08_storage_blob_mass_download.kql",
+        "title": "Storage blob mass download",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q09_artex_user_agent.kql",
+        "title": "Artex user agent",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q10_x_artx_key_header.kql",
+        "title": "X artx key header",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q11_web_scan_burst_4xx.kql",
+        "title": "Web scan burst 4xx",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q12_random_404_canary_then_sweep.kql",
+        "title": "Random 404 canary then sweep",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q13_machine_cadence_short_intervals.kql",
+        "title": "Machine cadence short intervals",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "queries/web-network/Q14_lfi_php2shell_indicators.kql",
+        "title": "Lfi php2shell indicators",
+        "kind": "Hunting query"
+      },
+      {
+        "path": "templates/T1_burst_template.kql",
+        "title": "Burst template",
+        "kind": "Query template"
+      },
+      {
+        "path": "templates/T2_baseline_calibration.kql",
+        "title": "Baseline calibration",
+        "kind": "Query template"
+      },
+      {
+        "path": "templates/T3_allowlist_pattern.kql",
+        "title": "Allowlist pattern",
+        "kind": "Query template"
+      }
+    ]
   }
 ]

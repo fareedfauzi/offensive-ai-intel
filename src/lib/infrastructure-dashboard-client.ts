@@ -1,6 +1,6 @@
 import { countryName } from './countries';
 import { whenInView } from './visible';
-import { freshnessHours, hostMovements, isStale, mapCounts, type AgencyPanels } from './agency-analytics';
+import { hostMovements, mapCounts, type AgencyPanels } from './agency-analytics';
 
 type Payload = {
   geo?: NonNullable<NonNullable<AgencyPanels['geography']>['lastGood']>['data'];
@@ -18,9 +18,6 @@ if (root && form && raw) {
   const mapShapes = Array.from(root.querySelectorAll<SVGElement>('[data-host-country]'));
   const rank = root.querySelector('[data-host-ranking]');
   const mapSummary = root.querySelector('[data-map-summary]');
-  const stale = root.querySelector<HTMLElement>('[data-stale-note]');
-  if (stale) stale.hidden = !Array.from(root.querySelectorAll<HTMLElement>('[data-freshness]')).some(({ dataset }) =>
-    isStale(dataset.checked, dataset.day, Date.now(), Number(stale.dataset.threshold ?? freshnessHours)));
 
   const controls = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select'));
   for (const control of controls) {

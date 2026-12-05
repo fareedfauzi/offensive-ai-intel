@@ -45,7 +45,7 @@ Edit the relevant YAML list in `data/`, validate it, and open a pull request. St
 
 The Adversary directory at `/adversaries/` lists every tracked threat actor with the AI tooling and usage categories its cited reporting documents, and opens a profile page per actor at `/adversaries/<id>/` with an overview, the documented AI use, a dated activity timeline, related articles and knowledge base entries, and references. Country, classification and motivation are shown only where a source states them, and the operation class is derived from the linked reporting. `/threat-actors/` now redirects there. The Detections page at `/detections/` catalogs individual community rules and queries. Open a card to copy or download its content and review pinned source links, authors, and licenses.
 
-Refresh the catalog from local checkouts of the two repositories using `node scripts/import-detection-library.mjs /path/to/agentic-attack-detections /path/to/malwaremustdie`. The importer merges identical copies, retains distinct engine variants and links to deployment bundles through their source files. Indicator feeds, STIX bundles, test fixtures, and exposure scanners are excluded.
+Refresh the catalog from local checkouts of the three imported repositories using `node scripts/import-detection-library.mjs /path/to/agentic-attack-detections /path/to/malwaremustdie /path/to/artex-hunting-pack`. The importer merges identical copies, retains distinct engine variants and links to deployment bundles through their source files. Indicator feeds, STIX bundles, test fixtures, and exposure scanners are excluded.
 
 ## Deploy
 
@@ -66,3 +66,5 @@ The **Check detection catalog updates** workflow runs daily at 11:37 UTC (19:37 
 The [Infrastructure Intelligence dashboard](docs/INFRASTRUCTURE_DASHBOARD.md) uses the same daily workflow and serves precomputed offensive.agency aggregates. Its browser regression runs with the upstream site blocked.
 
 The [Detection Intelligence dashboard](docs/DETECTION_DASHBOARD.md) turns the same imported detection library into coverage analytics: content mix, framework and language coverage, framework × language density, MITRE ATT&CK mappings read only where a rule states one, declared telemetry, and the gap between exposed frameworks and published detection content. Its charts are computed at build time from `data/detection-library.json` and the cached snapshot, so no visitor request reaches a provider.
+
+The Detections catalog imports MIT-licensed behavioral KQL and Suricata content from Secure Data Solutions. The mrvcode playbook has an upstream link index for behavioral queries, templates, and its analytics rule. Linked items are counted separately in Detection Intelligence.

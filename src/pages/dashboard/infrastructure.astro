@@ -3,16 +3,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import DashboardTabs from '../../components/DashboardTabs.astro';
 import InfrastructureMap from '../../components/InfrastructureMap.astro';
 import InfrastructureRanking from '../../components/InfrastructureRanking.astro';
-import { path } from '../../lib/utils';
 import Icon from '../../components/Icon.astro';
-import { freshnessHours } from '../../lib/agency-analytics';
 import { countryName } from '../../lib/countries';
-import { agencyAttribution, agencyIntel } from '../../lib/intelligence-data';
+import { agencyIntel } from '../../lib/intelligence-data';
 import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
 
 const snapshot = loadInfrastructureSnapshot();
 const intel = agencyIntel(snapshot);
-const { summary, geo, timeline, facets, c2, clusters, frameworks, names, hosting, freshness } = intel;
+const { summary, geo, timeline, facets, c2, clusters, frameworks, names, hosting } = intel;
 const locations = Object.keys(geo?.countries ?? {}).sort((a, b) => countryName(a).localeCompare(countryName(b)));
 const choices = [...new Set([...Object.keys(timeline?.frameworks ?? {}), ...Object.values(geo?.frameworks ?? {}).flatMap(Object.keys)])]
   .sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b));
@@ -56,20 +54,7 @@ const chartJson = JSON.stringify({
 <BaseLayout accent="cyan" title="Infrastructure Intelligence" description="Exposure, hosting and observation trends for offensive AI frameworks." updated={summary?.publishedAt}>
   <DashboardTabs current="infrastructure" />
   <div class="infra-analytics" data-infra-dashboard>
-    <section class="dashboard-panel infra-freshness" aria-label="Source and freshness">
-      <p><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a> · {agencyAttribution} · Daily collection</p>
-      <p><a href={path("dashboard/feeds/")}>Cross-source feed analytics and collection health</a></p>
-      <p>Exposed offensive AI software does not necessarily indicate malicious activity.</p>
-      <details>
-        <summary>Data freshness and observation dates</summary>
-        <ul>
-          {freshness.map(({ label, checked, attempted, day, status }) => <li data-freshness data-checked={checked} data-day={day}>
-            <strong>{label}</strong> · Data day {day ?? 'unavailable'} · Last successful check {checked ?? 'unavailable'}{status === 'error' && ` · Collection failed (attempted ${attempted ?? 'unknown'})`}
-          </li>)}
-        </ul>
-      </details>
-      <p data-stale-note data-threshold={freshnessHours} hidden>Some cached datasets are beyond the expected refresh window. Check the data dates above.</p>
-    </section>
+    <p class="dashboard-note"><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a></p>
     <div class="infra-kpis">
       {cards.map(({ label, value, icon }) => <div class="dashboard-panel infra-kpi"><Icon name={icon} /><strong>{value?.toLocaleString('en') ?? '—'}</strong><span>{label}</span></div>)}
     </div>
@@ -204,7 +189,6 @@ const chartJson = JSON.stringify({
   .infra-analytics :is(p,li,label,summary) { font-size: .85rem; }
   .infra-analytics p { margin: .35rem 0; }
   .infra-analytics summary { cursor: pointer; margin-top: .55rem; }
-  .infra-freshness ul { padding-inline-start: 1.2rem; color: var(--muted); }
   .infra-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .6rem; }
   .infra-kpi { display: grid; gap: .25rem; align-content: start; }
   .infra-kpi :global(.ui-icon) { color: var(--accent); }

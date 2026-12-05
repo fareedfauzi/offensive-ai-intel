@@ -28,12 +28,6 @@ const chartJson = JSON.stringify({
 <BaseLayout accent="cyan" title="Feed Intelligence" description="Cross-source coverage, trend and freshness analytics for the intelligence feeds behind this site." updated={lastCheck}>
   <DashboardTabs current="feeds" />
   <div class="feed-intel">
-    <section class="dashboard-panel feed-intel-intro" aria-label="Scope and attribution">
-      <p><strong>Cached snapshots only.</strong> Every figure on this page comes from the JSON snapshot committed to the repository by the daily collection workflow. Loading this page never contacts a provider.</p>
-      <p>Last successful collection <time datetime={lastCheck}>{moment(lastCheck)}</time> UTC · <a href={path('feeds/')}>Browse the source catalog</a> · <a href={path('downloads/infrastructure-summary.json')}>Download the summary</a></p>
-      <p>Provider counts use different observation windows and scopes, so they are never summed. Frameworks reported by several sources are compared side by side instead.</p>
-    </section>
-
     <div class="feed-kpis">
       {cards.map(({ label, value, note, icon }) => <div class="dashboard-panel feed-kpi">
         <Icon name={icon} />
@@ -172,7 +166,6 @@ const chartJson = JSON.stringify({
   .feed-intel h2 { margin-bottom: .35rem; }
   .feed-intel p { margin: .35rem 0; }
   .feed-intel summary { cursor: pointer; margin-top: .55rem; }
-  .feed-intel-intro p:first-child { color: var(--heading); }
   .feed-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: .6rem; }
   .feed-kpi { display: grid; gap: .2rem; align-content: start; }
   .feed-kpi :global(.ui-icon) { color: var(--accent); }

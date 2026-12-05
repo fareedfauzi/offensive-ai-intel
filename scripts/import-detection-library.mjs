@@ -4,15 +4,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, extname, join, resolve } from 'node:path';
 import { parseAllDocuments, stringify } from 'yaml';
 
-const [threatDefence, malwareMustDie] = process.argv.slice(2);
-if (!threatDefence || !malwareMustDie) {
-  throw new Error('Usage: node scripts/import-detection-library.mjs THREAT_DEFENCE_CHECKOUT MALWARE_MUST_DIE_CHECKOUT');
+const [threatDefence, malwareMustDie, secureData] = process.argv.slice(2);
+if (!threatDefence || !malwareMustDie || !secureData) {
+  throw new Error('Usage: node scripts/import-detection-library.mjs THREAT_DEFENCE_CHECKOUT MALWARE_MUST_DIE_CHECKOUT SECURE_DATA_SOLUTIONS_CHECKOUT');
 }
 
 const mmdPath = 'etc/artex-stix-osquery-sigma-kql-snort-suricata-yara';
+/** @type {{ id: string; name: string; repo: string; directory: string; folder: string; license: string; licenseFile: string; commit?: string; url?: string; licenseUrl?: string }[]} */
 const sources = [
   { id: 'threatdefence', name: 'ThreatDefence', repo: 'ThreatDefence/agentic-attack-detections', directory: resolve(threatDefence), folder: '', license: 'MIT', licenseFile: 'LICENSE' },
   { id: 'malwaremustdie', name: 'MalwareMustDie', repo: 'unixfreaxjp/malwaremustdie', directory: resolve(malwareMustDie), folder: mmdPath, license: 'DRL 1.1', licenseFile: mmdPath + '/LICENSE' },
+  { id: 'secure-data-solutions', name: 'Secure Data Solutions', repo: 'SecureDataSolutions/artex-hunting-pack', directory: resolve(secureData), folder: '', license: 'MIT', licenseFile: 'LICENSE' },
 ];
 const generated = {
   splunk: ['SPL', 'Splunk'], sentinel_asim: ['KQL', 'Microsoft Sentinel (ASIM)'],
@@ -34,6 +36,10 @@ for (const source of sources) {
   const paths = execFileSync('git', ['ls-files', '-z'], { cwd: source.directory, encoding: 'utf8' }).split('\0').filter(Boolean);
   for (const path of paths) {
     if (source.folder && !path.startsWith(source.folder + '/')) continue;
+    if (source.id === 'secure-data-solutions' && ![
+      'kql/03_behavior_hunts_defender.kql', 'kql/04_identity_and_dc_hunts_sentinel.kql',
+      'suricata/artex_behavior.rules',
+    ].includes(path)) continue;
     const relative = source.folder ? path.slice(source.folder.length + 1) : path;
     const segments = relative.split('/');
     const root = segments[0];
@@ -42,8 +48,8 @@ for (const source of sources) {
     const retired = root === 'retired';
     const generatedCopy = root === 'generated' || root === 'deploy';
     const family = root === 'frameworks' ? titleCase(segments[1]) : root === 'generated' && segments.length > 3
-      ? titleCase(segments[2]) : source.id === 'malwaremustdie' ? 'ARTEX' : undefined;
-    const defaultAuthor = source.id === 'malwaremustdie' ? 'MalwareMustDie.org (@unixfreaxjp)' : 'ThreatDefence and contributors';
+      ? titleCase(segments[2]) : source.id !== 'threatdefence' ? 'ARTEX' : undefined;
+    const defaultAuthor = source.id === 'malwaremustdie' ? 'MalwareMustDie.org (@unixfreaxjp)' : source.id === 'secure-data-solutions' ? source.name : 'ThreatDefence and contributors';
 
     function add(rule, fields = {}) {
       const raw = rule.trim();
@@ -76,7 +82,23 @@ for (const source of sources) {
       });
     }
 
-    if ((extension === '.yaml' || extension === '.yml') && segments.includes('sigma')) {
+    if (source.id === 'secure-data-solutions' && extension === '.kql') {
+      const body = text();
+      const sections = [...body.matchAll(/^\/\/ --- ([BS]\d+)\. (.+)$/gm)];
+      if (!sections.length) throw new Error('No hunting queries found in ' + path);
+      for (const [index, section] of sections.entries()) {
+        const start = section.index;
+        const end = sections[index + 1]?.index ?? body.length;
+        add(body.slice(start, end), {
+          format: 'KQL',
+          platform: path.includes('defender') ? 'Microsoft Defender XDR' : 'Microsoft Sentinel',
+          category: 'Hunting query',
+          title: section[2].replace(/\s+-+\s*$/, '').trim(),
+          line: body.slice(0, start).split('\n').length,
+          suffix: section[1].toLowerCase(),
+        });
+      }
+    } else if ((extension === '.yaml' || extension === '.yml') && segments.includes('sigma')) {
       const body = text();
       for (const [index, doc] of parseAllDocuments(body).entries()) {
         if (doc.errors.length) throw new Error(path + ': ' + doc.errors[0].message);
@@ -126,7 +148,7 @@ for (const source of sources) {
     } else if (extension === '.esql' && ['frameworks','general','behaviors','retired'].includes(root)) {
       const body = text();
       add(body, { format: 'ES|QL', platform: 'Elastic', category: 'Hunting query', title: /^\/\/\s*(.+)/.exec(body)?.[1] });
-    } else if (extension === '.rules' && ['frameworks','behaviors','retired','snort3','suricata7'].includes(root)) {
+    } else if (extension === '.rules' && ['frameworks','behaviors','retired','snort3','suricata7','suricata'].includes(root)) {
       const body = text();
       const snort = root === 'snort3';
       const matches = [...body.matchAll(/^\s*(?:alert|drop|reject|pass)\s+[^\n]+(?:\\\r?\n[^\n]+)*/gm)];

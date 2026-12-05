@@ -66,10 +66,18 @@ const base = path('downloads/detection-library/');
         </section>
       ))}
       <h2>Linked hunting packs</h2>
-      {detectionReferences.map(({ name, repo, description }) => (
-        <section>
+      {detectionReferences.map(({ name, repo, commit, description, artifacts }) => (
+        <section id={repo.split('/')[0]}>
           <h3><a href={`https://github.com/${repo}`}>{name} <Icon name="external" /></a></h3>
           <p>{description}</p>
+          <details>
+            <summary>Browse {artifacts.length} linked rules, queries and templates</summary>
+            <ul>
+              {artifacts.map(({ title, path: file, kind }) => <li>
+                <a href={`https://github.com/${repo}/blob/${commit}/${file}`}>{title}</a> <small>· {kind}</small>
+              </li>)}
+            </ul>
+          </details>
         </section>
       ))}
     </aside>
