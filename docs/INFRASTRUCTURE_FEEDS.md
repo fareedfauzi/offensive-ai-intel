@@ -56,4 +56,4 @@ The static JSON download omits transport cache metadata. Defensive Networks is e
 
 The top-level Feeds module opens the Threat IOCs list at /feeds/. A separate Sources tab carries provider coverage and provenance. The old infrastructure views redirect to Sources, and exposure analytics are in the Dashboard. The previous /feeds/iocs/ route redirects to /feeds/.
 
-Threat IOCs lists curated malware hashes when available. Provider totals are labelled by source and do not represent a count of listed IOCs. Wiz remains aggregate-only. Defensive Networks is excluded from the public source list and source-summary export. The daily workflow continues to serve the committed last-good snapshots.
+Threat IOCs lists curated IPv4 addresses, IPv6 addresses, domains and URLs when available. Indicator values are defanged and each entry links to its research source. Provider totals are labelled by source and do not represent a count of listed IOCs. Wiz remains aggregate-only. Defensive Networks is excluded from the public source list and source-summary export. The daily workflow continues to serve the committed last-good snapshots.

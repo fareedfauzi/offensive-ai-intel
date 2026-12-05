@@ -7,7 +7,8 @@ import { dateLabel, defang } from '../../lib/utils';
 
 const data = loadData();
 const tools = new Map(data.tools.map(({ id, name }) => [id, name]));
-const rows = data.iocs.filter(({ type }) => type === 'md5' || type === 'sha1' || type === 'sha256')
+const networkTypes = new Set(['ipv4', 'ipv6', 'domain', 'url']);
+const rows = data.iocs.filter(({ type }) => networkTypes.has(type))
   .sort((a, b) => (b.first_seen ?? b.date_added).localeCompare(a.first_seen ?? a.date_added));
 const { sources } = loadInfrastructureSnapshot();
 const exposure = sources.find(({ id }) => id === 'offensive-agency')?.lastGood?.summary;
@@ -26,7 +27,7 @@ const cards = [
   <p class="feed-note">Host counts are from offensive.agency. The Wiz figure is its source-reported indicator count.</p>
 
   <section aria-labelledby="ioc-title">
-    <h2 id="ioc-title">Threat IOC list</h2>
+    <h2 id="ioc-title">Network IOC list</h2>
     <div class="feed-table-wrap">
       <table class="feed-table" aria-labelledby="ioc-title">
         <thead><tr><th scope="col">Indicator</th><th scope="col" class="feed-wide">Framework or tool</th><th scope="col">Source</th><th scope="col" class="feed-wide">First seen</th><th scope="col">Classification</th></tr></thead>
@@ -37,10 +38,10 @@ const cards = [
               <td class="feed-wide">{(tool && tools.get(tool)) || '—'}</td>
               <td><a href={reference}>{new URL(reference).hostname.replace(/^www\./, '')}</a></td>
               <td class="feed-wide">{first_seen ? <time datetime={first_seen}>{dateLabel(first_seen)}</time> : '—'}</td>
-              <td class="ioc-class">Reported malware sample</td>
+              <td class="ioc-class">Reported network IOC</td>
             </tr>
           ))}
-          {rows.length === 0 && <tr><td class="ioc-empty" colspan="5">No curated indicators are currently listed.</td></tr>}
+          {rows.length === 0 && <tr><td class="ioc-empty" colspan="5">No curated network indicators are currently listed.</td></tr>}
         </tbody>
       </table>
     </div>
