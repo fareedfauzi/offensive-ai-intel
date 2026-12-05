@@ -3,10 +3,12 @@ import { pathToFileURL } from 'node:url';
 import { z } from 'zod';
 import { emptySnapshot, snapshotSchema, sources, type Snapshot, type SourceState } from '../../src/lib/infrastructure-feeds';
 import { parseSource } from './parse';
+import { agencyPanels, type AgencyPanels } from '../../src/lib/agency-analytics';
+import { parseGeography, parseTimeline, parseAsns } from './agency-analytics';
 
 const snapshotFile = new URL("../../data/external-intelligence/snapshot.json", import.meta.url);
 const maxBytes = 2 * 1024 * 1024;
-const allowedUrls = new Set(Object.values(sources).flatMap(({ endpoint }) => endpoint ? [endpoint] : []));
+const allowedUrls = new Set([...Object.values(agencyPanels), ...Object.values(sources).flatMap(({ endpoint }) => endpoint ? [endpoint] : [])]);
 
 class CollectionError extends Error {
   constructor(message: string, readonly status?: number, readonly retryable = false) {
@@ -84,11 +86,11 @@ async function syncSource(state: SourceState, now: string, fetcher: typeof fetch
     }
     const lastGood = state.lastGood && JSON.stringify(summary) === JSON.stringify(state.lastGood.summary)
       ? state.lastGood : { collectedAt: now, summary };
-    const { activeHosts, reportedHosts, indicators } = summary;
+    const { activeHosts, newHosts, reportedHosts, indicators } = summary;
     const date = (summary.publishedAt ?? now).slice(0, 10);
     const history = [
       ...state.history.filter((point) => point.date !== date),
-      { date, activeHosts, reportedHosts, indicators },
+      { date, activeHosts, newHosts, reportedHosts, indicators },
     ].sort((a, b) => a.date.localeCompare(b.date)).slice(-90);
     return { id, status: 'ok', attemptedAt, checkedAt: onSameDay(state.checkedAt), httpStatus: 200, etag: result.etag, lastGood, history };
   } catch (error) {
@@ -100,9 +102,43 @@ async function syncSource(state: SourceState, now: string, fetcher: typeof fetch
   }
 }
 
+
+type AgencyCache<T> = { status: 'ok' | 'error'; attemptedAt: string; checkedAt?: string; etag?: string;
+  lastGood?: { refDay: string; collectedAt: string; data: T } };
+
+async function syncPanel<T>(endpoint: string, prior: AgencyCache<T> | undefined,
+  parse: (body: string) => { refDay: string; data: T }, now: string, fetcher: typeof fetch, retryDelay: number): Promise<AgencyCache<T>> {
+  const today = now.slice(0, 10);
+  const daily = (timestamp?: string) => timestamp?.slice(0, 10) === today ? timestamp : now;
+  const attemptedAt = daily(prior?.attemptedAt);
+  try {
+    const result = await request(endpoint, prior?.lastGood ? prior.etag : undefined, fetcher, retryDelay);
+    const checkedAt = daily(prior?.checkedAt);
+    if (result.status === 304 && prior?.lastGood) return { ...prior, status: 'ok', attemptedAt, checkedAt };
+    if (result.status !== 200) throw new Error('Missing cached snapshot');
+    const parsed = parse(result.body);
+    if (prior?.lastGood && parsed.refDay < prior.lastGood.refDay) throw new Error('Older upstream snapshot');
+    const lastGood = prior?.lastGood?.refDay === parsed.refDay
+      && JSON.stringify(prior.lastGood.data) === JSON.stringify(parsed.data)
+      ? prior.lastGood : { ...parsed, collectedAt: now };
+    return { status: 'ok', attemptedAt, checkedAt, etag: result.etag, lastGood };
+  } catch {
+    return { ...prior, status: 'error', attemptedAt };
+  }
+}
+
+export async function syncAgencyPanels(prior: AgencyPanels = {}, now: string, fetcher = fetch, retryDelay = 1500) {
+  const [geography, timeline, asns] = await Promise.all([
+    syncPanel(agencyPanels.geography, prior.geography, parseGeography, now, fetcher, retryDelay),
+    syncPanel(agencyPanels.timeline, prior.timeline, parseTimeline, now, fetcher, retryDelay),
+    syncPanel(agencyPanels.asns, prior.asns, parseAsns, now, fetcher, retryDelay),
+  ]);
+  return { geography, timeline, asns };
+}
+
 export async function syncSources(snapshot: Snapshot, now: string, fetcher = fetch, retryDelay = 1500) {
   const next = await Promise.all(snapshot.sources.map((state) => syncSource(state, now, fetcher, retryDelay)));
-  return snapshotSchema.parse({ version: 1, sources: next });
+  return snapshotSchema.parse({ version: 1, agency: snapshot.agency, sources: next });
 }
 
 async function main() {
@@ -114,15 +150,23 @@ async function main() {
     if (!missing.success) throw error;
     old = emptySnapshot();
   }
-  const snapshot = await syncSources(old, new Date().toISOString());
+  const now = new Date().toISOString();
+  const [sync, agency] = await Promise.all([syncSources(old, now), syncAgencyPanels(old.agency, now)]);
+  const snapshot = snapshotSchema.parse({ ...sync, agency });
   const temporary = new URL(`./snapshot.${process.pid}.tmp`, snapshotFile);
   try {
-    await writeFile(temporary, `${JSON.stringify(snapshot, null, 2)}\n`, { flag: 'wx' });
+    const { agency: analytics, ...feeds } = snapshot;
+    const base = JSON.stringify(feeds, null, 2);
+    const compact = analytics
+      ? base.slice(0, -2) + ',\n  "agency": ' + JSON.stringify(analytics) + '\n}'
+      : base;
+    await writeFile(temporary, `${compact}\n`, { flag: 'wx' });
     await rename(temporary, snapshotFile);
   } finally {
     await unlink(temporary).catch(() => undefined);
   }
   for (const state of snapshot.sources) console.log(`${state.id}: ${state.status}${state.error ? ` (${state.error})` : ''}`);
+  for (const [key, panel] of Object.entries(agency)) console.log(`offensive-agency/${key}: ${panel.status}`);
   if (process.argv.includes('--require-success') && !snapshot.sources.some(({ status }) => status === 'ok')) process.exitCode = 1;
 }
 

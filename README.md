@@ -62,3 +62,5 @@ Infrastructure Hunting includes a passive Exposure view with per-source statisti
 ## Detection catalog updates
 
 The **Check detection catalog updates** workflow runs daily at 11:37 UTC (19:37 Malaysia time) and can also run manually. Its Actions summary compares the cataloged revisions with the current upstream default branches and links to changes for review. The check reads Git references and leaves the published catalog untouched.
+
+The [Infrastructure Intelligence dashboard](docs/INFRASTRUCTURE_DASHBOARD.md) uses the same daily workflow and serves precomputed offensive.agency aggregates. Its browser regression runs with the upstream site blocked.

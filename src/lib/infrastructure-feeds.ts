@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { agencyPanelsSchema, rankSchema } from './agency-analytics';
 
 export const classifications = {
   exposed_software: 'Exposed offensive AI infrastructure',
@@ -80,6 +81,10 @@ export const publicationTime = z.union([z.iso.date(), z.iso.datetime({ offset: t
 export const summarySchema = z.strictObject({
   publishedAt: publicationTime.optional(),
   activeSince: z.iso.date().optional(),
+  domains: count.optional(),
+  c2Hosts: count.optional(),
+  organizations: z.array(rankSchema).max(30).optional(),
+  c2: z.array(rankSchema).max(30).optional(),
   activeHosts: count.optional(),
   historicalHosts: count.optional(),
   newHosts: count.optional(),
@@ -101,6 +106,7 @@ export type Summary = z.infer<typeof summarySchema>;
 
 export const snapshotSchema = z.strictObject({
   version: z.literal(1),
+  agency: agencyPanelsSchema.optional(),
   sources: z.array(z.strictObject({
     id: z.enum(sourceIds),
     status: z.enum(['not_collected', 'ok', 'error', 'source_only']),
@@ -112,6 +118,7 @@ export const snapshotSchema = z.strictObject({
     lastGood: z.strictObject({ collectedAt: timestamp, summary: summarySchema }).optional(),
     history: z.array(z.strictObject({
       date: z.iso.date(),
+      newHosts: count.optional(),
       activeHosts: count.optional(),
       reportedHosts: count.optional(),
       indicators: count.optional(),

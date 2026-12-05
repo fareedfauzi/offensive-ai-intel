@@ -6,7 +6,7 @@ const icons = ['chart', 'article', 'book', 'binoculars', 'grid', 'actor', 'shiel
 const currentPath = Astro.url.pathname;
 const isCurrent = (route: string) => {
   const target = path(route);
-  return route === '' ? currentPath === target : currentPath.startsWith(target);
+  return route === '' ? currentPath === target || currentPath.startsWith(path('dashboard/')) : currentPath.startsWith(target);
 };
 ---
 <nav aria-label="Primary">

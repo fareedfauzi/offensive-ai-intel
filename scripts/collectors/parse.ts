@@ -120,8 +120,12 @@ const agencySchema = z.object({
   meta: z.object({ ref_day: z.iso.date(), active_since: z.iso.date() }),
   data: z.object({
     hosts_active: count, hosts_total: count, hosts_new: count,
+    domains_active: count.optional(), hosts_with_c2: count.optional(),
     agents: z.record(z.string(), z.object({ name: z.string(), active: count, total: count })),
-    top: z.object({ countries: z.array(z.object({ value: z.string(), count })) }),
+    top: z.object({ countries: z.array(z.object({ value: z.string(), count })),
+      orgs: z.array(z.object({ value: z.string(), count })).optional(),
+      c2: z.array(z.object({ value: z.string(), count })).optional(),
+    }),
   }),
 });
 
@@ -147,6 +151,9 @@ export function parseSource(id: Exclude<SourceId, 'defensive-networks'>, body: s
     if (!frameworks.length || meta.active_since > meta.ref_day || data.hosts_active > data.hosts_total) throw new Error('invalid_payload');
     return summarySchema.parse({
       publishedAt: meta.ref_day, activeSince: meta.active_since, activeHosts: data.hosts_active,
+      domains: data.domains_active, c2Hosts: data.hosts_with_c2,
+      organizations: data.top.orgs?.slice(0, 15).map(({ value, count }) => ({ label: value.trim() || 'Unknown organization', count })),
+      c2: data.top.c2?.slice(0, 15).map(({ value, count }) => ({ label: value.trim() || 'Unknown framework', count })),
       historicalHosts: data.hosts_total, newHosts: data.hosts_new, frameworks,
       countries: data.top.countries.filter(({ value }) => /^[A-Z]{2}$/.test(value)).map(({ value, count }) => ({ code: value, count })),
     });

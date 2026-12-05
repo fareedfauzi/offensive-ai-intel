@@ -1,0 +1,25 @@
+---
+import type { z } from 'zod';
+import type { rankSchema } from '../lib/agency-analytics';
+const { rows, total, limit = 15 } = Astro.props as { rows: z.infer<typeof rankSchema>[]; total?: number; limit?: number };
+const sorted = [...rows].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+const maximum = sorted[0]?.count || 1;
+---
+{sorted.length ? <ol class="infra-ranking">
+  {sorted.slice(0, limit).map(({ label, count }) => <li>
+    <span>{label}</span>
+    <span class="ranking-count">{count.toLocaleString('en')}{total ? ` · ${(100 * count / total).toFixed(1)}%` : ''}</span>
+    <meter min="0" max={maximum} value={count} aria-hidden="true"></meter>
+  </li>)}
+</ol> : <p class="dashboard-note">No aggregate values are available.</p>}
+<slot />
+<style>
+  .infra-ranking { padding: 0; margin: .65rem 0 0; list-style: none; display: grid; gap: .45rem; }
+  li { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .15rem .65rem; font-size: .83rem; }
+  li > span:first-child { overflow-wrap: anywhere; }
+  .ranking-count { font: .75rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+  meter { width: 100%; height: .46rem; grid-column: 1 / -1; }
+  meter::-webkit-meter-bar { background: var(--border); border: 0; border-radius: 4px; }
+  meter::-webkit-meter-optimum-value { background: var(--accent); border-radius: 4px; }
+  meter::-moz-meter-bar { background: var(--accent); }
+</style>

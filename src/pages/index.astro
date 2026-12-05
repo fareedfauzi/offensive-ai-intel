@@ -1,4 +1,5 @@
 ---
+import DashboardTabs from '../components/DashboardTabs.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AffectedCountriesMap from '../components/AffectedCountriesMap.astro';
 import DashboardPanel from '../components/DashboardPanel.astro';
@@ -12,10 +13,6 @@ import { loadData } from '../lib/data-loader';
 import { categories, evidence } from '../lib/schemas';
 import { articleLink, lastUpdated, path } from '../lib/utils';
 
-import { loadInfrastructureSnapshot } from '../lib/infrastructure-snapshot';
-import { sources } from '../lib/infrastructure-feeds';
-
-const exposure = loadInfrastructureSnapshot().sources.filter(({ lastGood }) => lastGood?.summary.activeHosts !== undefined);
 const data = loadData();
 const articles = data.articles.filter((article) => article.section !== 'knowledge');
 const rows = articles.map(articleFields);
@@ -39,6 +36,7 @@ const payload = JSON.stringify({
 }).replaceAll('<', '\\u003c');
 ---
 <BaseLayout title="Dashboard" heading="Offensive AI Threat Intelligence" description="Tracking adversarial use of AI in cyber operations." updated={lastUpdated(data)}>
+  <DashboardTabs current="threat" />
   <a slot="heading-actions" class="button hero-action" href={articlesPath}><Icon name="article" /> Browse articles</a>
   <script define:vars={{ legacyArticleIds, legacyArticleFilters, articlesPath }}>
     function redirectLegacyArticleLink() {
@@ -159,14 +157,6 @@ const payload = JSON.stringify({
       </DashboardPanel>
     </section>
   </div>
-  <section class="dashboard-section" aria-labelledby="dashboard-exposure">
-    <h2 id="dashboard-exposure">Infrastructure intelligence</h2>
-    <p class="dashboard-note">Passive software sightings reported by each source. Counts use different observation windows and may overlap.</p>
-    <ul>
-      {exposure.map(({ id, lastGood, status }) => <li><strong>{lastGood?.summary.activeHosts?.toLocaleString('en')}</strong> recently observed hosts from {sources[id].name}{status === 'error' ? ' (stale snapshot)' : ''}</li>)}
-    </ul>
-    <a href={path('infrastructure/exposure/')}>Explore infrastructure exposure</a>
-  </section>
 </BaseLayout>
 <script>
   import '../lib/dashboard';

@@ -1,0 +1,13 @@
+---
+import { path } from '../lib/utils';
+const { current } = Astro.props as { current: 'threat' | 'infrastructure' };
+---
+<nav class="dashboard-tabs" aria-label="Dashboard views">
+  <a href={path()} aria-current={current === 'threat' ? 'page' : undefined}>Threat Activity</a>
+  <a href={path('dashboard/infrastructure/')} aria-current={current === 'infrastructure' ? 'page' : undefined}>Infrastructure Intelligence</a>
+</nav>
+<style>
+  .dashboard-tabs { display: flex; flex-wrap: wrap; gap: .4rem; border-bottom: 1px solid var(--border); margin-bottom: 1.25rem; }
+  .dashboard-tabs a { padding: .55rem .8rem; color: var(--muted); border-bottom: 2px solid transparent; }
+  .dashboard-tabs a:is(:hover,[aria-current="page"]) { color: var(--heading); border-image: var(--gradient) 1; }
+</style>

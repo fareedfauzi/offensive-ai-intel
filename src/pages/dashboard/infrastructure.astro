@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DashboardTabs from '../../components/DashboardTabs.astro';
+import InfrastructureMap from '../../components/InfrastructureMap.astro';
+import InfrastructureRanking from '../../components/InfrastructureRanking.astro';
+import { path } from '../../lib/utils';
+import Icon from '../../components/Icon.astro';
+import { freshnessHours, mapCounts } from '../../lib/agency-analytics';
+import { countryName } from '../../lib/countries';
+import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
+
+const snapshot = loadInfrastructureSnapshot();
+const stats = snapshot.sources.find(({ id }) => id === 'offensive-agency');
+const summary = stats?.lastGood?.summary;
+const panels = snapshot.agency;
+const geo = panels?.geography?.lastGood?.data;
+const timeline = panels?.timeline?.lastGood?.data;
+const date = geo?.days.at(-1) ?? '';
+const hosting = geo ? mapCounts(geo, date, '') : [];
+const locations = Object.keys(geo?.countries ?? {}).sort((a, b) => countryName(a).localeCompare(countryName(b)));
+const frameworks = summary?.frameworks ?? [];
+const names = Object.fromEntries(frameworks.map(({ id, name }) => [id, name]));
+const choices = [...new Set([...Object.keys(timeline?.frameworks ?? {}), ...Object.values(geo?.frameworks ?? {}).flatMap(Object.keys)])]
+  .sort((a, b) => (names[a] ?? a).localeCompare(names[b] ?? b));
+const ranked = (key: 'active' | 'historical') => frameworks.flatMap((item) => item[key] ? [{ label: item.name, count: item[key]! }] : []);
+const cards = [
+  { label: 'Active hosts', value: summary?.activeHosts, icon: 'binoculars' },
+  { label: 'Tracked frameworks', value: frameworks.length || undefined, icon: 'chip' },
+  { label: 'New hosts reported', value: summary?.newHosts, icon: 'chart' },
+  { label: 'Hosting countries and territories', value: geo ? hosting.length : undefined, icon: 'globe' },
+  { label: 'Hosts with C2 co-hosting', value: summary?.c2Hosts, icon: 'shield' },
+  { label: 'Associated domains', value: summary?.domains, icon: 'external' },
+] as const;
+const freshness = [
+  { label: 'Overview', checked: stats?.checkedAt, attempted: stats?.attemptedAt, day: summary?.publishedAt, status: stats?.status },
+  ...([['Geography', panels?.geography], ['Trends', panels?.timeline], ['ASN ranking', panels?.asns]] as const)
+    .map(([label, state]) => ({ label, checked: state?.checkedAt, attempted: state?.attemptedAt, day: state?.lastGood?.refDay, status: state?.status })),
+];
+const entriesByDay = new Map((stats?.history ?? []).flatMap(({ date, newHosts }) =>
+  newHosts === undefined ? [] : [[date, newHosts] as const]));
+if (summary?.publishedAt && summary.newHosts !== undefined) entriesByDay.set(summary.publishedAt, summary.newHosts);
+const newHostRanks = [...entriesByDay].sort(([a], [b]) => b.localeCompare(a)).slice(0, 14)
+  .map(([label, count]) => ({ label, count }));
+const json = JSON.stringify({ geo, timeline, names,
+  priority: [...frameworks].sort((a, b) => (b.active ?? 0) - (a.active ?? 0)).map(({ id }) => id),
+}).replaceAll('<', '\\u003c');
+---
+<BaseLayout accent="cyan" title="Infrastructure Intelligence" description="Exposure, hosting and observation trends for offensive AI frameworks." updated={summary?.publishedAt}>
+  <DashboardTabs current="infrastructure" />
+  <div class="infra-analytics" data-infra-dashboard>
+    <section class="dashboard-panel infra-freshness" aria-label="Source and freshness">
+      <p><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a> · Daily collection</p>
+      <p><a href={path("infrastructure/exposure/")}>All infrastructure feeds and source health</a></p>
+      <p>Exposed offensive AI software does not necessarily indicate malicious activity.</p>
+      <details>
+        <summary>Data freshness and observation dates</summary>
+        <ul>
+          {freshness.map(({ label, checked, attempted, day, status }) => <li data-freshness data-checked={checked} data-day={day}>
+            <strong>{label}</strong> · Data day {day ?? 'unavailable'} · Last successful check {checked ?? 'unavailable'}{status === 'error' && ` · Collection failed (attempted ${attempted ?? 'unknown'})`}
+          </li>)}
+        </ul>
+      </details>
+      <p data-stale-note data-threshold={freshnessHours} hidden>Some cached datasets are beyond the expected refresh window. Check the data dates above.</p>
+    </section>
+    <div class="infra-kpis">
+      {cards.map(({ label, value, icon }) => <div class="dashboard-panel infra-kpi"><Icon name={icon} /><strong>{value?.toLocaleString('en') ?? '—'}</strong><span>{label}</span></div>)}
+    </div>
+    <p class="dashboard-note">Overview scope {summary?.activeSince && summary.publishedAt ? `${summary.activeSince} through ${summary.publishedAt}` : 'unavailable'}. Host figures count observed IP addresses. Geography uses its own data date.</p>
+    <form data-infra-filters class="infra-filters" hidden>
+      <label>Framework <select name="framework"><option value="">All frameworks</option>{choices.map((id) => <option value={id}>{names[id] ?? id}</option>)}</select></label>
+      {geo && <label>Map date <select name="mapDate">{[...geo.days].reverse().map((day) => <option value={day}>{day}</option>)}</select></label>}
+      {locations.length > 0 && <label>Hosting country <select name="country"><option value="">All locations</option>{locations.map((code) => <option value={code}>{countryName(code)}</option>)}</select></label>}
+      <label>Trends from <input type="date" name="from" /></label>
+      <label>Trends through <input type="date" name="to" /></label>
+      <button type="reset" class="button">Reset filters</button>
+      <p class="dashboard-note">Framework applies to the map and trends. Hosting country applies to the map. Date range applies to trends and changes. Rankings and KPIs use the latest cached data.</p>
+    </form>
+    <section class="dashboard-panel">
+      <h2>Global infrastructure exposure</h2>
+      <p data-map-summary>Hosting locations for observed infrastructure. Counts use the rolling {geo?.windowDays ?? '—'}-day window.</p>
+      {geo ? <div class="infra-map-layout">
+        <div><InfrastructureMap counts={new Map(hosting.map(({ code, count }) => [code, count]))} /></div>
+        <div class="infra-map-rank">
+          <h3>Top hosting locations</h3>
+          <ol data-host-ranking>{hosting.slice(0, 10).map(({ code, count }) => <li><span>{countryName(code)}</span><strong>{count.toLocaleString('en')}</strong></li>)}</ol>
+        </div>
+      </div> : <p class="dashboard-note">Geography data is unavailable.</p>}
+    </section>
+    <section class="dashboard-panel">
+      <h2>Framework exposure trends</h2>
+      <p>Hosts seen per framework on each observation day. The same host can appear in multiple framework series.</p>
+      {timeline ? <div data-infra-chart="trends" class="infra-chart" role="img" aria-label="Line chart of daily framework sightings"></div> : <p>Timeline data is unavailable.</p>}
+    </section>
+    <div class="infra-grid">
+      <section class="dashboard-panel">
+        <h2>Framework exposure distribution</h2>
+        <p>Percentages use host-framework associations. Hosts running multiple frameworks contribute to each.</p>
+        <details open><summary>Active window</summary><InfrastructureRanking rows={ranked('active')} total={ranked('active').reduce((sum, row) => sum + row.count, 0)} /></details>
+        <details><summary>All history</summary><InfrastructureRanking rows={ranked('historical')} total={ranked('historical').reduce((sum, row) => sum + row.count, 0)} /></details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Top hosting providers and ASNs</h2>
+        <p>Ranks use active observed hosts. Organization and ASN counts are independent.</p>
+        <details open><summary>Hosting organizations</summary><InfrastructureRanking rows={summary?.organizations ?? []} /></details>
+        <details><summary>Autonomous systems</summary><InfrastructureRanking rows={panels?.asns?.lastGood?.data ?? []} /></details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Infrastructure observation changes</h2>
+        <p>Day-to-day net movement in complete rolling host totals. Negative values can reflect sightings aging out of the window. They are not shutdown counts.</p>
+        {timeline ? <div data-infra-chart="changes" class="infra-chart" role="img" aria-label="Diverging bar chart of changes in rolling host totals"></div> : <p>Change data is unavailable.</p>}
+        <details><summary>Source-reported new hosts</summary>
+          <InfrastructureRanking rows={newHostRanks} />
+        </details>
+      </section>
+      <section class="dashboard-panel">
+        <h2>Offensive AI and C2 co-hosting</h2>
+        <p>Active hosts with co-hosted C2 signatures. A host may contribute to multiple ranks. Co-hosting does not establish common ownership or malicious use.</p>
+        <InfrastructureRanking rows={summary?.c2 ?? []} />
+      </section>
+    </div>
+    <script is:inline type="application/json" id="infra-dashboard-data" set:html={json}></script>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../../lib/infrastructure-dashboard-client';
+</script>
+
+<style>
+  .infra-analytics { display: grid; gap: .85rem; }
+  .infra-analytics h2 { margin-bottom: .35rem; }
+  .infra-analytics :is(p,li,label,summary) { font-size: .85rem; }
+  .infra-analytics p { margin: .35rem 0; }
+  .infra-analytics summary { cursor: pointer; margin-top: .55rem; }
+  .infra-freshness ul { padding-inline-start: 1.2rem; color: var(--muted); }
+  .infra-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .6rem; }
+  .infra-kpi { display: grid; gap: .25rem; align-content: start; }
+  .infra-kpi :global(.ui-icon) { color: var(--accent); }
+  .infra-kpi strong { color: var(--heading); font: 680 1.55rem var(--font-mono); }
+  .infra-kpi span { color: var(--muted); font-size: .8rem; }
+  .infra-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 24rem),1fr)); gap: .8rem; }
+  .infra-map-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem, 23%); gap: .4rem 1rem; align-items: start; }
+  .infra-map-rank h3 { font-size: .9rem; }
+  .infra-map-rank ol { padding-inline-start: 1.35rem; }
+  .infra-map-rank li { margin-block: .36rem; }
+  .infra-map-rank li strong { float: inline-end; color: var(--heading); }
+  .infra-chart { min-height: 245px; }
+  .infra-filters { display: flex; align-items: end; flex-wrap: wrap; gap: .55rem .85rem; }
+  .infra-filters label { display: grid; min-width: 0; gap: .2rem; }
+  .infra-filters select { max-width: min(100%, 18rem); }
+  .infra-filters p { flex-basis: 100%; }
+  [hidden] { display: none !important; }
+  @media(max-width: 680px) { .infra-map-layout { grid-template-columns: minmax(0,1fr); } }
+</style>

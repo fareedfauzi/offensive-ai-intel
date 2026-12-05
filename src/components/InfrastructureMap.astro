@@ -1,0 +1,55 @@
+---
+import { geoEqualEarth, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
+import world from 'world-atlas/countries-110m.json';
+import detailedWorld from 'world-atlas/countries-50m.json';
+import { countryName, mapCountryCode } from '../lib/countries';
+
+const { counts } = Astro.props as { counts: Map<string, number> };
+const width = 900, height = 420;
+const topology = world as unknown as Topology<{ countries: GeometryCollection }>;
+const geography = feature(topology, topology.objects.countries);
+geography.features = geography.features.filter(({ id }) => mapCountryCode(id) !== 'AQ');
+const shape = geoPath(geoEqualEarth().fitExtent([[5, 5], [width - 5, height - 5]], geography)).digits(1);
+const mapped = new Set(geography.features.map(({ id }) => mapCountryCode(id)));
+const detail = detailedWorld as unknown as typeof topology;
+const markers = feature(detail, detail.objects.countries).features.flatMap((item) => {
+  const code = mapCountryCode(item.id);
+  if (!code || mapped.has(code)) return [];
+  const [x, y] = shape.centroid(item);
+  return Number.isFinite(x) && Number.isFinite(y) ? [{ code, x: x.toFixed(1), y: y.toFixed(1) }] : [];
+});
+const level = (value: number) => value >= 500 ? 4 : value >= 100 ? 3 : value >= 10 ? 2 : value ? 1 : 0;
+---
+<svg viewBox={`0 0 ${width} ${height}`} class="exposure-map" role="img" aria-label="World map of infrastructure hosting locations">
+  {geography.features.map((item) => {
+    const code = mapCountryCode(item.id);
+    const value = code ? counts.get(code) ?? 0 : 0;
+    return <path d={shape(item)} data-host-country={code} data-country-name={code && countryName(code)} data-level={level(value)}>
+      <title>{code ? `${countryName(code)} · ${value} hosts` : 'No country code'}</title>
+    </path>;
+  })}
+  {markers.map(({ code, x, y }) => {
+    const value = counts.get(code) ?? 0;
+    return <circle cx={x} cy={y} r="3" data-host-country={code} data-country-name={countryName(code)} data-level={level(value)}>
+      <title>{countryName(code)} · {value} hosts</title>
+    </circle>;
+  })}
+</svg>
+<ul class="exposure-legend" aria-label="Hosts per country">
+  {['No observations', '1–9', '10–99', '100–499', '500+'].map((label, level) => <li><span data-level={level}></span>{label}</li>)}
+</ul>
+<style>
+  .exposure-map { width: 100%; height: auto; display: block; }
+  .exposure-map :is(path,circle) { stroke: var(--panel); stroke-width: .55; }
+  .exposure-map :is(path,circle):hover { stroke: var(--heading); stroke-width: 1.1; }
+  .exposure-map circle[data-level="0"] { display: none; }
+  .exposure-legend { display: flex; flex-wrap: wrap; gap: .45rem .9rem; padding: 0; list-style: none; font-size: .76rem; color: var(--muted); }
+  .exposure-legend span { display: inline-block; width: .7rem; height: .7rem; margin-right: .28rem; background: var(--map-fill); border: 1px solid var(--border); }
+  [data-level] { fill: var(--map-fill); --map-fill: var(--border); }
+  [data-level="1"] { --map-fill: #267d83; }
+  [data-level="2"] { --map-fill: #119d96; }
+  [data-level="3"] { --map-fill: #29c6ae; }
+  [data-level="4"] { --map-fill: #76ebcb; }
+</style>
