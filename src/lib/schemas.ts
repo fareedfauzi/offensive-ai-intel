@@ -194,7 +194,7 @@ export const schemas = {
   infrastructure: z.strictObject({
     id, name: text, description: text, tool: id, platform: text, query: text,
     reference: url, last_verified: date, notes: text,
-    scope: z.enum(['exposed software', 'confirmed malicious infrastructure']),
+    scope: z.enum(['exposed software', 'confirmed malicious infrastructure', 'internal telemetry']),
   }),
   iocs: z.strictObject({
     id, indicator: text, type: z.enum(keys(iocTypes)), campaign: text.optional(),

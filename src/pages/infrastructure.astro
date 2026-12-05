@@ -10,9 +10,9 @@ const data = loadData();
 const { infrastructure, tools } = data;
 const toolById = new Map(tools.map((tool) => [tool.id, tool]));
 ---
-<BaseLayout accent="cyan" title="Infrastructure Hunting" description="Reference fingerprints for reviewing infrastructure associated with offensive AI operations. A software match alone cannot establish malicious activity." updated={lastUpdated(data)}>
+<BaseLayout accent="cyan" title="Infrastructure Hunting" description="Hunting rules for identifying AI red-team framework activity in your own security telemetry." updated={lastUpdated(data)}>
   <div data-list>
-    <Filters label="Search fingerprints" filters={[
+    <Filters label="Search hunting rules" filters={[
       { key: 'platform', label: 'Platform', options: options(infrastructure.map((row) => row.platform)) },
       { key: 'tool', label: 'Tool', options: [...new Set(infrastructure.map((row) => row.tool))].map((id) => [id, toolById.get(id)!.name]) },
     ]} />
@@ -22,7 +22,7 @@ const toolById = new Map(tools.map((tool) => [tool.id, tool]));
         <h2 class="record-title">{row.name}</h2>
         <div class="meta">
           <span>{row.platform}</span><a href={toolLink(toolById.get(row.tool)!)}>{toolById.get(row.tool)!.name}</a>
-          <span>{row.scope}</span><span>Verified <time datetime={row.last_verified}>{dateLabel(row.last_verified)}</time></span>
+          <span>{row.scope}</span><span>Reviewed <time datetime={row.last_verified}>{dateLabel(row.last_verified)}</time></span>
         </div>
         <p>{row.description}</p><p>{row.notes}</p>
         <CodeBlock code={row.query} label="Copy query" />

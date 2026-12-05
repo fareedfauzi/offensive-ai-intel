@@ -1,1 +1,46 @@
-[]
+- id: artex-local-container-launch
+  name: ARTEX name in local container launch telemetry
+  description: Review container launches that mention ARTEX on managed endpoints.
+  tool: artex
+  platform: Microsoft Defender XDR
+  scope: internal telemetry
+  last_verified: '2026-12-05'
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  notes: Requires DeviceProcessEvents. Review the image source, process ancestry, account, and approved testing scope. Renamed images and managed container platforms can evade this name-based search. Schema-reviewed only.
+  query: |
+    DeviceProcessEvents
+    | where Timestamp > ago(7d)
+    | where FileName in~ ("docker", "docker.exe", "podman", "podman.exe")
+    | where ProcessCommandLine has "artex"
+    | project Timestamp, DeviceName, AccountName, FileName,
+        InitiatingProcessFileName, ProcessCommandLine
+- id: cairn-local-process
+  name: Cairn name in endpoint process telemetry
+  description: Surface Cairn-named processes for review against authorized red-team activity.
+  tool: cairn
+  platform: Microsoft Defender XDR
+  scope: internal telemetry
+  last_verified: '2026-12-05'
+  reference: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+  notes: Requires DeviceProcessEvents. A name match is a triage lead. Check the file path, parent process, signer or hash, and whether the device belongs to an approved test environment. Schema-reviewed only.
+  query: |
+    DeviceProcessEvents
+    | where Timestamp > ago(7d)
+    | where FileName in~ ("cairn", "cairn.exe")
+    | project Timestamp, DeviceName, AccountName, FileName, FolderPath,
+        InitiatingProcessFileName, SHA256
+- id: cyberstrikeai-local-network-activity
+  name: CyberStrikeAI name in endpoint network telemetry
+  description: Identify outbound activity attributed to a CyberStrikeAI-named process on a managed endpoint.
+  tool: cyberstrikeai
+  platform: Microsoft Defender XDR
+  scope: internal telemetry
+  last_verified: '2026-12-05'
+  reference: https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
+  notes: Requires DeviceNetworkEvents. Review process provenance and the organization's authorized test inventory. Generic wrappers or renamed binaries can hide the original process name. Schema-reviewed only.
+  query: |
+    DeviceNetworkEvents
+    | where Timestamp > ago(7d)
+    | where InitiatingProcessFileName in~ ("cyberstrikeai", "cyberstrikeai.exe")
+    | project Timestamp, DeviceName, InitiatingProcessAccountName,
+        InitiatingProcessFileName, RemoteUrl, RemoteIP, RemotePort, ActionType
