@@ -1,0 +1,20 @@
+---
+interface Props {
+  filters: { key: string; label: string; options: [string, string][] }[];
+  dateRange?: boolean;
+}
+const { filters, dateRange = false } = Astro.props;
+---
+{filters.map(({ key, label, options }) => (
+  <label>
+    <span>{label}</span>
+    <select data-filter={key}>
+      <option value="">All</option>
+      {options.map(([value, name]) => <option value={value}>{name}</option>)}
+    </select>
+  </label>
+))}
+{dateRange && <>
+  <label><span>From date</span><input type="date" data-filter="from" /></label>
+  <label><span>To date</span><input type="date" data-filter="to" /></label>
+</>}

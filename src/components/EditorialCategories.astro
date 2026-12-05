@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro';
+import type { researchCategories } from '../lib/knowledge-categories';
+
+type Category = {
+  id: string;
+  label: string;
+  icon: (typeof researchCategories)[keyof typeof researchCategories]['icon'] | 'book' | 'actor' | 'grid';
+  count: number;
+};
+const { categories, label } = Astro.props as { categories: Category[]; label: string };
+---
+<nav class="research-categories" aria-label={label} data-research-categories hidden>
+  {categories.map(({ id, label, icon, count }) => (
+    <button type="button" class="research-category" data-category={id} data-research-pick={id} aria-pressed={id === ''}>
+      <span class="category-icon"><Icon name={icon} /></span>
+      <strong>{count}</strong>
+      <span>{label}</span>
+    </button>
+  ))}
+</nav>

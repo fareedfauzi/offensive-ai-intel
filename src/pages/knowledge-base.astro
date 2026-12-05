@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
+import EditorialCategories from '../components/EditorialCategories.astro';
 import Icon from '../components/Icon.astro';
+import '../styles/research-library.css';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import { loadData } from '../lib/data-loader';
 import { researchCategories } from '../lib/knowledge-categories';
@@ -27,16 +29,8 @@ const filters = [
 ];
 ---
 <BaseLayout title="Knowledge Base" description="Research and defensive analysis on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
-  <div class="research-library" data-list data-query-filters data-result-label="publication">
-    <nav class="research-categories" aria-label="Research categories" data-research-categories hidden>
-      {categories.map(({ id, label, icon, count }) => (
-        <button type="button" class="research-category" data-category={id} data-research-pick={id} aria-pressed={id === ''}>
-          <span class="category-icon"><Icon name={icon} /></span>
-          <strong>{count}</strong>
-          <span>{label}</span>
-        </button>
-      ))}
-    </nav>
+  <div class="research-library" data-list data-query-filters data-result-label="publication" data-category-filter="research">
+    <EditorialCategories categories={categories} label="Research categories" />
     <div class="research-filters">
       <Filters label="Search research" filters={filters}>
         <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
@@ -78,147 +72,5 @@ const filters = [
   </div>
 </BaseLayout>
 <script>
-  const library = document.querySelector<HTMLElement>('.research-library')!;
-  const categories = library.querySelector<HTMLElement>('[data-research-categories]')!;
-  const categoryFilter = library.querySelector<HTMLSelectElement>('[data-filter=research]')!;
-  const topicFilter = library.querySelector<HTMLSelectElement>('[data-filter=topic]')!;
-  const search = library.querySelector<HTMLInputElement>('[data-search]')!;
-  const categoryButtons = [...library.querySelectorAll<HTMLButtonElement>('[data-research-pick]')];
-  const topicButtons = [...library.querySelectorAll<HTMLButtonElement>('[data-topic-pick]')];
-  const params = new URLSearchParams(location.search);
-
-  function syncButtons() {
-    for (const button of categoryButtons) button.setAttribute('aria-pressed', String(button.dataset.researchPick === categoryFilter.value));
-    for (const button of topicButtons) button.setAttribute('aria-pressed', String(button.dataset.topicPick === topicFilter.value));
-  }
-
-  function select(filter: HTMLSelectElement, value: string) {
-    filter.value = value;
-    filter.dispatchEvent(new Event('change'));
-  }
-
-  for (const button of categoryButtons) button.addEventListener('click', () => select(categoryFilter, button.dataset.researchPick ?? ''));
-  for (const button of topicButtons) {
-    button.addEventListener('click', () => {
-      const topic = button.dataset.topicPick ?? '';
-      select(topicFilter, topicFilter.value === topic ? '' : topic);
-    });
-  }
-  categoryFilter.addEventListener('change', syncButtons);
-  topicFilter.addEventListener('change', syncButtons);
-  search.addEventListener('input', () => {
-    const url = new URL(location.href);
-    if (search.value.trim()) url.searchParams.set('q', search.value.trim());
-    else url.searchParams.delete('q');
-    history.replaceState(history.state, '', url);
-  });
-  library.querySelector('[data-research-reset]')!.addEventListener('click', () => {
-    search.value = '';
-    search.dispatchEvent(new Event('input'));
-    for (const filter of library.querySelectorAll<HTMLSelectElement>('[data-filter]')) filter.value = '';
-    categoryFilter.dispatchEvent(new Event('change'));
-  });
-  if (params.has('q')) {
-    search.value = params.get('q') ?? '';
-    search.dispatchEvent(new Event('input'));
-  }
-  categories.hidden = false;
-  syncButtons();
+  import '../lib/editorial-filters';
 </script>
-<style>
-  .research-library {
-    --research-violet: #c4b5fd;
-    --research-sky: #7dd3fc;
-    --research-pink: #f9a8d4;
-    --research-teal: #5eead4;
-    --research-amber: #fcd47d;
-  }
-  :global([data-theme='light']) .research-library {
-    --research-violet: #673ab3;
-    --research-sky: #08648c;
-    --research-pink: #a03375;
-    --research-teal: #087568;
-    --research-amber: #805000;
-  }
-  [data-category='frameworks'] { --research-color: var(--research-violet); }
-  [data-category='capabilities'] { --research-color: var(--research-sky); }
-  [data-category='tradecraft'] { --research-color: var(--research-pink); }
-  [data-category='defense'] { --research-color: var(--research-teal); }
-  [data-category='hunting'] { --research-color: var(--research-amber); }
-  .research-categories {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: .65rem;
-    margin-bottom: .9rem;
-  }
-  .research-category {
-    --category-color: var(--research-color, var(--accent));
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: .5rem;
-    align-items: center;
-    text-align: left;
-    padding: .7rem;
-    min-width: 0;
-    color: var(--heading);
-    background: linear-gradient(145deg, color-mix(in srgb, var(--category-color) 12%, var(--panel)), var(--panel));
-    border: 1px solid var(--border);
-    border-radius: .7rem;
-    cursor: pointer;
-  }
-  .research-category:hover, .research-category[aria-pressed='true'] { border-color: var(--category-color); }
-  .research-category[aria-pressed='true'] { box-shadow: inset 0 -2px 0 var(--category-color); }
-  .research-category strong { color: var(--category-color); font: 700 1.35rem var(--font-display); }
-  .research-category > span:last-child { grid-column: 1 / -1; font-size: .78rem; font-weight: 720; }
-  .category-icon {
-    display: grid;
-    place-items: center;
-    width: 1.85rem;
-    height: 1.85rem;
-    color: var(--category-color);
-    background: color-mix(in srgb, var(--category-color) 11%, var(--panel));
-    border-radius: .45rem;
-  }
-  .research-filters :global(label:has([data-filter='research'])) { display: none; }
-  .research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .research-card { display: flex; flex-direction: column; gap: .4rem; margin: 0; padding: 1rem; }
-  .research-card h2 { font-size: 1.18rem; line-height: 1.25; }
-  .research-card p { margin: 0; }
-  .research-card-categories, .research-topics { display: flex; flex-wrap: wrap; gap: .32rem; }
-  .research-card-categories:empty { display: none; }
-  .research-card-categories span {
-    color: var(--research-color, var(--accent));
-    background: color-mix(in srgb, var(--research-color, var(--accent)) 8%, var(--panel));
-    padding: .13rem .4rem;
-    border-radius: .3rem;
-    font-size: .71rem;
-    font-weight: 700;
-  }
-  .research-description { font-size: .88rem; }
-  .research-card .research-tools { margin-block: .12rem; color: var(--muted); font-size: .76rem; }
-  .research-tools strong { color: var(--heading); margin-right: .3rem; }
-  .research-topics button {
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: .24rem .48rem;
-    color: var(--link);
-    font: .72rem var(--font-mono);
-    cursor: pointer;
-  }
-  .research-topics button:hover, .research-topics button[aria-pressed='true'] { background: var(--wash); border-color: var(--link); }
-  .research-card-footer {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .45rem;
-    padding-top: .38rem;
-    margin-top: auto;
-    color: var(--muted);
-    font-size: .76rem;
-  }
-  .research-card-footer a { font-weight: 700; }
-  @media (max-width: 850px) { .research-categories { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 620px) { .research-grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 440px) { .research-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>

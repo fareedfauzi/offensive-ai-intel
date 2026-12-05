@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
+import EditorialCategories from '../components/EditorialCategories.astro';
+import { categories } from '../lib/schemas';
+import '../styles/research-library.css';
 import Empty from '../components/Empty.astro';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import ArticleTimeline from '../components/ArticleTimeline.astro';
@@ -11,6 +14,16 @@ const data = loadData();
 const articles = data.articles.filter((article) => article.section !== 'knowledge');
 const knowledgeIds = data.articles.filter((article) => article.section === 'knowledge').map(({ id }) => id);
 const knowledgePath = path(knowledgeRoute);
+const categoryIcons = { assisted: 'chip', agentic: 'crosshairs', autonomous: 'chart', uncategorized: 'grid' } as const;
+const categoryCards = [
+  { id: '', label: 'All Articles', icon: 'book' as const, count: articles.length },
+  ...Object.entries(categories).map(([id, label]) => ({
+    id, label, icon: categoryIcons[id as keyof typeof categoryIcons],
+    count: articles.filter(({ category }) => category === id).length,
+  })),
+];
+const filters = articleFilterOptions(articles);
+const advanced = ['month', 'sector', 'industry', 'actor'];
 ---
 <BaseLayout accent="purple" title="Articles" description="Incident reports and threat intelligence on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
   <script define:vars={{ knowledgeIds, knowledgePath }}>
@@ -20,9 +33,17 @@ const knowledgePath = path(knowledgeRoute);
     redirectKnowledgeEntry();
     window.addEventListener('hashchange', redirectKnowledgeEntry);
   </script>
-  <div data-list data-query-filters>
-    <Filters label="Search articles" filters={articleFilterOptions(articles)} dateRange />
+  <div class="research-library article-library" data-list data-query-filters data-result-label="article" data-category-filter="category">
+    <EditorialCategories categories={categoryCards} label="Article classifications" />
+    <div class="research-filters">
+      <Filters label="Search articles" filters={filters} advancedKeys={advanced} dateRange>
+        <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
+      </Filters>
+    </div>
     <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
     <Empty message={!articles.length && 'No articles have been published yet.'} />
   </div>
 </BaseLayout>
+<script>
+  import '../lib/editorial-filters';
+</script>

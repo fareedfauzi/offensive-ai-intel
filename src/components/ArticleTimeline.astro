@@ -16,10 +16,11 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
   months.set(key, group);
 }
 ---
-<div class="timeline">
+<div class="article-groups">
   {[...months].map(([month, entries]) => (
-    <section data-group aria-labelledby={`month-${month}`}>
-      <h2 class="month" id={`month-${month}`}>{dateLabel(`${month}-01`, true)}</h2>
+    <section class="article-month" data-group aria-labelledby={`month-${month}`}>
+      <h2 id={`month-${month}`}>{dateLabel(`${month}-01`, true)}</h2>
+      <div class="research-grid">
       {entries.map((article) => {
         const relatedActors = actors.filter((actor) => article.actors.includes(actor.id));
         const relatedTools = tools.filter((tool) => article.tools.includes(tool.id));
@@ -33,45 +34,42 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
           { label: 'AI tools used', values: article.ai_tools, links: toolLinks },
         ];
         return (
-          <article class="record" id={article.id}
+          <article class="record research-card" id={article.id}
             data-record={[article.title, article.description, article.publisher, ...metadata.flatMap(({ values }) => values), ...article.affected_countries.map(countryName),
               ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
             data-fields={JSON.stringify(articleFields(article))}>
-            <div class="article-byline">
-              <time datetime={article.date}>{dateLabel(article.date)}</time>
-              <span>{article.publisher}</span>
+            <div class="research-card-categories">
+              <span data-category={article.category}>{categories[article.category]}</span>
+              <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
             </div>
-            <div class="article-copy">
-              <h3><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
-              <p>{article.description}</p>
-              <div class="meta">
-                <span class="article-evidence">{evidence[article.evidence_type]}</span>
-                <span>{categories[article.category]}</span>
-              </div>
-              <dl class="article-details">
-                {metadata.map(({ label, values, links }) => (
-                  <div>
-                    <dt>{label}</dt>
-                    <dd>{values.length ? values.map((value, index) => {
-                      const href = links?.get(value) ?? links?.get(value.replace(/ \((?:suspected|overlap assessed)\)$/, ''));
-                      return <>{index > 0 && ', '}{href ? <a href={href}>{value}</a> : value}</>;
-                    }) : '-'}</dd>
-                  </div>
-                ))}
+            <h3 class="record-title"><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
+            <div class="meta">
+              <span>{article.publisher}</span>
+              <time datetime={article.date}>{dateLabel(article.date)}</time>
+            </div>
+            <p class="research-description">{article.description}</p>
+            <dl class="article-details">
+              {metadata.filter(({ values }) => values.length).map(({ label, values, links }) => (
+                <div class:list={{ 'article-tools': label === 'AI tools used' }}>
+                  <dt>{label}</dt>
+                  <dd>{values.map((value, index) => {
+                    const href = links?.get(value) ?? links?.get(value.replace(/ \((?:suspected|overlap assessed)\)$/, ''));
+                    return <>{index > 0 && ', '}{href ? <a href={href}>{value}</a> : value}</>;
+                  })}</dd>
+                </div>
+              ))}
+              {article.affected_countries.length > 0 && (
                 <div class="article-countries">
                   <dt>Countries affected</dt>
-                  <dd class="affected-countries">
-                    {article.affected_countries.length
-                      ? article.affected_countries.map((code) => <CountryFlag code={code} />)
-                      : '-'}
-                  </dd>
+                  <dd class="affected-countries">{article.affected_countries.map((code) => <CountryFlag code={code} />)}</dd>
                 </div>
-              </dl>
-            </div>
+              )}
+            </dl>
           </article>
         );
       })}
+      </div>
     </section>
   ))}
 </div>

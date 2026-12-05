@@ -1,32 +1,39 @@
 ---
+import FilterFields from './FilterFields.astro';
+import Icon from './Icon.astro';
+
 interface Props {
   label: string;
   dateRange?: boolean;
+  advancedKeys?: string[];
   filters?: { key: string; label: string; options: [string, string][] }[];
 }
-const { label, filters = [], dateRange = false } = Astro.props;
+const { label, filters = [], dateRange = false, advancedKeys = [] } = Astro.props;
+const primary = filters.filter(({ key }) => !advancedKeys.includes(key));
+const advanced = filters.filter(({ key }) => advancedKeys.includes(key));
 ---
 <div class="filters flex flex-wrap items-end gap-3" data-controls hidden>
   <label class="search-field">
     <span>{label}</span>
     <input type="search" data-search placeholder="Search by keyword" />
   </label>
-  {filters.map(({ key, label, options }) => (
-    <label>
-      <span>{label}</span>
-      <select data-filter={key}>
-        <option value="">All</option>
-        {options.map(([value, name]) => <option value={value}>{name}</option>)}
-      </select>
-    </label>
-  ))}
-  {dateRange && <>
-    <label><span>From date</span><input type="date" data-filter="from" /></label>
-    <label><span>To date</span><input type="date" data-filter="to" /></label>
-  </>}
+  <FilterFields filters={primary} dateRange={dateRange && !advanced.length} />
   <slot />
+  {advanced.length > 0 && (
+    <details class="advanced-filters" data-advanced-filters>
+      <summary><Icon name="chevron" /> More filters</summary>
+      <div class="flex flex-wrap items-end gap-3">
+        <FilterFields filters={advanced} dateRange={dateRange} />
+      </div>
+    </details>
+  )}
 </div>
 <p class="results" data-count role="status" hidden></p>
 <script>
   import '../lib/search';
 </script>
+<style>
+  .advanced-filters { flex: 1 0 100%; border-top: 1px solid var(--border); padding-top: .4rem; }
+  .advanced-filters summary { margin-top: 0; font-size: .8rem; min-height: 1.7rem; }
+  .advanced-filters[open] > div { padding-block: .35rem .1rem; }
+</style>

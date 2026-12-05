@@ -202,28 +202,7 @@ input::placeholder { color: var(--muted); }
 .button { display: inline-block; color: var(--link); cursor: pointer; font-size: .8rem; }
 .button:hover { background: var(--panel); border-color: var(--link); }
 .results { color: var(--muted); font: .78rem var(--font-mono); margin: 1rem 0; }
-.month {
-  padding: .62rem .85rem;
-  background: var(--wash);
-  border: 1px solid var(--border);
-  border-radius: .55rem;
-  color: var(--accent);
-  font: 650 .82rem var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-}
-.timeline section + section { margin-top: 1.5rem; }
 .record { padding: 1rem; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; scroll-margin-top: 1rem; }
-.timeline .record {
-  display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 1.25rem;
-  padding: 1.05rem .85rem;
-}
-.article-byline { display: flex; flex-direction: column; gap: .2rem; color: var(--muted); font: .8rem/1.55 var(--font-mono); }
-.article-byline time { color: var(--heading); text-transform: uppercase; }
-.article-copy h3 a { color: var(--heading); }
-.article-copy h3 .ui-icon, .article-evidence { color: var(--teal); }
 .record:target { outline: 1px solid var(--link); border-radius: .35rem; }
 .record h3, h2.record-title { font-size: 1.05rem; }
 .record p { margin-block: .35rem; max-width: 90ch; }
@@ -253,8 +232,6 @@ summary::-webkit-details-marker { display: none; }
 summary > .ui-icon { flex: 0 0 auto; width: .7em; height: .7em; }
 details[open] > summary > .ui-icon { transform: rotate(90deg); }
 @media (max-width: 620px) {
-  .timeline .record { grid-template-columns: minmax(0, 1fr); gap: .45rem; padding-inline: .3rem; }
-  .article-byline { flex-direction: row; flex-wrap: wrap; gap: .15rem .75rem; }
   input, select { font-size: 1rem; }
 }
 @media (max-width: 480px) {
@@ -486,7 +463,6 @@ main:has(.analytics-dashboard) h1 { font-size: clamp(2.5rem, 6vw, 5rem); }
   background: var(--panel);
 }
 .record { margin-block: .55rem; padding: 1rem; }
-.timeline .record { padding-inline: 1rem; }
 .dashboard-toolbar { border-radius: .85rem; background: var(--wash); }
 .dashboard-section > h2 {
   display: flex;
