@@ -49,7 +49,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
           <article class="record catalog-card" id={row.id}
             data-record={Object.values(row).join(' ')}
             data-fields={JSON.stringify({ platform: row.platform, tool: row.tool ?? row.family })}>
-            <header class="catalog-heading">
+            <header>
               <div class="catalog-labels">
                 <span class="platform-logo" title={row.platform}>
                   {service ? <img src={logoPath(service.logo)} alt={row.platform} width="16" height="16" /> : row.platform}
@@ -57,7 +57,6 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
                 {tool ? <a class="family-label" href={toolLink(tool)}>{row.family}</a> : <span class="family-label">{row.family}</span>}
                 <h2 class="technique-label">{row.name}</h2>
               </div>
-              <p class="catalog-note">{row.notes}</p>
             </header>
             <pre class="catalog-query" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
             {row.author && (
@@ -166,7 +165,6 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     padding: .75rem;
     border-radius: .65rem;
   }
-  .catalog-heading { display: grid; gap: .4rem; }
   .catalog-labels { display: flex; flex-wrap: wrap; align-items: center; gap: .32rem; }
   .catalog-labels > * {
     display: inline-flex;
@@ -189,7 +187,6 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     border-radius: .2rem;
     background: #f2f5fa;
   }
-  .catalog-card .catalog-note { margin: 0; color: var(--muted); font-size: .76rem; line-height: 1.45; }
   .catalog-card .catalog-credit { margin: 0; color: var(--muted); font-size: .7rem; }
   .catalog-query {
     white-space: pre-wrap;
