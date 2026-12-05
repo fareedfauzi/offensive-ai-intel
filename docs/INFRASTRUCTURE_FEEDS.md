@@ -52,8 +52,8 @@ The static JSON download omits transport cache metadata. Defensive Networks is e
 - [Wiz Research report](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) and [published source CSV](https://github.com/wiz-sec-public/wiz-research-iocs/blob/main/reports/agentic_attacks_in_the_wild_iocs.csv)
 - [Defensive Networks methodology](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/docs/METHODOLOGY.md), [sources](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/docs/SOURCES.md), and [data license](https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md)
 
-## Feeds interface
+## Feed catalog
 
-The top-level Feeds module opens the Threat IOCs list at /feeds/. A separate Sources tab carries provider coverage and provenance. The old infrastructure views redirect to Sources, and exposure analytics are in the Dashboard. The previous /feeds/iocs/ route redirects to /feeds/.
+The /feeds/ route lists all six providers and their published formats. The previous feed tabs and infrastructure exposure URL redirect to the catalog. Cache-derived metrics, filters and figures work without upstream browser requests. Host comparisons use source-specific scopes. Historical charts appear after two daily snapshots for a provider and use host counts only.
 
-Threat IOCs lists curated IPv4 addresses, IPv6 addresses, domains and URLs when available. Indicator values are defanged and each entry links to its research source. Provider totals are labelled by source and do not represent a count of listed IOCs. Wiz remains aggregate-only. Defensive Networks is excluded from the public source list and source-summary export. The daily workflow continues to serve the committed last-good snapshots.
+Defensive Networks is linked as a source-only reference under its separate CC BY-NC 4.0 data licence. Its observations are excluded from the cache and summary export. The catalog makes no new collection requests and reuses the existing daily workflow.

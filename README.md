@@ -57,7 +57,7 @@ See the [implementation plan](IMPLEMENTATION_PLAN.md) and the [future automation
 
 ## Infrastructure exposure feeds
 
-Feeds includes a passive Infrastructure view with per-source statistics, freshness, and attribution. The Pages workflow refreshes it daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.
+The Feeds catalog brings together provider links, per-source coverage, freshness, and attribution. The Pages workflow refreshes it daily. Exposed offensive AI software does not necessarily indicate malicious activity. See the [feed integration guide](docs/INFRASTRUCTURE_FEEDS.md) for source coverage, local sync, workflow testing, and redistribution details.
 
 ## Detection catalog updates
 
