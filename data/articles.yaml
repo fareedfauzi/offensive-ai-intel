@@ -938,3 +938,15 @@
   section: knowledge
   research_categories: [defense, hunting]
   topics: [Threat intelligence, Public reporting]
+- id: plura-financial-sector-artex-first-report-2026-10-03
+  title: 'Financial sector attack indicators, first report: Public ARTEX indicators and immediate checks'
+  date: '2026-10-03'
+  publisher: PLURA
+  url: https://blog.plura.io/ko/respond/financial-sector-hacking-ioc-artex-1st-report/
+  description: PLURA summarizes public reporting on suspected ARTEX use in attacks on South Korean banks, including Shinhan Bank. It separates candidate web-request indicators derived from ARTEX source code from evidence reported in the incidents and recommends checks of web, API, and authentication logs.
+  category: agentic
+  evidence_type: reported
+  sectors: [Financial services]
+  industries: [Banking]
+  ai_tools: [ARTEX]
+  affected_countries: [KR]
