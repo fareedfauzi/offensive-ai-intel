@@ -788,6 +788,9 @@
   description: In a conference talk, Eyal Sela discusses reported autonomous attacks and implications for behavior-based defense.
   category: autonomous
   evidence_type: reported
+  section: knowledge
+  research_categories: [capabilities, hunting]
+  topics: [Autonomous Operations, Behavioral Detection]
   sectors: [Retail]
   industries: [E-commerce]
   ai_tools: [Cairn]
@@ -863,6 +866,9 @@
   description: CISA describes incident-response observations involving agentic frameworks and recommends defense-in-depth measures.
   category: agentic
   evidence_type: observed
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [Agentic Offensive Frameworks, Defense in Depth]
   sectors: [Government, Critical infrastructure]
   industries: [Public administration]
   ai_tools: [ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI]
@@ -950,3 +956,42 @@
   industries: [Banking]
   ai_tools: [ARTEX]
   affected_countries: [KR]
+- id: sathye-artex-ai-attacks
+  title: 'AI Agents Are Now Hacking at Machine Speed: What ARTEX Means for Your Organization'
+  date: '2026-11-27'
+  publisher: Ameya Sathye
+  url: https://www.sathye.com/blog/artex-ai-attacks
+  description: Sathye summarizes public reporting on ARTEX, explains its agent execution loop, and outlines defensive priorities for security teams and leadership.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, defense]
+  topics: [ARTEX, Agent Orchestration, Defensive Controls]
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: sathye-artex-defenders-field-guide
+  title: "ARTEX, Part 2: A Defender's Field Guide"
+  date: '2026-12-01'
+  publisher: Ameya Sathye
+  url: https://www.sathye.com/blog/artex-defenders-field-guide
+  description: A field guide to behavior-based hunting and response for ARTEX. It covers exposed services, stolen identities, API security, and containment that preserves evidence.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [ARTEX, Behavioral Detection, Incident Response]
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: sathye-artex-one-rupee-test
+  title: 'ARTEX, Part 3: The One-Rupee Test'
+  date: '2026-12-06'
+  publisher: Ameya Sathye
+  url: https://www.sathye.com/blog/artex-one-rupee-test
+  description: A fictional SOC scenario based on techniques in public reporting. It follows analysts investigating a small test transaction and deciding when to contain the activity.
+  category: uncategorized
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [ARTEX, Fictional Scenario, Incident Response]
+  ai_tools: [ARTEX]
+  tools: [artex]
