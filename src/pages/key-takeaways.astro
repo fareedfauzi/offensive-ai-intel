@@ -1,212 +1,319 @@
 ---
-import {
-  Activity, Binoculars, BookOpen, ChevronDown, Cloud, FileSearch, FolderSearch, Globe,
-  Network, Server, Shield, ShieldCheck, Terminal, Wrench,
-} from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { loadDetectionLibrary } from '../lib/detection-library-data';
+import { loadData } from '../lib/data-loader';
+import { actorRoute, articlesRoute, knowledgeRoute } from '../lib/routes';
 import { path } from '../lib/utils';
+import { artifactDocs, artifacts, defense, findings, hunts, methods, reportIds, surfaces } from '../lib/takeaway-research';
 
-const sections = [
-  ['attack-surfaces', 'Attack Surfaces'], ['threat-intelligence', 'Threat Intelligence'],
-  ['defend', 'Defend'], ['hunt', 'Hunt'], ['artifacts', 'Artifacts'],
-] as const;
-const surfaces = [
-  { icon: Globe, title: 'Web applications and APIs', text: 'Public and internal applications, sign-in portals, and API endpoints.' },
-  { icon: Server, title: 'Internal infrastructure', text: 'Servers, databases, Active Directory, and network services. Reporting may describe these as later targets within an intrusion.' },
-  { icon: Cloud, title: 'Cloud and identity', text: 'Cloud resources, IAM, SaaS, service accounts, and secrets.' },
+const sections = {
+  findings: 'Key Intelligence Findings',
+  'attack-surfaces': 'Attack Surfaces',
+  'threat-intelligence': 'Intelligence Collection & Tracking',
+  defend: 'Defensive Strategy',
+  hunt: 'Behavioral Hunting',
+  artifacts: 'Forensic Artifacts',
+  methodology: 'Evidence & Methodology',
+};
+type Section = keyof typeof sections;
+const sectionIds = Object.keys(sections) as Section[];
+const number = (id: Section) => String(sectionIds.indexOf(id) + 1).padStart(2, '0');
+
+const data = loadData();
+function source(key: keyof typeof reportIds) {
+  const id = reportIds[key];
+  const article = data.articles.find((item) => item.id === id);
+  if (!article) throw new Error(`Missing Key Takeaways source: ${id}`);
+  return { ...article, archive: path(article.section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + id };
+}
+function actorLink(id: string) {
+  const actor = data['threat-actors'].find((item) => item.id === id);
+  if (!actor) throw new Error(`Missing Key Takeaways actor: ${id}`);
+  return { name: actor.name, href: path(actorRoute(id)) };
+}
+const detectionPath = path('detections/');
+const rules = loadDetectionLibrary().rules;
+function relatedDetection(id: string | undefined) {
+  const rule = id && rules.find((entry) => entry.id === id);
+  // Upstream imports can retire a rule. Keep the hunt and the catalog link in that case.
+  return rule ? { href: detectionPath + '?rule=' + rule.id, title: rule.title.replace(/^\[[^\]]+\]\s*/, '') } : undefined;
+}
+
+const evidence = [
+  ['Discovery indicators', 'HTTP fingerprints, filenames, dependencies and reports of exposed interfaces give you a starting point. Compare them with legitimate software and known baselines.'],
+  ['Corroborating evidence', 'Build a timeline from independent process, network, file and audit sources. Use stable identifiers, record contradictions and distinguish attempts from successful actions.'],
+  ['Direct operational evidence', 'Tie recovered tool calls, conversation logs, instructions or execution traces to the activity in scope. Preserve originals with timestamps and provenance. Redact secrets in working copies and reports.'],
 ];
-const intelligence = [
-  {
-    icon: FolderSearch, title: 'Open Directory Hunting',
-    text: 'Review published investigations for what recovered agent logs, memory files, configurations, and execution records reveal about a campaign. If your team has authorized access to recovered material, preserve it and examine scripts and scan results offline.',
-    links: [['Hunt.io reporting', 'https://hunt.io/blog/artex-south-korea-bank-infrastructure'], ['Etugen investigation', 'https://etugen.io/blog/staging-server-llm-token-heist/']],
-  },
-  {
-    icon: Network, title: 'Infrastructure Hunting',
-    text: 'Track provider-reported exposure and changes over time. For assets you own or are authorized to assess, compare passive DNS, certificate, and HTTP metadata, preserving source dates and shared-hosting context.',
-    note: 'Passive sources include FOFA, Shodan, Censys, ZoomEye, Validin, and Silent Push.',
-    links: [['Infra Hunt', path('infrastructure/')], ['Feed sources', path('feeds/')]],
-  },
-  {
-    icon: Activity, title: 'Threat Actor & Campaign Tracking',
-    text: 'Track victimology, targeted technologies, and which stages reporting attributes to AI. Record evidence of human instructions and approvals separately from evidence of agent decisions.',
-    links: [['Adversaries', path('adversaries/')], ['Articles', path('articles/')]],
-  },
-  {
-    icon: Wrench, title: 'Agent & Tool Intelligence',
-    text: 'Track documented abuse of AI frameworks and legitimate tools. Record architecture, model use, integrations, and which capabilities a source actually observed.',
-    links: [['Tool directory', path('directory/')]],
-  },
-  {
-    icon: Shield, title: 'Honeypot & Deception Intelligence',
-    text: 'Use instrumented decoys in authorized environments. Preserve request sequences and network, payload, and process evidence to compare repeated or adaptive behavior against ordinary scanning.',
-    links: [['Shadowserver measurements', 'https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/']],
-  },
-  {
-    icon: BookOpen, title: 'OSINT & Underground Monitoring',
-    text: 'Follow published research, AI provider abuse disclosures, and legally accessible public reporting on threat actor communications. Track sourced vulnerability references and distinguish actor claims from corroborated incidents.',
-    links: [['Articles', path('articles/')], ['Knowledge Base', path('knowledge-base/')]],
-  },
-];
-const defenses = [
-  ['Exposure and vulnerability management', 'Inventory internet-facing assets continuously. Prioritize patches for exposed CVEs and restrict public access to administrative interfaces.'],
-  ['Application security', 'Review code and patch defects. Enforce API authorization and input validation server-side. Tune WAF policy, rate limits, and bot controls to your traffic.'],
-  ['Identity and secrets security', 'Enforce phishing-resistant MFA, Conditional Access, and least privilege. Revoke and rotate exposed secrets. Scope sessions and tokens, and test revocation.'],
-  ['Infrastructure hardening', 'Segment networks, harden endpoints and cloud workloads, and restrict egress and executable software to what each workload needs.'],
-  ['Response and validation', 'Use SOAR for approved containment workflows. Validate preventive controls with authorized penetration tests and use monitored honeypots and honeytokens to test investigation and response.'],
-];
-const hunts = [
-  ['Rapid adaptation after errors', 'WAF, API gateway, app audit', 'Check whether repeated failures were followed by changed requests and a successful protected action in the same session.'],
-  ['Discovery across application routes', 'Web server, WAF, API gateway', 'Compare the breadth of routes touched against known scanners and normal client behavior.'],
-  ['New credential followed by use', 'Identity, cloud audit', 'Join credential creation or access to subsequent sign-ins and sensitive actions by the same principal.'],
-  ['Short intervals between stages', 'Application, identity, endpoint', 'Correlate distinct actions in order. Check clock alignment and batch effects.'],
-  ['Parallel activity across assets', 'Firewall, proxy, endpoint', 'Check for overlapping activity linked by a workload, identity, or session. Compare with concurrent scheduled jobs.'],
-  ['Tool switching after failures', 'Endpoint, process execution, proxy', 'Reconstruct parent and child processes and check whether different tools pursued the same objective.'],
-  ['Sustained operations', 'Web, cloud, endpoint', 'Compare activity across time windows and check expected job schedules.'],
-  ['Recursive discovery', 'API gateway, cloud audit, DNS', 'Check whether resources returned by one action were accessed in later events.'],
-  ['Cross-service pivoting', 'Identity, cloud, database, container', 'Tie access across boundaries to a shared principal, trace, or workload identity.'],
-  ['Validation after changes', 'App audit, cloud audit, CI/CD', 'Check whether a resource change was immediately followed by a read or test action under the same identity.'],
-  ['Repeated sequences across targets', 'Web server, proxy, process execution', 'Compare event order and affected assets with approved automation.'],
-  ['Behavior changes after intervention', 'WAF, firewall, identity, endpoint', 'Compare linked activity before and after a control action. Check whether the change was a client retry or a different workflow.'],
-];
-const artifacts = [
-  {
-    icon: Globe, title: 'HTTP & TLS', items: 'User-Agent, header combinations and ordering, TLS and JA4 fingerprints, request patterns',
-    value: 'Group related requests and compare them with normal clients. Treat fingerprints as supporting clues because clients, proxies, and legitimate tools can share them.',
-  },
-  {
-    icon: Network, title: 'Network & DNS', items: 'IP addresses, domains, proxy infrastructure, DNS patterns, outbound and AI-service connections',
-    value: 'Reconstruct where an affected workload communicated and which connections followed sensitive actions. Preserve observation times and shared-infrastructure context.',
-  },
-  {
-    icon: FileSearch, title: 'Files & Dependencies', items: 'File and directory names, generated scripts, temporary files, framework dependencies',
-    value: 'Use timestamps and creating processes to reconstruct staging and distinguish an installed tool from one that actually ran.',
-  },
-  {
-    icon: Terminal, title: 'Processes & Persistence', items: 'Command-line arguments, process trees, shell history, environment variables, scheduled tasks and services',
-    value: 'Connect execution to a parent process, an account, and a host. Corroborate shell history with endpoint and audit events.',
-  },
-  {
-    icon: Wrench, title: 'Agent Configuration & State', items: 'Agent configuration, system prompts, instruction files, memory, MCP configurations, task queues',
-    value: 'Recovered state can show assigned objectives, permitted tools, and pending work. Redact secrets and sensitive content from shared evidence.',
-  },
-  {
-    icon: BookOpen, title: 'Agent Execution Records', items: 'Conversation history, sessions, tool execution, errors and retries, campaign databases, generated reports',
-    value: 'Compare plans and tool results against independent telemetry to separate attempted actions, completed actions, and human approvals.',
-  },
+const autonomy = [
+  ['Traditional automation', 'A fixed or rules-based workflow performs actions. Fast execution alone leaves the use of AI undetermined.'],
+  ['AI-assisted', 'A person directs the work and uses model output for individual tasks.'],
+  ['Semi-autonomous', 'An agent selects or executes actions within a bounded stage, with human direction, review or approvals elsewhere in the workflow.'],
+  ['Autonomous in the observed scope', 'Evidence shows an agent chose and executed actions without case-by-case human direction within the assessed scope. Record any limits in visibility.'],
 ];
 ---
-<BaseLayout accent="cyan" title="Key Takeaways" description="Attack surfaces, preventive controls, and evidence-led hunting for AI-enabled intrusions.">
-  <div class="takeaways">
-    <nav class="takeaway-index" aria-label="Key Takeaways sections">
-      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+
+<BaseLayout accent="purple" title="Key Takeaways" description="Intelligence, defensive strategies and hunting opportunities derived from AI-enabled attack reporting.">
+  <div class="takeaway-editorial">
+    <nav class="takeaway-contents" aria-label="Key Takeaways sections" data-takeaway-index>
+      <p>On this page</p>
+      <ol>
+        {sectionIds.map((id) => <li><a href={`#${id}`}><span aria-hidden="true">{number(id)}</span>{sections[id]}</a></li>)}
+      </ol>
     </nav>
 
-    <section id="attack-surfaces" aria-labelledby="surfaces-heading">
-      <h2 id="surfaces-heading">Attack Surfaces</h2>
-      <div class="takeaway-grid">
-        {surfaces.map(({ icon: Glyph, title, text }) => <article class="takeaway-card">
-          <Glyph size={20} aria-hidden="true" />
-          <h3>{title}</h3><p>{text}</p>
-        </article>)}
-      </div>
-      <p class="takeaway-source">Seen in reporting · <a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI advisory</a> · <a href="https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign">Sophos campaign analysis</a> · <a href="https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/">Datadog on AWS activity</a></p>
-    </section>
-
-    <section id="threat-intelligence" aria-labelledby="intelligence-heading">
-      <h2 id="intelligence-heading">Threat Intelligence</h2>
-      <p class="takeaway-note">Use published reporting, provider summaries, and evidence collected under authorization.</p>
-      <div class="takeaway-grid">
-        {intelligence.map(({ icon: Glyph, title, text, note, links }) => <article class="takeaway-card">
-          <Glyph size={20} aria-hidden="true" />
-          <h3>{title}</h3><p>{text}</p>
-          {note && <p>{note}</p>}
-          <div class="takeaway-links">{links.map(([label, url]) => <a href={url}>{label}</a>)}</div>
-        </article>)}
-      </div>
-      <dl class="autonomy-scale">
-        <div><dt>AI-assisted</dt><dd>A person directs the work and uses AI for individual tasks.</dd></div>
-        <div><dt>Semi-autonomous</dt><dd>An agent completes bounded stages with documented human checkpoints or approval.</dd></div>
-        <div><dt>Autonomous</dt><dd>Evidence shows the agent made and executed decisions independently within the observed scope.</dd></div>
-      </dl>
-    </section>
-
-    <div class="takeaway-split">
-      <section id="defend" aria-labelledby="defend-heading">
-        <h2 id="defend-heading"><ShieldCheck size={20} aria-hidden="true" /> Defend</h2>
-        <dl class="defense-list">
-          {defenses.map(([title, text]) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
-        </dl>
-        <p class="takeaway-source"><a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf">CISA guidance on phishing-resistant MFA</a></p>
+    <article class="research-body" aria-label="Key Takeaways research">
+      <section id="findings" aria-labelledby="findings-title">
+        <h2 id="findings-title"><span>{number('findings')}</span>{sections.findings}</h2>
+        <ol class="findings">
+          {findings.map(({ title, text, sources, actor }) => {
+            const profile = actor && actorLink(actor);
+            return <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <ul class="citations" aria-label="Supporting references">
+                {sources.map((key) => {
+                  const ref = source(key);
+                  return <li><a href={ref.archive}>{ref.publisher} · <time datetime={ref.date}>{ref.date}</time></a></li>;
+                })}
+                {profile && <li><a href={profile.href}>{profile.name} profile</a></li>}
+              </ul>
+            </li>;
+          })}
+        </ol>
       </section>
-      <section id="hunt" aria-labelledby="hunt-heading">
-        <h2 id="hunt-heading"><Binoculars size={20} aria-hidden="true" /> Hunt</h2>
-        <p class="takeaway-note">Use these as hunting hypotheses. Correlate them with telemetry that confirms what succeeded. Speed and tooling markers alone leave AI involvement and autonomy uncertain.</p>
-        <div class="hunt-scroll" role="region" tabindex="0" aria-label="Behavioral hunt table">
-          <table class="hunt-table">
-            <thead><tr><th scope="col">Behavior</th><th scope="col">Telemetry</th><th scope="col">What to Verify</th></tr></thead>
-            <tbody>{hunts.map(([behavior, telemetry, verify]) => <tr><th scope="row">{behavior}</th><td>{telemetry}</td><td>{verify}</td></tr>)}</tbody>
+
+      <section id="attack-surfaces" aria-labelledby="surfaces-title">
+        <h2 id="surfaces-title"><span>{number('attack-surfaces')}</span>{sections['attack-surfaces']}</h2>
+        <p>These cases illustrate where activity was reported and where to collect evidence next. The reports support examples of exposure and compromise, with uneven visibility across surfaces.</p>
+        <div class="table-region" role="region" tabindex="0" aria-labelledby="surfaces-title">
+          <table>
+            <thead><tr><th scope="col">Surface</th><th scope="col">Technologies</th><th scope="col">Observed activity or collection priority</th><th scope="col">Case study</th></tr></thead>
+            <tbody>{surfaces.map(({ name, technology, observation, sources }) => <tr>
+              <th scope="row">{name}</th><td>{technology}</td><td>{observation}</td>
+              <td>{sources ? sources.map((key) => {
+                const ref = source(key);
+                return <a class="table-reference" href={ref.archive}>{ref.publisher}</a>;
+              }) : 'Collection hypothesis'}</td>
+            </tr>)}</tbody>
           </table>
         </div>
-        <p class="takeaway-source"><a href={path('detections/')}>Detection catalog</a> · <a href="https://www.ic3.gov/PSA/2026/PSA261205">FBI observations on agentic behavior</a></p>
       </section>
-    </div>
 
-    <section id="artifacts" aria-labelledby="artifacts-heading">
-      <h2 id="artifacts-heading">Artifacts</h2>
-      <div class="artifact-groups">
-        {artifacts.map(({ icon: Glyph, title, items, value }) => <details>
-          <summary><Glyph size={18} aria-hidden="true" /> <strong>{title}</strong> <ChevronDown size={17} class="artifact-chevron" aria-hidden="true" /></summary>
-          <div><p>{items}</p><p>{value}</p></div>
-        </details>)}
-      </div>
-      <p class="takeaway-source"><a href={path('downloads/iocs.json')}>Curated IOC dataset (JSON)</a> · <a href="https://blog.plura.io/ko/respond/financial-sector-hacking-ioc-artex-1st-report/">PLURA on interpreting ARTEX artifacts</a></p>
-    </section>
+      <section id="threat-intelligence" aria-labelledby="collection-title">
+        <h2 id="collection-title"><span>{number('threat-intelligence')}</span>{sections['threat-intelligence']}</h2>
+        <ol class="flow" aria-label="Intelligence workflow">
+          <li>Discover</li><li>Analyze</li><li>Track</li>
+        </ol>
+        <h3>Discover</h3>
+        <p>Use passive sources and collect evidence only where authorized. Public exposure can establish visibility of a service. Assess operational use from separate evidence.</p>
+        <div class="table-region" role="region" tabindex="0" aria-label="Intelligence collection methods">
+          <table class="short-table">
+            <thead><tr><th scope="col">Method</th><th scope="col">Intelligence objective</th></tr></thead>
+            <tbody>{methods.map(([method, objective]) => <tr><th scope="row">{method}</th><td>{objective}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p>Common sources include Hunt.io and Etugen investigations, provider research and security disclosures, and published decoy studies. Use FOFA, Shodan, Censys, ZoomEye, Validin and Silent Push for provider-reported observations within scope. Consult existing VirusTotal and urlscan reports, public GitHub documentation and public actor communications with provenance.</p>
+        <ul class="citations" aria-label="Collection references">
+          <li><a href={source('etugen').archive}>Etugen investigation</a></li>
+          <li><a href={source('shadowserver').archive}>Shadowserver decoy research</a></li>
+          <li><a href={path('feeds/')}>Feed and sources catalog</a></li>
+          <li><a href={path('infrastructure/')}>Infrastructure Hunting</a></li>
+        </ul>
+        <h3>Analyze</h3>
+        <p>Identify the framework, models, permissions and integrations supported by the record. Use recovered instructions and state to compare intended actions with actual tool execution. Record the stage delegated to AI, operational objective, victimology, human decisions, observed limitations and the evidence behind your confidence.</p>
+        <h3>Track</h3>
+        <p>Record when an actor adopts a framework, where its campaign changes, and which technologies, vulnerabilities and actions recur. Separate an infrastructure move from a new campaign. Record successes and failures alongside their observation windows.</p>
+        <ul class="citations" aria-label="Tracking resources">
+          <li><a href={path('adversaries/')}>Adversary profiles</a></li><li><a href={path(articlesRoute)}>Article archive</a></li>
+          <li><a href={path('directory/')}>Tool directory</a></li><li><a href={path('downloads/iocs.json')}>Curated IOC export</a></li>
+        </ul>
+      </section>
+
+      <section id="defend" aria-labelledby="defend-title">
+        <h2 id="defend-title"><span>{number('defend')}</span>{sections.defend}</h2>
+        {defense.map(({ title, rows }) => <div class="subsection">
+          <h3>{title}</h3>
+          <div class="table-region" role="region" tabindex="0" aria-label={title}>
+            <table class="short-table">
+              <thead><tr><th scope="col">Defensive control</th><th scope="col">Relevance to agent-driven attacks</th></tr></thead>
+              <tbody>{rows.map(([control, relevance]) => <tr><th scope="row">{control}</th><td>{relevance}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>)}
+        <p class="reference-line"><a href={source('cisa').archive}>CISA advisory on agentic offensive frameworks</a></p>
+      </section>
+
+      <section id="hunt" aria-labelledby="hunt-title">
+        <h2 id="hunt-title"><span>{number('hunt')}</span>{sections.hunt}</h2>
+        <p>Use these hypotheses to look for connected actions in your telemetry. Linked reports describe observations that motivated particular hypotheses.</p>
+        <ol class="flow correlation" aria-label="Example event correlation">
+          <li>Failed action</li><li>Changed behavior</li><li>Successful action</li><li>Follow-on activity</li>
+        </ol>
+        {hunts.map(({ title, hypothesis, behavior, telemetry, correlation, verify, alternative, sources, detection }) => {
+          const rule = relatedDetection(detection);
+          return <div class="hunt-entry">
+          <h3>{title}</h3>
+          <p>{hypothesis} {behavior}</p>
+          <dl>
+            <dt>Telemetry</dt><dd>{telemetry}</dd>
+            <dt>Correlate</dt><dd>{correlation}</dd>
+            <dt>Verify</dt><dd>{verify}</dd>
+            <dt>Benign explanations</dt><dd>{alternative}</dd>
+          </dl>
+          {(sources || rule) && <ul class="citations" aria-label="Reporting and related detections">
+            {sources?.map((key) => {
+              const ref = source(key);
+              return <li><a href={ref.archive}>{ref.publisher} reporting</a></li>;
+            })}
+            {rule && <li><a href={rule.href}>{rule.title}</a></li>}
+          </ul>}
+        </div>; })}
+        <p class="reference-line"><a href={detectionPath}>Browse detection rules and hunting queries</a></p>
+      </section>
+
+      <section id="artifacts" aria-labelledby="artifacts-title">
+        <h2 id="artifacts-title"><span>{number('artifacts')}</span>{sections.artifacts}</h2>
+        <p>Victim telemetry can show what a request or process did locally. Agent state and complete session histories usually require authorized access to the environment where the agent ran.</p>
+        {artifacts.map(({ title, rows }) => <div class="subsection">
+          <h3>{title}</h3>
+          <div class="table-region" role="region" tabindex="0" aria-label={title}>
+            <table class="artifact-table">
+              <thead><tr><th scope="col">Artifact</th><th scope="col">Example</th><th scope="col">Intelligence or forensic value</th><th scope="col">Reference</th></tr></thead>
+              <tbody>{rows.map(({ name, examples, value, sources, docs }) => <tr>
+                <th scope="row">{name}</th><td class="examples">{examples.map((item) => <code>{item}</code>)}</td><td>{value}</td>
+                <td>{sources?.map((key) => {
+                  const ref = source(key);
+                  return <a class="table-reference" href={ref.archive}>{ref.publisher}</a>;
+                })}
+                {docs?.map((key) => <a class="table-reference" href={artifactDocs[key].href}>{artifactDocs[key].label}</a>)}
+                {!sources && !docs && 'General forensic practice'}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>
+        </div>)}
+      </section>
+
+      <section id="methodology" aria-labelledby="methodology-title">
+        <h2 id="methodology-title"><span>{number('methodology')}</span>{sections.methodology}</h2>
+        <h3>Establish AI involvement</h3>
+        <dl class="definitions">{evidence.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        <h3>Assess autonomy separately</h3>
+        <p>Evaluate who chose each action, who executed it and what approvals were required. Speed, concurrency and adaptive behavior occur in conventional automation too.</p>
+        <dl class="definitions">{autonomy.map(([label, text]) => <div><dt>{label}</dt><dd>{text}</dd></div>)}</dl>
+        <h3>Original reporting</h3>
+        <ul class="bibliography">{(Object.keys(reportIds) as (keyof typeof reportIds)[]).map((key) => {
+          const ref = source(key);
+          return <li><a href={ref.url}>{ref.title}</a> <span>{ref.publisher} · <time datetime={ref.date}>{ref.date}</time></span></li>;
+        })}</ul>
+      </section>
+    </article>
   </div>
 </BaseLayout>
 
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-takeaway-index] a')];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+
+  function updateCurrentSection() {
+    const readingLine = Math.min(150, window.innerHeight * .25);
+    let current = 0;
+    for (const [index, section] of sections.entries()) {
+      if (section && section.getBoundingClientRect().top <= readingLine) current = index;
+    }
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  let frame = 0;
+  function scheduleUpdate() {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(updateCurrentSection);
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('hashchange', scheduleUpdate);
+  window.addEventListener('pageshow', scheduleUpdate);
+  updateCurrentSection();
+</script>
+
 <style>
-  :global(main:has(.takeaways) .page-heading) { padding: clamp(1rem,3vw,1.65rem); margin-bottom: .85rem; }
-  :global(main:has(.takeaways) .page-heading h1) { font-size: clamp(2.1rem,4.6vw,3.2rem); }
-  .takeaways { display: grid; gap: 1.55rem; }
-  .takeaways section[id] { scroll-margin-top: 1rem; min-width: 0; }
-  .takeaway-index, .takeaway-links { display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
-  .takeaway-index { border-bottom: 1px solid var(--border); padding-bottom: .6rem; }
-  .takeaway-index a { color: var(--link); font-size: .85rem; padding: .3rem .35rem; }
-  h2 { display: flex; align-items: center; gap: .5rem; font-size: clamp(1.2rem,2vw,1.5rem); margin: 0 0 .65rem; }
-  h2 svg, .takeaway-card > svg, .artifact-groups svg { color: var(--accent); flex: none; }
-  .takeaway-note, .takeaway-source { color: var(--muted); margin: .5rem 0 .65rem; font-size: .83rem; }
-  .takeaway-source { margin-bottom: 0; }
-  .takeaway-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; }
-  .takeaway-card, .takeaway-split section, .artifact-groups details {
-    border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); padding: .85rem .95rem;
+  :global(body:has(.takeaway-editorial)) { background: var(--bg); color: var(--text); }
+  :global(main:has(.takeaway-editorial) .page-heading) {
+    padding: 0 0 1.35rem;
+    margin: 0 0 1.6rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: none;
   }
-  .takeaway-card { display: flex; flex-direction: column; align-items: start; gap: .35rem; }
-  .takeaway-card h3 { font-size: 1.04rem; margin: .1rem 0; }
-  .takeaway-card p, .autonomy-scale dd, .defense-list dd, .artifact-groups p {
-    margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.55;
+  :global(main:has(.takeaway-editorial) .page-heading h1) { font-size: clamp(2.3rem, 4.3vw, 3.45rem); }
+  :global(main:has(.takeaway-editorial) .page-heading p) { max-width: 75ch; }
+  .takeaway-editorial {
+    display: grid;
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+    gap: clamp(1.3rem, 4vw, 3.6rem);
   }
-  .takeaway-links { margin-top: auto; padding-top: .3rem; font-size: .8rem; }
-  .autonomy-scale { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem 1rem; margin: .85rem 0 0; }
-  .autonomy-scale div { border-left: 2px solid var(--accent); padding-left: .65rem; }
-  .autonomy-scale dt, .defense-list dt { color: var(--heading); font-size: .86rem; font-weight: 700; margin-bottom: .2rem; }
-  .takeaway-split { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2.1fr); gap: .75rem; align-items: start; }
-  .defense-list { display: grid; gap: .75rem; margin: 0; }
-  .defense-list div + div { border-top: 1px solid var(--border); padding-top: .65rem; }
-  .hunt-scroll { max-width: 100%; overflow-x: auto; }
-  .hunt-table { width: 100%; min-width: 31rem; border-collapse: collapse; font-size: .8rem; }
-  .hunt-table :is(th,td) { padding: .5rem .55rem; border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
-  .hunt-table thead { background: var(--wash); }
-  .hunt-table tbody th { width: 24%; color: var(--heading); }
-  .hunt-table td { color: var(--muted); }
-  .artifact-groups { display: grid; gap: .45rem; }
-  .artifact-groups details { padding: .65rem .85rem; }
-  .artifact-groups summary { display: flex; align-items: center; gap: .45rem; cursor: pointer; list-style: none; color: var(--heading); }
-  .artifact-groups summary::-webkit-details-marker { display: none; }
-  .artifact-chevron { margin-left: auto; }
-  .artifact-groups details[open] .artifact-chevron { transform: rotate(180deg); }
-  .artifact-groups details > div { display: grid; gap: .35rem; padding: .55rem 0 .1rem 1.6rem; }
-  @media (max-width: 1040px) { .takeaway-split { grid-template-columns: 1fr; } }
-  @media (max-width: 780px) { .takeaway-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-  @media (max-width: 520px) { .takeaway-grid, .autonomy-scale { grid-template-columns: 1fr; } }
+  .takeaway-contents { position: sticky; top: 1.25rem; align-self: start; padding-top: .4rem; }
+  .takeaway-contents p { margin: 0 0 .65rem; color: var(--heading); font-size: .8rem; font-weight: 800; }
+  .takeaway-contents ol { list-style: none; padding: 0; margin: 0; border-inline-start: 1px solid var(--border); }
+  .takeaway-contents a {
+    display: flex; align-items: baseline; gap: .65rem; margin-inline-start: -1px; padding: .44rem .55rem .44rem .7rem;
+    border-inline-start: 2px solid transparent; color: var(--muted); font-size: .83rem; line-height: 1.45;
+  }
+  .takeaway-contents a[aria-current] { color: var(--accent); border-color: currentColor; font-weight: 750; background: var(--wash); }
+  .takeaway-contents a span, h2 span { font: .75rem var(--font-mono); color: var(--accent); }
+  .research-body { min-width: 0; font-size: .94rem; line-height: 1.66; }
+  section { scroll-margin-top: 1.5rem; }
+  section + section { border-top: 1px solid var(--border); margin-top: 2.4rem; padding-top: 1.8rem; }
+  h2 { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 .8rem; font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height: 1.2; }
+  h3 { margin: 1.25rem 0 .3rem; font-size: 1.06rem; line-height: 1.35; }
+  .research-body p { max-width: 82ch; margin: .35rem 0 .7rem; }
+  .findings { padding-inline-start: 1.65rem; margin: 0; }
+  .findings li::marker { color: var(--accent); font: 600 .8rem var(--font-mono); }
+  .findings h3 { margin-top: 0; }
+  .findings > li + li { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--border); }
+  .findings p { margin-bottom: .3rem; }
+  .citations { display: flex; flex-wrap: wrap; gap: .25rem .95rem; list-style: none; padding: 0; margin: .3rem 0 0; font-size: .8rem; }
+  .reference-line { font-size: .84rem; }
+  .table-region { max-width: 100%; overflow-x: auto; margin: .65rem 0 .85rem; }
+  table { width: 100%; min-width: 40rem; border-collapse: collapse; font-size: .83rem; line-height: 1.55; }
+  .short-table { min-width: 0; }
+  th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--border); padding: .6rem .65rem; }
+  thead { background: var(--wash); }
+  thead th { color: var(--heading); }
+  tbody th { width: 21%; color: var(--heading); }
+  .short-table tbody th { width: 30%; }
+  .table-reference, .examples code { display: block; }
+  .table-reference + .table-reference { margin-top: .3rem; }
+  code { font-family: var(--font-mono); font-size: .82em; color: var(--accent); overflow-wrap: anywhere; }
+  .artifact-table td:nth-child(2) { width: 22%; }
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin: .75rem 0 1rem;
+    padding: .65rem 0; border-block: 1px solid var(--border); list-style: none;
+    font: .79rem/1.55 var(--font-mono); color: var(--accent);
+  }
+  .flow li { display: flex; align-items: center; gap: .75rem; }
+  .flow li + li::before { content: '→' / ''; color: var(--muted); }
+  .hunt-entry + .hunt-entry { border-top: 1px solid var(--border); margin-top: .95rem; }
+  .hunt-entry dl { display: grid; grid-template-columns: minmax(8.5rem, max-content) 1fr; gap: .15rem .8rem; margin: .6rem 0; font-size: .85rem; }
+  dt { font-weight: 750; color: var(--heading); }
+  dd { margin: 0; }
+  .definitions { margin: .3rem 0 0; }
+  .definitions div { margin-top: .55rem; max-width: 82ch; }
+  .bibliography { display: grid; gap: .4rem; margin: .4rem 0 0; padding-inline-start: 1.25rem; font-size: .84rem; }
+  .bibliography span { display: block; color: var(--muted); font-size: .78rem; }
+  @media (max-width: 720px) {
+    .takeaway-editorial { grid-template-columns: minmax(0, 1fr); }
+    .takeaway-contents { position: static; }
+    .takeaway-contents ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 0; }
+    section + section { margin-top: 1.7rem; padding-top: 1.3rem; }
+  }
+  @media (max-width: 445px) {
+    .takeaway-contents ol { grid-template-columns: 1fr; }
+    .hunt-entry dl { grid-template-columns: minmax(0, 1fr); }
+    .hunt-entry dd + dt { margin-top: .22rem; }
+    th, td { padding-inline: .4rem; }
+  }
 </style>
