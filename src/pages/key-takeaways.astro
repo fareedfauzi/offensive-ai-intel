@@ -180,7 +180,7 @@ const evidence = [
         <div class="source-links"><a href={report('roth', 'Florian Roth / Nextron Systems').original}>Florian Roth / Nextron Systems</a><a href={report('csa', 'Cloud Security Alliance').original}>Cloud Security Alliance on repeat targeting</a></div>
         <figure class="research-highlight project-highlight">
           <div class="research-number">105</div>
-          <div class="project-glyph" aria-hidden="true">{Array.from({ length: 21 }, (_, index) => <i class:list={{ active: index < 15 }}></i>)}</div>
+          <div class="project-glyph" aria-hidden="true">{Array.from({ length: 15 }, () => <i></i>)}<span>project launches</span></div>
           <figcaption>
             <strong>Cairn attack projects launched in one retail campaign</strong>
             <p>Gambit Security counted project launches from September 10 to 15, 2026.</p>
@@ -474,9 +474,10 @@ const evidence = [
   .research-highlight figcaption { color: var(--muted); font-size: .9rem; line-height: 1.55; }
   .research-highlight strong { color: var(--heading); }
   .research-highlight p { margin: .15rem 0 .35rem; }
-  .project-glyph { display: grid; grid-template-columns: repeat(7, .65rem); gap: .24rem; align-content: center; }
-  .project-glyph i { width: .65rem; height: .65rem; border: 1px solid var(--border); background: var(--wash); }
-  .project-glyph i.active { border-color: color-mix(in srgb, var(--slide-accent) 65%, var(--border)); background: color-mix(in srgb, var(--slide-accent) 32%, var(--panel)); }
+  .project-highlight { max-width: 54rem; }
+  .project-glyph { display: grid; grid-template-columns: repeat(5, .65rem); gap: .24rem; align-content: center; }
+  .project-glyph i { width: .65rem; height: .65rem; border: 1px solid color-mix(in srgb, var(--slide-accent) 60%, var(--border)); background: color-mix(in srgb, var(--slide-accent) 24%, var(--panel)); }
+  .project-glyph span { grid-column: 1 / -1; margin-top: .15rem; color: var(--muted); font-size: .68rem; }
   .duration-track { position: relative; display: flex; align-items: center; gap: .25rem; min-height: 3rem; border-bottom: 2px solid var(--slide-accent); }
   .duration-track i { width: .55rem; height: .55rem; border: 2px solid var(--slide-accent); border-radius: 50%; background: var(--panel); }
   .duration-track i:last-of-type { margin-left: auto; background: var(--slide-accent); }
@@ -506,7 +507,7 @@ const evidence = [
   .tracking-list > li > :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--slide-accent); }
   .tracking-list strong { font-size: .82rem; line-height: 1.35; }
   .track-pulse { position: absolute; top: -.35rem; right: .6rem; width: .65rem; height: .65rem; border-radius: 50%; background: var(--slide-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--slide-accent) 12%, transparent); }
-  .tracking-list .source-links { margin-top: .25rem; }
+  .tracking-list .source-links { grid-column: 1 / -1; margin-top: .25rem; }
   .visual-icon { color: var(--slide-accent); inline-size: clamp(2.2rem, 5vw, 3.85rem); block-size: auto; flex: none; }
   .slide-list { list-style: disc; padding-inline-start: 1.05rem; margin: 0; }
   .slide-list li { margin: .23rem 0; }
