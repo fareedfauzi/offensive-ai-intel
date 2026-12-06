@@ -1,0 +1,15 @@
+---
+const { points } = Astro.props as { points: readonly (readonly string[])[] };
+---
+<dl class="briefing-points">
+  {points.map(([heading, description]) => <div><dt>{heading}</dt><dd>{description}</dd></div>)}
+</dl>
+<style>
+  .briefing-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem 1.15rem; margin: .65rem 0 0; }
+  .briefing-points:where(:has(> :last-child:nth-child(4))) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .briefing-points > div { border-top: 1px solid var(--border); padding-top: .55rem; }
+  dt { color: var(--heading); font-weight: 740; }
+  dd { color: var(--muted); margin: .15rem 0 0; }
+  @media (max-width: 760px) { .briefing-points { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .briefing-points { grid-template-columns: 1fr; } }
+</style>

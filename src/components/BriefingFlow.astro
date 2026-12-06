@@ -1,0 +1,20 @@
+---
+import { ArrowRight } from '@lucide/astro';
+
+const { label, steps } = Astro.props as { label: string; steps: readonly string[] };
+---
+<ol class="briefing-flow" aria-label={label}>
+  {steps.map((step, index) => <li>
+    {index > 0 && <ArrowRight size={16} aria-hidden="true" />}
+    <span>{step}</span>
+  </li>)}
+</ol>
+<style>
+  .briefing-flow {
+    display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: .65rem 0; padding: 0;
+    font-size: .9rem; line-height: 1.35;
+  }
+  li { display: inline-flex; align-items: center; gap: .35rem; }
+  li :global(svg) { color: var(--slide-accent); flex: none; }
+  span { padding: .4rem .55rem; background: var(--panel); border-bottom: 2px solid var(--slide-accent); }
+</style>
