@@ -927,3 +927,14 @@
   industries: [Law enforcement]
   ai_tools: [ARTEX]
   affected_countries: [US]
+- id: openattacks-catalog
+  title: 'OpenAttacks: The open catalog of AI attacks'
+  date: '2026-12-02'
+  publisher: OpenAttacks
+  url: https://openattacks.ai/
+  description: A community-maintained catalog of publicly reported AI-related attacks and security research, with original citations, evidence notes, and defensive context.
+  category: uncategorized
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [Threat intelligence, Public reporting]
