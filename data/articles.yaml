@@ -903,3 +903,27 @@
   industries: [Enterprise software, Banking, Higher education, Law enforcement]
   ai_tools: [ARTEX, ScopeWeaver, Grok CLI, DeepSeek, GLM, OpenRouter, Claude Opus, Claude Sonnet, GPT, Google Gemini, Kimi, MiMo, NanoGPT]
   affected_countries: [BR, CN, PK]
+- id: clandestine-artex-banco-do-brasil-2026-12-05
+  title: 'Investigation: Threat actor using ARTEX attempts to compromise Banco do Brasil and the Brazilian financial sector'
+  date: '2026-12-05'
+  publisher: Clandestine
+  url: https://x.com/akaclandestine/status/2129304301818593506
+  description: Clandestine reports an attempted compromise involving ARTEX that targeted Banco do Brasil and the Brazilian financial sector.
+  category: agentic
+  evidence_type: reported
+  sectors: [Financial services]
+  industries: [Banking]
+  ai_tools: [ARTEX]
+  affected_countries: [BR]
+- id: fbi-ic3-psa261205
+  title: Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector
+  date: '2026-12-05'
+  publisher: FBI IC3
+  url: https://www.ic3.gov/PSA/2026/PSA261205
+  description: The FBI reports agentic attacks involving ARTEX and other frameworks against U.S. public- and private-sector entities and publishes updated guidance for defenders.
+  category: agentic
+  evidence_type: observed
+  sectors: [Government]
+  industries: [Law enforcement]
+  ai_tools: [ARTEX]
+  affected_countries: [US]
