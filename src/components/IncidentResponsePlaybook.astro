@@ -1,10 +1,9 @@
 ---
 import {
-  Activity, ArrowRight, ChevronDown, ClipboardCheck, Cloud, FileSearch, KeyRound, Network,
-  RotateCcw, Server, Shield, Wrench,
+  Activity, ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Cloud, Code2, Eye,
+  FileSearch, GitBranch, Globe2, KeyRound, Network, PackageCheck, RefreshCcw, RotateCcw,
+  Server, Shield, ShieldCheck, Terminal, UserRound, UsersRound, Wrench, XCircle,
 } from '@lucide/astro';
-import BriefingFlow from './BriefingFlow.astro';
-import BriefingPoints from './BriefingPoints.astro';
 import { metrics, phases, principles, scenarios } from '../lib/incident-response-playbook';
 import { knowledgeRoute } from '../lib/routes';
 import { path } from '../lib/utils';
@@ -14,164 +13,173 @@ const { cisa, elastic, microsoft, sathye, csa, siem, roth, unit42, cloudflare } 
   'cisa' | 'elastic' | 'microsoft' | 'sathye' | 'csa' | 'siem' | 'roth' | 'unit42' | 'cloudflare', Source
 >;
 const icons = [ClipboardCheck, Activity, Shield, FileSearch, Wrench, RotateCcw, Network];
+const scenarioIcons = [Globe2, KeyRound, Cloud, Server, PackageCheck, Terminal];
+const principleIcons = [Activity, Shield, FileSearch, Eye, RefreshCcw, CheckCircle2];
 const references = [
   [cisa, sathye], [elastic, siem], [microsoft, cisa], [unit42, elastic], [roth, cloudflare], [csa, cisa], [],
 ];
 const containment = [
-  { label: 'Endpoints', icon: Server }, { label: 'Identities', icon: KeyRound },
-  { label: 'Apps and cloud', icon: Cloud }, { label: 'Network', icon: Network },
+  { label: 'Identities', icon: KeyRound }, { label: 'Endpoints', icon: Terminal },
+  { label: 'Applications', icon: Globe2 }, { label: 'Cloud', icon: Cloud }, { label: 'Network', icon: Network },
 ];
-const telemetry = ['Web and application', 'Endpoint', 'Identity', 'Cloud', 'Internal network', 'Threat intelligence'];
+const telemetry = ['Application', 'Endpoint', 'Identity', 'Cloud', 'Internal network', 'Threat intelligence'];
 ---
 
-<div class="ir-playbook">
+<div class="ir-playbook" data-ir-playbook>
   <p class="playbook-scope">Use this playbook for suspected AI-assisted or agent-driven incidents. Rapid credential use and activity across several systems make early decisions and wide scoping especially important. Base containment on confirmed activity and impact while you assess AI involvement.</p>
 
-  <h3>Incident response lifecycle</h3>
-  <ol class="ir-lifecycle" aria-label="Incident response phases">
-    {phases.map(({ id, label }, index) => {
-      const Icon = icons[index];
-      return <li>
-        <a href={`#${id}`}>
-          <Icon size={17} aria-hidden="true" />
-          <span><small>{index + 1}</small> {label}</span>
-        </a>
-      </li>;
-    })}
-  </ol>
-  <div class="ir-parallel">
-    <strong>Run in parallel</strong>
-    <span>Contain active access</span><span>Investigate related activity</span><span>Preserve evidence</span>
-  </div>
-  <p class="ir-note">Return to earlier phases as scope changes. Select a phase for its checklist.</p>
+  <section class="parallel-response" aria-labelledby="parallel-title">
+    <header><h3 id="parallel-title">Response activities run in parallel</h3><span>Return to earlier phases as scope changes</span></header>
+    <div class="swimlane"><strong>Containment</strong><span>Restrict active access</span><span>Verify access is denied</span></div>
+    <div class="swimlane"><strong>Investigation</strong><span>Expand incident scope</span><span>Reassess new findings</span></div>
+    <div class="swimlane"><strong>Evidence</strong><span>Preserve volatile records</span><span>Protect forensic copies</span></div>
+  </section>
 
-  <div class="ir-phases">
-    {phases.map(({ id, label, heading, cue, groups }, index) => {
-      const Icon = icons[index];
-      return <details id={id} data-ir-phase>
-        <summary>
-          <Icon size={19} aria-hidden="true" />
-          <span><strong>{index + 1}. {label}</strong><span class="ir-cue">{cue}</span></span>
-          <ChevronDown size={17} class="ir-chevron" aria-hidden="true" />
-        </summary>
-        <div class="ir-phase-body">
-          <h3>{heading}</h3>
+  <section class="lifecycle" aria-labelledby="lifecycle-title">
+    <div class="section-heading"><div><p>Interactive lifecycle</p><h3 id="lifecycle-title">Select a phase to explore</h3></div><span aria-live="polite" data-phase-count>Phase 1 of 7</span></div>
+    <div class="phase-tabs" role="tablist" aria-label="Incident response phases">
+      {phases.map(({ id, label }, index) => {
+        const Icon = icons[index];
+        return <button type="button" role="tab" id={`${id}-tab`} aria-controls={`${id}-panel`} aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-phase-tab data-index={index}>
+          <small>{index + 1}</small><Icon aria-hidden="true"/><span>{label}</span>
+        </button>;
+      })}
+    </div>
 
-          {id === 'ir-identify' && <div class="ir-correlation">
-            <ul aria-label="Correlate these signal sources">{telemetry.map((signal) => <li>{signal}</li>)}</ul>
-            <ArrowRight size={19} aria-hidden="true" />
-            <strong>Initial incident scope</strong>
+    <div class="phase-panels">
+      {phases.map(({ id, label, heading, cue, groups }, index) => {
+        const Icon = icons[index];
+        return <article role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab`} hidden={index !== 0} data-phase-panel data-index={index}>
+          <header class="panel-intro"><div class="phase-mark"><Icon /><span>{index + 1}</span></div><div><p>{label}</p><h3>{heading}</h3><span>{cue}</span></div></header>
+
+          {id === 'ir-prepare' && <div class="readiness-model" aria-label="People, process and technology readiness">
+            {groups.map(({ label }, groupIndex) => { const ReadyIcon = [UsersRound, ClipboardCheck, Server][groupIndex]; return <div><ReadyIcon /><strong>{label}</strong></div>; })}
+            <ShieldCheck /><span>Response readiness</span>
           </div>}
-          {id === 'ir-contain' && <ul class="ir-targets" aria-label="Contain across environments">
-            {containment.map(({ label, icon: Target }) => <li><Target size={20} aria-hidden="true" />{label}</li>)}
-          </ul>}
-          {id === 'ir-investigate' && <BriefingFlow label="Attack reconstruction" steps={['Objective', 'Discovery', 'Decision', 'Execution', 'Result', 'Adaptation']} />}
-          {id === 'ir-recover' && <BriefingFlow label="Recovery checkpoints" steps={['Restore in stages', 'Verify old access fails', 'Test controls', 'Monitor for return']} />}
-          {id === 'ir-learn' && <BriefingFlow label="Incident response feedback loop" steps={['Incident findings', 'Intelligence / detections / hardening', 'Improved IR readiness']} />}
+          {id === 'ir-identify' && <div class="scope-model"><div class="signal-cloud">{telemetry.map((signal) => <span>{signal}</span>)}</div><ArrowRight /><div class="scope-target"><FileSearch /><strong>Incident scope</strong><span>Confirmed · suspected · unknown</span></div></div>}
+          {id === 'ir-contain' && <div class="contain-model"><div class="active-access"><Activity /><strong>Compromised access</strong></div>{containment.map(({ label, icon: TargetIcon }) => <div><TargetIcon /><strong>{label}</strong><XCircle /></div>)}</div>}
+          {id === 'ir-investigate' && <div class="evidence-compare"><div><Server /><strong>Victim-side</strong><span>Requests · processes · identity · network</span></div><div class="compare-center"><FileSearch /><span>Corroborate</span></div><div><Terminal /><strong>Agent-side</strong><span>Objectives · state · tools · results</span></div></div>}
+          {id === 'ir-eradicate' && <div class="eradicate-model"><div><Activity /><strong>Compromise paths</strong></div>{['Persistence', 'Weaknesses', 'Credentials', 'Alternate paths'].map((item) => <span><XCircle />{item}</span>)}<div><ShieldCheck /><strong>Paths closed</strong></div></div>}
+          {id === 'ir-recover' && <div class="recovery-model">{['Restore in stages', 'Verify old access fails', 'Test controls', 'Monitor for return'].map((item) => <span><CheckCircle2 />{item}</span>)}</div>}
+          {id === 'ir-learn' && <div class="learning-loop">{[['Threat intelligence',FileSearch],['Detection engineering',Activity],['Defensive improvements',Shield],['Response readiness',ClipboardCheck]].map(([label,LoopIcon]) => <div><LoopIcon /><strong>{label}</strong></div>)}</div>}
 
-          <div class:list={['ir-groups', { 'ir-investigation': id === 'ir-investigate' }]}>
-            {groups.map(({ label, items }) => <div>
-              <h4>{label}</h4>
-              <ul>{items.map((item) => <li>{item}</li>)}</ul>
-            </div>)}
-          </div>
+          <div class:list={['phase-groups', { 'two-column': groups.length > 3 }]}>{groups.map(({ label: groupLabel, items }) => <section><h4>{groupLabel}</h4><ul>{items.map((item) => <li>{item}</li>)}</ul></section>)}</div>
 
           {id === 'ir-identify' && <p class="ir-note"><a href="#telemetry">Telemetry and visibility checks</a> · <a href="#hunt">Behavioral hunting</a></p>}
           {id === 'ir-contain' && <p class="ir-note">Use pre-approved, reversible actions where appropriate. Check business impact before isolating critical production systems automatically.</p>}
           {id === 'ir-investigate' && <p class="ir-note">Ask what informed each change in behavior and which steps a person directed or an agent executed. <a href="#artifacts">Forensic artifact inventory</a></p>}
           {id === 'ir-eradicate' && <p class="ir-note"><a href="#defend">Defensive Minimalism and hardening</a></p>}
-          {id === 'ir-learn' && <p class="ir-note"><a href="#threat-intelligence">Threat Intelligence</a> · <a href={path('detections/')}>Detection catalog</a> · <a href="#ir-prepare">Update preparation</a></p>}
-          {!!references[index].length && <div class="ir-sources">
-            {references[index].map(({ label, original }) => <a href={original}>{label}</a>)}
-          </div>}
-        </div>
-      </details>;
-    })}
-  </div>
+          {id === 'ir-learn' && <p class="ir-note"><a href="#threat-intelligence">Threat Intelligence</a> · <a href={path('detections/')}>Detection catalog</a> · <a href="#ir-prepare-tab">Update preparation</a></p>}
+          {!!references[index].length && <div class="ir-sources">{references[index].map(({ label: sourceLabel, original }) => <a href={original}>{sourceLabel}</a>)}</div>}
+        </article>;
+      })}
+    </div>
+    <div class="phase-navigation"><button type="button" data-phase-prev disabled><ArrowLeft />Previous</button><button type="button" data-phase-next>Next<ArrowRight /></button></div>
+  </section>
 
-  <div class="ir-subsection">
-    <h3>What should responders prioritize?</h3>
-    <BriefingPoints points={scenarios} />
-  </div>
-  <div class="ir-subsection ir-decisions">
-    <h3>Incident response decision principles</h3>
-    <BriefingPoints points={principles} />
-  </div>
-  <div class="ir-subsection">
-    <h3>Measure your response delays</h3>
-    <BriefingPoints points={metrics} />
-    <p class="ir-note">Use your own incident timelines and exercises to set targets for each environment.</p>
-  </div>
+  <section class="scenario-section" aria-labelledby="scenario-title">
+    <div class="section-heading"><div><p>Response scenarios</p><h3 id="scenario-title">What should responders prioritize?</h3></div></div>
+    <div class="scenario-picker" role="tablist" aria-label="Response scenarios">
+      {scenarios.map(([label], index) => { const ScenarioIcon = scenarioIcons[index]; return <button type="button" role="tab" aria-selected={index === 0 ? 'true' : 'false'} tabindex={index === 0 ? 0 : -1} data-scenario-tab data-index={index}><ScenarioIcon />{label}</button>; })}
+    </div>
+    <div class="scenario-panels">{scenarios.map(([label, text], index) => <article role="tabpanel" hidden={index !== 0} data-scenario-panel data-index={index}><div>{(() => { const ScenarioIcon = scenarioIcons[index]; return <ScenarioIcon />; })()}<strong>{label}</strong></div><p>{text}</p></article>)}</div>
+  </section>
 
-  <p class="ir-note">This playbook applies established incident response practices to the patterns seen in agent-driven attacks. <a href={path(knowledgeRoute)}>Knowledge Base</a></p>
+  <section class="principles-section" aria-labelledby="principles-title">
+    <div class="section-heading"><div><p>Decision principles</p><h3 id="principles-title">Act decisively, validate carefully</h3></div></div>
+    <div class="principle-grid">{principles.map(([label, text], index) => { const PrincipleIcon = principleIcons[index]; const [action, ...rest] = label.split(' '); return <article><PrincipleIcon /><h4><strong>{action}</strong> {rest.join(' ')}</h4><p>{text}</p></article>; })}</div>
+  </section>
+
+  <section class="metrics-section" aria-labelledby="metrics-title">
+    <div class="section-heading"><div><p>Response measurement</p><h3 id="metrics-title">Measure the intervals, then improve them</h3></div><span>No universal targets</span></div>
+    <div class="metric-timeline" aria-label="Incident response measurement timeline">{['Detection', 'Scoping', 'Decision', 'Containment', 'Evidence collection', 'Recovery validation'].map((label) => <div><i></i><strong>{label}</strong><span>Measure interval</span></div>)}</div>
+    <div class="quality-metrics"><span><Eye /><strong>Coverage</strong> Logging and detection exercised</span><span><RefreshCcw /><strong>Recurrence</strong> Repeat compromise after remediation</span></div>
+    <p class="ir-note">Use your own incident timelines and exercises to set targets for each environment. {metrics.map(([label]) => label).join(' · ')}.</p>
+  </section>
+
+  <p class="ir-note final-note">This playbook applies established incident response practices to the patterns seen in agent-driven attacks. <a href={path(knowledgeRoute)}>Knowledge Base</a></p>
 </div>
 
 <script>
-  function openPhase(hash: string) {
-    const phase = document.getElementById(hash.slice(1));
-    if (phase instanceof HTMLDetailsElement && phase.hasAttribute('data-ir-phase')) phase.open = true;
+  function setupTabset(root: Element, tabSelector: string, panelSelector: string, onChange?: (index: number) => void) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>(tabSelector)];
+    const panels = [...root.querySelectorAll<HTMLElement>(panelSelector)];
+    let active = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true'));
+    const select = (index: number, focus = false) => {
+      active = (index + tabs.length) % tabs.length;
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === active)); tab.tabIndex = i === active ? 0 : -1; });
+      panels.forEach((panel, i) => panel.hidden = i !== active);
+      if (focus) tabs[active]?.focus();
+      onChange?.(active);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(index));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); select(index + 1, true); }
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); select(index - 1, true); }
+        if (event.key === 'Home') { event.preventDefault(); select(0, true); }
+        if (event.key === 'End') { event.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+    return { select, get active() { return active; }, size: tabs.length };
   }
 
-  openPhase(location.hash);
-  window.addEventListener('hashchange', () => openPhase(location.hash));
-  document.querySelector('.ir-playbook')?.addEventListener('click', (event) => {
-    const link = event.target instanceof Element && event.target.closest('a[href^="#ir-"]');
-    if (link instanceof HTMLAnchorElement) openPhase(link.hash);
+  document.querySelectorAll('[data-ir-playbook]').forEach((root) => {
+    const count = root.querySelector<HTMLElement>('[data-phase-count]');
+    const previous = root.querySelector<HTMLButtonElement>('[data-phase-prev]');
+    const next = root.querySelector<HTMLButtonElement>('[data-phase-next]');
+    const phase = setupTabset(root, '[data-phase-tab]', '[data-phase-panel]', (index) => {
+      if (count) count.textContent = `Phase ${index + 1} of 7`;
+      if (previous) previous.disabled = index === 0;
+      if (next) next.disabled = index === 6;
+    });
+    setupTabset(root, '[data-scenario-tab]', '[data-scenario-panel]');
+    previous?.addEventListener('click', () => phase.select(phase.active - 1));
+    next?.addEventListener('click', () => phase.select(phase.active + 1));
+    const hashTab = location.hash && root.querySelector<HTMLButtonElement>(`${location.hash}-tab`);
+    if (hashTab) hashTab.click();
   });
 </script>
 
 <style>
-  .ir-playbook { margin-top: 1.2rem; }
-  .playbook-scope { max-width: 74ch; margin: 0 0 1.15rem; color: var(--muted); }
-  h3 { margin: 0 0 .45rem; font-size: 1.15rem; line-height: 1.2; }
-  h4 { margin: 0 0 .4rem; color: var(--heading); font-size: .93rem; font-weight: 750; }
-  .ir-lifecycle, .ir-targets, .ir-correlation ul {
-    display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .65rem 0; list-style: none;
-  }
-  .ir-lifecycle a, .ir-targets li {
-    display: flex; align-items: center; gap: .36rem; min-height: 2.35rem; padding: .35rem .55rem;
-    border-bottom: 2px solid var(--slide-accent); background: var(--panel); color: var(--heading);
-    font-size: .85rem; line-height: 1.3; font-weight: 700;
-  }
-  .ir-lifecycle a:hover { background: var(--wash); }
-  .ir-lifecycle small, .ir-lifecycle :global(svg), .ir-targets :global(svg), summary :global(svg) {
-    color: var(--slide-accent); flex: none;
-  }
-  .ir-parallel {
-    display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .8rem; padding: .45rem .7rem;
-    border-inline-start: 2px solid var(--slide-accent); color: var(--muted); background: var(--panel); font-size: .85rem;
-  }
-  .ir-parallel strong { color: var(--slide-accent); }
-  .ir-note { max-width: 76ch; font-size: .88rem; color: var(--muted); margin: .65rem 0; }
-  .ir-phases { margin-top: 1rem; border-bottom: 1px solid var(--border); }
-  details { border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
-  summary {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: center;
-    padding: .65rem .3rem; cursor: pointer; list-style: none;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover, details[open] > summary { background: var(--wash); }
-  details[open] .ir-chevron { transform: rotate(180deg); }
-  .ir-cue { display: block; font-size: .88rem; color: var(--muted); }
-  .ir-phase-body { padding: .85rem .3rem 1rem 1.85rem; }
-  .ir-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.2rem; margin-top: .8rem; }
-  .ir-groups > div { padding-top: .5rem; border-top: 1px solid var(--border); }
-  .ir-groups ul { list-style: disc; padding-inline-start: 1rem; margin: 0; color: var(--muted); font-size: .9rem; }
-  .ir-groups li + li { margin-top: .35rem; }
-  .ir-groups li::marker { color: var(--slide-accent); }
-  .ir-investigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ir-investigation > div:last-child { grid-column: 1 / -1; }
-  .ir-correlation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--slide-accent); }
-  .ir-correlation li { padding: .25rem .4rem; background: var(--panel); color: var(--muted); font-size: .85rem; }
-  .ir-correlation strong { color: var(--heading); }
-  .ir-sources { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: .7rem; font-size: .86rem; }
-  .ir-subsection { margin-top: 1.45rem; }
-  .ir-decisions { border-inline-start: 2px solid var(--slide-accent); padding: .65rem .9rem; background: var(--panel); }
-  @media (max-width: 760px) { .ir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 480px) {
-    .ir-groups { grid-template-columns: minmax(0, 1fr); }
-    .ir-phase-body { padding-inline-start: .4rem; }
-    .ir-lifecycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ir-lifecycle a { height: 100%; }
+  .ir-playbook { margin-top: 1.5rem; }
+  .playbook-scope { max-width: 74ch; margin: 0 0 1.4rem; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+  h3, h4, p { margin-top: 0; } h3 { margin-bottom: .25rem; font-size: 1.2rem; } h4 { margin-bottom: .45rem; color: var(--heading); }
+  .parallel-response, .lifecycle, .scenario-section, .principles-section, .metrics-section { margin-top: 1.5rem; }
+  .parallel-response { padding: 1rem; background: var(--panel); border-inline-start: 3px solid var(--slide-accent); }
+  .parallel-response header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }.parallel-response header span { color: var(--muted); font-size: .8rem; }
+  .swimlane { display: grid; grid-template-columns: 8rem 1fr 1fr; gap: .5rem; align-items: center; min-height: 2.7rem; border-top: 1px solid var(--border); }
+  .swimlane strong { color: var(--slide-accent); }.swimlane span { position: relative; padding: .35rem .55rem; background: var(--wash); color: var(--muted); font-size: .8rem; }.swimlane span + span::before { content: ''; position: absolute; right: 100%; top: 50%; width: .5rem; border-top: 1px solid var(--slide-accent); }
+  .section-heading { display: flex; justify-content: space-between; gap: 1rem; align-items: end; margin-bottom: .7rem; }.section-heading p { margin-bottom: .2rem; color: var(--slide-accent); font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 750; }.section-heading > span { color: var(--muted); font-size: .78rem; }
+  .phase-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: .25rem; }
+  .phase-tabs button { position: relative; display: grid; justify-items: start; align-content: start; gap: .25rem; min-height: 6.8rem; padding: .65rem .55rem; border: 0; border-top: 3px solid var(--border); background: var(--panel); color: var(--muted); font: inherit; text-align: left; cursor: pointer; }
+  .phase-tabs button::after { content: ''; position: absolute; left: 100%; top: 2.4rem; width: .25rem; border-top: 1px solid var(--border); }.phase-tabs button:last-child::after { display: none; }
+  .phase-tabs button[aria-selected='true'] { border-color: var(--slide-accent); background: var(--wash); color: var(--heading); }.phase-tabs button:focus-visible, .scenario-picker button:focus-visible, .phase-navigation button:focus-visible { outline: 2px solid var(--slide-accent); outline-offset: 2px; }
+  .phase-tabs small { color: var(--slide-accent); font: 700 .72rem var(--font-mono); }.phase-tabs :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--slide-accent); }.phase-tabs span { font-size: .75rem; line-height: 1.3; font-weight: 700; }
+  .phase-panels { background: var(--panel); }.phase-panels > article { padding: clamp(1rem, 2vw, 1.5rem); }.phase-panels > article[hidden], .scenario-panels > article[hidden] { display: none; }
+  .panel-intro { display: grid; grid-template-columns: auto 1fr; gap: .75rem; align-items: start; }.panel-intro p { margin: 0; color: var(--slide-accent); font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }.panel-intro h3 { color: var(--heading); font-size: clamp(1.2rem, 2vw, 1.55rem); }.panel-intro span { color: var(--muted); }
+  .phase-mark { display: grid; place-items: center; width: 3.2rem; height: 3.2rem; border: 1px solid var(--slide-accent); border-radius: 50%; }.phase-mark :global(svg) { width: 1.3rem; color: var(--slide-accent); }.phase-mark span { color: var(--slide-accent); font-size: .65rem; }
+  .readiness-model, .scope-model, .contain-model, .evidence-compare, .eradicate-model, .recovery-model, .learning-loop { margin: 1rem 0; padding: .8rem; background: var(--bg); }
+  .readiness-model { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .45rem; }.readiness-model div { display: flex; gap: .35rem; align-items: center; padding: .55rem; background: var(--panel); }.readiness-model > :global(svg) { margin-left: 1rem; width: 1.8rem; color: var(--slide-accent); }
+  :is(.readiness-model,.scope-model,.contain-model,.evidence-compare,.eradicate-model,.recovery-model,.learning-loop) :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--slide-accent); }
+  .scope-model { display: flex; align-items: center; justify-content: center; gap: .8rem; }.signal-cloud { display: flex; flex-wrap: wrap; max-width: 24rem; gap: .3rem; }.signal-cloud span { padding: .3rem .45rem; background: var(--panel); color: var(--muted); font-size: .76rem; }.scope-target { display: grid; place-items: center; gap: .2rem; padding: .75rem; border: 1px solid var(--slide-accent); text-align: center; }.scope-target span { color: var(--muted); font-size: .72rem; }
+  .contain-model { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; }.contain-model > div { display: flex; gap: .3rem; align-items: center; padding: .5rem; background: var(--panel); font-size: .78rem; }.contain-model .active-access { border: 1px solid #c77846; margin-right: .5rem; }.contain-model div :global(svg:last-child) { color: #cf6679; }
+  .evidence-compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: .5rem; align-items: center; }.evidence-compare > div { display: grid; justify-items: center; gap: .25rem; padding: .7rem; background: var(--panel); text-align: center; }.evidence-compare span { color: var(--muted); font-size: .76rem; }.evidence-compare .compare-center { background: transparent; }
+  .eradicate-model { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; }.eradicate-model > * { display: flex; align-items: center; gap: .3rem; padding: .45rem; background: var(--panel); }.eradicate-model span { color: var(--muted); font-size: .76rem; }.eradicate-model span :global(svg) { color: #cf6679; }
+  .recovery-model { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }.recovery-model span { display: flex; gap: .35rem; align-items: center; padding: .55rem; background: var(--panel); color: var(--muted); font-size: .78rem; }
+  .learning-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; border-bottom: 1px dashed var(--slide-accent); border-radius: 0 0 45% 45%; padding-bottom: 1.1rem; }.learning-loop div { display: grid; place-items: center; gap: .25rem; padding: .55rem; background: var(--panel); text-align: center; font-size: .75rem; }
+  .phase-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }.phase-groups.two-column { grid-template-columns: repeat(2, 1fr); }.phase-groups section { border-top: 2px solid color-mix(in srgb, var(--slide-accent) 55%, var(--border)); padding-top: .55rem; }.phase-groups ul { margin: 0; padding-left: 1rem; color: var(--muted); font-size: .88rem; line-height: 1.55; }.phase-groups li + li { margin-top: .4rem; }.phase-groups li::marker { color: var(--slide-accent); }
+  .ir-note { max-width: 78ch; margin: .7rem 0 0; color: var(--muted); font-size: .86rem; line-height: 1.55; }.ir-sources { display: flex; flex-wrap: wrap; gap: .4rem .9rem; margin-top: .8rem; font-size: .82rem; }
+  .phase-navigation { display: flex; justify-content: space-between; margin-top: .5rem; }.phase-navigation button { display: flex; align-items: center; gap: .3rem; min-height: 2.3rem; padding: .4rem .65rem; border: 1px solid var(--border); background: var(--panel); color: var(--heading); font: inherit; cursor: pointer; }.phase-navigation button:disabled { opacity: .35; cursor: default; }.phase-navigation :global(svg) { width: 1rem; }
+  .scenario-picker { display: grid; grid-template-columns: repeat(6, 1fr); gap: .3rem; }.scenario-picker button { display: grid; place-items: center; gap: .3rem; min-height: 4.5rem; padding: .45rem; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font: 700 .74rem/1.25 var(--font-body); text-align: center; cursor: pointer; }.scenario-picker button[aria-selected='true'] { border-color: var(--slide-accent); color: var(--heading); background: var(--wash); }.scenario-picker :global(svg) { width: 1.15rem; color: var(--slide-accent); }
+  .scenario-panels article { display: grid; grid-template-columns: 10rem 1fr; gap: .8rem; align-items: center; margin-top: .5rem; padding: .8rem; background: var(--panel); }.scenario-panels article > div { display: flex; align-items: center; gap: .4rem; color: var(--slide-accent); }.scenario-panels article p { margin: 0; color: var(--muted); line-height: 1.55; }.scenario-panels :global(svg) { width: 1.2rem; }
+  .principle-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }.principle-grid article { padding: .75rem; background: var(--panel); border-top: 2px solid var(--slide-accent); }.principle-grid :global(svg) { color: var(--slide-accent); width: 1.15rem; }.principle-grid h4 { margin: .4rem 0 .25rem; font-size: .9rem; }.principle-grid h4 strong { color: var(--slide-accent); }.principle-grid p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+  .metric-timeline { display: grid; grid-template-columns: repeat(6, 1fr); }.metric-timeline div { position: relative; display: grid; gap: .2rem; padding: .65rem .45rem .45rem; border-top: 2px solid var(--slide-accent); }.metric-timeline i { position: absolute; top: -.38rem; left: 0; width: .65rem; height: .65rem; border-radius: 50%; background: var(--slide-accent); }.metric-timeline strong { font-size: .78rem; }.metric-timeline span { color: var(--muted); font-size: .7rem; }.quality-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .6rem; }.quality-metrics span { display: flex; align-items: center; gap: .4rem; padding: .55rem; background: var(--panel); color: var(--muted); font-size: .78rem; }.quality-metrics :global(svg) { width: 1rem; color: var(--slide-accent); }.final-note { margin-top: 1.4rem; }
+  @media (max-width: 820px) { .phase-tabs { grid-template-columns: repeat(4, 1fr); }.scenario-picker { grid-template-columns: repeat(3, 1fr); }.metric-timeline { grid-template-columns: repeat(3, 1fr); gap: .7rem 0; } }
+  @media (max-width: 600px) {
+    .swimlane { grid-template-columns: 1fr; padding: .45rem 0; }.swimlane span + span::before { display: none; }.parallel-response header { display: block; }
+    .phase-tabs { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }.phase-tabs button { flex: 0 0 8.5rem; scroll-snap-align: start; }
+    .phase-groups, .phase-groups.two-column, .principle-grid { grid-template-columns: 1fr; }.recovery-model, .learning-loop { grid-template-columns: 1fr 1fr; }.scope-model { flex-direction: column; }.scope-model > :global(svg) { transform: rotate(90deg); }.evidence-compare { grid-template-columns: 1fr; }
+    .scenario-picker { grid-template-columns: repeat(2, 1fr); }.scenario-panels article { grid-template-columns: 1fr; }.metric-timeline { grid-template-columns: 1fr 1fr; }.quality-metrics { grid-template-columns: 1fr; }
   }
 </style>

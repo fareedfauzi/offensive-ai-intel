@@ -1,0 +1,321 @@
+---
+import {
+  Activity, Bot, Box, Braces, Check, CheckCircle2, ChevronRight, CircleAlert, Cloud,
+  Code2, Database, Eye, File, FileKey, FileSearch, Fingerprint, GitBranch, Globe2,
+  KeyRound, LockKeyhole, Network, PackageCheck, Radar, RefreshCcw, Search, Server,
+  Shield, ShieldAlert, ShieldCheck, Split, Target, Terminal, UserRound, UsersRound,
+  Workflow, X, XCircle,
+} from '@lucide/astro';
+
+type Mode =
+  | 'autonomy' | 'investigation' | 'surfaces' | 'intelligence' | 'lineage'
+  | 'classification' | 'minimalism' | 'business' | 'updates' | 'deception'
+  | 'hunting' | 'correlation' | 'telemetry' | 'forensics';
+const { mode } = Astro.props as { mode: Mode };
+
+const surfaceNodes = [
+  { icon: Server, title: 'Non-production', examples: 'Staging · test · development' },
+  { icon: Database, title: 'Legacy systems', examples: 'Old services · unsupported apps' },
+  { icon: FileSearch, title: 'Documentation & data', examples: 'Runbooks · exports · backups' },
+  { icon: UsersRound, title: 'Forgotten identities', examples: 'Dormant users · service accounts' },
+  { icon: Network, title: 'Third-party access', examples: 'Vendors · OAuth · integrations' },
+  { icon: GitBranch, title: 'Software supply chain', examples: 'Git · CI/CD · registries' },
+];
+const intelNodes = [
+  { icon: UserRound, title: 'Who?', text: 'Actors and operators' },
+  { icon: Box, title: 'What?', text: 'Models, tools and capabilities' },
+  { icon: Workflow, title: 'How?', text: 'Goals, techniques and workflows' },
+  { icon: Target, title: 'Where?', text: 'Victims and infrastructure' },
+  { icon: Bot, title: 'How autonomous?', text: 'Decisions and approvals' },
+  { icon: CheckCircle2, title: 'How effective?', text: 'Successes and limitations' },
+];
+const reductions = [
+  [Globe2, 'Exposure', 'Remove unnecessary public services'], [Braces, 'Features', 'Disable what is not required'],
+  [UsersRound, 'Identities', 'Reduce standing access'], [FileKey, 'Secrets', 'Prefer short-lived credentials'],
+  [PackageCheck, 'Dependencies', 'Keep trusted, necessary components'], [Network, 'Internal paths', 'Limit routes to sensitive systems'],
+] as const;
+const classifications = [
+  [Check, 'Identified', 'Known technology or operator-owned asset', 'neutral'],
+  [Eye, 'Exposed', 'Publicly reachable service or interface', 'info'],
+  [CircleAlert, 'Suspicious', 'Signals warrant investigation', 'warn'],
+  [ShieldAlert, 'Malicious', 'Corroborated harmful activity', 'bad'],
+] as const;
+const huntPatterns = [
+  { title: 'Adaptive execution', icon: RefreshCcw, steps: ['Failed action', 'Changed action', 'Successful action'], type: 'loop' },
+  { title: 'Credential abuse', icon: KeyRound, steps: ['Secret access', 'Authentication', 'Resource access'], type: 'boundary' },
+  { title: 'Dynamic execution', icon: Code2, steps: ['Script created', 'Process executed', 'Network activity'], type: 'stack' },
+  { title: 'Recursive discovery', icon: Split, steps: ['Discovery', 'New resources', 'Further discovery'], type: 'branch' },
+  { title: 'Cross-environment pivot', icon: Cloud, steps: ['Web app', 'Identity', 'Cloud infrastructure'], type: 'pivot' },
+  { title: 'Automated collection', icon: Database, steps: ['Many resources', 'Sensitive access', 'Collection'], type: 'funnel' },
+];
+const evidence = [
+  ['Objective', 'Assigned task', 'Operator instructions'], ['Decision', 'Agent state', 'Facts · memory'],
+  ['Execution', 'Tool calls', 'Commands · scripts'], ['Result', 'Tool output', 'Errors · successes'],
+  ['Adaptation', 'Changed actions', 'Retries · updated context'],
+];
+---
+
+{mode === 'autonomy' && <figure class="takeaway-visual autonomy" aria-labelledby="autonomy-caption">
+  <div class="involvement"><span>More human direction</span><span>More delegated execution</span></div>
+  <div class="autonomy-track">
+    <article>
+      <div class="actors"><UserRound /><span class="command"></span><Bot /><Terminal /></div>
+      <h4>AI-Assisted</h4><p>Human directs each operation. AI assists with individual tasks.</p>
+      <small>Direct · prompt · approve</small>
+    </article>
+    <ChevronRight class="stage-arrow" />
+    <article>
+      <div class="actors"><UserRound /><Eye class="approval" /><Bot /><div class="tool-stack"><Terminal /><Search /></div></div>
+      <h4>Semi-Autonomous</h4><p>Human assigns and supervises. The agent performs delegated operations.</p>
+      <small>Assign · supervise · intervene</small>
+    </article>
+    <ChevronRight class="stage-arrow" />
+    <article>
+      <div class="actors"><UserRound /><Target class="objective" /><Bot /><div class="tool-stack"><Terminal /><Network /><Search /></div></div>
+      <h4>Autonomous</h4><p>Human sets the objective. The agent selects actions within its permissions.</p>
+      <small>Objective · boundaries · review</small>
+    </article>
+  </div>
+  <figcaption id="autonomy-caption">The categories describe who selects and executes actions—not fixed percentages of automation.</figcaption>
+</figure>}
+
+{mode === 'investigation' && <figure class="takeaway-visual investigation" aria-labelledby="investigation-caption">
+  <div class="investigation-lane narrow">
+    <header><UserRound /><div><strong>Human-directed</strong><span>Operator chooses each path</span></div></header>
+    <div class="network-map"><span class="origin"></span>{[0,1,2,3,4,5].map((n) => <span class:list={['target-node', { explored: n < 2 }]}></span>)}</div>
+    <footer><strong>Focused depth</strong><span>Other paths remain unexplored</span></footer>
+  </div>
+  <div class="investigation-lane broad">
+    <header><UserRound /><Target /><Bot /><div><strong>Agent-driven</strong><span>Objective becomes delegated tasks</span></div></header>
+    <div class="network-map"><span class="origin"></span>{[0,1,2,3,4,5].map(() => <span class="target-node explored"><i></i></span>)}</div>
+    <footer><strong>Broader, repeated coverage</strong><span>More paths can be examined and revisited</span></footer>
+  </div>
+  <figcaption id="investigation-caption"><strong>Plan for weaknesses to be found.</strong> Lower effort per target can widen and deepen investigation.</figcaption>
+</figure>}
+
+{mode === 'surfaces' && <figure class="takeaway-visual orbit surface-orbit" aria-labelledby="surfaces-caption">
+  <div class="orbit-center"><ShieldCheck /><strong>Production</strong><span>Primary environment</span></div>
+  <div class="orbit-ring" aria-hidden="true"></div>
+  <div class="orbit-nodes">{surfaceNodes.map(({ icon: Icon, title, examples }) => <article><Icon /><div><h4>{title}</h4><p>{examples}</p></div></article>)}</div>
+  <figcaption id="surfaces-caption">Attackers can enter through overlooked assets connected to the environment you protect most closely.</figcaption>
+</figure>}
+
+{mode === 'intelligence' && <figure class="takeaway-visual orbit intel-orbit" aria-labelledby="intel-caption">
+  <div class="orbit-center"><Radar /><strong>Investigated threat</strong><span>Campaign or activity</span></div>
+  <div class="orbit-ring" aria-hidden="true"></div>
+  <div class="orbit-nodes">{intelNodes.map(({ icon: Icon, title, text }) => <article><Icon /><div><h4>{title}</h4><p>{text}</p></div></article>)}</div>
+  <figcaption id="intel-caption">Corroborate the dimensions together; no single answer establishes AI involvement.</figcaption>
+</figure>}
+
+{mode === 'lineage' && <figure class="takeaway-visual lineage" aria-labelledby="lineage-caption">
+  <div class="lineage-root"><Box /><strong>Original framework</strong></div>
+  <div class="lineage-branches">{['Renamed framework', 'Modified framework', 'Forked framework'].map((label, i) => <div><GitBranch /><strong>{label}</strong><span>{i === 0 ? 'New identity' : i === 1 ? 'Changed behavior' : 'Separate development'}</span></div>)}</div>
+  <div class="capability-rail"><span>Planning</span><span>Execution</span><span>Memory</span><span>Tool integrations</span><span>Infrastructure fingerprints</span></div>
+  <figcaption id="lineage-caption">Names diverge. Shared architecture and operational fingerprints can persist.</figcaption>
+</figure>}
+
+{mode === 'classification' && <figure class="takeaway-visual classification" aria-labelledby="classification-caption">
+  <div class="classification-grid">{classifications.map(([Icon, title, text, state]) => <article data-state={state}><Icon /><h4>{title}</h4><p>{text}</p></article>)}</div>
+  <figcaption id="classification-caption"><strong>Independent evidence states.</strong> Exposure does not automatically progress to malicious activity.</figcaption>
+</figure>}
+
+{mode === 'minimalism' && <figure class="takeaway-visual minimalism" aria-labelledby="minimalism-caption">
+  <div class="architecture before"><header><CircleAlert /><strong>Before</strong><span>Unnecessary exposure</span></header><div class="arch-scene"><Globe2 /><span class="paths dense"></span><Server /><div class="satellites">{[Braces, KeyRound, Network, FileKey, Cloud].map((Icon) => <Icon />)}</div></div><p>Extra services · broad permissions · standing credentials · unused integrations</p></div>
+  <div class="reduction"><ChevronRight /><span>Reduce attackable surface</span></div>
+  <div class="architecture after"><header><ShieldCheck /><strong>After</strong><span>Required access only</span></header><div class="arch-scene"><LockKeyhole /><span class="paths sparse"></span><Server /><div class="satellites">{[KeyRound, Network].map((Icon) => <Icon />)}</div></div><p>Restricted access · short-lived credentials · minimal permissions · fewer paths</p></div>
+  <div class="reduction-wheel">{reductions.map(([Icon, title, text]) => <article><Icon /><div><strong>{title}</strong><span>{text}</span></div></article>)}</div>
+  <figcaption id="minimalism-caption">Reduce what can be reached, used and trusted before an attacker tests it.</figcaption>
+</figure>}
+
+{mode === 'business' && <figure class="takeaway-visual business" aria-labelledby="business-caption">
+  <div class="decision-flow">{[[Fingerprint,'Authenticated request'],[ShieldCheck,'Authorization check'],[Braces,'Business rule validation']].map(([Icon,label], i) => <><div class="decision-node"><Icon /><strong>{label}</strong>{i === 2 && <span>Amount exceeds daily limit</span>}</div><ChevronRight /></>)}</div>
+  <div class="outcomes"><div class="allow"><CheckCircle2 /><strong>Allow</strong></div><div class="block selected"><XCircle /><strong>Block</strong><span>Payout stopped</span></div><div class="review"><Eye /><strong>Review</strong></div></div>
+  <figcaption id="business-caption"><strong>A valid login does not mean a valid action.</strong> Authentication can succeed while the requested transaction violates a business rule.</figcaption>
+</figure>}
+
+{mode === 'updates' && <figure class="takeaway-visual update-workflows" aria-labelledby="updates-caption">
+  <article class="urgent"><header><ShieldAlert /><div><strong>Security patch</strong><span>Risk-driven remediation</span></div></header><ol>{['Vulnerability identified', 'Assess exposure & exploitation', 'Patch or mitigate', 'Validate'].map((s) => <li>{s}</li>)}</ol></article>
+  <article class="routine"><header><PackageCheck /><div><strong>Dependency update</strong><span>Supply-chain verification</span></div></header><ol>{['New release', 'Verify provenance & integrity', 'Compatibility testing', 'Controlled deployment'].map((s) => <li>{s}</li>)}</ol></article>
+  <figcaption id="updates-caption">Urgency comes from observed risk. Routine releases still require integrity and compatibility checks.</figcaption>
+</figure>}
+
+{mode === 'deception' && <figure class="takeaway-visual deception" aria-labelledby="deception-caption">
+  <div class="intruder"><Search /><strong>Suspicious discovery</strong></div>
+  <div class="resource-field"><div class="genuine"><Server /><span>Genuine resources</span></div><div class="decoys">{[[Server,'Honeypot'],[UserRound,'Decoy account'],[KeyRound,'Inert API key'],[File,'Canary file'],[Braces,'Decoy API'],[Globe2,'Canary DNS']].map(([Icon,label]) => <span><Icon />{label}</span>)}</div></div>
+  <div class="alert-path"><Radar /><strong>Decoy interaction</strong><ChevronRight /><ShieldAlert /><strong>Security alert</strong><ChevronRight /><UserRound /><strong>Analyst investigation</strong></div>
+  <figcaption id="deception-caption">A monitored decoy creates another detection opportunity; it does not guarantee detection before genuine resources are reached.</figcaption>
+</figure>}
+
+{mode === 'hunting' && <div class="takeaway-visual hunting" aria-label="Behavioral hunting hypotheses">
+  <p class="visual-eyebrow">Hunting hypotheses — not proof of AI activity</p>
+  <div class="hunt-patterns">{huntPatterns.map(({ title, icon: Icon, steps, type }) => <article data-shape={type}><header><Icon /><strong>{title}</strong></header><div class="pattern-steps">{steps.map((step) => <span>{step}</span>)}</div></article>)}</div>
+</div>}
+
+{mode === 'correlation' && <figure class="takeaway-visual correlation" aria-labelledby="correlation-caption">
+  <div class="timeline-axis"><span>Short burst</span><span>Longer activity window</span></div>
+  <div class="timeline-sources">{[[Globe2,'Application'],[KeyRound,'Identity'],[Terminal,'Endpoint'],[Cloud,'Cloud'],[Network,'Internal network']].map(([Icon,label], row) => <div><strong><Icon />{label}</strong><span class="event" style={`--x:${8 + row * 11}%`}></span><span class="event linked" style={`--x:${42 + row * 7}%`}></span>{row % 2 === 0 && <span class="event" style={`--x:${82 - row * 3}%`}></span>}</div>)}</div>
+  <div class="correlation-keys"><span>Session ID</span><span>Identity ID</span><span>Request ID</span><span>Shared resource</span><span>Time relationship</span></div>
+  <figcaption id="correlation-caption">Identifiers and shared resources connect related events across systems and time.</figcaption>
+</figure>}
+
+{mode === 'telemetry' && <figure class="takeaway-visual telemetry-coverage" aria-labelledby="telemetry-caption">
+  <div class="telemetry-hub"><Activity /><strong>Detection / SIEM</strong><span>Correlate · alert · respond</span></div>
+  <div class="telemetry-sources">{[[Globe2,'Application'],[KeyRound,'Identity & secrets'],[Network,'Internal network'],[Terminal,'Endpoint'],[Cloud,'Cloud'],[Shield,'Security controls']].map(([Icon,label], index) => <article class:list={{ gap: index === 2 }}><Icon /><strong>{label}</strong><span>{index === 2 ? 'Illustrative visibility gap' : index === 5 ? 'Enforcement logs' : 'Collected events'}</span></article>)}</div>
+  <div class="telemetry-legend"><span><i></i> Visible activity</span><span><i class="dashed"></i> Illustrative gap</span><span><LockKeyhole /> Protected audit logs</span></div>
+  <figcaption id="telemetry-caption">Coverage is conceptual here; measure collection and response timing in your own environment.</figcaption>
+</figure>}
+
+{mode === 'forensics' && <figure class="takeaway-visual forensic-flow" aria-labelledby="forensic-caption">
+  <div class="actor-legend"><span><UserRound />Human-directed</span><span><Bot />Agent-delegated</span><span><Eye />Observable evidence</span></div>
+  <div class="forensic-stages">{evidence.map(([stage, primary, secondary], index) => <article><div class="stage-owner">{index === 0 ? <UserRound /> : <Bot />}</div><strong>{stage}</strong><div class="evidence-chip"><Eye /><span>{primary}<small>{secondary}</small></span></div>{index < evidence.length - 1 && <ChevronRight />}</article>)}</div>
+  <div class="feedback"><RefreshCcw /> Adaptation feeds the next observable decision</div>
+  <figcaption id="forensic-caption">Reconstruct decisions from available records. Do not infer internal reasoning that the evidence does not support.</figcaption>
+</figure>}
+
+<style>
+  .takeaway-visual { --accent: var(--slide-accent); position: relative; margin: 1rem 0; color: var(--text); }
+  .takeaway-visual :global(svg) { flex: none; width: 1.25rem; height: 1.25rem; color: var(--accent); stroke-width: 1.6; }
+  .takeaway-visual h4, .takeaway-visual p { margin: 0; }
+  .takeaway-visual h4, .takeaway-visual strong { color: var(--heading); }
+  .takeaway-visual p, .takeaway-visual span, .takeaway-visual small { color: var(--muted); }
+  figcaption { margin-top: .8rem; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+  figcaption strong { color: var(--heading); }
+  .involvement { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; font-size: .78rem; font-weight: 750; text-transform: uppercase; letter-spacing: .06em; }
+  .involvement::after { content: ''; position: absolute; top: 1.6rem; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--heading), var(--accent)); }
+  .autonomy-track { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .55rem; align-items: center; padding-top: .8rem; }
+  .autonomy article { min-height: 12rem; padding: 1rem; background: var(--panel); border-top: 3px solid color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .autonomy article:nth-of-type(2) { border-color: color-mix(in srgb, var(--accent) 65%, var(--border)); }
+  .autonomy article:nth-of-type(3) { border-color: var(--accent); }
+  .actors { display: flex; align-items: center; min-height: 3.5rem; gap: .4rem; margin-bottom: .75rem; }
+  .actors > :global(svg:first-child) { width: 1.6rem; height: 1.6rem; color: var(--heading); }
+  .actors .command { width: 1.5rem; border-top: 1px solid var(--accent); }
+  .actors .approval { width: 1rem; }
+  .actors .objective { padding: .3rem; width: 1.8rem; height: 1.8rem; border: 1px solid var(--border); border-radius: 50%; }
+  .tool-stack { display: flex; flex-wrap: wrap; gap: .25rem; max-width: 4rem; }
+  .tool-stack :global(svg) { padding: .25rem; width: 1.8rem; height: 1.8rem; background: var(--wash); }
+  .autonomy h4 { font-size: 1.05rem; margin-bottom: .35rem; }
+  .autonomy p { font-size: .9rem; line-height: 1.55; }
+  .autonomy small { display: block; margin-top: .8rem; color: var(--accent); font-weight: 700; }
+  .stage-arrow { color: var(--accent); }
+  .investigation { display: grid; grid-template-columns: 1fr 1.15fr; gap: .8rem; }
+  .investigation-lane { padding: 1rem; background: var(--panel); }
+  .investigation-lane header { display: flex; align-items: center; gap: .55rem; }
+  .investigation-lane header div { display: grid; }
+  .investigation-lane header span, .investigation-lane footer span { font-size: .82rem; }
+  .investigation-lane footer { display: grid; gap: .15rem; }
+  .network-map { position: relative; height: 9rem; margin: .6rem 0; overflow: hidden; }
+  .network-map::before { content: ''; position: absolute; inset: 50% 8% auto 12%; height: 1px; background: var(--border); transform-origin: left; }
+  .origin { position: absolute; left: 8%; top: calc(50% - .45rem); width: .9rem; height: .9rem; border: 2px solid var(--accent); border-radius: 50%; }
+  .target-node { position: absolute; width: .72rem; height: .72rem; border: 1px solid var(--border); border-radius: 50%; background: var(--bg); }
+  .target-node:nth-of-type(2) { left: 42%; top: 10%; }.target-node:nth-of-type(3) { left: 63%; top: 20%; }.target-node:nth-of-type(4) { left: 82%; top: 40%; }.target-node:nth-of-type(5) { left: 58%; top: 68%; }.target-node:nth-of-type(6) { left: 34%; top: 76%; }.target-node:nth-of-type(7) { left: 85%; top: 78%; }
+  .target-node::before { content: ''; position: absolute; right: 100%; top: 50%; width: 8rem; border-top: 1px solid var(--border); transform: rotate(var(--angle, 0)); transform-origin: right; }
+  .target-node.explored { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .target-node i { position: absolute; width: 2px; height: 1.2rem; background: var(--accent); left: 50%; top: 100%; opacity: .55; }
+  .investigation figcaption { grid-column: 1 / -1; padding: .75rem 1rem; border-inline-start: 3px solid var(--accent); background: var(--wash); font-size: 1rem; }
+  .orbit { min-height: 31rem; display: grid; place-items: center; }
+  .orbit-center { z-index: 2; display: grid; place-items: center; gap: .2rem; width: 9.5rem; height: 9.5rem; padding: 1rem; border: 1px solid var(--accent); border-radius: 50%; text-align: center; background: var(--bg); }
+  .orbit-center :global(svg) { width: 2rem; height: 2rem; }
+  .orbit-center span { font-size: .76rem; }
+  .orbit-ring { position: absolute; width: min(29rem, 70%); aspect-ratio: 1.7; border: 1px dashed color-mix(in srgb, var(--accent) 50%, var(--border)); border-radius: 50%; }
+  .orbit-nodes { position: absolute; inset: 0; }
+  .orbit-nodes article { position: absolute; display: flex; gap: .55rem; align-items: flex-start; width: min(13rem, 28%); padding: .65rem; background: var(--panel); border-inline-start: 2px solid var(--accent); }
+  .orbit-nodes article::after { content: ''; position: absolute; width: 2.8rem; border-top: 1px solid var(--border); top: 50%; }
+  .orbit-nodes article:nth-child(1) { left: 0; top: 5%; }.orbit-nodes article:nth-child(2) { right: 0; top: 5%; }.orbit-nodes article:nth-child(3) { left: 0; top: 42%; }.orbit-nodes article:nth-child(4) { right: 0; top: 42%; }.orbit-nodes article:nth-child(5) { left: 8%; bottom: 7%; }.orbit-nodes article:nth-child(6) { right: 8%; bottom: 7%; }
+  .orbit-nodes article:nth-child(odd)::after { left: 100%; }.orbit-nodes article:nth-child(even)::after { right: 100%; }
+  .orbit-nodes h4 { font-size: .9rem; }.orbit-nodes p { margin-top: .18rem; font-size: .76rem; line-height: 1.4; }
+  .orbit figcaption { position: absolute; bottom: -1rem; left: 0; }
+  .lineage-root { display: inline-flex; align-items: center; gap: .5rem; padding: .75rem 1rem; background: var(--panel); border-inline-start: 3px solid var(--accent); }
+  .lineage-branches { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin: 1.6rem 0 .8rem; }
+  .lineage-branches::before { content: ''; position: absolute; left: 16.6%; right: 16.6%; top: -.8rem; border-top: 1px solid var(--accent); }
+  .lineage-branches > div { display: grid; grid-template-columns: auto 1fr; gap: .15rem .45rem; padding: .8rem; background: var(--panel); border-top: 2px solid var(--accent); }
+  .lineage-branches span { grid-column: 2; font-size: .78rem; }
+  .capability-rail { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; padding: .65rem; border: 1px dashed var(--border); }
+  .capability-rail span { padding: .25rem .45rem; background: var(--wash); font-size: .78rem; color: var(--text); }
+  .classification-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  .classification article { padding: .85rem; border-top: 3px solid var(--border); background: var(--panel); }
+  .classification article[data-state='info'] { border-color: #6fa8dc; }.classification article[data-state='warn'] { border-color: #d2a84b; }.classification article[data-state='bad'] { border-color: #cf6679; }
+  .classification h4 { margin: .35rem 0 .2rem; }.classification p { font-size: .82rem; line-height: 1.45; }
+  .minimalism { display: grid; grid-template-columns: 1fr auto 1fr; gap: .7rem; align-items: center; }
+  .architecture { padding: .9rem; background: var(--panel); border-top: 3px solid #c77846; }.architecture.after { border-color: var(--accent); }
+  .architecture header { display: grid; grid-template-columns: auto 1fr; gap: .15rem .45rem; }.architecture header span { grid-column: 2; font-size: .78rem; }
+  .architecture.before header :global(svg) { color: #c77846; }
+  .arch-scene { position: relative; height: 7.5rem; display: flex; justify-content: space-around; align-items: center; }
+  .arch-scene > :global(svg) { width: 2rem; height: 2rem; }.arch-scene > :global(svg:nth-of-type(2)) { width: 3rem; height: 3rem; color: var(--heading); }
+  .paths { position: absolute; left: 25%; right: 25%; border-top: 2px solid #c77846; }.paths.sparse { border-color: var(--accent); }
+  .satellites { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: space-between; pointer-events: none; }
+  .satellites :global(svg) { width: 1.4rem; height: 1.4rem; margin: .3rem; color: #c77846; }.after .satellites :global(svg) { color: var(--accent); }
+  .architecture p { font-size: .8rem; line-height: 1.45; }
+  .reduction { display: grid; place-items: center; gap: .2rem; text-align: center; }.reduction span { max-width: 6rem; font-size: .72rem; }
+  .reduction-wheel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-top: .4rem; }
+  .reduction-wheel article { display: flex; gap: .5rem; padding: .65rem; background: var(--wash); }
+  .reduction-wheel article div { display: grid; }.reduction-wheel span { font-size: .76rem; line-height: 1.35; }
+  .minimalism figcaption { grid-column: 1 / -1; }
+  .decision-flow { display: flex; align-items: stretch; gap: .4rem; }
+  .decision-node { flex: 1; display: grid; place-items: center; gap: .25rem; min-height: 7rem; padding: .75rem; text-align: center; background: var(--panel); border-top: 2px solid var(--accent); }
+  .decision-node span { font-size: .78rem; color: #d2a84b; }
+  .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; max-width: 32rem; margin: .75rem auto 0; }
+  .outcomes > div { display: grid; place-items: center; padding: .65rem; border: 1px solid var(--border); }.outcomes .selected { border-color: #cf6679; background: color-mix(in srgb, #cf6679 8%, var(--panel)); }
+  .outcomes .allow :global(svg) { color: #6fbd92; }.outcomes .block :global(svg) { color: #cf6679; }.outcomes span { font-size: .75rem; }
+  .update-workflows { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .update-workflows article { padding: 1rem; background: var(--panel); border-top: 3px solid #c77846; }.update-workflows .routine { border-color: var(--accent); }
+  .update-workflows header { display: flex; gap: .55rem; align-items: center; }.update-workflows header div { display: grid; }.update-workflows header span { font-size: .78rem; }
+  .update-workflows ol { display: grid; gap: .4rem; list-style: none; padding: 0; margin: .8rem 0 0; counter-reset: update; }
+  .update-workflows li { counter-increment: update; display: flex; align-items: center; gap: .45rem; padding: .45rem; background: var(--wash); font-size: .84rem; }
+  .update-workflows li::before { content: counter(update); display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border: 1px solid currentColor; border-radius: 50%; color: var(--accent); font-size: .7rem; }
+  .update-workflows figcaption { grid-column: 1 / -1; }
+  .deception { display: grid; grid-template-columns: 10rem 1fr; gap: .8rem; align-items: center; }
+  .intruder { display: grid; place-items: center; gap: .4rem; min-height: 8rem; padding: .8rem; text-align: center; background: var(--panel); }
+  .intruder::after { content: ''; position: absolute; left: 9rem; right: 60%; top: 5rem; border-top: 1px dashed var(--accent); }
+  .resource-field { padding: .7rem; border: 1px dashed var(--border); }
+  .genuine { display: flex; gap: .4rem; align-items: center; margin-bottom: .6rem; }.decoys { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .decoys span { display: flex; align-items: center; gap: .25rem; padding: .35rem .45rem; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border-bottom: 1px solid var(--accent); font-size: .74rem; }
+  .decoys :global(svg) { width: 1rem; height: 1rem; }
+  .alert-path { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; padding: .65rem; background: var(--wash); font-size: .82rem; }
+  .deception figcaption { grid-column: 1 / -1; }
+  .visual-eyebrow { margin-bottom: .65rem !important; font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; color: var(--accent) !important; }
+  .hunt-patterns { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+  .hunt-patterns article { padding: .8rem; background: var(--panel); min-height: 8rem; }
+  .hunt-patterns header { display: flex; align-items: center; gap: .4rem; }
+  .pattern-steps { display: flex; align-items: center; gap: .3rem; margin-top: .7rem; }
+  .pattern-steps span { position: relative; flex: 1; padding: .4rem; background: var(--wash); font-size: .75rem; text-align: center; }
+  .pattern-steps span + span::before { content: ''; position: absolute; right: 100%; top: 50%; width: .3rem; border-top: 1px solid var(--accent); }
+  [data-shape='loop'] .pattern-steps { border-bottom: 1px dashed var(--accent); padding-bottom: .6rem; border-radius: 0 0 45% 45%; }
+  [data-shape='boundary'] .pattern-steps span:nth-child(2) { border-inline: 2px solid var(--accent); }
+  [data-shape='stack'] .pattern-steps { align-items: flex-end; }[data-shape='stack'] .pattern-steps span:nth-child(2) { transform: translateY(.35rem); }[data-shape='stack'] .pattern-steps span:nth-child(3) { transform: translateY(.7rem); }
+  [data-shape='branch'] .pattern-steps span:nth-child(n+2) { transform: translateY(.5rem); }
+  [data-shape='funnel'] .pattern-steps span { flex-basis: 35%; }[data-shape='funnel'] .pattern-steps span:nth-child(2) { flex-basis: 25%; }[data-shape='funnel'] .pattern-steps span:nth-child(3) { flex-basis: 15%; }
+  .timeline-axis { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: .35rem; font-size: .75rem; }
+  .timeline-sources { margin-top: .5rem; }.timeline-sources > div { position: relative; display: grid; grid-template-columns: 10rem 1fr; align-items: center; min-height: 2.5rem; border-bottom: 1px dashed var(--border); }
+  .timeline-sources strong { display: flex; align-items: center; gap: .35rem; font-size: .78rem; }.timeline-sources :global(svg) { width: 1rem; height: 1rem; }
+  .event { position: absolute; left: calc(10rem + var(--x)); width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .event.linked::after { content: ''; position: absolute; left: 50%; height: 10rem; border-inline-start: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); top: -4rem; }
+  .correlation-keys { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .7rem; }.correlation-keys span { padding: .25rem .4rem; background: var(--wash); color: var(--text); font-size: .74rem; }
+  .telemetry-coverage { min-height: 25rem; display: grid; place-items: center; }
+  .telemetry-hub { z-index: 2; display: grid; place-items: center; gap: .2rem; width: 11rem; height: 11rem; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); text-align: center; }.telemetry-hub span { font-size: .74rem; }
+  .telemetry-sources { position: absolute; inset: 0; }.telemetry-sources article { position: absolute; display: grid; grid-template-columns: auto 1fr; gap: .1rem .4rem; width: 12rem; padding: .55rem; background: var(--panel); border-inline-start: 2px solid var(--accent); }
+  .telemetry-sources article::after { content: ''; position: absolute; top: 50%; width: 4rem; border-top: 1px solid var(--accent); }
+  .telemetry-sources article.gap::after { border-top-style: dashed; opacity: .55; }
+  .telemetry-sources article span { grid-column: 2; font-size: .7rem; }.telemetry-sources article:nth-child(1) { left: 0; top: 3%; }.telemetry-sources article:nth-child(2) { right: 0; top: 3%; }.telemetry-sources article:nth-child(3) { left: 0; top: 43%; }.telemetry-sources article:nth-child(4) { right: 0; top: 43%; }.telemetry-sources article:nth-child(5) { left: 5%; bottom: 3%; }.telemetry-sources article:nth-child(6) { right: 5%; bottom: 3%; }
+  .telemetry-sources article:nth-child(odd)::after { left: 100%; }.telemetry-sources article:nth-child(even)::after { right: 100%; }
+  .telemetry-legend { position: absolute; bottom: -1.5rem; left: 0; display: flex; flex-wrap: wrap; gap: .7rem; font-size: .72rem; }.telemetry-legend span { display: flex; gap: .3rem; align-items: center; }.telemetry-legend i { width: 1.4rem; border-top: 1px solid var(--accent); }.telemetry-legend i.dashed { border-top-style: dashed; }.telemetry-legend :global(svg) { width: .9rem; height: .9rem; }
+  .telemetry-coverage figcaption { position: absolute; bottom: -4.2rem; left: 0; }
+  .forensic-flow { margin-bottom: 1.5rem; }.actor-legend { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: .6rem; }.actor-legend span { display: flex; align-items: center; gap: .25rem; font-size: .74rem; }.actor-legend :global(svg) { width: 1rem; height: 1rem; }
+  .forensic-stages { display: flex; gap: .35rem; align-items: stretch; }.forensic-stages article { position: relative; flex: 1; display: grid; align-content: start; gap: .4rem; min-width: 0; padding: .7rem; background: var(--panel); border-top: 2px solid var(--accent); }.forensic-stages article > :global(svg:last-child) { position: absolute; left: 100%; top: 50%; z-index: 2; }
+  .stage-owner :global(svg) { width: 1.1rem; height: 1.1rem; }.evidence-chip { display: flex; gap: .3rem; padding: .4rem; background: var(--wash); }.evidence-chip :global(svg) { width: .9rem; height: .9rem; }.evidence-chip span { font-size: .74rem; }.evidence-chip small { display: block; margin-top: .1rem; font-size: .67rem; }
+  .feedback { display: flex; justify-content: center; align-items: center; gap: .35rem; width: 64%; margin: .5rem 0 0 auto; padding: .35rem; border-bottom: 1px dashed var(--accent); color: var(--muted); font-size: .76rem; }
+  @media (max-width: 760px) {
+    .autonomy-track { grid-template-columns: 1fr; }.stage-arrow { transform: rotate(90deg); margin: auto; }.autonomy article { min-height: 0; }
+    .investigation { grid-template-columns: 1fr; }.investigation figcaption { grid-column: auto; }
+    .orbit { min-height: 0; display: block; }.orbit-center, .orbit-ring { display: none; }.orbit-nodes { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }.orbit-nodes article { position: static; width: auto; }.orbit-nodes article::after { display: none; }.orbit figcaption { position: static; }
+    .lineage-branches, .classification-grid, .reduction-wheel { grid-template-columns: 1fr 1fr; }.lineage-branches::before { display: none; }
+    .minimalism { grid-template-columns: 1fr; }.reduction { transform: rotate(90deg); }.reduction-wheel, .minimalism figcaption { grid-column: auto; }
+    .decision-flow { flex-direction: column; }.decision-flow > :global(svg) { margin: auto; transform: rotate(90deg); }.outcomes { max-width: none; }
+    .telemetry-coverage { min-height: 0; display: block; }.telemetry-hub { width: auto; height: auto; border-radius: 0; padding: .8rem; }.telemetry-sources { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .6rem; }.telemetry-sources article { position: static; width: auto; }.telemetry-sources article::after { display: none; }.telemetry-legend, .telemetry-coverage figcaption { position: static; margin-top: .7rem; }
+    .forensic-stages { display: grid; grid-template-columns: 1fr 1fr; }.forensic-stages article > :global(svg:last-child) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .orbit-nodes, .lineage-branches, .classification-grid, .reduction-wheel, .update-workflows, .hunt-patterns, .telemetry-sources, .forensic-stages { grid-template-columns: 1fr; }
+    .outcomes { grid-template-columns: 1fr; }.deception { grid-template-columns: 1fr; }.intruder::after { display: none; }.alert-path, .deception figcaption, .update-workflows figcaption { grid-column: auto; }
+    .timeline-sources > div { grid-template-columns: 7rem 1fr; }.event { left: calc(7rem + var(--x)); }
+  }
+</style>
