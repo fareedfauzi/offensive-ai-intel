@@ -1,5 +1,6 @@
 // Editorial synthesis. Source keys point to existing article records on the page.
 export const reportIds = {
+  assisted: 'openai-state-affiliated-actors-2024',
   google: 'google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks',
   tracker: 'google-threat-intelligence-group-11-16-agentic-threat-activity-crosses-a-significant-threshold',
   microsoft: 'microsoft-threat-intelligence-11-25-what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse',

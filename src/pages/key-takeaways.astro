@@ -27,18 +27,35 @@ const link = (href: string, label: string) => ({ href, label, title: label });
 const local = (route: string, label: string) => link(path(route), label);
 
 const characteristics = [
-  { icon: Zap, title: 'Speed', text: 'Shortens the time between attack stages.' },
+  { icon: Zap, title: 'Speed', text: 'Executes tasks quickly and shortens the gap between stages.' },
   { icon: GitBranch, title: 'Adaptability', text: 'Changes approach when an action fails.' },
   { icon: Layers, title: 'Parallelism', text: 'Runs several tasks at the same time.' },
   { icon: MemoryStick, title: 'Memory', text: 'Retains findings for later tasks.' },
-  { icon: Activity, title: 'Continuous Execution', text: 'Keeps working with limited human input.' },
-  { icon: Workflow, title: 'Orchestration', text: 'Coordinates tools and tasks across stages.' },
+  { icon: Activity, title: 'Continuous Execution', text: 'Continues or resumes unfinished tasks.' },
+  { icon: Workflow, title: 'Orchestration', text: 'Coordinates multiple tools and actions.' },
+];
+const loopStages = ['Observe', 'Decide', 'Execute', 'Evaluate', 'Repeat'];
+const loopInputs = ['Goal', 'Instructions', 'Memory', 'Available tools'];
+const pointOnLoop = (degrees: number, radius: number) => {
+  const radians = degrees * Math.PI / 180;
+  return { x: 170 + radius * Math.cos(radians), y: 160 + radius * Math.sin(radians) };
+};
+const executionLoop = loopStages.map((label, index) => {
+  const angle = -90 + index * 72;
+  const start = pointOnLoop(angle + 15, 108);
+  const end = pointOnLoop(angle + 56, 108);
+  return { label, position: pointOnLoop(angle, 123), arc: `M ${start.x} ${start.y} A 108 108 0 0 1 ${end.x} ${end.y}` };
+});
+const autonomy = [
+  { title: 'AI-Assisted', text: 'A human directs the operation. AI provides assistance.' },
+  { title: 'Semi-Autonomous', text: 'AI executes delegated tasks. A human supervises or approves key actions.' },
+  { title: 'Autonomous', text: 'AI selects and executes actions within assigned goals and permissions, with limited human intervention during execution.' },
 ];
 const surfaces = [
   { icon: Globe, title: 'Web & APIs', items: ['Public and internal web apps', 'API endpoints', 'Authentication portals', 'CMS platforms'], links: [report('fbi', 'FBI advisory')] },
   { icon: Server, title: 'Internal Infrastructure', items: ['Windows and Linux servers', 'Databases', 'Active Directory', 'Network appliances', 'Remote access services'], links: [report('google', 'Google / Mandiant')] },
-  { icon: Cloud, title: 'Cloud & Identity', items: ['Cloud workloads', 'IAM and SaaS', 'Service accounts', 'Storage services', 'Credentials and secrets'], links: [report('aws', 'Datadog AWS cases')] },
-  { icon: GitBranch, title: 'Software Supply Chain', items: ['Git and CI/CD', 'Package registries', 'Containers and Kubernetes', 'Build environments'], links: [report('storm', 'ConnectWise integration case')] },
+  { icon: Cloud, title: 'Cloud & Identity', items: ['Cloud and container workloads', 'IAM and SaaS', 'Service accounts', 'Storage services', 'Credentials and secrets'], links: [report('aws', 'Datadog AWS cases')] },
+  { icon: GitBranch, title: 'Software Supply Chain', items: ['Git repositories', 'CI/CD pipelines', 'Package registries', 'Build environments', 'Container images'], links: [report('storm', 'ConnectWise integration case')] },
 ];
 const collection = [
   { icon: FileSearch, title: 'Open Directory Hunting', items: 'Instructions, configs, memory, session and execution logs, scripts, scan results and campaign records from published or authorized collections.',
@@ -58,11 +75,25 @@ const collection = [
   { icon: Shield, title: 'Vulnerability Intelligence', items: 'Track targeted CVEs, affected software, emerging exploitation techniques and changes in observed activity. Use case reports to establish AI involvement.',
     links: [link('https://www.cisa.gov/known-exploited-vulnerabilities-catalog', 'CISA KEV'), link('https://www.nist.gov/programs-projects/national-vulnerability-database-nvd', 'NVD'), link('https://www.vulncheck.com/', 'VulnCheck'), report('papercut', 'PaperCut case')] },
 ];
+const intelligenceQuestions = [
+  ['Who?', 'Threat actors and operators'],
+  ['What?', 'Agents, models, frameworks and tools'],
+  ['How?', 'Attack techniques and workflows'],
+  ['Where?', 'Victims, targeted technologies and infrastructure'],
+  ['How autonomous?', 'Human involvement and AI decision-making'],
+  ['How effective?', 'Successes, failures and limitations'],
+];
+const tracking = [
+  { topic: 'Actor AI adoption and campaign evolution', links: [local('adversaries/', 'Adversaries'), local(articlesRoute, 'Articles')] },
+  { topic: 'Infrastructure changes and reported indicators', links: [local('infrastructure/', 'Infra Hunt'), local('downloads/iocs.json', 'Curated IOCs'), local('feeds/', 'Sources')] },
+  { topic: 'Emerging tools and changes in agent capabilities', links: [local(directoryRoute, 'Directory')] },
+  { topic: 'Targeted vulnerabilities, new techniques and operational outcomes', links: [local(knowledgeRoute, 'Research'), local('detections/', 'Detections')] },
+];
 const controls = [
   { icon: Shield, title: 'Prevent Access', items: ['Continuous attack surface monitoring', 'CVE patching and source review', 'API security and authorization', 'Secret scanning', 'Adaptive rate limits and API quotas'] },
   { icon: KeyRound, title: 'Protect Identities', items: ['Phishing-resistant MFA and Conditional Access', 'Least privilege and service account restrictions', 'Short-lived credentials and just-in-time access', 'Secret revocation and rotation', 'Session and token management'] },
   { icon: Network, title: 'Limit Movement', items: ['Network segmentation and east-west monitoring', 'Endpoint and cloud hardening', 'Workload isolation and application allowlisting', 'Egress filtering'] },
-  { icon: Activity, title: 'Detect & Respond', items: ['Centralized logging and AI service monitoring', 'SOAR and automated containment', 'Credential and session revocation', 'Honeypots and honeytokens', 'Continuous security validation', 'Immutable backups and recovery'] },
+  { icon: Activity, title: 'Detect & Respond', items: ['Centralized logging and AI service monitoring', 'SOAR and automated containment', 'Automated credential and session revocation', 'Honeypots and honeytokens', 'Continuous security validation', 'Immutable backups and recovery'] },
 ];
 const rules = loadDetectionLibrary().rules;
 function detection(id: string, label: string) {
@@ -80,9 +111,9 @@ const sequences = [
   { title: 'Automated Collection', events: ['Resource discovery', 'Sensitive data access', 'Bulk collection'] },
 ];
 const huntGroups = [
-  { title: 'Pace & continuity', items: 'Short gaps between stages, parallel activity across assets, sustained runs and tasks resuming after interruption.' },
-  { title: 'Adaptation & reuse', items: 'Quick changes after errors, tool switching, target-specific behavior, repeated workflows and reuse of earlier findings.' },
-  { title: 'Discovery & follow-through', items: 'Discovery across routes and new resources, fresh secrets used for sign-in, pivots across environments, generated scripts, automated collection and unexpected AI service traffic.' },
+  { title: 'Pace & continuity', items: 'Look for short gaps between stages, overlapping activity across assets, and tasks that continue or resume after a pause.' },
+  { title: 'Adaptation & reuse', items: 'Check for tool switches after failures, actions tailored to the environment, reuse of earlier findings, or the same workflow across targets.' },
+  { title: 'Scope & outbound traffic', items: 'Look for discovery across application routes or unexpected AI API calls tied to the same process or identity.' },
   { title: 'Validation', items: 'Change followed by a read, test or status check.', rule: validationRule },
 ];
 const telemetry = [
@@ -92,7 +123,7 @@ const telemetry = [
   { icon: Terminal, title: 'Endpoint', logs: 'EDR, process creation, PowerShell, shell execution and file activity' },
   { icon: Network, title: 'Network', logs: 'Firewall, proxy, DNS, IDS/IPS and flow logs' },
   { icon: Database, title: 'Database', logs: 'Authentication, database audit and query logs' },
-  { icon: GitBranch, title: 'Development & Containers', logs: 'Git audit, CI/CD execution, container runtime and Kubernetes audit logs' },
+  { icon: GitBranch, title: 'Development & Containers', logs: 'Git and CI/CD audit, container runtime and Kubernetes audit logs' },
   { icon: Braces, title: 'AI Services', logs: 'AI gateway, LLM API, agent execution and MCP audit logs where used or monitored' },
 ];
 const evidence = [
@@ -116,13 +147,41 @@ const evidence = [
 
     <section id="attack-characteristics" class="briefing-slide" aria-labelledby="characteristics-title">
       <header><p>Attack Characteristics</p><h2 id="characteristics-title">What makes agent-driven attacks different?</h2></header>
-      <ul class="collection-list">
-        {characteristics.map(({ icon: Icon, title, text }) => <li>
-          <Icon class="visual-icon" stroke-width={1.5} aria-hidden="true" />
-          <div><h3>{title}</h3><p>{text}</p></div>
-        </li>)}
-      </ul>
-      <p class="evidence-note">Potential agent capabilities. Use them as leads and corroborate AI involvement separately.</p>
+      <div class="characteristics-layout">
+        <ul class="collection-list">
+          {characteristics.map(({ icon: Icon, title, text }) => <li>
+            <Icon class="visual-icon" stroke-width={1.5} aria-hidden="true" />
+            <div><h3>{title}</h3><p>{text}</p></div>
+          </li>)}
+        </ul>
+        <figure class="execution-loop">
+          <h3>Agent Execution Loop</h3>
+          <svg viewBox="0 0 340 308" role="img" aria-labelledby="loop-title loop-description">
+            <title id="loop-title">Observe, Decide, Execute, Evaluate, Repeat</title>
+            <desc id="loop-description">Clockwise execution loop around the goal, instructions, memory and available tools.</desc>
+            <defs>
+              <marker id="loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 0 8 4 0 8Z" fill="currentColor" />
+              </marker>
+            </defs>
+            {executionLoop.map(({ label, position, arc }) => <g>
+              <path d={arc} class="loop-arc" marker-end="url(#loop-arrow)" />
+              <text x={position.x} y={position.y} text-anchor="middle" dominant-baseline="central" class="loop-stage">{label}</text>
+            </g>)}
+            <circle cx="170" cy="160" r="67" class="loop-center" />
+            {loopInputs.map((input, index) => <text x="170" y={132 + index * 18} text-anchor="middle" class="loop-input">{input}</text>)}
+          </svg>
+          <figcaption>Results feed the next decision. An agent may retry, change tools or reuse a finding.</figcaption>
+        </figure>
+      </div>
+      <p class="evidence-note">Conventional automation can show these capabilities too.</p>
+      <div class="briefing-subsection">
+        <h3>Degree of Autonomy</h3>
+        <dl class="autonomy-lineup">
+          {autonomy.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p class="evidence-note"><strong>Seen in the Wild.</strong> OpenAI reported scripting assistance. Google reported a workflow executing a stage without human intervention. <a href={report('assisted', 'OpenAI').href}>OpenAI</a> · <a href={report('tracker', 'Google').href}>Google</a></p>
+      </div>
     </section>
 
     <section id="attack-surfaces" class="briefing-slide surfaces-slide" aria-labelledby="surface-title">
@@ -135,21 +194,44 @@ const evidence = [
           <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
         </div>)}
       </div>
-      <p class="evidence-note">Reported examples include web reconnaissance, internal lateral movement, compromised AWS keys and abuse of a connected backup app. Build systems and registries are additional review surfaces. The case links illustrate examples of observed activity.</p>
+      <p class="evidence-note"><strong>Reported:</strong> Web reconnaissance, lateral movement, AWS key abuse and abuse of a backup app integration. <strong>Also review:</strong> Source and build systems, registries and container images.</p>
     </section>
 
     <section id="threat-intelligence" class="briefing-slide intel-slide" aria-labelledby="intel-title">
       <header><p>Threat Intelligence</p><h2 id="intel-title">How do we track AI-enabled attacks?</h2></header>
-      <ul class="collection-list">
-        {collection.map(({ icon: Icon, title, items, links }) => <li>
-          <Icon class="visual-icon" stroke-width={1.5} aria-hidden="true" />
-          <div>
-            <h3>{title}</h3><p>{items}</p>
-            <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
-          </div>
-        </li>)}
-      </ul>
-      <p class="evidence-note"><strong>Seen in the Wild.</strong> Hunt.io linked Claude Code to persistent sessions. Google reported PROMPTSTEAL calling an LLM during execution. <a href={report('hunt', 'Hunt.io').href}>Hunt.io</a> · <a href={report('malware', 'Google').href}>Google</a></p>
+      <ol class="intel-steps" aria-label="Intelligence activities">
+        <li><a href="#discover">Discover</a></li>
+        <li><ArrowRight size={18} aria-hidden="true" /><a href="#analyze">Analyze</a></li>
+        <li><ArrowRight size={18} aria-hidden="true" /><a href="#track">Track</a></li>
+      </ol>
+      <div id="discover" class="briefing-subsection">
+        <h3>Discover</h3>
+        <ul class="collection-list">
+          {collection.map(({ icon: Icon, title, items, links }) => <li>
+            <Icon class="visual-icon" stroke-width={1.5} aria-hidden="true" />
+            <div>
+              <h4>{title}</h4><p>{items}</p>
+              <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
+            </div>
+          </li>)}
+        </ul>
+        <p class="evidence-note"><strong>Seen in the Wild.</strong> Google reported PROMPTSTEAL calling an LLM during execution. <a href={report('malware', 'Google').href}>Google</a></p>
+      </div>
+      <div id="analyze" class="briefing-subsection">
+        <h3>Analyze <span>What do we want to know?</span></h3>
+        <dl class="question-lineup">
+          {intelligenceQuestions.map(([question, answer]) => <div><dt>{question}</dt><dd>{answer}</dd></div>)}
+        </dl>
+      </div>
+      <div id="track" class="briefing-subsection">
+        <h3>Track</h3>
+        <ul class="tracking-list">
+          {tracking.map(({ topic, links }) => <li>
+            {topic}
+            <div class="source-links">{links.map(({ href, label }) => <a href={href}>{label}</a>)}</div>
+          </li>)}
+        </ul>
+      </div>
     </section>
 
     <section id="defend" class="briefing-slide defense-slide" aria-labelledby="defense-title">
@@ -218,7 +300,7 @@ const evidence = [
           <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
         </div>)}
       </div>
-      <p class="evidence-note"><strong>Seen in the Wild.</strong> Hunt.io documented a recovered <code>CLAUDE.md</code> and persistent session IDs in operator-side evidence. AGENTS.md and MEMORY.md are product examples. <a href={report('hunt', 'Hunt.io report').href}>Hunt.io report</a></p>
+      <p class="evidence-note"><strong>Seen in the Wild.</strong> Hunt.io documented a recovered <code>CLAUDE.md</code> and persistent session IDs from the operators’ infrastructure. <code>AGENTS.md</code> and <code>MEMORY.md</code> are product examples. <a href={report('hunt', 'Hunt.io report').href}>Hunt.io report</a></p>
       <p id="methodology" class="evidence-note">Automated behavior and individual artifacts are investigative leads. Corroborate them with independent telemetry or recovered execution records. Assess autonomy by who chose, approved and executed each stage.</p>
     </section>
   </div>
@@ -265,8 +347,29 @@ const evidence = [
   .briefing-slide > header { margin-bottom: clamp(1.4rem, 3vw, 2.6rem); }
   .briefing-slide > header p { color: var(--slide-accent); font: 650 .82rem var(--font-mono); margin: 0 0 .65rem; }
   h2 { font-size: clamp(2rem, 5.2vw, 4.15rem); letter-spacing: -.045em; line-height: 1.05; max-width: 20ch; margin: 0; }
-  h3 { font-size: clamp(1.12rem, 2.1vw, 1.5rem); line-height: 1.18; margin: 0 0 .45rem; }
+  h3, .collection-list h4 { font-size: clamp(1.12rem, 2.1vw, 1.5rem); line-height: 1.18; margin: 0 0 .45rem; }
   p { margin: 0; }
+  .characteristics-layout { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.2rem); align-items: center; }
+  .execution-loop { margin: 0; max-width: 24rem; justify-self: center; text-align: center; }
+  .execution-loop svg { display: block; width: 100%; height: auto; color: var(--slide-accent); }
+  .loop-arc { fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .loop-center { fill: var(--panel); stroke: var(--border); }
+  .loop-stage { fill: var(--heading); font: 700 14px var(--font-display); }
+  .loop-input { fill: var(--muted); font: 12px var(--font-mono); }
+  .execution-loop figcaption { color: var(--muted); font-size: .88rem; }
+  .briefing-subsection { margin-top: clamp(1.3rem, 3vw, 2rem); scroll-margin-top: 1rem; }
+  .briefing-subsection > h3 span { color: var(--muted); font-size: .89rem; margin-inline-start: .45rem; }
+  .autonomy-lineup, .question-lineup, .tracking-list {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem 1.2rem; margin: .7rem 0 0;
+  }
+  :is(.autonomy-lineup, .question-lineup) > div, .tracking-list > li { border-top: 1px solid var(--border); padding-top: .58rem; }
+  :is(.autonomy-lineup, .question-lineup) dt { color: var(--slide-accent); font-weight: 750; }
+  :is(.autonomy-lineup, .question-lineup) dd { color: var(--muted); margin: .18rem 0 0; }
+  .intel-steps { display: flex; flex-wrap: wrap; gap: .35rem .55rem; padding: 0; margin: 0; list-style: none; }
+  .intel-steps li { display: flex; align-items: center; gap: .55rem; }
+  .intel-steps svg { color: var(--slide-accent); }
+  .tracking-list { list-style: none; padding: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tracking-list .source-links { margin-top: .25rem; }
   .visual-icon { color: var(--slide-accent); inline-size: clamp(2.2rem, 5vw, 3.85rem); block-size: auto; flex: none; }
   .slide-list { list-style: disc; padding-inline-start: 1.05rem; margin: 0; }
   .slide-list li { margin: .23rem 0; }
@@ -335,14 +438,15 @@ const evidence = [
   .evidence-note { margin-top: 1.2rem; max-width: 76ch; font-size: .88rem; }
   @media (max-width: 760px) {
     .surface-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .flow-layout, .telemetry-diagram { grid-template-columns: 1fr; }
+    .characteristics-layout, .flow-layout, .telemetry-diagram { grid-template-columns: 1fr; }
     .telemetry-diagram { gap: .65rem; }
     .telemetry-spine { justify-self: start; }
     .telemetry-nodes::before { display: none; }
     .other-patterns { border-inline-start: 0; padding-inline-start: 0; }
   }
   @media (max-width: 550px) {
-    .surface-lineup, .collection-list, .evidence-split { grid-template-columns: 1fr; }
+    .autonomy-lineup, .surface-lineup, .collection-list, .evidence-split { grid-template-columns: 1fr; }
+    .question-lineup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .surface { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .1rem .8rem; }
     .surface .visual-icon { grid-row: 1 / 4; }
     .surface .source-links { grid-column: 2; margin-top: .4rem; }
