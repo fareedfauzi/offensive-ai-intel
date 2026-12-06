@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 import { navigation } from '../lib/routes';
-const icons = ['chart', 'article', 'book', 'binoculars', 'link', 'grid', 'actor', 'shield'] as const;
+const icons = ['chart', 'article', 'book', 'binoculars', 'link', 'grid', 'actor', 'shield', 'book'] as const;
 const currentPath = Astro.url.pathname;
 const isCurrent = (route: string) => {
   const target = path(route);
