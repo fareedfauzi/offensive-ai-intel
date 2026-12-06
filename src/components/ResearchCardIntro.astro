@@ -1,0 +1,26 @@
+---
+const { thumbnail } = Astro.props as { thumbnail?: string };
+---
+<div class:list={['research-intro', { 'has-thumbnail': thumbnail }]}>
+  <div class="research-intro-text"><slot /></div>
+  {thumbnail && <img class="research-thumbnail" src={thumbnail} alt="" width="320" height="180"
+    loading="lazy" decoding="async" referrerpolicy="no-referrer" />}
+</div>
+
+<style>
+  .research-intro-text { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+  .has-thumbnail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(30%, 9rem));
+    align-items: start;
+    gap: clamp(.5rem, 2vw, .85rem);
+  }
+  .research-thumbnail {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    border-radius: .35rem;
+  }
+</style>

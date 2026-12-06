@@ -224,6 +224,7 @@ export const schemas = {
   articles: z.strictObject({
     id, title: text, date, publisher: text, url, description: text,
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
+    thumbnail: url.refine((value) => URL.parse(value)?.protocol === 'https:', 'Expected an HTTPS thumbnail URL').optional(),
     section: z.enum(['intelligence', 'knowledge']).optional(),
     research_categories: z.array(z.enum(keys(researchCategories))).optional(),
     topics: z.array(text).optional(),

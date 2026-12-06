@@ -1,4 +1,5 @@
 ---
+import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
 import CountryFlag from './CountryFlag.astro';
@@ -43,12 +44,14 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
               <span data-category={article.category}>{categories[article.category]}</span>
               <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
             </div>
-            <h3 class="record-title"><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
-            <div class="meta">
-              <span>{article.publisher}</span>
-              <time datetime={article.date}>{dateLabel(article.date)}</time>
-            </div>
-            <p class="research-description">{article.description}</p>
+            <ResearchCardIntro thumbnail={article.thumbnail}>
+              <h3 class="record-title"><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
+              <div class="meta">
+                <span>{article.publisher}</span>
+                <time datetime={article.date}>{dateLabel(article.date)}</time>
+              </div>
+              <p class="research-description">{article.description}</p>
+            </ResearchCardIntro>
             <dl class="article-details">
               {metadata.filter(({ values }) => values.length).map(({ label, values, links }) => (
                 <div class:list={{ 'article-tools': label === 'AI tools used' }}>

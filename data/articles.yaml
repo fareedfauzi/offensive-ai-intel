@@ -496,6 +496,7 @@
   date: '2026-11-09'
   publisher: Datadog Security Labs
   url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  thumbnail: https://securitylabs.dd-static.net/img/artex-agentic-attacks-aws-environments/hero.png?w=480&h=252&auto=format
   description: Datadog describes in-the-wild activity against AWS environments and what cloud telemetry revealed.
   category: agentic
   evidence_type: observed
@@ -785,6 +786,7 @@
   date: '2026-11-24'
   publisher: YouTube
   url: https://www.youtube.com/watch?v=7q7CSxntccw
+  thumbnail: https://i.ytimg.com/vi/7q7CSxntccw/mqdefault.jpg
   description: In a conference talk, Eyal Sela discusses reported autonomous attacks and implications for behavior-based defense.
   category: autonomous
   evidence_type: reported
@@ -961,6 +963,7 @@
   date: '2026-11-27'
   publisher: Ameya Sathye
   url: https://www.sathye.com/blog/artex-ai-attacks
+  thumbnail: https://www.sathye.com/og-artex-v2.png
   description: Sathye summarizes public reporting on ARTEX, explains its agent execution loop, and outlines defensive priorities for security teams and leadership.
   category: agentic
   evidence_type: research
@@ -974,6 +977,7 @@
   date: '2026-12-01'
   publisher: Ameya Sathye
   url: https://www.sathye.com/blog/artex-defenders-field-guide
+  thumbnail: https://www.sathye.com/og-artex-part2.png
   description: A field guide to behavior-based hunting and response for ARTEX. It covers exposed services, stolen identities, API security, and containment that preserves evidence.
   category: agentic
   evidence_type: research
@@ -987,6 +991,7 @@
   date: '2026-12-06'
   publisher: Ameya Sathye
   url: https://www.sathye.com/blog/artex-one-rupee-test
+  thumbnail: https://www.sathye.com/og-artex-part3.png
   description: A fictional SOC scenario based on techniques in public reporting. It follows analysts investigating a small test transaction and deciding when to contain the activity.
   category: uncategorized
   evidence_type: research
