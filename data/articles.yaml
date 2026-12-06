@@ -1036,3 +1036,15 @@
   topics: [ARTEX, Fictional Scenario, Incident Response]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: gambit-security-ai-cyberattacks-autonomous-agents
+  title: 'Inside a New Era of Cyberattacks: What I Learned From Investigating Hundreds of AI Attacks'
+  date: '2026-12-06'
+  publisher: Gambit Security
+  url: https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents
+  thumbnail: https://cdn.prod.website-files.com/699d15905fa8481718f06229/6b157c78b9c6acaaa3cf420a_Blog-Inside%20a%20new%20era%20of%20cybersecurity.jpg
+  description: Gambit Security draws on its incident investigations to explain how autonomous agents adapt to target environments, pursue multiple attack paths, and revisit systems after incomplete remediation.
+  category: autonomous
+  evidence_type: observed
+  section: knowledge
+  research_categories: [capabilities, tradecraft, defense]
+  topics: [Autonomous Operations, Adaptive Execution, Incident Response]
