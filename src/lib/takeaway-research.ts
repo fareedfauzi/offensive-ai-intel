@@ -10,5 +10,7 @@ export const reportIds = {
   aws: 'datadog-security-labs-11-09-artex-agentic-attacks-aws-environments',
   shadowserver: 'shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show',
   fbi: 'fbi-ic3-psa261205',
+  malware: 'gtig-ai-threat-tracker-november-2025',
+  papercut: 'greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf',
   cisa: 'cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks',
 } as const;
