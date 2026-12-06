@@ -1,0 +1,177 @@
+---
+import {
+  Activity, ArrowRight, ChevronDown, ClipboardCheck, Cloud, FileSearch, KeyRound, Network,
+  RotateCcw, Server, Shield, Wrench,
+} from '@lucide/astro';
+import BriefingFlow from './BriefingFlow.astro';
+import BriefingPoints from './BriefingPoints.astro';
+import { metrics, phases, principles, scenarios } from '../lib/incident-response-playbook';
+import { knowledgeRoute } from '../lib/routes';
+import { path } from '../lib/utils';
+
+type Source = { label: string; original: string };
+const { cisa, elastic, microsoft, sathye, csa, siem, roth, unit42, cloudflare } = Astro.props as Record<
+  'cisa' | 'elastic' | 'microsoft' | 'sathye' | 'csa' | 'siem' | 'roth' | 'unit42' | 'cloudflare', Source
+>;
+const icons = [ClipboardCheck, Activity, Shield, FileSearch, Wrench, RotateCcw, Network];
+const references = [
+  [cisa, sathye], [elastic, siem], [microsoft, cisa], [unit42, elastic], [roth, cloudflare], [csa, cisa], [],
+];
+const containment = [
+  { label: 'Endpoints', icon: Server }, { label: 'Identities', icon: KeyRound },
+  { label: 'Apps and cloud', icon: Cloud }, { label: 'Network', icon: Network },
+];
+const telemetry = ['Web and application', 'Endpoint', 'Identity', 'Cloud', 'Internal network', 'Threat intelligence'];
+---
+
+<div class="ir-playbook">
+  <p class="playbook-scope">Use this playbook for suspected AI-assisted or agent-driven incidents. Rapid credential use and activity across several systems make early decisions and wide scoping especially important. Base containment on confirmed activity and impact while you assess AI involvement.</p>
+
+  <h3>Incident response lifecycle</h3>
+  <ol class="ir-lifecycle" aria-label="Incident response phases">
+    {phases.map(({ id, label }, index) => {
+      const Icon = icons[index];
+      return <li>
+        <a href={`#${id}`}>
+          <Icon size={17} aria-hidden="true" />
+          <span><small>{index + 1}</small> {label}</span>
+        </a>
+      </li>;
+    })}
+  </ol>
+  <div class="ir-parallel">
+    <strong>Run in parallel</strong>
+    <span>Contain active access</span><span>Investigate related activity</span><span>Preserve evidence</span>
+  </div>
+  <p class="ir-note">Return to earlier phases as scope changes. Select a phase for its checklist.</p>
+
+  <div class="ir-phases">
+    {phases.map(({ id, label, heading, cue, groups }, index) => {
+      const Icon = icons[index];
+      return <details id={id} data-ir-phase>
+        <summary>
+          <Icon size={19} aria-hidden="true" />
+          <span><strong>{index + 1}. {label}</strong><span class="ir-cue">{cue}</span></span>
+          <ChevronDown size={17} class="ir-chevron" aria-hidden="true" />
+        </summary>
+        <div class="ir-phase-body">
+          <h3>{heading}</h3>
+
+          {id === 'ir-identify' && <div class="ir-correlation">
+            <ul aria-label="Correlate these signal sources">{telemetry.map((signal) => <li>{signal}</li>)}</ul>
+            <ArrowRight size={19} aria-hidden="true" />
+            <strong>Initial incident scope</strong>
+          </div>}
+          {id === 'ir-contain' && <ul class="ir-targets" aria-label="Contain across environments">
+            {containment.map(({ label, icon: Target }) => <li><Target size={20} aria-hidden="true" />{label}</li>)}
+          </ul>}
+          {id === 'ir-investigate' && <BriefingFlow label="Attack reconstruction" steps={['Objective', 'Discovery', 'Decision', 'Execution', 'Result', 'Adaptation']} />}
+          {id === 'ir-recover' && <BriefingFlow label="Recovery checkpoints" steps={['Restore in stages', 'Verify old access fails', 'Test controls', 'Monitor for return']} />}
+          {id === 'ir-learn' && <BriefingFlow label="Incident response feedback loop" steps={['Incident findings', 'Intelligence / detections / hardening', 'Improved IR readiness']} />}
+
+          <div class:list={['ir-groups', { 'ir-investigation': id === 'ir-investigate' }]}>
+            {groups.map(({ label, items }) => <div>
+              <h4>{label}</h4>
+              <ul>{items.map((item) => <li>{item}</li>)}</ul>
+            </div>)}
+          </div>
+
+          {id === 'ir-identify' && <p class="ir-note"><a href="#telemetry">Telemetry and visibility checks</a> · <a href="#hunt">Behavioral hunting</a></p>}
+          {id === 'ir-contain' && <p class="ir-note">Use pre-approved, reversible actions where appropriate. Check business impact before isolating critical production systems automatically.</p>}
+          {id === 'ir-investigate' && <p class="ir-note">Ask what informed each change in behavior and which steps a person directed or an agent executed. <a href="#artifacts">Forensic artifact inventory</a></p>}
+          {id === 'ir-eradicate' && <p class="ir-note"><a href="#defend">Defensive Minimalism and hardening</a></p>}
+          {id === 'ir-learn' && <p class="ir-note"><a href="#threat-intelligence">Threat Intelligence</a> · <a href={path('detections/')}>Detection catalog</a> · <a href="#ir-prepare">Update preparation</a></p>}
+          {!!references[index].length && <div class="ir-sources">
+            {references[index].map(({ label, original }) => <a href={original}>{label}</a>)}
+          </div>}
+        </div>
+      </details>;
+    })}
+  </div>
+
+  <div class="ir-subsection">
+    <h3>What should responders prioritize?</h3>
+    <BriefingPoints points={scenarios} />
+  </div>
+  <div class="ir-subsection ir-decisions">
+    <h3>Incident response decision principles</h3>
+    <BriefingPoints points={principles} />
+  </div>
+  <div class="ir-subsection">
+    <h3>Measure your response delays</h3>
+    <BriefingPoints points={metrics} />
+    <p class="ir-note">Use your own incident timelines and exercises to set targets for each environment.</p>
+  </div>
+
+  <p class="ir-note">This playbook applies established incident response practices to the patterns seen in agent-driven attacks. <a href={path(knowledgeRoute)}>Knowledge Base</a></p>
+</div>
+
+<script>
+  function openPhase(hash: string) {
+    const phase = document.getElementById(hash.slice(1));
+    if (phase instanceof HTMLDetailsElement && phase.hasAttribute('data-ir-phase')) phase.open = true;
+  }
+
+  openPhase(location.hash);
+  window.addEventListener('hashchange', () => openPhase(location.hash));
+  document.querySelector('.ir-playbook')?.addEventListener('click', (event) => {
+    const link = event.target instanceof Element && event.target.closest('a[href^="#ir-"]');
+    if (link instanceof HTMLAnchorElement) openPhase(link.hash);
+  });
+</script>
+
+<style>
+  .ir-playbook { margin-top: 1.2rem; }
+  .playbook-scope { max-width: 74ch; margin: 0 0 1.15rem; color: var(--muted); }
+  h3 { margin: 0 0 .45rem; font-size: 1.15rem; line-height: 1.2; }
+  h4 { margin: 0 0 .4rem; color: var(--heading); font-size: .93rem; font-weight: 750; }
+  .ir-lifecycle, .ir-targets, .ir-correlation ul {
+    display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .65rem 0; list-style: none;
+  }
+  .ir-lifecycle a, .ir-targets li {
+    display: flex; align-items: center; gap: .36rem; min-height: 2.35rem; padding: .35rem .55rem;
+    border-bottom: 2px solid var(--slide-accent); background: var(--panel); color: var(--heading);
+    font-size: .85rem; line-height: 1.3; font-weight: 700;
+  }
+  .ir-lifecycle a:hover { background: var(--wash); }
+  .ir-lifecycle small, .ir-lifecycle :global(svg), .ir-targets :global(svg), summary :global(svg) {
+    color: var(--slide-accent); flex: none;
+  }
+  .ir-parallel {
+    display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: .8rem; padding: .45rem .7rem;
+    border-inline-start: 2px solid var(--slide-accent); color: var(--muted); background: var(--panel); font-size: .85rem;
+  }
+  .ir-parallel strong { color: var(--slide-accent); }
+  .ir-note { max-width: 76ch; font-size: .88rem; color: var(--muted); margin: .65rem 0; }
+  .ir-phases { margin-top: 1rem; border-bottom: 1px solid var(--border); }
+  details { border-top: 1px solid var(--border); scroll-margin-top: 1rem; }
+  summary {
+    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .65rem; align-items: center;
+    padding: .65rem .3rem; cursor: pointer; list-style: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover, details[open] > summary { background: var(--wash); }
+  details[open] .ir-chevron { transform: rotate(180deg); }
+  .ir-cue { display: block; font-size: .88rem; color: var(--muted); }
+  .ir-phase-body { padding: .85rem .3rem 1rem 1.85rem; }
+  .ir-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.2rem; margin-top: .8rem; }
+  .ir-groups > div { padding-top: .5rem; border-top: 1px solid var(--border); }
+  .ir-groups ul { list-style: disc; padding-inline-start: 1rem; margin: 0; color: var(--muted); font-size: .9rem; }
+  .ir-groups li + li { margin-top: .35rem; }
+  .ir-groups li::marker { color: var(--slide-accent); }
+  .ir-investigation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ir-investigation > div:last-child { grid-column: 1 / -1; }
+  .ir-correlation { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; color: var(--slide-accent); }
+  .ir-correlation li { padding: .25rem .4rem; background: var(--panel); color: var(--muted); font-size: .85rem; }
+  .ir-correlation strong { color: var(--heading); }
+  .ir-sources { display: flex; flex-wrap: wrap; gap: .35rem .85rem; margin-top: .7rem; font-size: .86rem; }
+  .ir-subsection { margin-top: 1.45rem; }
+  .ir-decisions { border-inline-start: 2px solid var(--slide-accent); padding: .65rem .9rem; background: var(--panel); }
+  @media (max-width: 760px) { .ir-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) {
+    .ir-groups { grid-template-columns: minmax(0, 1fr); }
+    .ir-phase-body { padding-inline-start: .4rem; }
+    .ir-lifecycle { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ir-lifecycle a { height: 100%; }
+  }
+</style>

@@ -69,11 +69,3 @@ export const visibilityChecks = [
   ['Enforcement', 'Do WAF, endpoint and response controls record what they allowed, blocked or changed?'],
   ['Response timing', 'In a controlled test, does the rule fire early enough to act before a sensitive operation?'],
 ];
-
-export const responseActions = [
-  ['Prepare', 'Name owners and critical systems. Define authority, pre-approved actions, escalation and approvals. Rehearse response and evidence collection.'],
-  ['Contain', 'Isolate affected systems where appropriate. Restrict accounts and network activity. Revoke sessions, tokens and API keys. Protect unaffected environments.'],
-  ['Preserve', 'Keep logs, forensic artifacts and application and identity configs in protected storage. Preserve evidence alongside containment where possible.'],
-  ['Investigate', 'Go back before the first alert. Check related accounts and hosts, alternate access paths, credential reuse and incomplete fixes.'],
-  ['Validate and recover', 'Close access paths and rotate compromised credentials. Verify old access fails, restore safely and monitor for renewed activity.'],
-];

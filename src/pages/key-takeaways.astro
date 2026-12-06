@@ -5,6 +5,7 @@ import {
   Shield, Terminal, Workflow, Zap,
 } from '@lucide/astro';
 import BriefingFlow from '../components/BriefingFlow.astro';
+import IncidentResponsePlaybook from '../components/IncidentResponsePlaybook.astro';
 import BriefingPoints from '../components/BriefingPoints.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadDetectionLibrary } from '../lib/detection-library-data';
@@ -12,12 +13,12 @@ import { loadData } from '../lib/data-loader';
 import { actorRoute, articlesRoute, directoryRoute, knowledgeRoute } from '../lib/routes';
 import { path } from '../lib/utils';
 import {
-  correlations, infrastructureClasses, minimalism, overlookedSurfaces, reportIds, responseActions, visibilityChecks,
+  correlations, infrastructureClasses, minimalism, overlookedSurfaces, reportIds, visibilityChecks,
 } from '../lib/takeaway-research';
 
 const sections = [
   ['attack-characteristics', 'Attack Characteristics'], ['attack-surfaces', 'Attack Surfaces'], ['threat-intelligence', 'Threat Intelligence'],
-  ['defend', 'Defend'], ['hunt', 'Hunt'], ['telemetry', 'Telemetry'], ['incident-response', 'Incident Response'], ['artifacts', 'Artifacts'],
+  ['defend', 'Defend'], ['hunt', 'Hunt'], ['telemetry', 'Telemetry'], ['incident-response', 'Incident Response Playbook'], ['artifacts', 'Artifacts'],
 ] as const;
 
 const data = loadData();
@@ -401,14 +402,11 @@ const evidence = [
     </section>
 
     <section id="incident-response" class="briefing-slide defense-slide" aria-labelledby="response-title">
-      <header><p>Incident Response</p><h2 id="response-title">Detection is not containment.</h2></header>
+      <header><p>Incident Response Playbook</p><h2 id="response-title">Detection is not containment.</h2></header>
       <div class="research-comparison">
         <div><h4>Detection</h4><p>The SOC receives an alert and starts triage.</p></div>
         <div><h4>Response</h4><p>Investigating, finding an owner and securing approval take time. Attackers may keep exploring while responders decide.</p></div>
       </div>
-      <BriefingFlow label="Incident response workflow" steps={['Detect', 'Contain & preserve', 'Investigate', 'Remediate', 'Validate', 'Monitor']} />
-      <BriefingPoints points={responseActions} />
-      <p class="evidence-note">Pre-approve reversible actions where appropriate. Check business impact before automating containment on critical production systems.</p>
       <figure class="research-highlight">
         <div class="research-number">&lt;3 hours</div>
         <figcaption>
@@ -417,7 +415,13 @@ const evidence = [
           <a href={stormStudy.original}>Microsoft Threat Intelligence</a> · <time datetime={stormStudy.date}>{stormStudy.date}</time>
         </figcaption>
       </figure>
-      <div class="source-links"><a href={report('cisa', 'Incident response guidance').original}>CISA response guidance</a></div>
+      <IncidentResponsePlaybook
+        cisa={report('cisa', 'CISA response guidance')} elastic={report('elastic', 'Elastic Security Labs')}
+        microsoft={stormStudy} sathye={report('sathye', 'Ameya Sathye’s field guide')}
+        csa={report('csa', 'Cloud Security Alliance')} siem={siemStudy}
+        roth={report('roth', 'Florian Roth / Nextron Systems')} unit42={report('unit42', 'Unit 42')}
+        cloudflare={report('cloudflare', 'Cloudflare')}
+      />
     </section>
 
     <section id="artifacts" class="briefing-slide artifact-slide" aria-labelledby="artifact-title">
