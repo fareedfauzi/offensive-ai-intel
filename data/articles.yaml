@@ -1048,3 +1048,14 @@
   section: knowledge
   research_categories: [capabilities, tradecraft, defense]
   topics: [Autonomous Operations, Adaptive Execution, Incident Response]
+- id: crowdstrike-12-07-llm-assisted-campaign-against-apereo-cas
+  title: LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities
+  date: '2026-12-07'
+  publisher: CrowdStrike
+  url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+  description: CrowdStrike investigated three compromises of Apereo CAS single sign-on systems in logistics and insurance. It assessed that an unidentified operator likely used LLM assistance to adapt across incidents involving credential theft and attempted lateral movement.
+  category: assisted
+  evidence_type: observed
+  sectors: [Transportation, Financial services]
+  industries: [Logistics, Insurance]
+  affected_countries: [US]
