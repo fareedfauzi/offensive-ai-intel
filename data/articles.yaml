@@ -1060,3 +1060,30 @@
   sectors: [Transportation, Financial services]
   industries: [Logistics, Insurance]
   affected_countries: [US]
+- id: pentestit-ai-pentesting-frameworks-abuse-lineage-fingerprints
+  title: 'AI Pentesting Frameworks: Abuse, Lineage, Fingerprints'
+  date: '2026-11-14'
+  publisher: PenTestIT.com
+  url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
+  thumbnail: https://pentestit.com/wp-content/uploads/2026/11/AI-Pentesting-Frameworks-Abuse-Lineage-Fingerprints-1.webp
+  description: Mayuresh compares public abuse reporting with the source code of open-source AI pentesting frameworks. The study traces shared code across forks and distinguishes framework fingerprints from campaign-specific indicators.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, hunting]
+  topics: [Framework Lineage, Infrastructure Fingerprinting, Detection Engineering]
+  ai_tools: [ARTEX, AntiFox, Cairn, PentAGI, CyberStrikeAI, HexStrike AI, Strix, PentestGPT]
+- id: pentestit-artex-intrusion-detection-intent-numbers-ja4
+  title: 'ARTEX Detection: Intent Numbers, JA4 and v0.7.1 Indicators'
+  date: '2026-12-07'
+  publisher: PenTestIT.com
+  url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
+  thumbnail: https://pentestit.com/wp-content/uploads/2026/12/Artex-scaled.webp
+  description: Mayuresh reviews artifacts from a published ARTEX intrusion and compares detection markers across framework versions. The analysis covers file naming patterns, JA4 TLS fingerprints, and how defenders can correlate those signals with other evidence.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, hunting]
+  topics: [ARTEX, JA4, Detection Engineering]
+  ai_tools: [ARTEX]
+  tools: [artex]
