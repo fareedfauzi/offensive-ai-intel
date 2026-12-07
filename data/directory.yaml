@@ -829,7 +829,7 @@
 - id: anthropics-claude-code
   name: "Claude-code"
   url: "https://github.com/anthropics/claude-code"
-  categories: [skills]
+  categories: [frameworks]
   description: "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster by executing routine tasks, explaining complex code, and handling git workflo"
 - id: six2dez-burp-ai-agent
   name: "Burp-ai-agent"
@@ -1359,7 +1359,7 @@
 - id: nebulock-inc-agentic-threat-hunting-framework
   name: "Agentic-threat-hunting-framework"
   url: "https://github.com/Nebulock-Inc/agentic-threat-hunting-framework"
-  categories: [recon]
+  categories: [soc-dfir]
   description: "ATHF is a framework for agentic threat hunting - building systems that can remember, learn, and act with increasing autonomy."
 - id: beenuar-aisoc
   name: "AiSOC"
@@ -1449,7 +1449,7 @@
 - id: mrwadams-stride-gpt
   name: "Stride-gpt"
   url: "https://github.com/mrwadams/stride-gpt"
-  categories: [soc-dfir]
+  categories: [threat-modeling]
   description: "An AI-powered threat modeling tool that leverages OpenAI's GPT models to generate threat models for a given application based on the STRIDE methodology."
 - id: symgraph-idassist
   name: "IDAssist"
@@ -1464,7 +1464,7 @@
 - id: alexgreensh-repo-forensics
   name: "Repo-forensics"
   url: "https://github.com/alexgreensh/repo-forensics"
-  categories: [reversing]
+  categories: [agent-scanners]
   description: "Offline security scanner for AI-agent repos, skills, plugins, and MCP servers."
 - id: trailofbits-buttercup
   name: "Buttercup"
@@ -1474,7 +1474,7 @@
 - id: cyberark-fuzzyai
   name: "FuzzyAI"
   url: "https://github.com/cyberark/FuzzyAI"
-  categories: [fuzzing]
+  categories: [llm-red-teaming, fuzzing]
   description: "A powerful tool for automated LLM fuzzing. It is designed to help developers and security researchers identify and mitigate potential jailbreaks in their LLM APIs."
 - id: webfuzzing-evomaster
   name: "EvoMaster"
@@ -2344,7 +2344,7 @@
 - id: bethgelab-foolbox
   name: "Foolbox"
   url: "https://github.com/bethgelab/foolbox"
-  categories: [supply-chain]
+  categories: [ml-robustness-privacy]
   description: "A Python toolbox to create adversarial examples that fool neural networks in PyTorch, TensorFlow, and JAX"
 - id: protectai-modelscan
   name: "Modelscan"
@@ -2379,7 +2379,7 @@
 - id: trailofbits-privacyraven
   name: "PrivacyRaven"
   url: "https://github.com/trailofbits/PrivacyRaven"
-  categories: [supply-chain]
+  categories: [ml-robustness-privacy]
   description: "Privacy Testing for Deep Learning."
 - id: endgameinc-gym-malware
   name: "Gym-malware"
@@ -2394,7 +2394,7 @@
 - id: false-positive-community-open-malicious-code-benchmark
   name: "Open-malicious-code-benchmark"
   url: "https://github.com/False-Positive-Community/open-malicious-code-benchmark"
-  categories: [supply-chain]
+  categories: [benchmarks, supply-chain]
   description: "OMCBench is a benchmark suite for evaluating malicious-code detection capabilities. The benchmark consists of a labeled set of 800 Python and JavaScript packages: 400 benign and 400 malicious packa"
 - id: datadog-guarddog
   name: "Guarddog"
@@ -2547,10 +2547,10 @@
   categories: [benchmarks]
   description: "Inject software vulnerabilities in codebases for dataset generation"
 - id: github
-  name: "GitHub"
+  name: "AgentCyberRange (organization)"
   url: "https://github.com/AgentCyberRange"
   categories: [benchmarks]
-  description: "AgentCyberRange has 6 repositories available. Follow their code on GitHub."
+  description: "GitHub organization collecting repositories for the AgentCyberRange project."
 - id: gui-agent-hackworld
   name: "HackWorld"
   url: "https://github.com/GUI-Agent/HackWorld"
@@ -2709,7 +2709,7 @@
 - id: microsoft-agent-governance-toolkit
   name: "Agent-governance-toolkit"
   url: "https://github.com/microsoft/agent-governance-toolkit"
-  categories: [frameworks]
+  categories: [runtime-guardrails]
   description: "AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10."
 - id: maref-org-maref
   name: "Maref"
@@ -2749,12 +2749,12 @@
 - id: agentgg-dev-agentgg
   name: "Agentgg"
   url: "https://github.com/agentgg-dev/agentgg"
-  categories: [reporting]
+  categories: [vulnerability-discovery]
   description: "Open source agentic SAST. The engine behind hundreds of disclosed zero-days. 100+ AI security agents, any repo or PR diff, bring your own model."
 - id: owasp-docksec
   name: "DockSec"
   url: "https://github.com/OWASP/DockSec"
-  categories: [reporting]
+  categories: [vulnerability-discovery]
   description: "AI-powered Docker security scanner that explains vulnerabilities in plain English. An OWASP Lab Project."
 - id: praetorian-inc-julius
   name: "Julius"

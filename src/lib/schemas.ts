@@ -181,6 +181,11 @@ export const directoryCategories = {
     'Model provenance, serialization safety, malicious package detection and ML supply chain tooling.',
     'Supply chain',
   ],
+  'ml-robustness-privacy': [
+    'ML robustness and privacy testing',
+    'Tools for evaluating model behavior under adversarial inputs and testing privacy in machine learning systems.',
+    'ML robustness & privacy',
+  ],
   'honeypots': [
     'AI honeypots and deception',
     'Decoy services and deception built to attract, fingerprint or trap models and the agents running them.',
@@ -192,9 +197,14 @@ export const directoryCategories = {
     'CTF & benchmarks',
   ],
   'frameworks': [
-    'Agentic AI frameworks and orchestration',
-    'General-purpose agent frameworks that cybersecurity projects build on.',
-    'Frameworks',
+    'General-purpose agents and orchestration',
+    'General-purpose coding agents and frameworks that cybersecurity projects can build on.',
+    'Agents & orchestration',
+  ],
+  'threat-modeling': [
+    'Threat modeling',
+    'Tools for identifying design risks and documenting threats and mitigations.',
+    'Threat modeling',
   ],
   'reporting': [
     'Pentest reporting and supporting tools',
