@@ -1053,6 +1053,7 @@
   date: '2026-12-07'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+  thumbnail: https://assets.crowdstrike.com/is/image/crowdstrikeinc/Blog-Threat-AI?wid=480&fmt=jpeg
   description: CrowdStrike investigated three compromises of Apereo CAS single sign-on systems in logistics and insurance. It assessed that an unidentified operator likely used LLM assistance to adapt across incidents involving credential theft and attempted lateral movement.
   category: assisted
   evidence_type: observed
