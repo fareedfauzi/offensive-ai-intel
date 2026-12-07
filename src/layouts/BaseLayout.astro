@@ -46,5 +46,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       <slot />
     </main>
     <Footer updated={updated} />
+    <script>
+      import '../lib/external-links';
+    </script>
   </body>
 </html>
