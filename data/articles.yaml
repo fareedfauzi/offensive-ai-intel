@@ -1087,3 +1087,15 @@
   topics: [ARTEX, JA4, Detection Engineering]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: derailed-ai-counter-agent-techniques
+  title: 'derailed.ai: Counter-Agent Techniques'
+  date: '2026-12-07'
+  publisher: derailed.ai
+  url: https://derailed.ai/
+  thumbnail: https://derailed.ai/og.png?v=5ac116b6
+  description: A reference catalog of counter-agent techniques for detecting visiting AI agents and studying defensive deception. Listed December 7, 2026.
+  category: uncategorized
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [Counter-Agent Techniques, Defensive Deception, Agent Detection]
