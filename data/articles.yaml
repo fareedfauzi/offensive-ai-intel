@@ -1127,3 +1127,31 @@
   topics: [ARTEX, Security Validation, Defensive Research]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: agenticir-artex-vs-mizan-chain
+  title: 'Inside Mizan Chain: The Fintech I Built for ARTEX to Attack (Part 1)'
+  date: '2026-12-07'
+  publisher: Agentic Incident Response
+  url: https://agenticir.si/research/artex-vs-mizan-chain
+  thumbnail: https://agenticir.si/cms/wp-content/uploads/2026/12/artex-vs-mizan-chain-cover.jpg
+  description: A controlled ARTEX simulation in a fictional fintech environment. The write-up describes the test setting and the evidence defenders can use to reconstruct activity.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [capabilities, hunting]
+  topics: [ARTEX, Attack Simulation, Incident Response]
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: agenticir-air-ds-2026-001
+  title: 'AIR-DS-2026-001: ARTEX vs Mizan Chain: Simulation Evidence'
+  date: '2026-12-08'
+  publisher: Agentic Incident Response
+  url: https://agenticir.si/artifacts/air-ds-2026-001
+  thumbnail: https://agenticir.si/opengraph-image?46af18e8cbed65a4
+  description: The companion forensic dataset for the Mizan Chain simulation, with logs, packet captures, memory dumps, disk images, and triage collections for defensive analysis.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [ARTEX, Forensics, Simulation Dataset]
+  ai_tools: [ARTEX]
+  tools: [artex]
