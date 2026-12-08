@@ -1113,3 +1113,17 @@
   topics: [ARTEX, Behavioral Detection, Endpoint Telemetry]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: eye-security-operation-grand-theft-artex
+  title: 'How we used ARTEX for cyber resilience, at scale'
+  date: '2026-12-07'
+  publisher: Eye Security
+  url: https://labs.eye.security/operation-grand-theft-artex/
+  thumbnail: https://labs.eye.security/wp-content/uploads/grand-theft-artex-1586x992-03-1536x961.png
+  description: Eye Security describes using a modified version of ARTEX for defensive security testing at scale and shares lessons from validating findings and managing the testing effort.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, defense]
+  topics: [ARTEX, Security Validation, Defensive Research]
+  ai_tools: [ARTEX]
+  tools: [artex]
