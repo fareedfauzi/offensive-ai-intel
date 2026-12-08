@@ -1099,3 +1099,17 @@
   section: knowledge
   research_categories: [defense, hunting]
   topics: [Counter-Agent Techniques, Defensive Deception, Agent Detection]
+- id: huntress-detecting-artex-intrusions
+  title: 'Fast (Loud) and Furious: ARTEX Intrusions Leave Behind a Noisy Trail'
+  date: '2026-12-07'
+  publisher: Huntress
+  url: https://www.huntress.com/blog/detecting-artex-intrusions
+  thumbnail: https://images.huntress.com/asset/file/3edc5440ea8d4210b8d3615961dacddb
+  description: Huntress reviews intrusions it assesses were likely linked to ARTEX and explains how defenders can correlate bursts of command execution and unusual endpoint artifacts during investigations.
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: [hunting, tradecraft]
+  topics: [ARTEX, Behavioral Detection, Endpoint Telemetry]
+  ai_tools: [ARTEX]
+  tools: [artex]
