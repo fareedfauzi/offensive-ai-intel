@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import EditorialCategories from '../components/EditorialCategories.astro';
+import RecentPublicationBadge from '../components/RecentPublicationBadge.astro';
 import ResearchCardIntro from '../components/ResearchCardIntro.astro';
 import Icon from '../components/Icon.astro';
 import '../styles/research-library.css';
@@ -49,6 +50,7 @@ const filters = [
             data-fields={JSON.stringify({ research: classification, topic: topics, tool: tools,
               year: article.date.slice(0, 4), evidence: article.evidence_type })}>
             <div class="research-card-categories">
+              <RecentPublicationBadge date={article.date} />
               {classification.map((id) => <span data-category={id}>{researchCategories[id].label}</span>)}
             </div>
             <ResearchCardIntro thumbnail={article.thumbnail}>

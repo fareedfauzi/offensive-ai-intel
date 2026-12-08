@@ -1,4 +1,5 @@
 ---
+import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
@@ -41,6 +42,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
               categories[article.category], evidence[article.evidence_type]].join(' ')}
             data-fields={JSON.stringify(articleFields(article))}>
             <div class="research-card-categories">
+              <RecentPublicationBadge date={article.date} />
               <span data-category={article.category}>{categories[article.category]}</span>
               <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
             </div>

@@ -1,0 +1,41 @@
+---
+const { date } = Astro.props as { date: string };
+---
+<span class="recent-publication" data-publication-date={date} hidden>NEW!</span>
+
+<script>
+  const day = 86_400_000;
+  const badges = Array.from(document.querySelectorAll<HTMLElement>('[data-publication-date]'), (badge) => ({
+    badge,
+    published: Date.parse(badge.dataset.publicationDate ?? ''),
+  }));
+  let timer: number | undefined;
+
+  function refreshBadges() {
+    const now = Date.now();
+    const today = Math.floor(now / day) * day;
+
+    for (const { badge, published } of badges) {
+      const age = today - published;
+      badge.hidden = !(age >= 0 && age < 3 * day);
+    }
+
+    window.clearTimeout(timer);
+    timer = window.setTimeout(refreshBadges, today + day - now);
+  }
+
+  refreshBadges();
+  window.addEventListener('pageshow', refreshBadges);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshBadges();
+  });
+</script>
+
+<style>
+  .recent-publication[data-publication-date] {
+    color: #fff;
+    background: #9f1931;
+    font-weight: 800;
+    letter-spacing: .035em;
+  }
+</style>
