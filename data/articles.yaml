@@ -531,6 +531,11 @@
   publisher: Kaspersky Securelist
   url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
   artifacts:
+    - type: job-name
+      framework: "CyberStrikeAI"
+      context: "Incident reporting · Windows scheduled task name reported for implant persistence. Check Task Scheduler logs and verify the task action."
+      values:
+        - "SystemUpdate"
     - type: file-path
       framework: "CyberStrikeAI activity"
       context: "Honeypot research · Files documented in post-compromise activity."
@@ -551,6 +556,14 @@
   publisher: Chainstack
   url: https://chainstack.com/security-incident-nov-2026/
   artifacts:
+    - type: job-name
+      framework: "ARTEX-associated activity"
+      context: "Incident disclosure · Reported systemd units and an automation workflow naming pattern. Check systemd and workflow audit logs."
+      values:
+        - "artx-guard.timer"
+        - "artx-guard.service"
+        - "artx-guard-gke"
+        - "artx-check-*"
     - type: file-path
       framework: "ARTEX-associated activity"
       context: "Incident disclosure · Files and service units on affected infrastructure."
@@ -885,6 +898,12 @@
   publisher: MalwareMustDie
   url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
   artifacts:
+    - type: command-output-marker
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Published execution-check strings for correlation across web request and process logs."
+      values:
+        - "MARKER123"
+        - "ARTX123"
     - type: file-path
       framework: "ARTEX-associated activity"
       context: "Hunting reference · Intent-number naming template and illustrative filename from the report."
@@ -1040,6 +1059,12 @@
   publisher: Etugen
   url: https://etugen.io/blog/staging-server-llm-token-heist/
   artifacts:
+    - type: job-name
+      framework: "Agent-associated staging server"
+      context: "Incident research · Cron entry names recovered from the staging environment. Check cron definitions and execution logs."
+      values:
+        - "skh-monitor"
+        - "sys-maintenance"
     - type: file-path
       framework: "Agent-associated staging server"
       context: "Incident research · Staging, working and persistence artifacts reported on the recovered server."
@@ -1161,6 +1186,13 @@
   publisher: Previdian
   url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
   artifacts:
+    - type: command-output-marker
+      framework: "ARTEX-associated activity"
+      context: "Honeypot observation · Strings intended for command output, captured in decoded WebLogic decoy requests. Host execution was not confirmed."
+      values:
+        - "ARTEX479630"
+        - "ARTEX677334"
+        - "ARTEX724070"
     - type: user-agent
       framework: "ARTEX"
       context: "Honeypot observation · Previdian reported this header on 15 requests."
@@ -1524,6 +1556,11 @@
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
   artifacts:
+    - type: command-output-marker
+      framework: "LLM-assisted campaign"
+      context: "Incident observation · Output prefix from the reported SSH key verification step. The suffix varied with host data."
+      values:
+        - "KEYON_"
     - type: file-path
       framework: "LLM-assisted campaign"
       context: "Incident observation · Victim-host files from Apereo CAS activity."
@@ -1640,6 +1677,23 @@
   publisher: Huntress
   url: https://www.huntress.com/blog/detecting-artex-intrusions
   artifacts:
+    - type: command-output-marker
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Printed PowerShell markers from the November 27 case. Search decoded PowerShell logs and endpoint command-line telemetry."
+      values:
+        - "OKQUOTED"
+        - "OKENC"
+    - type: command-output-marker
+      framework: "ARTEX-associated activity"
+      context: "Incident reporting · Echo labels published as additional hunting leads. Correlate with surrounding process activity."
+      values:
+        - "==EC2=="
+        - "==WEBCONFIG=="
+    - type: job-name
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Example of the failed SQL Server Agent job naming convention. Check SQLSERVERAGENT Event ID 208."
+      values:
+        - "zz201_136494"
     - type: file-path
       framework: "ARTEX-associated activity"
       context: "Incident observation · Victim hosts. Huntress observed Windows temporary files and scripts and Linux Tomcat files in separate cases."

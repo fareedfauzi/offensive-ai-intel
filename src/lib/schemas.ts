@@ -236,7 +236,7 @@ export const schemas = {
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
     thumbnail: url.refine((value) => URL.parse(value)?.protocol === 'https:', 'Expected an HTTPS thumbnail URL').optional(),
     artifacts: z.array(z.strictObject({
-      type: z.enum(['user-agent', 'file-path', 'file-naming-pattern']), values: z.array(text).min(1), framework: text, context: text,
+      type: z.enum(['user-agent', 'file-path', 'file-naming-pattern', 'command-output-marker', 'job-name']), values: z.array(text).min(1), framework: text, context: text,
     })).optional(),
     section: z.enum(['intelligence', 'knowledge']).optional(),
     research_categories: z.array(z.enum(keys(researchCategories))).optional(),
