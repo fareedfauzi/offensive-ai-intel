@@ -1,4 +1,5 @@
 ---
+import ArticleArtifacts from '../components/ArticleArtifacts.astro';
 import PublicationFeedLink from '../components/PublicationFeedLink.astro';
 import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -50,7 +51,8 @@ const filters = [
         return (
           <article class="record research-card" id={article.id} data-category={classification[0]}
             data-record={[article.title, article.publisher, article.description, article.date, evidence[article.evidence_type],
-              ...classification.map((id) => researchCategories[id].label), ...topics, ...tools].join(' ')}
+              ...classification.map((id) => researchCategories[id].label), ...topics, ...tools,
+              ...(article.artifacts ?? []).flatMap(({ values }) => values)].join(' ')}
             data-fields={JSON.stringify({ research: classification, topic: topics, tool: tools,
               year: article.date.slice(0, 4), evidence: article.evidence_type })}>
             <div class="research-card-categories">
@@ -68,6 +70,7 @@ const filters = [
                 <button type="button" data-topic-pick={topic} aria-pressed="false">{topic}</button>
               ))}
             </div>}
+            {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
             <footer class="research-card-footer">
               <span>{evidence[article.evidence_type]}</span>
               <a href={article.url} aria-label={`Read original research: ${article.title}`}>Read research <Icon name="external" /></a>

@@ -668,6 +668,16 @@
   date: '2026-11-12'
   publisher: StepSecurity
   url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Incident reporting · WorkOS request values cited by StepSecurity."
+      values:
+        - "artex-enrich/1.0"
+        - "norma/0.4"
+        - "Mozilla/5.0 (compatible; ArtEx/1.0)"
+        - "Mozilla/5.0 (compatible; infra-hunt/1.0)"
+        - "verify-911-probe/1.0"
   thumbnail: https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6afa9ef2b28681ca46140f9e_6afa9ed38e2f1a581082c024_artex-cover-v3.png
   description: StepSecurity reviews attacker adoption of ARTEX and discusses the importance of protecting secrets in software projects.
   category: agentic
@@ -698,6 +708,22 @@
   date: '2026-11-13'
   publisher: MalwareMustDie
   url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Hunting reference · Operator or fork markers cited by MalwareMustDie."
+      values:
+        - "Mozilla/5.0 (ARTEX)"
+        - "ArtExVerify/1.0"
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Hunting reference · Shared client values for correlation with other evidence."
+      values:
+        - "norma/0.4"
+        - "ReconProbe/1.0"
+        - "azure-toolkit/1.0"
+        - "curl/7.88.1"
+        - "python-requests/2.34.2"
   description: MalwareMustDie publishes a defensive signature pack and explains how it was updated as new reporting emerged.
   category: uncategorized
   evidence_type: research
@@ -756,6 +782,24 @@
   date: '2026-11-13'
   publisher: Elastic Security Labs
   url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Hunting reference · Values highlighted in framework research."
+      values:
+        - "artex-enrich/1.0"
+        - "norma/0.4"
+    - type: user-agent
+      framework: "CyberStrikeAI"
+      context: "Hunting reference · Framework-specific header value."
+      values:
+        - "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)"
+    - type: user-agent
+      framework: "HexStrike"
+      context: "Hunting reference · Product tokens as published."
+      values:
+        - "HexStrike-HTTP-Framework/1.0"
+        - "HexStrike-BrowserAgent/1.0"
   thumbnail: https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt65a3888c587a2e5a/6af6ddafd41eec3efa5ffb68/agentic-offensive-frameworks.png
   description: Elastic Security Labs analyzes common behavior across agentic attack frameworks from a detection perspective.
   category: agentic
@@ -810,6 +854,55 @@
   date: '2026-11-16'
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Incident reporting · Datadog AWS sightings cited by ThreatDefence."
+      values:
+        - "artex-readonly/1.0"
+        - "artex-pentest/1.0"
+        - "artex-audit/1.0"
+        - "Mozilla/5.0 ARTeX"
+        - "artex-spawn/1"
+        - "artex-verify/1.0"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest"
+        - "Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0"
+        - "artex-i21861-canary"
+        - "ARTEX-worker/1.0"
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Incident reporting · Campaign request values cited in research. Some are shared client identifiers."
+      values:
+        - "ReconProbe/1.0"
+        - "norma/0.4"
+        - "azure-toolkit/1.0"
+        - "Python-urllib/3.12"
+        - "python-requests/2.31.0"
+        - "python-requests/2.34.2"
+        - "curl/7.88.1"
+        - "Mozilla/5.0"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120"
+    - type: user-agent
+      framework: "ARTEX / ScopeWeaver"
+      context: "Controlled lab · Request value reported from ExtraHop testing."
+      values:
+        - "artex-enrich/1.0"
+    - type: user-agent
+      framework: "ARTEX / ScopeWeaver"
+      context: "Source review · Header values reported in the framework."
+      values:
+        - "Go-http-client/1.1 scopeweaver"
+        - "Mozilla/5.0 (spa-api-recon)"
+        - "Mozilla/5.0 (spa-api-recon spider)"
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Sample and community reports · Header values cited by ThreatDefence."
+      values:
+        - "Mozilla/5.0 (ARTEX)"
+        - "Mozilla/5.0 (compatible; ArtExVerify/1.0)"
+        - "Mozilla/5.0 (compatible; ArtEx/1.0)"
+        - "ArtEx/1.0"
   description: ThreatDefence discusses detection and hunting for activity associated with ARTEX.
   category: agentic
   evidence_type: research
@@ -827,6 +920,12 @@
   date: '2026-11-16'
   publisher: Previdian
   url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Honeypot observation · Previdian reported this header on 15 requests."
+      values:
+        - "Mozilla/5.0 (artex-i1086)"
   thumbnail: https://images.unsplash.com/photo-1639322537231-2f206e06af84?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDE0Nnx8dGVjaHxlbnwwfHx8fDE3OTQ4MjQ4ODF8MA&ixlib=rb-4.1.0&q=80&w=2000
   description: Previdian reports on network traffic associated with ARTEX and describes limits on interpreting the telemetry.
   category: uncategorized
@@ -1148,6 +1247,26 @@
   date: '2026-11-14'
   publisher: PenTestIT.com
   url: https://pentestit.com/ai-pentesting-frameworks-abuse-lineage-fingerprints/
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX / AntiFox"
+      context: "Source review · Shared SDK value."
+      values:
+        - "norma/0.4"
+    - type: user-agent
+      framework: "HexStrike"
+      context: "Source review · Full default header values and a fork-specific browser value."
+      values:
+        - "HexStrike-HTTP-Framework/1.0 (Advanced Security Testing)"
+        - "HexStrike-BrowserAgent/1.0 (Security Testing)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) HexStrike/7.0"
+    - type: user-agent
+      framework: "CyberStrikeAI"
+      context: "Source review · Webshell-related and fork-specific values."
+      values:
+        - "Mozilla/5.0 (compatible; CyberStrikeAI-WebShell/1.0)"
+        - "CyberStrikeAI/1.7.11"
+        - "CyberStrikeAI-Docker-build"
   thumbnail: https://pentestit.com/wp-content/uploads/2026/11/AI-Pentesting-Frameworks-Abuse-Lineage-Fingerprints-1.webp
   description: Mayuresh compares public abuse reporting with the source code of open-source AI pentesting frameworks. The study traces shared code across forks and distinguishes framework fingerprints from campaign-specific indicators.
   category: agentic
@@ -1161,6 +1280,27 @@
   date: '2026-12-07'
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Incident observation · DIVD proxy logs contained this generic browser value."
+      values:
+        - "Mozilla/5.0"
+    - type: user-agent
+      framework: "ARTEX"
+      context: "Separate incident · WorkOS request values cited by PenTestIT."
+      values:
+        - "artex-enrich/1.0"
+        - "norma/0.4"
+        - "Mozilla/5.0 (compatible; ArtEx/1.0)"
+        - "Mozilla/5.0 (compatible; infra-hunt/1.0)"
+        - "verify-911-probe/1.0"
+    - type: user-agent
+      framework: "ARTEX / AntiFox"
+      context: "Source review · AntiFox value and opt-in ARTEX v0.7.1 setting."
+      values:
+        - "antifox/1.0"
+        - "ARTEX-Assessment/1.0"
   thumbnail: https://pentestit.com/wp-content/uploads/2026/12/Artex-scaled.webp
   description: Mayuresh reviews artifacts from a published ARTEX intrusion and compares detection markers across framework versions. The analysis covers file naming patterns, JA4 TLS fingerprints, and how defenders can correlate those signals with other evidence.
   category: agentic
