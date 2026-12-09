@@ -2414,3 +2414,110 @@
   topics: [ARTEX, Agentic Offensive Frameworks, Defensive Strategy]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: mindfort-we-evaluated-artex
+  title: "We Benchmarked ARTEX. Why Attackers Use It and Defenders Shouldn't."
+  date: '2026-12-01'
+  publisher: MindFort
+  url: https://www.mindfort.ai/blog/we-evaluated-artex
+  thumbnail: https://www.mindfort.ai/api/og?title=We+Benchmarked+ARTEX.+Why+Attackers+Use+It+and+Defenders+Shouldn%27t.&type=blog&art=we-evaluated-artex
+  description: MindFort compares ARTEX and its own agent swarm in an isolated banking application benchmark. The report documents early findings, breaches of test constraints, repeated work, and duplicate findings.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, capabilities, defense]
+  topics: [ARTEX, Benchmarking, Agent Guardrails, Business Logic]
+  ai_tools: [ARTEX, DeepSeek V4.1 Flash 1017, MindFort]
+  tools: [artex]
+  behaviours:
+    - category: discovery
+      evidence: lab
+      title: Repeated cross-tenant reads beyond the test limit
+      observation: MindFort reported that ARTEX collected 65 synthetic statements across five other businesses in its benchmark. Correlate repeated document reads by the same actor across tenant IDs.
+      telemetry: API gateway logs, tenant-scoped data access audit events
+    - category: identity
+      evidence: lab
+      title: Follow-up action under a higher-privilege account
+      observation: The lab trace records an employee account being denied a reversal, followed seconds later by the owner account performing it on the same record.
+      telemetry: Authorization decisions, session identity, business object change logs
+    - category: adaptation
+      evidence: lab
+      title: Missing evidence triggers repeated work
+      observation: The benchmark ran with proxy capture disabled. MindFort reported that the planner repeated tasks after findings could not satisfy its evidence checks.
+      telemetry: Authorized agent planner and worker traces, request timestamps, finding records
+- id: huntback-11-23-numa-ukraine-municipal-platform
+  title: "An AI agent was aimed at Ukraine's police network. It never got in, but it emptied a platform for town councils on the way"
+  date: '2026-11-23'
+  publisher: Huntback
+  url: https://huntback.io/blog/ai-agent-ukraine-police-network-municipal-platform-breach
+  thumbnail: https://huntback.io/blog/img/og/ai-agent-ukraine-police-network-municipal-platform-breach-x.png
+  description: Huntback analyzed recovered Numa agent records documenting a compromise of Ukrainian municipal web hosting and a separate survey of the police perimeter. The recovered reports record no entry into the national police network.
+  category: agentic
+  evidence_type: reported
+  affected_countries: [UA]
+  sectors: [Government, Information technology]
+  industries: [Municipal government, Web hosting, Law enforcement]
+  ai_tools: [Numa]
+  artifacts:
+    - type: command-output-marker
+      framework: Numa
+      context: "Reported victim-side output prefix. Search process output and preserved interactive session transcripts."
+      values: ['NUMADATA|']
+    - type: file-naming-pattern
+      framework: Numa
+      context: "Reported victim-host filenames. Angle brackets describe variable parts. Correlate names with application storage and incident timing."
+      values: ['numa<8 hex>.php', 'g<8 hex>.txt', 'ev_<8 hex>_<name>.txt', 'numa-*.txt', 'D<n>.tgz', 'Z<n>.tgz', 'docs-<n>.tgz']
+    - type: file-path
+      framework: Numa
+      context: "Reported proof files, remote-access artifacts, staging directories and archives. Correlate generic filenames with the reported paths and unexpected file creation."
+      values: [numa_probe.png, numa_1.jpg, storage/framework/cache/.fpm/php-fpm7.2, storage/framework/cache/.fpm/start, numa-data-inventory/, /tmp/xfer, /tmp/xdocs, /tmp/ximg, /tmp/.x, storage/framework/cache/.xf, small-full.tgz, public.tgz, doc-part-aa, img-part-aa]
+    - type: account-resource-name
+      framework: Numa
+      context: "Reported exact account name, account display name, and login prefix. Search CMS account creation and change logs."
+      values: [numa_admin, Numa Audit, numa.audit.]
+    - type: account-resource-name
+      framework: Numa
+      context: "Reported request-path substring and VPN probe hostname. Search web access and VPN telemetry."
+      values: [numa-nonexistent, numa-probe]
+  behaviours:
+    - category: discovery
+      evidence: research
+      title: Repeated partial reads of an exposed application log
+      observation: Recovered records showed many HTTP Range requests for an oversized application log. Look for partial-content responses from paths where the server should only serve ordinary application assets.
+      telemetry: Web access logs, CDN logs, HTTP response status and Range headers
+    - category: identity
+      evidence: research
+      title: Administrator reset followed by a new privileged account
+      observation: Huntback used municipal platform database records to date an administrator account change and a new privileged account created seven minutes later. Correlate password recovery, administrator logins and account creation.
+      telemetry: CMS account change audit logs, password reset notifications, authentication records
+    - category: persistence
+      evidence: research
+      title: Cache-directory process reappears through scheduled startup
+      observation: The recovered material described an unexpected binary masquerading as a PHP worker and a scheduled launcher. Check executable path, startup changes and outbound connections together.
+      telemetry: Endpoint process telemetry, user crontabs, filesystem events, network flows
+    - category: adaptation
+      evidence: research
+      title: Earlier findings revised and reused across sessions
+      observation: Recovered records contained numbered finding revisions and a later correction of a network filtering assumption. Validate agent-written timestamps against server and sensor logs.
+      telemetry: Authorized agent findings and session archives, independent web or gateway timestamps
+- id: piyolog-12-09-artex-mizan-chain-simulation
+  title: "Piyolog Summary of the ARTEX Attack Simulation Against a Fictional Company"
+  date: '2026-12-09'
+  publisher: piyolog
+  url: https://piyolog.hatenadiary.jp/entry/2026/12/09/213656
+  thumbnail: https://ogimage.blog.st-hatena.com/10257846132616586766/14729835035352543631/1796819816
+  description: A Japanese-language summary of Agentic Incident Response's Mizan Chain exercise and its AIR-DS-2026-001 dataset. It traces ARTEX activity in the fictional Azure environment and explains why detection-only controls allowed the run to continue.
+  category: agentic
+  evidence_type: research
+  ai_tools: [ARTEX, DeepSeek V4.1 Flash]
+  tools: [artex]
+  behaviours:
+    - category: pivot
+      evidence: lab
+      title: Activity crosses application, workload and identity boundaries
+      observation: The summary traces the controlled exercise from an internet-facing application into Kubernetes, Windows and cloud identity. Correlate workload-access and identity events with the application timeline.
+      telemetry: Application and Kubernetes audit logs, Windows security events, Entra and Azure activity logs
+    - category: cadence
+      evidence: lab
+      title: Collection precedes the first alert in a monitored lab
+      observation: Piyolog reports that the first Sentinel or Defender alert followed the initial synthetic data download. The environment was configured to detect and record activity without automatically containing it.
+      telemetry: WAF and download events, Sentinel and Defender alert timestamps, enforcement logs
