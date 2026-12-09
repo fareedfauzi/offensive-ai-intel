@@ -1179,3 +1179,17 @@
   section: knowledge
   research_categories: [hunting]
   topics: [Infrastructure Intelligence, Risk Scoring, Agentic Offensive Frameworks]
+- id: crowdstrike-artex-agentic-cyberattacks-white-paper
+  title: 'ARTEX and the Rise of Agentic Cyberattacks: Ten Steps Security Leaders Must Take Now'
+  date: '2026-12-08'
+  publisher: CrowdStrike
+  url: https://www.crowdstrike.com/en-us/resources/white-papers/artex-agentic-cyberattacks/
+  thumbnail: https://assets.crowdstrike.com/is/image/crowdstrikeinc/artext-agentic-cyberattacks-cover?wid=480&fmt=jpeg
+  description: A CrowdStrike white paper outlining ten defensive priorities for security leaders preparing for ARTEX and other agentic cyberattacks.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense]
+  topics: [ARTEX, Agentic Offensive Frameworks, Defensive Strategy]
+  ai_tools: [ARTEX]
+  tools: [artex]
