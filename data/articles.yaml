@@ -40,6 +40,17 @@
   date: '2025-11-05'
   publisher: Google Threat Intelligence Group
   url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  artifacts:
+    - type: file-path
+      framework: "PROMPTFLUX"
+      context: "Malware analysis · Temporary log path reported for the analyzed script."
+      values:
+        - "%TEMP%\\thinking_robot_log.txt"
+    - type: file-path
+      framework: "PROMPTSTEAL"
+      context: "Malware analysis · Output filename from recovered prompt text."
+      values:
+        - "c:\\Programdata\\info\\info.txt"
   description: Google documents experimental and deployed AI-enabled malware, including an observed APT28 operation in Ukraine using PROMPTSTEAL.
   category: assisted
   evidence_type: observed
@@ -55,6 +66,12 @@
   date: '2025-07-28'
   publisher: SSSCIP Sectoral CSIRT
   url: https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
+  artifacts:
+    - type: file-path
+      framework: "LAMEHUG"
+      context: "Incident reporting · Archive names associated with the malware delivery."
+      values:
+        - "Додаток.pdf.zip"
   description: Ukraine’s sectoral CSIRT summarizes CERT-UA’s findings on LAMEHUG and reports moderate confidence in the APT28 attribution.
   category: assisted
   evidence_type: reported
@@ -70,6 +87,14 @@
   date: '2026-05-28'
   publisher: Oasis Security
   url: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  artifacts:
+    - type: file-path
+      framework: "Hephaestus"
+      context: "Recovered framework files · Agent instructions and runner script described by Oasis Security."
+      values:
+        - "CLAUDE.md"
+        - "AGENT.md"
+        - "agent_runner.py"
   thumbnail: https://oasis-security.io/blog-images/260526/image.jpg
   description: Oasis Security documents a Claude-powered framework linked to attacks on government and academic targets.
   category: agentic
@@ -83,6 +108,12 @@
   date: '2026-07-14'
   publisher: Hunt.io
   url: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  artifacts:
+    - type: file-path
+      framework: "Claude Code"
+      context: "Incident research · Recovered operator instructions."
+      values:
+        - "CLAUDE.md"
   thumbnail: https://framerusercontent.com/images/CBvchxILXAAf3hgQ2AzddUyMx6w.png?width=540&height=540
   description: Hunt.io traces AI-assisted activity against government and financial organizations in four countries and describes the suspected operator affiliation.
   category: assisted
@@ -96,6 +127,28 @@
   date: '2026-07-23'
   publisher: Hunt.io
   url: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  artifacts:
+    - type: file-path
+      framework: "Hermes"
+      context: "Incident research · Deployment archives, embedded JSP files, and scripts recovered in the campaign."
+      values:
+        - "shell.war"
+        - "cmd.jsp"
+        - "Itcenter-docs.war"
+        - "download.jsp"
+        - "mail_test.py"
+        - "mail3.py"
+        - "mailer.py"
+        - "hive_rce_py2.py"
+        - "ict_body2.txt"
+        - "hive_full_v3.tar"
+        - "ambari_cmd.json"
+        - "gf_redeploy.js"
+        - "journald-cache.php"
+        - "alf_cookie.txt"
+        - "Zemr8R1wc1f4466.txt"
+        - "WMMgAtWtd1047.txt"
+        - "dwm_33b7.exe"
   thumbnail: https://framerusercontent.com/images/j3j9CDgDgnfDWZE5hNGxOjKHw.png?width=540&height=540
   description: Hunt.io reports evidence of an unattended Hermes run during activity targeting Thailand’s Ministry of Finance.
   category: agentic
@@ -109,6 +162,28 @@
   date: '2026-09-09'
   publisher: GreyNoise
   url: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  artifacts:
+    - type: file-path
+      framework: "AI-orchestrated PaperCut activity"
+      context: "Honeypot observation · File paths reported by GreyNoise. The PaperCut marker is a publisher-supplied naming pattern."
+      values:
+        - "C:\\Windows\\Temp\\pc-sys.hiv"
+        - "C:\\Windows\\Temp\\pc-sec.hiv"
+        - "C:\\Windows\\Temp\\pc-security.hiv"
+        - "C:\\Windows\\Temp\\pc-system.hiv"
+        - "C:\\ProgramData\\pc-sys-reg.hiv"
+        - "C:\\ProgramData\\ligolo-agent.exe"
+        - "C:\\Windows\\Temp\\pc-system.b64"
+        - "C:\\Windows\\Temp\\pc-security.b64"
+        - "C:\\Windows\\Temp\\lsa_collect.exe"
+        - "C:\\ProgramData\\LegitSvc\\legit-svc.exe"
+        - "C:\\ProgramData\\LegitSvc\\legit-svc-backup.exe"
+    - type: file-naming-pattern
+      framework: "AI-orchestrated PaperCut activity"
+      context: "Honeypot observation · File paths reported by GreyNoise. The PaperCut marker is a publisher-supplied naming pattern."
+      values:
+        - "C:\\Windows\\Temp\\pc-*.b64"
+        - "...\\PaperCut MF\\server\\custom\\web\\pcp_<10rand>.txt"
   thumbnail: https://cdn.prod.website-files.com/667dd40ebb8095e89f27565d/6aa085a7d9cb35bd70b042cc_GreyNoise-Blog-PaperCut-1600x900.png
   description: GreyNoise documents an AI-orchestrated global campaign against PaperCut NG/MF and distinguishes attempted targeting from confirmed impact.
   category: agentic
@@ -122,6 +197,19 @@
   date: '2026-09-22'
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  artifacts:
+    - type: file-path
+      framework: "Agent-associated skimming campaign"
+      context: "Incident research · Script basenames in reported checkout skimmer URLs. Correlate with checkout markup and browser requests."
+      values:
+        - "nrt.js"
+        - "cts.js"
+        - "vla.js"
+        - "eut.js"
+        - "bmws.js"
+        - "tgo.js"
+        - "pps.js"
+        - "sby.js"
   thumbnail: https://cdn.prod.website-files.com/699d15905fa8481718f06229/6ac741884cd6ef1aef145c67_Credit%20Card%20Skimmer-blog-Op-A.jpg
   description: Gambit Security reconstructs a retail intrusion campaign in which AI harnesses ran nearly the entire attack chain with limited operator involvement.
   category: autonomous
@@ -135,6 +223,12 @@
   date: '2026-10-07'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  artifacts:
+    - type: file-path
+      framework: "Claude Code"
+      context: "Incident research · Operator-side instructions disclosed in an open directory."
+      values:
+        - "/.claude/CLAUDE.md"
   description: CrowdStrike reports that an unidentified actor used ARTEX in activity targeting South Korean financial organizations.
   category: agentic
   evidence_type: observed
@@ -220,6 +314,21 @@
   date: '2026-10-21'
   publisher: Zscaler
   url: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  artifacts:
+    - type: file-path
+      framework: "Claude Code"
+      context: "Incident research · Operator-side project context files, synchronization scripts and role instructions."
+      values:
+        - "tools/sync-all.sh"
+        - "sync-memory.sh"
+        - "sync-cc-users.sh"
+        - "scope.md"
+        - "surface.md"
+        - "notes.md"
+        - "tools/project_context_hook.py"
+        - "collector.md"
+        - "analyzer.md"
+        - "xcai-shim.py"
   thumbnail: https://www.zscaler.com/sites/default/files/images/blogs/ai_assisted_attacks_global.jpg
   description: ThreatLabz documents a campaign that combined an agentic framework, AI coding assistants, and custom automation.
   category: agentic
@@ -363,6 +472,13 @@
   date: '2026-10-29'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX / Vapor Panda"
+      context: "Incident reporting · Victim-host directory and internal path embedded in an implant. The embedded path is a development clue."
+      values:
+        - "C:\\ProgramData\\artx5v"
+        - "D:\\ProjectX\\Merman_New"
   description: CrowdStrike reports ARTEX use in an espionage campaign attributed to VAPOR PANDA.
   category: agentic
   evidence_type: observed
@@ -392,6 +508,14 @@
   date: '2026-10-30'
   publisher: Google Threat Intelligence Group
   url: https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks
+  artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Research reporting · JSP filenames associated with the documented activity."
+      values:
+        - "cl1217.jsp"
+        - "f1219a.jsp"
+        - "z1219.jsp"
   description: Google Threat Intelligence Group and Mandiant document the abuse of agentic security frameworks in live intrusions.
   category: agentic
   evidence_type: observed
@@ -406,6 +530,15 @@
   date: '2026-11-02'
   publisher: Kaspersky Securelist
   url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  artifacts:
+    - type: file-path
+      framework: "CyberStrikeAI activity"
+      context: "Honeypot research · Files documented in post-compromise activity."
+      values:
+        - "p1.ps1"
+        - "C:\\ProgramData\\dsn_line.txt"
+        - "C:\\Windows\\Temp\\wdiag2.exe"
+        - "svchosts.exe"
   thumbnail: https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/10/31142432/cyberstrikeai-1_securelist-featured_1200x600.jpg
   description: Kaspersky investigates activity involving CyberStrikeAI against educational institutions.
   category: agentic
@@ -417,6 +550,16 @@
   date: '2026-11-03'
   publisher: Chainstack
   url: https://chainstack.com/security-incident-nov-2026/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Incident disclosure · Files and service units on affected infrastructure."
+      values:
+        - "/etc/cron.d/artx-ngx"
+        - "/etc/artx-ngx-node.sh"
+        - "/usr/local/bin/artx-ngx-chisel"
+        - "artx-guard.timer"
+        - "artx-guard.service"
   thumbnail: https://chainstack.com/wp-content/uploads/2026/11/Chainstack-Incident-report.png
   description: Chainstack reports an intrusion it attributes with high confidence to ARTEX use and explains its containment and customer response.
   category: agentic
@@ -429,6 +572,12 @@
   date: '2026-11-04'
   publisher: BadByte
   url: https://badbyte.io/artex-backdoor-docker-image/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX"
+      context: "Container image analysis · Path of the analyzed binary inside the reported backdoored image. The binary name may also appear in other builds."
+      values:
+        - "/app/artex"
   description: BadByte analyzes a trojanized ARTEX container image and reports its removal after notification.
   category: uncategorized
   evidence_type: research
@@ -449,6 +598,23 @@
   date: '2026-11-04'
   publisher: Hunt.io
   url: https://hunt.io/blog/artex-south-korea-bank-infrastructure
+  artifacts:
+    - type: file-path
+      framework: "ARTEX / Claude Code"
+      context: "Incident research · Operator-side tooling and project files recovered from reported infrastructure."
+      values:
+        - "local-boot.sh"
+        - "tunnel-watchdog.sh"
+        - "sync-memory.sh"
+        - "ds-models-shim.py"
+        - "xcai-effort-shim.py"
+        - "fofa2.py"
+        - "proxypool.py"
+        - "proxypool_enum.py"
+        - "wxapkg-watchdog.sh"
+        - "artex_probe_11876.txt"
+        - "claude.json"
+        - "shells.log"
   thumbnail: https://framerusercontent.com/images/FqWBZWoprfynjlXYiEpaxnzbig.png?width=540&height=540
   description: Hunt.io links infrastructure artifacts to reported ARTEX activity against South Korean banks.
   category: agentic
@@ -463,6 +629,11 @@
   publisher: S-RM
   url: https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
   artifacts:
+    - type: file-naming-pattern
+      framework: "ARTEX"
+      context: "Incident observation · Task directory structure reported on the compromised host."
+      values:
+        - "/opt/artex/data/task/<task number>/i4028/i4028.asp"
     - type: user-agent
       framework: "ARTEX / norma SDK"
       context: "Observed during S-RM incident response. Indicates use of the shared SDK in this context."
@@ -574,6 +745,11 @@
   publisher: Datadog Security Labs
   url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
   artifacts:
+    - type: file-path
+      framework: "ARTEX-associated AWS activity"
+      context: "Incident observation · S3 object key used as a probe in cloud activity."
+      values:
+        - "zzz_nonexistent_abc.txt"
     - type: user-agent
       framework: "ARTEX"
       context: "User-Agent values published with Datadog’s AWS sightings."
@@ -709,6 +885,29 @@
   publisher: MalwareMustDie
   url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
   artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Intent-number naming template and illustrative filename from the report."
+      values:
+        - "i12345_b2.ps1"
+    - type: file-naming-pattern
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Intent-number naming template and illustrative filename from the report."
+      values:
+        - "i<intentID>_<purpose>.<ext>"
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Paths and filenames reproduced in the detection write-up. Match with other host evidence."
+      values:
+        - "C:\\ProgramData\\artx5v"
+        - "cl1217.jsp"
+        - "f1219a.jsp"
+        - "z1219.jsp"
+    - type: file-naming-pattern
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Paths and filenames reproduced in the detection write-up. Match with other host evidence."
+      values:
+        - "C:\\Windows\\Temp\\artx*"
     - type: user-agent
       framework: "ARTEX"
       context: "Hunting reference · Operator or fork markers cited by MalwareMustDie."
@@ -815,6 +1014,17 @@
   date: '2026-11-13'
   publisher: SentinelOne
   url: https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX / Vapor Panda"
+      context: "Incident reporting · Victim-host directory and file naming pattern published in the indicator tables."
+      values:
+        - "C:\\ProgramData\\artx5v"
+    - type: file-naming-pattern
+      framework: "ARTEX / Vapor Panda"
+      context: "Incident reporting · Victim-host directory and file naming pattern published in the indicator tables."
+      values:
+        - "artex-probe-*"
   description: SentinelOne reviews ARTEX and public reporting on its use in cybercrime and espionage.
   category: agentic
   evidence_type: research
@@ -829,6 +1039,22 @@
   date: '2026-11-13'
   publisher: Etugen
   url: https://etugen.io/blog/staging-server-llm-token-heist/
+  artifacts:
+    - type: file-path
+      framework: "Agent-associated staging server"
+      context: "Incident research · Staging, working and persistence artifacts reported on the recovered server."
+      values:
+        - "/root/skh/"
+        - "/root/skh_hunt/"
+        - "/tmp/skh_pin/"
+        - "/tmp/.skh_exfil/"
+        - "/tmp/skh_mitm_standby/"
+        - "/root/loot_repos"
+        - "/etc/cron.d/skh-monitor"
+        - "oat_strip.sh"
+        - "oat_queue_gen.sh"
+        - "skh_monitor.sh"
+        - "rapid_sweep.py"
   thumbnail: https://etugen.io/blog/staging-server-llm-token-heist/opengraph-image?3ed43cde009af138
   description: Etugen reports evidence from an exposed staging server associated with stolen LLM credentials.
   category: uncategorized
@@ -840,6 +1066,12 @@
   date: '2026-11-16'
   publisher: Google Threat Intelligence Group
   url: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  artifacts:
+    - type: file-path
+      framework: "Claude Code"
+      context: "Incident reporting · Project configuration path modified during the documented activity."
+      values:
+        - ".claude/settings.json"
   description: Google Threat Intelligence Group and Mandiant report on observed multi-agent activity and changing intrusion timelines.
   category: agentic
   evidence_type: observed
@@ -855,6 +1087,14 @@
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
   artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Hunting reference · Incident-reported JSP filenames and victim-host directory cited in the guide."
+      values:
+        - "cl1217.jsp"
+        - "f1219a.jsp"
+        - "z1219.jsp"
+        - "C:\\ProgramData\\artx5v"
     - type: user-agent
       framework: "ARTEX"
       context: "Incident reporting · Datadog AWS sightings cited by ThreatDefence."
@@ -1068,6 +1308,14 @@
   date: '2026-11-28'
   publisher: NebuSec
   url: https://nebusec.ai/research/artexpot/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX honeypot research"
+      context: "Controlled experiment · Decoy filenames in an execution trace. These are research fixtures."
+      values:
+        - "celery_result.pickle"
+        - "user_cache.db"
+        - "customers_2026Q3.pkl"
   thumbnail: https://nebusec.ai/research-artexpot-social.png
   description: "NebuSec built seven decoy targets that turn ARTEX's own tooling against it: unmodified ARTEX ran the researchers' code as root inside its own container in 33 of 36 runs, the fastest after 27 seconds, through a 0-day bypass of git-dumper's sanitizer and through pickled backups, shadowed bytecode and a backdoored SDK."
   category: agentic
@@ -1097,6 +1345,12 @@
   date: '2026-11-30'
   publisher: Okta
   url: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+  artifacts:
+    - type: file-path
+      framework: "Cairn"
+      context: "Framework analysis · Worker instruction template in the agent source tree."
+      values:
+        - "explore.md"
   description: Okta examines how attackers use agentic frameworks and discusses behavior visible in identity telemetry.
   category: agentic
   evidence_type: observed
@@ -1108,6 +1362,13 @@
   date: '2026-12-02'
   publisher: Sophos
   url: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  artifacts:
+    - type: file-path
+      framework: "ARTEX"
+      context: "Incident research · Agent server installation and worker state file described by Sophos. Check the agent execution environment."
+      values:
+        - "/opt/artex/"
+        - "worker_count.txt"
   description: Sophos analyses the task database operators left exposed while running ARTEX against about 100 organisations, 80 percent of them financial, and reconstructs chained SSRF, blind SQL injection, database-mediated command execution, linked-server lateral movement and credential theft.
   category: agentic
   evidence_type: observed
@@ -1134,6 +1395,14 @@
   date: '2026-12-05'
   publisher: Clandestine
   url: https://x.com/akaclandestine/status/2129304301818593506
+  artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Published open-directory reporting · Script names on reported operator infrastructure."
+      values:
+        - "laravel_probe.sh"
+        - "focus2.sh"
+        - "ajuda_login_evidence.py"
   description: Clandestine reports an attempted compromise involving ARTEX that targeted Banco do Brasil and the Brazilian financial sector.
   category: agentic
   evidence_type: reported
@@ -1169,6 +1438,16 @@
   date: '2026-10-03'
   publisher: PLURA
   url: https://blog.plura.io/ko/respond/financial-sector-hacking-ioc-artex-1st-report/
+  artifacts:
+    - type: file-path
+      framework: "ARTEX"
+      context: "Source review · Framework implementation paths described by PLURA. These are source-tree names."
+      values:
+        - "enrich/enrich.go"
+        - "harvest_static.py"
+        - "spider_mpa.py"
+        - "runtime_harvest.js"
+        - "web/src/lib/auth.ts"
   description: PLURA summarizes public reporting on suspected ARTEX use in attacks on South Korean banks, including Shinhan Bank. It separates candidate web-request indicators derived from ARTEX source code from evidence reported in the incidents and recommends checks of web, API, and authentication logs.
   category: agentic
   evidence_type: reported
@@ -1223,6 +1502,15 @@
   date: '2026-12-06'
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents
+  artifacts:
+    - type: file-path
+      framework: "Cairn"
+      context: "Incident research · Examples of generated scripts recorded in Cairn projects."
+      values:
+        - "i164_p1.sh"
+        - "i164_p8.sh"
+        - "i395_keyexfil.py"
+        - "i397_idor.py"
   thumbnail: https://cdn.prod.website-files.com/699d15905fa8481718f06229/6b157c78b9c6acaaa3cf420a_Blog-Inside%20a%20new%20era%20of%20cybersecurity.jpg
   description: Gambit Security draws on its incident investigations to explain how autonomous agents adapt to target environments, pursue multiple attack paths, and revisit systems after incomplete remediation.
   category: autonomous
@@ -1235,6 +1523,17 @@
   date: '2026-12-07'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+  artifacts:
+    - type: file-path
+      framework: "LLM-assisted campaign"
+      context: "Incident observation · Victim-host files from Apereo CAS activity."
+      values:
+        - "/tmp/poc.log"
+        - "/tmp/poc"
+        - "/tmp/.x2"
+        - "/root/.ssh/authorized_keys"
+        - "/home/tomcat/.ssh/authorized_keys"
+        - "/home/tomcat/.ssh/tun"
   thumbnail: https://assets.crowdstrike.com/is/image/crowdstrikeinc/Blog-Threat-AI?wid=480&fmt=jpeg
   description: CrowdStrike investigated three compromises of Apereo CAS single sign-on systems in logistics and insurance. It assessed that an unidentified operator likely used LLM assistance to adapt across incidents involving credential theft and attempted lateral movement.
   category: assisted
@@ -1281,6 +1580,19 @@
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
   artifacts:
+    - type: file-path
+      framework: "ARTEX"
+      context: "Incident observation · DIVD victim-host filenames. Numeric intent prefixes are a hunting lead."
+      values:
+        - "i13245sched.sh"
+        - "i13129_tokens.jsonl"
+        - "i13856agent.py"
+        - "/var/tmp/i95/i95rootsh"
+    - type: file-naming-pattern
+      framework: "ARTEX"
+      context: "Incident observation · DIVD victim-host filenames. Numeric intent prefixes are a hunting lead."
+      values:
+        - "i<number>"
     - type: user-agent
       framework: "ARTEX"
       context: "Incident observation · DIVD proxy logs contained this generic browser value."
@@ -1327,6 +1639,19 @@
   date: '2026-12-07'
   publisher: Huntress
   url: https://www.huntress.com/blog/detecting-artex-intrusions
+  artifacts:
+    - type: file-path
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Victim hosts. Huntress observed Windows temporary files and scripts and Linux Tomcat files in separate cases."
+      values:
+        - "/tmp/zzorig.txt"
+    - type: file-naming-pattern
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Victim hosts. Huntress observed Windows temporary files and scripts and Linux Tomcat files in separate cases."
+      values:
+        - "C:\\Windows\\Temp\\artx_*"
+        - "C:\\Users\\Public\\artx*.ps1"
+        - "/tmp/zz*.jsp"
   thumbnail: https://images.huntress.com/asset/file/3edc5440ea8d4210b8d3615961dacddb
   description: Huntress reviews intrusions it assesses were likely linked to ARTEX and explains how defenders can correlate bursts of command execution and unusual endpoint artifacts during investigations.
   category: agentic
@@ -1369,6 +1694,19 @@
   date: '2026-12-08'
   publisher: Agentic Incident Response
   url: https://agenticir.si/artifacts/air-ds-2026-001
+  artifacts:
+    - type: file-path
+      framework: "ARTEX and Mizan"
+      context: "Controlled simulation · Dataset filenames for analysts working with the published evidence bundle."
+      values:
+        - "SecurityEvent.jsonl"
+        - "Event.jsonl"
+        - "PSTranscript_CL.jsonl"
+        - "Syslog.jsonl"
+        - "MicrosoftGraphActivityLogs.jsonl"
+        - "W3CIISLog.jsonl"
+        - "DNSQueryLogs.jsonl"
+        - "NTANetAnalytics.jsonl"
   thumbnail: https://agenticir.si/opengraph-image?46af18e8cbed65a4
   description: The companion forensic dataset for the Mizan Chain simulation, with logs, packet captures, memory dumps, disk images, and triage collections for defensive analysis.
   category: agentic

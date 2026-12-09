@@ -4,6 +4,11 @@ import type { Intelligence } from '../lib/schemas';
 
 interface Props { article: Intelligence['articles'][number] }
 const { article } = Astro.props;
+const groups = [
+  ['user-agent', 'HTTP User-Agent'],
+  ['file-path', 'Files and directories'],
+  ['file-naming-pattern', 'File naming patterns'],
+] as const;
 const dialogId = `artifacts-${article.id}`;
 ---
 <div class="artifact-action">
@@ -22,13 +27,19 @@ const dialogId = `artifacts-${article.id}`;
       <button type="submit" class="button" aria-label="Close artifacts"><Icon name="xmark" /></button>
     </form>
   </div>
-  <h3>HTTP User-Agent</h3>
-  <ul class="artifact-values">
-    {article.artifacts?.map(({ values, framework, context }) => <li>
-      <p><strong>{framework}</strong> · {context}</p>
-      <ul class="artifact-strings">{values.map((value) => <li><code>{value}</code></li>)}</ul>
-    </li>)}
-  </ul>
+  {groups.map(([type, label]) => {
+    const artifacts = article.artifacts?.filter((artifact) => artifact.type === type);
+    if (!artifacts?.length) return null;
+    return <section class="artifact-group">
+      <h3>{label}</h3>
+      <ul class="artifact-values">
+        {artifacts.map(({ values, framework, context }) => <li>
+          <p><strong>{framework}</strong> · {context}</p>
+          <ul class="artifact-strings">{values.map((value) => <li><code>{value}</code></li>)}</ul>
+        </li>)}
+      </ul>
+    </section>;
+  })}
   <p class="artifact-note">Use these values as hunting leads. Correlate a match with other telemetry before assigning it to a framework or incident.</p>
   <a href={article.url}>Read the original report <Icon name="external" /></a>
 </dialog>
