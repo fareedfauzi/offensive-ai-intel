@@ -197,6 +197,16 @@
   date: '2026-10-21'
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  artifacts:
+    - type: user-agent
+      framework: "Storm-0940 / ARTEX campaign"
+      context: "Observed in sign-ins and Graph API traffic involving ConnectWise apps. These client strings are not unique to ARTEX."
+      values:
+        - "Python-urllib/3.12"
+        - "python-requests/2.31.0"
+        - "python-requests/2.34.2"
+        - "curl/7.88.1"
+        - "azure-toolkit/1.0"
   description: Microsoft attributes an AI-driven campaign involving software supply chain compromise to Storm-0940.
   category: agentic
   evidence_type: observed
@@ -223,6 +233,15 @@
   date: '2026-10-21'
   publisher: Expel
   url: https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/
+  artifacts:
+    - type: user-agent
+      framework: "Storm-0940 / ARTEX campaign"
+      context: "Observed in the Okta sign-in activity Expel investigated. Common client identifiers require context."
+      values:
+        - "Python-urllib/3.12"
+        - "python-requests/2.34.2"
+        - "curl/7.88.1"
+        - "Mozilla/5.0"
   description: Expel covers Storm-0940 activity involving ConnectWise and Okta and describes what defenders can review.
   category: agentic
   evidence_type: observed
@@ -252,6 +271,36 @@
   date: '2026-10-22'
   publisher: Wiz
   url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX-associated traffic"
+      context: "Wiz observed these distinctive identifiers in the campaign."
+      values:
+        - "ReconProbe/1.0"
+        - "norma/0.4"
+    - type: user-agent
+      framework: "Storm-0940 / ARTEX campaign"
+      context: "Other HTTP client strings Wiz published for the activity. Expect legitimate matches from browsers, SDKs and command-line clients."
+      values:
+        - "curl/7.88.1"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0 Safari/537.36"
+        - "Python-urllib/3.12"
+        - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124.0"
+        - "Mozilla/5.0"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        - "python-requests/2.34.2"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36"
+        - "Boto3/1.43.113 md/Botocore#1.43.113 ua/2.1 os/linux#6.8.0-147-generic md/arch#x86_64 lang/python#3.12.14 md/pyimpl#CPython m/e,b,Z,D cfg/retry-mode#legacy Botocore/1.43.113"
+        - "Boto3/1.43.112 md/Botocore#1.43.112 ua/2.1 os/linux#6.8.0-147-generic md/arch#x86_64 lang/python#3.12.14 md/pyimpl#CPython m/n,Z,b,D cfg/retry-mode#legacy Botocore/1.43.112"
+        - "aws-cli/1.46.1 md/Botocore#1.43.62 ua/2.1 os/linux#6.8.0-147-generic md/arch#x86_64 lang/python#3.12.14 md/pyimpl#CPython m/b,Z,D cfg/retry-mode#legacy botocore/1.43.62"
   thumbnail: https://www.datocms-assets.com/75231/1792671028-threat-update-blue-wireframe_custom.jpeg?fm=webp
   description: Wiz reports that Storm-0940 expanded its targeting to IT and software vendors.
   category: agentic
@@ -413,6 +462,12 @@
   date: '2026-11-04'
   publisher: S-RM
   url: https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX / norma SDK"
+      context: "Observed during S-RM incident response. Indicates use of the shared SDK in this context."
+      values:
+        - "norma/0.4"
   thumbnail: https://www.s-rminform.com/hubfs/S-RM_Artex%20in%20the%20wild-%20Lessons%20from%20responding%20to%20agentic%20AI%20attacks_Header.jpg
   description: S-RM shares lessons from responding to attacks involving an agentic framework.
   category: agentic
@@ -518,6 +573,21 @@
   date: '2026-11-09'
   publisher: Datadog Security Labs
   url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  artifacts:
+    - type: user-agent
+      framework: "ARTEX"
+      context: "User-Agent values published with Datadog’s AWS sightings."
+      values:
+        - "artex-readonly/1.0"
+        - "artex-pentest/1.0"
+        - "artex-audit/1.0"
+        - "Mozilla/5.0 ARTeX"
+        - "artex-spawn/1"
+        - "artex-verify/1.0"
+        - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ARTeX-authorized-pentest"
+        - "Mozilla/5.0 (X11; Linux x86_64) artex-verify/1.0"
+        - "artex-i21861-canary"
+        - "ARTEX-worker/1.0"
   thumbnail: https://securitylabs.dd-static.net/img/artex-agentic-attacks-aws-environments/hero.png?w=480&h=252&auto=format
   description: Datadog describes in-the-wild activity against AWS environments and what cloud telemetry revealed.
   category: agentic
@@ -530,6 +600,13 @@
   date: '2026-11-10'
   publisher: Arctic Wolf
   url: https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  artifacts:
+    - type: user-agent
+      framework: "AntiFox-associated AWS activity"
+      context: "Arctic Wolf reports these AWS SDK identifiers. The source lists product and version strings rather than a complete header."
+      values:
+        - "Boto3/1.43.125"
+        - "Botocore/1.43.125"
   description: Arctic Wolf publishes defensive alerting material for reported AntiFox web and cloud intrusions.
   category: agentic
   evidence_type: observed
@@ -794,6 +871,12 @@
   date: '2026-11-23'
   publisher: Wiz
   url: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+  artifacts:
+    - type: user-agent
+      framework: "Agentic offensive framework activity"
+      context: "Wiz reports this token in User-Agent strings. A complete header value was not published for this observation."
+      values:
+        - "pentest-recon"
   thumbnail: https://www.datocms-assets.com/75231/1795090007-agentic-attack-cover.png?fm=webp
   description: Wiz reviews in-the-wild activity involving ARTEX and other agentic frameworks from a cloud defense perspective.
   category: agentic

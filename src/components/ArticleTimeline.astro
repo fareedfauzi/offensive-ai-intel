@@ -1,4 +1,5 @@
 ---
+import ArticleArtifacts from './ArticleArtifacts.astro';
 import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
@@ -39,6 +40,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
           <article class="record research-card" id={article.id}
             data-record={[article.title, article.description, article.publisher, ...metadata.flatMap(({ values }) => values), ...article.affected_countries.map(countryName),
               ...relatedActors.map((actor) => actor.name), ...relatedTools.map((tool) => tool.name),
+              ...(article.artifacts ?? []).flatMap(({ values }) => values),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
             data-fields={JSON.stringify(articleFields(article))}>
             <div class="research-card-categories">
@@ -71,6 +73,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 </div>
               )}
             </dl>
+            {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
           </article>
         );
       })}
