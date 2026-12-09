@@ -473,6 +473,16 @@
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Cloud role prefix · Incident reporting. Match the beginning of role names in IAM audit logs and cloud role inventories."
+      values:
+        - "artx"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Cloud command comment prefix · Incident reporting. Search the comment field in cloud administration command telemetry."
+      values:
+        - "art18-"
     - type: file-path
       framework: "ARTEX / Vapor Panda"
       context: "Incident reporting · Victim-host directory and internal path embedded in an implant. The embedded path is a development clue."
@@ -556,6 +566,52 @@
   publisher: Chainstack
   url: https://chainstack.com/security-incident-nov-2026/
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Identity naming pattern · Incident disclosure. Search the identity creation audit trail for this prefix."
+      values:
+        - "artex-verify-*"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Exact Kubernetes object names · Incident disclosure. Includes a service account, a Secret object name, a role and its binding, and reported pods. Check Kubernetes audit logs and object inventory."
+      values:
+        - "artx-sa"
+        - "artx-sa-token"
+        - "artx-observer"
+        - "artx-vant"
+        - "artx-vant-mb"
+        - "artx-mq"
+        - "artx-mq2"
+        - "artx-map"
+        - "artx-nr2"
+        - "artx-j"
+        - "artx-relay"
+        - "artx-p2"
+        - "rt-agent"
+        - "rt-node-probe"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Kubernetes resource naming patterns · Incident disclosure. Check pod names and ConfigMap creation events."
+      values:
+        - "artx-tbot-keepalive-*"
+        - "artex-i<5 digits>-*"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Exact Kubernetes Job name · Incident disclosure. Reported in committed manifests. Check deployment repository history."
+      values:
+        - "artx-cleanup"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Exact hostname · Incident disclosure. Search access gateway enrollment logs."
+      values:
+        - "artx-node-01"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "DNS record labels · Incident disclosure. Search DNS change logs for the published wildcard pattern, numbered example, and exact label."
+      values:
+        - "_artx-*"
+        - "_artx-probe-<digits>"
+        - "_artx-dnsproof"
     - type: job-name
       framework: "ARTEX-associated activity"
       context: "Incident disclosure · Reported systemd units and an automation workflow naming pattern. Check systemd and workflow audit logs."
@@ -648,6 +704,17 @@
   publisher: S-RM
   url: https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Git branch naming pattern · Incident observation. The number varies. Check repository audit logs and branch refs."
+      values:
+        - "artex-wtest-<number>"
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Placeholder email naming patterns · Incident observation. Angle brackets denote variable components. Correlate application registration logs with the incident."
+      values:
+        - "<taskID>@example.invalid"
+        - "<taskname>artex<intentID>@example.com"
     - type: file-naming-pattern
       framework: "ARTEX"
       context: "Incident observation · Task directory structure reported on the compromised host."
@@ -910,6 +977,11 @@
   publisher: MalwareMustDie
   url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Git branch naming pattern · Hunting reference citing S-RM. The number varies. Search repository audit logs."
+      values:
+        - "artex-wtest-<n>"
     - type: container-image
       framework: "ARTEX"
       context: "Hunting reference · Image repositories listed in the backdoor detection write-up, citing BadByte."
@@ -1136,6 +1208,11 @@
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Cloud command comment prefix · Hunting reference citing CrowdStrike’s VAPOR PANDA cases. Check cloud command metadata."
+      values:
+        - "art18-"
     - type: container-image
       framework: "ARTEX"
       context: "Hunting reference · Backdoored image repositories cited from BadByte. Check image inventory and relevant process telemetry."
@@ -1654,6 +1731,11 @@
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
   artifacts:
+    - type: account-resource-name
+      framework: "ARTEX"
+      context: "Exact account name · Incident reporting. PenTestIT cites this account from the DIVD victim application. Search application account and administrative audit events."
+      values:
+        - "artex.ops"
     - type: container-label
       framework: "ARTEX"
       context: "Source review · ARTEX v0.7.1 Docker labels. Bare strings are label keys, while the key=value entry includes a documented value. Search container metadata on the agent host."
