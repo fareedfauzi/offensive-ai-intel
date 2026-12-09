@@ -7,8 +7,8 @@ import { path } from '../lib/utils';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
-const { title, description, updated, accent = 'violet', heading = title, hideDescription = false } = Astro.props as {
-  title: string; description: string; updated?: string; accent?: string; heading?: string; hideDescription?: boolean;
+const { title, description, updated, rss, accent = 'violet', heading = title, hideDescription = false } = Astro.props as {
+  title: string; description: string; updated?: string; accent?: string; heading?: string; hideDescription?: boolean; rss?: { title: string; href: string };
 };
 const siteName = 'Offensive AI Threat Intelligence';
 const pageTitle = `${title} | ${siteName}`;
@@ -27,6 +27,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {rss && <link rel="alternate" type="application/rss+xml" title={rss.title} href={rss.href} />}
     <link rel="icon" type="image/svg+xml" href={path('favicon.svg')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={siteName} />

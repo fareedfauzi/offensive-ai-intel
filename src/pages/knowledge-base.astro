@@ -1,4 +1,6 @@
 ---
+import PublicationFeedLink from '../components/PublicationFeedLink.astro';
+import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import EditorialCategories from '../components/EditorialCategories.astro';
@@ -30,7 +32,9 @@ const filters = [
     .map((filter) => filter.key === 'tool' ? { ...filter, label: 'AI tool or model' } : filter),
 ];
 ---
-<BaseLayout title="Knowledge Base" description="Research and defensive analysis on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+<BaseLayout title="Knowledge Base" description="Research and defensive analysis on AI-enabled offensive cyber operations." updated={lastUpdated(data)}
+  rss={{ title: publicationFeeds.knowledge.title, href: publicationFeedPath('knowledge') }}>
+  <PublicationFeedLink slot="heading-actions" feed="knowledge" />
   <div class="research-library" data-list data-query-filters data-result-label="publication" data-category-filter="research">
     <EditorialCategories categories={categories} label="Research categories" />
     <div class="research-filters">

@@ -25,6 +25,10 @@ npm run preview
 
 The production build validates all YAML and produces HTML, downloads, and a sitemap in `dist/`. The preview uses the same project base path.
 
+## RSS feeds
+
+Subscribe in an RSS reader to [Articles](https://fareedfauzi.github.io/offensive-ai-intel/articles/rss.xml) or [Knowledge Base](https://fareedfauzi.github.io/offensive-ai-intel/knowledge-base/rss.xml). Both feeds are generated from the editorial dataset on each site build. Entries include a short summary and link to the original publication.
+
 ## Repository layout
 
 | Path | Purpose |

@@ -1,4 +1,6 @@
 ---
+import PublicationFeedLink from '../components/PublicationFeedLink.astro';
+import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import EditorialCategories from '../components/EditorialCategories.astro';
@@ -25,7 +27,9 @@ const categoryCards = [
 const filters = articleFilterOptions(articles);
 const advanced = ['month', 'sector', 'industry', 'actor'];
 ---
-<BaseLayout accent="purple" title="Articles" description="Incident reports and threat intelligence on AI-enabled offensive cyber operations." updated={lastUpdated(data)}>
+<BaseLayout accent="purple" title="Articles" description="Incident reports and threat intelligence on AI-enabled offensive cyber operations." updated={lastUpdated(data)}
+  rss={{ title: publicationFeeds.articles.title, href: publicationFeedPath('articles') }}>
+  <PublicationFeedLink slot="heading-actions" feed="articles" />
   <script define:vars={{ knowledgeIds, knowledgePath }}>
     function redirectKnowledgeEntry() {
       if (knowledgeIds.includes(location.hash.slice(1))) location.replace(knowledgePath + location.hash);

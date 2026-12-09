@@ -1,0 +1,14 @@
+---
+import { Rss } from '@lucide/astro';
+import { publicationFeedPath, type PublicationFeed } from '../lib/publication-feed';
+
+interface Props { feed: PublicationFeed }
+const { feed } = Astro.props;
+---
+<a class="button publication-feed-link" href={publicationFeedPath(feed)}>
+  <Rss size={16} aria-hidden="true" /> RSS feed
+</a>
+
+<style>
+  .publication-feed-link { display: inline-flex; align-items: center; gap: .4rem; margin-top: .8rem; font-size: .85rem; }
+</style>
