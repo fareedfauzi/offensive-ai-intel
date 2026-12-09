@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DetectionViews from '../../components/DetectionViews.astro';
+import Filters from '../../components/Filters.astro';
+import Icon from '../../components/Icon.astro';
+import { artifactTypes } from '../../lib/artifact-types';
+import { loadData } from '../../lib/data-loader';
+import { articlesRoute, knowledgeRoute } from '../../lib/routes';
+import type { Intelligence } from '../../lib/schemas';
+import { dateLabel, options, path } from '../../lib/utils';
+
+type Publication = Intelligence['articles'][number];
+type Reference = Pick<Publication, 'id' | 'title' | 'publisher' | 'date' | 'section'> & {
+  framework: string;
+  context: string;
+};
+type Entry = { value: string; references: Reference[] };
+
+const byType = new Map(artifactTypes.map(([type]) => [type, new Map<string, Entry>()]));
+const publications = [...loadData().articles].sort((a, b) => b.date.localeCompare(a.date));
+for (const { id, title, publisher, date, section, artifacts } of publications) {
+  for (const { type, values, framework, context } of artifacts ?? []) {
+    const entries = byType.get(type)!;
+    for (const value of new Set(values)) {
+      const entry = entries.get(value) ?? { value, references: [] };
+      if (!entry.references.some((ref) => ref.id === id && ref.framework === framework && ref.context === context)) {
+        entry.references.push({ id, title, publisher, date, section, framework, context });
+      }
+      entries.set(value, entry);
+    }
+  }
+}
+const groups = artifactTypes.map(([type, label]) => ({
+  type, label, entries: [...byType.get(type)!.values()].sort((a, b) => a.value.localeCompare(b.value)),
+})).filter(({ entries }) => entries.length);
+const filters = [
+  { key: 'type', label: 'Artifact type', options: groups.map(({ type, label }): [string, string] => [type, label]) },
+  { key: 'framework', label: 'Framework or context', options: options(groups.flatMap(({ entries }) => entries.flatMap(({ references }) => references.map(({ framework }) => framework)))) },
+];
+---
+<BaseLayout accent="amber" title="Artifacts" description="Search extracted indicators and their reporting context across Articles and the Knowledge Base.">
+  <DetectionViews current="artifacts" />
+  <div data-list data-query-filters data-result-label="artifact">
+    <Filters label="Search artifacts" filters={filters} />
+    <p hidden data-no-results>No artifacts match these filters.</p>
+    {!groups.length && <p>No artifacts have been published yet.</p>}
+    <p class="sr-only" role="status" data-copy-status></p>
+    {groups.map(({ type, label, entries }) => (
+      <section data-group class="artifact-catalog-group">
+        <h2>{label}</h2>
+        <ul class="artifact-catalog">
+          {entries.map(({ value, references }) => {
+            const reportCount = new Set(references.map(({ id }) => id)).size;
+            const frameworks = [...new Set(references.map(({ framework }) => framework))];
+            return (
+              <li data-record={[value, label, ...references.flatMap(({ framework, context, title, publisher }) => [framework, context, title, publisher])].join(' ')}
+                data-fields={JSON.stringify({ type, framework: frameworks })}>
+                <div class="catalog-artifact-heading">
+                  <code>{value}</code>
+                  <button class="button" type="button" data-copy-value={value} aria-label="Copy artifact" title="Copy artifact">
+                    <Icon name="copy" />
+                  </button>
+                </div>
+                <div class="catalog-artifact-context">{frameworks.join(' · ')}</div>
+                <details>
+                  <summary>{reportCount} {reportCount === 1 ? 'report' : 'reports'} <span class="sr-only">for {value}</span></summary>
+                  <ul>
+                    {references.map(({ id, title, publisher, date, section, framework, context }) => (
+                      <li>
+                        <a href={path(section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + id}>{title}</a>
+                        <small>{publisher} · {dateLabel(date)}</small>
+                        <p>{framework} · {context}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+<script>
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-value]')) {
+    button.hidden = !navigator.clipboard;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue ?? '');
+        if (status) status.textContent = 'Artifact copied.';
+        button.classList.add('copied');
+        button.title = 'Copied';
+        window.setTimeout(() => {
+          button.classList.remove('copied');
+          button.title = 'Copy artifact';
+        }, 1500);
+      } catch {
+        if (status) status.textContent = 'Copy failed. Select the artifact text to copy it.';
+      }
+    });
+  }
+</script>
+<style>
+  .artifact-catalog-group { margin-top: 1.35rem; }
+  .artifact-catalog-group h2 { font-size: 1.15rem; margin-bottom: .55rem; }
+  .artifact-catalog { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); }
+  .artifact-catalog > li { padding: .6rem .85rem; }
+  .artifact-catalog > li:not([hidden]) ~ li:not([hidden]) { border-top: 1px solid var(--border); }
+  .catalog-artifact-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: .65rem; }
+  .catalog-artifact-heading code { color: var(--accent); overflow-wrap: anywhere; white-space: pre-wrap; align-self: center; }
+  .catalog-artifact-heading button { min-width: 2rem; min-height: 2rem; padding: .3rem; flex-shrink: 0; }
+  .catalog-artifact-heading button.copied { color: var(--accent); border-color: var(--accent); }
+  .catalog-artifact-context, small { color: var(--muted); font-size: .82rem; overflow-wrap: anywhere; }
+  details summary { margin-top: .3rem; cursor: pointer; font-size: .85rem; color: var(--link); }
+  details ul { padding-inline-start: 1.15rem; }
+  details li + li { margin-top: .5rem; }
+  details small { display: block; }
+  details p { color: var(--muted); font-size: .86rem; margin: .2rem 0; }
+</style>

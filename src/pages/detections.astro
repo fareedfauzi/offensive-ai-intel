@@ -2,6 +2,7 @@
 import detectionReferences from '../../data/detection-references.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import DetectionViews from '../components/DetectionViews.astro';
 import { loadDetectionLibrary } from '../lib/detection-library-data';
 import { detectionAnalytics } from '../lib/detection-analytics';
 import { path } from '../lib/utils';
@@ -23,6 +24,7 @@ for (const rule of rules) {
 ---
 <BaseLayout accent="amber" title="Threat Hunting & Detection Engineering Library"
   description="Search defensive detection rules and hunting queries and explore related upstream hunting packs.">
+  <DetectionViews current="rules" />
   <div class="hunting-library" data-detection-library data-base={base}>
     <div class="hunting-results">
       <form class="hunting-filters" data-hunting-filters>
