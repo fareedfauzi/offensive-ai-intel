@@ -2,6 +2,7 @@ import { isIP } from 'node:net';
 import { z } from 'zod';
 import { isCountryCode } from './countries';
 import { researchCategories } from './knowledge-categories';
+import { behaviourCategories, behaviourEvidence } from './behaviour-types';
 
 const text = z.string().trim().min(1);
 export const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -237,6 +238,10 @@ export const schemas = {
     thumbnail: url.refine((value) => URL.parse(value)?.protocol === 'https:', 'Expected an HTTPS thumbnail URL').optional(),
     artifacts: z.array(z.strictObject({
       type: z.enum(['user-agent', 'file-path', 'file-naming-pattern', 'command-output-marker', 'job-name', 'container-label', 'container-image', 'account-resource-name']), values: z.array(text).min(1), framework: text, context: text,
+    })).optional(),
+    behaviours: z.array(z.strictObject({
+      category: z.enum(keys(behaviourCategories)), evidence: z.enum(keys(behaviourEvidence)),
+      title: text, observation: text, telemetry: text,
     })).optional(),
     section: z.enum(['intelligence', 'knowledge']).optional(),
     research_categories: z.array(z.enum(keys(researchCategories))).optional(),

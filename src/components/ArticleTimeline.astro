@@ -1,5 +1,6 @@
 ---
 import ArticleArtifacts from './ArticleArtifacts.astro';
+import ArticleBehaviours from './ArticleBehaviours.astro';
 import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
@@ -73,7 +74,10 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 </div>
               )}
             </dl>
-            {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+              {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+              {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
+            </div>}
           </article>
         );
       })}

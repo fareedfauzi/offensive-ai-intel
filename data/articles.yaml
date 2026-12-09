@@ -40,6 +40,12 @@
   date: '2025-11-05'
   publisher: Google Threat Intelligence Group
   url: https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Model-generated content stored on a compromised host"
+      observation: "GTIG describes malware that logs model responses to a temporary file. A matching file and AI-service connection provide separate evidence to correlate."
+      telemetry: "Endpoint file events; proxy logs"
   artifacts:
     - type: file-path
       framework: "PROMPTFLUX"
@@ -66,6 +72,12 @@
   date: '2025-07-28'
   publisher: SSSCIP Sectoral CSIRT
   url: https://csirt.csi.cip.gov.ua/en/posts/apt28-targets-security-and-defence-sector-with-ai-powered-software
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Malware requests command content from an AI service"
+      observation: "The LAMEHUG analysis describes malware asking a model to generate command content. Correlation should distinguish the outbound AI request from any subsequent local process."
+      telemetry: "Proxy or DNS telemetry; endpoint process logs"
   artifacts:
     - type: file-path
       framework: "LAMEHUG"
@@ -87,6 +99,12 @@
   date: '2026-05-28'
   publisher: Oasis Security
   url: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  behaviours:
+    - category: "persistence"
+      evidence: "research"
+      title: "Agent activity followed by installation of remote access tooling"
+      observation: "Oasis describes the Hephaestus workflow and subsequent deployment of remote access tooling. Search for associated changes on affected systems."
+      telemetry: "Host file and process events; network telemetry"
   artifacts:
     - type: file-path
       framework: "Hephaestus"
@@ -108,6 +126,12 @@
   date: '2026-07-14'
   publisher: Hunt.io
   url: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Failed attempts followed by revised tooling"
+      observation: "Hunt.io’s analysis of recovered material describes operators using AI to rework failed attempts and build credential-harvesting pages."
+      telemetry: "Recovered workspace records; file modifications; application logs"
   artifacts:
     - type: file-path
       framework: "Claude Code"
@@ -127,6 +151,12 @@
   date: '2026-07-23'
   publisher: Hunt.io
   url: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  behaviours:
+    - category: "persistence"
+      evidence: "research"
+      title: "Application package changed after first upload"
+      observation: "Hunt.io documented a deployment package replaced with another archive and renamed server-side components in the recovered incident material."
+      telemetry: "Deployment audit trail; application server file events"
   artifacts:
     - type: file-path
       framework: "Hermes"
@@ -162,6 +192,12 @@
   date: '2026-09-09'
   publisher: GreyNoise
   url: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  behaviours:
+    - category: "pivot"
+      evidence: "research"
+      title: "Application compromise followed by internal discovery"
+      observation: "GreyNoise reported PaperCut-associated activity that expanded into internal identity and network discovery. Review application and domain telemetry on the same timeline."
+      telemetry: "Web server logs; domain controller logs; EDR"
   artifacts:
     - type: file-path
       framework: "AI-orchestrated PaperCut activity"
@@ -197,6 +233,12 @@
   date: '2026-09-22'
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  behaviours:
+    - category: "persistence"
+      evidence: "incident"
+      title: "Checkout changes maintained through deployment"
+      observation: "Gambit documented checkout skimmers and recovered agent records associated with live retailer compromises. Correlate file changes with deploy history and checkout traffic."
+      telemetry: "Git and deployment audit logs; web asset integrity"
   artifacts:
     - type: file-path
       framework: "Agent-associated skimming campaign"
@@ -291,6 +333,12 @@
   date: '2026-10-21'
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Compromised integrations used across tenants"
+      observation: "Microsoft described activity involving compromised application credentials and subsequent Graph reconnaissance in downstream customer environments."
+      telemetry: "Service principal sign-ins; Microsoft Graph activity logs"
   artifacts:
     - type: user-agent
       framework: "Storm-0940 / ARTEX campaign"
@@ -314,6 +362,12 @@
   date: '2026-10-21'
   publisher: Zscaler
   url: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  behaviours:
+    - category: "persistence"
+      evidence: "research"
+      title: "Operational context carried between sessions"
+      observation: "Zscaler reviewed recovered workspace files and scripts that restored shared project notes and context across sessions."
+      telemetry: "Authorized agent workspace and execution records"
   artifacts:
     - type: file-path
       framework: "Claude Code"
@@ -342,6 +396,12 @@
   date: '2026-10-21'
   publisher: Expel
   url: https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Self-service signups create attacker accounts"
+      observation: "Expel reported attacker accounts created through Okta self-service registration. Review sign-up and subsequent application access together."
+      telemetry: "Okta System Log; application audit logs"
   artifacts:
     - type: user-agent
       framework: "Storm-0940 / ARTEX campaign"
@@ -380,6 +440,12 @@
   date: '2026-10-22'
   publisher: Wiz
   url: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  behaviours:
+    - category: "discovery"
+      evidence: "incident"
+      title: "Application mapping precedes API and identity probes"
+      observation: "Wiz reported a recurring sequence in monitored environments in which application discovery was followed by API enumeration and authentication testing."
+      telemetry: "WAF; API gateway; application identity logs"
   artifacts:
     - type: user-agent
       framework: "ARTEX-associated traffic"
@@ -424,6 +490,12 @@
   date: '2026-10-27'
   publisher: Guardz
   url: https://guardz.com/blog/artex-agentic-ai-framework/
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Mobile application analysis followed by API probing"
+      observation: "Guardz describes operator-side evidence of mobile package analysis and follow-on application request testing."
+      telemetry: "Recovered agent records; application and API logs"
   thumbnail: https://guardz.com/wp-content/uploads/2026/10/watermarked_img_10229674164670051296.jpg
   description: Guardz reviews ARTEX capabilities and discusses how defenders can assess the risks of agentic intrusion tooling.
   category: agentic
@@ -472,6 +544,17 @@
   date: '2026-10-29'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "One controller linked to parallel targeting"
+      observation: "CrowdStrike observed a single ARTEX controller directing activity against organizations in several countries."
+      telemetry: "Network telemetry correlated across affected organizations"
+    - category: "pivot"
+      evidence: "incident"
+      title: "Cloud access precedes remote instance activity"
+      observation: "CrowdStrike reported cloud administration commands and ARTEX-associated cloud roles during the Vapor Panda campaign."
+      telemetry: "IAM audit logs; cloud command history"
   artifacts:
     - type: account-resource-name
       framework: "ARTEX"
@@ -540,6 +623,17 @@
   date: '2026-11-02'
   publisher: Kaspersky Securelist
   url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  behaviours:
+    - category: "persistence"
+      evidence: "incident"
+      title: "Scheduled task appears after implant delivery"
+      observation: "Securelist reported an implant-associated scheduled task. Compare the registered task action and creation time with the preceding process and file events."
+      telemetry: "Task Scheduler operational logs; EDR"
+    - category: "discovery"
+      evidence: "incident"
+      title: "Generated scripts expand network discovery"
+      observation: "Securelist describes PowerShell-based host and directory reconnaissance following the installation of an agent, with some earlier work attributed to the human operator."
+      telemetry: "PowerShell logs; Active Directory audit events"
   artifacts:
     - type: job-name
       framework: "CyberStrikeAI"
@@ -565,6 +659,22 @@
   date: '2026-11-03'
   publisher: Chainstack
   url: https://chainstack.com/security-incident-nov-2026/
+  behaviours:
+    - category: "pivot"
+      evidence: "incident"
+      title: "Development identity followed by production access"
+      observation: "Chainstack linked a compromised development access-gateway identity and a second automation identity to subsequent production access."
+      telemetry: "Gateway enrollment logs; Kubernetes audit logs"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Unauthorized cluster identities and workloads appear together"
+      observation: "Chainstack reported creation of a new service account, role and token alongside short-lived production pods and unusual gateway enrollments."
+      telemetry: "Kubernetes audit logs; identity and access-gateway records"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Activity resumes when affected hosts return"
+      observation: "Chainstack reported that implants ran again when two development hosts briefly returned to service after containment."
+      telemetry: "Endpoint startup telemetry; firewall logs"
   artifacts:
     - type: account-resource-name
       framework: "ARTEX"
@@ -703,6 +813,17 @@
   date: '2026-11-04'
   publisher: S-RM
   url: https://www.s-rminform.com/latest-thinking/artex-in-the-wild-lessons-from-responding-to-agentic-ai-attacks
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Exposed credentials tested across linked systems"
+      observation: "S-RM observed a repeated cycle of credential discovery, testing and follow-on activity in compromised environments."
+      telemetry: "Authentication logs; application audit logs"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Repeat targeting through a different access path"
+      observation: "S-RM reported an attempt to regain access to a previously contained target through a managed service provider."
+      telemetry: "Partner identity events; incident timeline; network logs"
   artifacts:
     - type: account-resource-name
       framework: "ARTEX"
@@ -735,6 +856,12 @@
   date: '2026-11-05'
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Public-secret discovery followed by cloud use"
+      observation: "Microsoft reported agentic searches for exposed repository secrets followed in one case by Azure data access and exfiltration."
+      telemetry: "Git secret-scanning alerts; cloud identity and storage logs"
   description: Microsoft reports that threat actors used agentic tooling to discover and misuse exposed credentials.
   category: agentic
   evidence_type: observed
@@ -748,6 +875,12 @@
   date: '2026-11-05'
   publisher: Check Point Research
   url: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  behaviours:
+    - category: "cadence"
+      evidence: "research"
+      title: "Sparse operator input in campaign console records"
+      observation: "Check Point reports that recovered console records typically show a goal set at the beginning followed by limited operator interaction. The records describe the campaigns examined."
+      telemetry: "Recovered prompt history; operator and worker session logs"
   thumbnail: https://research.checkpoint.com/wp-content/uploads/2026/11/artex_background.png
   description: Check Point Research examines cybercrime campaigns involving the ARTEX framework.
   category: agentic
@@ -774,6 +907,12 @@
   date: '2026-11-06'
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  behaviours:
+    - category: "execution"
+      evidence: "incident"
+      title: "Agent-associated activity followed by new remote tooling"
+      observation: "Microsoft observed utilities used by ARTEX-associated activity to bring remote access tooling onto compromised Windows systems."
+      telemetry: "EDR process events; file creation; outbound network logs"
   description: Microsoft reports expanding criminal use of ARTEX against the financial sector.
   category: agentic
   evidence_type: observed
@@ -787,6 +926,12 @@
   date: '2026-11-06'
   publisher: Cloud Security Alliance
   url: https://labs.cloudsecurityalliance.org/research/csa-research-note-agentic-intrusion-financial-api-abuse-2026/
+  behaviours:
+    - category: "identity"
+      evidence: "research"
+      title: "Large cross-tenant sign-in attempts"
+      observation: "The research note cites Microsoft’s observations of sign-in attempts spanning many tenants and distinguishes a password spray with no observed successful sign-in."
+      telemetry: "Identity sign-in logs; tenant and principal identifiers"
   description: Cloud Security Alliance reviews public reporting on agentic intrusions and recommends controls for financial API environments.
   category: agentic
   evidence_type: research
@@ -830,6 +975,17 @@
   date: '2026-11-09'
   publisher: Datadog Security Labs
   url: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  behaviours:
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Placeholder object requests before cloud discovery"
+      observation: "Datadog observed intentionally unusual S3 object keys around subsequent discovery requests. Check the calling identity and request timeline."
+      telemetry: "S3 data events; cloud API audit logs"
+    - category: "identity"
+      evidence: "incident"
+      title: "Compromised keys followed by permission checks"
+      observation: "Datadog documented ARTEX activity involving long-term AWS access keys and subsequent cloud API activity."
+      telemetry: "CloudTrail; access-key usage and IAM events"
   artifacts:
     - type: file-path
       framework: "ARTEX-associated AWS activity"
@@ -862,6 +1018,12 @@
   date: '2026-11-10'
   publisher: Arctic Wolf
   url: https://github.com/rtkwlf/wolf-tools/tree/main/pack_alerts/202611-antifox-alibaba-hosted-platforms-facilitate-web-cloud-intrusions
+  behaviours:
+    - category: "execution"
+      evidence: "incident"
+      title: "Web worker writes files and launches commands"
+      observation: "Arctic Wolf observed IIS worker activity associated with web shell creation and child processes that located application configuration."
+      telemetry: "EDR ancestry; file telemetry; IIS logs"
   artifacts:
     - type: user-agent
       framework: "AntiFox-associated AWS activity"
@@ -880,6 +1042,12 @@
   date: '2026-11-11'
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/artex-and-ai-powered-red-teaming-tools/
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "Short request bursts separated by pauses"
+      observation: "Unit 42 reported clusters of one to 14 requests about a second apart followed by pauses in ARTEX-associated activity."
+      telemetry: "Web and API request timestamps"
   description: Unit 42 assesses agentic red-team tools and discusses how defenders can recognize misuse.
   category: agentic
   evidence_type: research
@@ -892,6 +1060,12 @@
   date: '2026-11-11'
   publisher: GitGuardian
   url: https://blog.gitguardian.com/another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials/
+  behaviours:
+    - category: "identity"
+      evidence: "research"
+      title: "Exposed credentials remain usable after source cleanup"
+      observation: "GitGuardian describes AntiFox-related reporting and the risk of later use of an exposed key before revocation. Use first-seen key usage after a leak as a hunting lead."
+      telemetry: "Secret-scanning alerts; cloud identity records"
   thumbnail: https://storage.ghost.io/c/42/5d/425d266f-cf99-406e-9436-597a19bed011/content/images/size/w1200/2026/11/antifox-aws-blog-thumbnail.png
   description: GitGuardian discusses reported AntiFox cloud activity and the continued role of exposed credentials.
   category: agentic
@@ -904,6 +1078,12 @@
   date: '2026-11-12'
   publisher: Salesforce
   url: https://www.salesforce.com/blog/artex-agentic-ai-attacks/
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Stolen credentials used against customer environments"
+      observation: "Salesforce reported a credential-driven campaign targeting Salesforce customers. Check account and session logs against the organization’s expected access."
+      telemetry: "Salesforce login history and event monitoring"
   thumbnail: https://www.salesforce.com/blog/wp-content/uploads/sites/2/2026/11/Cloud.png
   description: Salesforce discusses reported ARTEX-related activity and recommendations for protecting enterprise environments.
   category: agentic
@@ -1049,6 +1229,12 @@
   date: '2026-11-13'
   publisher: AWS Security Blog
   url: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  behaviours:
+    - category: "identity"
+      evidence: "research"
+      title: "Credential hunting overlaps model-service usage"
+      observation: "Amazon analyzed campaign records in which searches for model credentials and use of AI providers recurred. Validate activity reported by the agent independently."
+      telemetry: "AI gateway usage; cloud credential audit logs; recovered task records"
   thumbnail: https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2026/06/16/security-padlock-digital-1260x630.jpg
   description: Amazon Threat Intelligence reports observations of cybercrime campaigns using ARTEX agents.
   category: agentic
@@ -1061,6 +1247,12 @@
   date: '2026-11-13'
   publisher: Cloudflare
   url: https://blog.cloudflare.com/adapting-to-ai-penetration-testing-orchestrators/
+  behaviours:
+    - category: "pivot"
+      evidence: "incident"
+      title: "Cloud foothold followed by secondary discovery"
+      observation: "Cloudflare describes observed incidents involving initial access to cloud environments followed by further investigation. Correlate cloud identity usage and application-side visibility."
+      telemetry: "Cloud audit trails; application and WAF logs"
   thumbnail: https://blog.cloudflare.com/_emdash/api/media/file/01M7B3YCV0VN7GFCA6VK7EE9RR.png
   description: Cloudflare discusses ways to adapt security controls to adversaries using AI-based orchestration.
   category: agentic
@@ -1187,6 +1379,12 @@
   date: '2026-11-16'
   publisher: Google Threat Intelligence Group
   url: https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold
+  behaviours:
+    - category: "persistence"
+      evidence: "research"
+      title: "Agent project configuration changed to trigger activity"
+      observation: "GTIG describes changes to coding-agent project configuration associated with activity at startup. Review unexpected updates to agent settings and the resulting process tree."
+      telemetry: "Repository audit logs; endpoint file and process telemetry"
   artifacts:
     - type: file-path
       framework: "Claude Code"
@@ -1207,6 +1405,12 @@
   date: '2026-11-16'
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Source changes shortly after blocking"
+      observation: "ThreatDefence’s synthesis cites cases where a new source appeared within minutes of a block. Correlate request content and identity across sources."
+      telemetry: "WAF enforcement; proxy logs; identity audit logs"
   artifacts:
     - type: account-resource-name
       framework: "ARTEX"
@@ -1292,6 +1496,12 @@
   date: '2026-11-16'
   publisher: Previdian
   url: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  behaviours:
+    - category: "adaptation"
+      evidence: "honeypot"
+      title: "Invalid input probes intermixed with execution checks"
+      observation: "Previdian captured invalid application probes near marker-bearing requests against WebLogic decoys. The sensors emulated command output."
+      telemetry: "WAF request logs; honeypot captures"
   artifacts:
     - type: command-output-marker
       framework: "ARTEX-associated activity"
@@ -1318,6 +1528,12 @@
   date: '2026-11-16'
   publisher: Jeffrey Appel
   url: https://jeffreyappel.nl/artex-old-attacks-at-machine-speed-and-how-microsoft-defender-keeps-up/
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Requests continue from new sources after a block"
+      observation: "The article cites Wiz observations of prompt source rotation after blocking. Review repeated sequences across the affected service."
+      telemetry: "WAF and firewall enforcement; request logs"
   thumbnail: https://jeffreyappel.nl/wp-content/uploads/2026/11/image-2.png
   description: Jeffrey Appel discusses how Microsoft Defender telemetry can help investigate behaviors associated with ARTEX.
   category: agentic
@@ -1335,6 +1551,12 @@
   date: '2026-11-21'
   publisher: Canadian Centre for Cyber Security
   url: https://www.cyber.gc.ca/en/news-events/cyber-threat-actors-increasingly-use-automated-ai-enabled-tools-cyber-attacks
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Rapid changes follow failed requests"
+      observation: "The Cyber Centre describes observed AI-enabled tooling adjusting following failed attempts and recommends correlating logs across web and network controls."
+      telemetry: "Web access logs; firewall and proxy logs"
   description: Canada’s Cyber Centre warns of growing adversary use of automated and AI-enabled tools and provides mitigation guidance.
   category: agentic
   evidence_type: reported
@@ -1349,6 +1571,12 @@
   date: '2026-11-23'
   publisher: Wiz
   url: https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks
+  behaviours:
+    - category: "pivot"
+      evidence: "incident"
+      title: "Workload access followed by use of service credentials"
+      observation: "Wiz documented stolen service-account credentials used from an application pod alongside other follow-on activity."
+      telemetry: "Kubernetes audit logs; identity and cloud API events"
   artifacts:
     - type: user-agent
       framework: "Agentic offensive framework activity"
@@ -1367,6 +1595,12 @@
   date: '2026-11-24'
   publisher: Gabriel Abdelgawad
   url: https://www.gabrielabdelgawad.com/p/what-my-siem-missed-when-i-ran-artex
+  behaviours:
+    - category: "execution"
+      evidence: "lab"
+      title: "Generated payload variants followed by account changes"
+      observation: "In one controlled application test, the researcher observed repeated payload variations and administrative account creation."
+      telemetry: "Application audit trails; WAF logs; EDR"
   thumbnail: https://substackcdn.com/image/fetch/$s_!1AP4!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F903171f3-ad4e-4e01-9b1c-2296f5d4c3bf_2400x1420.png
   description: Gabriel Abdelgawad describes visibility gaps found while testing how a SIEM records ARTEX activity.
   category: agentic
@@ -1420,6 +1654,12 @@
   date: '2026-11-25'
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Newly discovered resources feed successive tasks"
+      observation: "Microsoft describes a planner reviewing discoveries and reassigning work based on updated findings. This describes the documented framework workflow."
+      telemetry: "Agent task state; worker logs; correlated host telemetry"
   description: Microsoft reviews multiple observed cases of ARTEX abuse and provides guidance for defenders.
   category: agentic
   evidence_type: observed
@@ -1447,6 +1687,12 @@
   date: '2026-11-28'
   publisher: NebuSec
   url: https://nebusec.ai/research/artexpot/
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Multiple workers revisit decoy-provided information"
+      observation: "NebuSec’s controlled honeypot traces show parallel workers recording findings and revisiting decoy resources."
+      telemetry: "Decoy activity logs; recovered tool-call traces"
   artifacts:
     - type: file-path
       framework: "ARTEX honeypot research"
@@ -1484,6 +1730,12 @@
   date: '2026-11-30'
   publisher: Okta
   url: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Worker observations lead to new intents"
+      observation: "Okta describes Cairn using worker activity to create new intents, with supporting research on framework behaviour."
+      telemetry: "Agent task and worker logs"
   artifacts:
     - type: file-path
       framework: "Cairn"
@@ -1501,6 +1753,17 @@
   date: '2026-12-02'
   publisher: Sophos
   url: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  behaviours:
+    - category: "cadence"
+      evidence: "research"
+      title: "Overlapping task runs without clear campaign phases"
+      observation: "Sophos found overlapping campaign activity and task records carrying timestamps and goal statuses in the recovered server data."
+      telemetry: "Recovered task records and execution timestamps"
+    - category: "adaptation"
+      evidence: "research"
+      title: "Recorded goal status changes during task runs"
+      observation: "The recovered ARTEX records distinguish operator-defined objectives from goals the system marked achieved. Validate claimed results against independent telemetry."
+      telemetry: "Recovered ARTEX task database; affected system logs"
   artifacts:
     - type: file-path
       framework: "ARTEX"
@@ -1521,6 +1784,12 @@
   date: '2026-12-03'
   publisher: SpyCloud
   url: https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Prior task failures change later success checks"
+      observation: "SpyCloud describes an operator-side record that revisited earlier failed tasks and changed how the next result would be assessed."
+      telemetry: "Recovered session history; task results; timestamps"
   thumbnail: https://spycloud.com/wp-content/uploads/2026/11/blog-featured-artex.jpg
   description: SpyCloud analyzes evidence from ARTEX-linked activity and discusses how operators sought to monetize access.
   category: agentic
@@ -1554,6 +1823,12 @@
   date: '2026-12-05'
   publisher: FBI IC3
   url: https://www.ic3.gov/PSA/2026/PSA261205
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "API schema collection and identity testing in the same campaign"
+      observation: "The FBI advisory summarizes subdomain discovery, application API metadata collection and credential validation. Correlate these activities by account, source and time."
+      telemetry: "DNS logs; API gateways; authentication and identity logs"
   description: The FBI reports agentic attacks involving ARTEX and other frameworks against U.S. public- and private-sector entities and publishes updated guidance for defenders.
   category: agentic
   evidence_type: observed
@@ -1620,6 +1895,17 @@
   date: '2026-12-01'
   publisher: Ameya Sathye
   url: https://www.sathye.com/blog/artex-defenders-field-guide
+  behaviours:
+    - category: "adaptation"
+      evidence: "hypothesis"
+      title: "Slightly revised requests follow repeated denials"
+      observation: "The guide proposes looking for repeated rejections followed by small variations. Compare requests under the same identity and establish an automation baseline."
+      telemetry: "API gateway; application error and authorization logs"
+    - category: "identity"
+      evidence: "hypothesis"
+      title: "Unexpected credentials added to app identities"
+      observation: "The guide proposes auditing new secrets or certificates on application identities and checking whether subsequent sign-ins used them."
+      telemetry: "Identity administration and service principal sign-in logs"
   thumbnail: https://www.sathye.com/og-artex-part2.png
   description: A field guide to behavior-based hunting and response for ARTEX. It covers exposed services, stolen identities, API security, and containment that preserves evidence.
   category: agentic
@@ -1648,6 +1934,17 @@
   date: '2026-12-06'
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/ai-cyberattacks-autonomous-agents
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Recorded results generate follow-up tasks"
+      observation: "Recovered Cairn project graphs link completed tasks and their results to new tasks selected by a planner."
+      telemetry: "Recovered planner and worker records"
+    - category: "cadence"
+      evidence: "research"
+      title: "Parallel task chains across targets"
+      observation: "Gambit recovered project graphs showing multiple workers exploring different assets and concurrent work across organizations."
+      telemetry: "Recovered project graphs; worker timestamps"
   artifacts:
     - type: file-path
       framework: "Cairn"
@@ -1669,6 +1966,12 @@
   date: '2026-12-07'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+  behaviours:
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Repeated failures followed by revised activity"
+      observation: "CrowdStrike observed successive attempts, recurring log checks, and changes to the tooling used in an LLM-assisted Apereo CAS campaign."
+      telemetry: "Web server logs; EDR file and process events"
   artifacts:
     - type: command-output-marker
       framework: "LLM-assisted campaign"
@@ -1730,6 +2033,12 @@
   date: '2026-12-07'
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
+  behaviours:
+    - category: "execution"
+      evidence: "incident"
+      title: "Intent-numbered files appear during web compromise"
+      observation: "PenTestIT cites DIVD victim-host files with recurring numeric intent prefixes and corroborating proxy activity."
+      telemetry: "File creation events; reverse-proxy logs"
   artifacts:
     - type: account-resource-name
       framework: "ARTEX"
@@ -1815,6 +2124,17 @@
   date: '2026-12-07'
   publisher: Huntress
   url: https://www.huntress.com/blog/detecting-artex-intrusions
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "Dense command bursts"
+      observation: "One November incident produced more than 270 commands in under an hour, with 82 in one ten-minute interval."
+      telemetry: "EDR process creation"
+    - category: "execution"
+      evidence: "incident"
+      title: "Database process launches command checks"
+      observation: "Huntress saw SQL Server spawn command shells and repeated PowerShell output checks under the system account."
+      telemetry: "EDR process ancestry; PowerShell event logs"
   artifacts:
     - type: command-output-marker
       framework: "ARTEX-associated activity"
@@ -1859,6 +2179,12 @@
   date: '2026-12-07'
   publisher: Eye Security
   url: https://labs.eye.security/operation-grand-theft-artex/
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Blocked request followed by alternate retrieval"
+      observation: "In Eye Security’s authorized exercise, agents tried alternative retrieval services after a request was blocked. The supervision layer rejected those attempts."
+      telemetry: "Proxy logs; application enforcement; agent approval logs"
   thumbnail: https://labs.eye.security/wp-content/uploads/grand-theft-artex-1586x992-03-1536x961.png
   description: Eye Security describes using a modified version of ARTEX for defensive security testing at scale and shares lessons from validating findings and managing the testing effort.
   category: agentic
@@ -1873,6 +2199,12 @@
   date: '2026-12-07'
   publisher: Agentic Incident Response
   url: https://agenticir.si/research/artex-vs-mizan-chain
+  behaviours:
+    - category: "cadence"
+      evidence: "lab"
+      title: "Parallel workers after a scoped launch"
+      observation: "In the Mizan Chain simulation, the researcher launched a scoped task and observed one planner and three workers execute the exercise."
+      telemetry: "Simulation agent records; correlated endpoint and cloud events"
   thumbnail: https://agenticir.si/cms/wp-content/uploads/2026/12/artex-vs-mizan-chain-cover.jpg
   description: A controlled ARTEX simulation in a fictional fintech environment. The write-up describes the test setting and the evidence defenders can use to reconstruct activity.
   category: agentic

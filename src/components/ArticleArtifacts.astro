@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import ReportDrawer from './ReportDrawer.astro';
 import { artifactTypes } from '../lib/artifact-types';
 import type { Intelligence } from '../lib/schemas';
 
@@ -7,22 +7,7 @@ interface Props { article: Intelligence['articles'][number] }
 const { article } = Astro.props;
 const dialogId = `artifacts-${article.id}`;
 ---
-<div class="artifact-action">
-  <button type="button" class="button artifact-open" data-artifact-dialog={dialogId}
-    aria-haspopup="dialog" aria-controls={dialogId}>
-    <Icon name="binoculars" /> Artifacts
-  </button>
-</div>
-<dialog id={dialogId} class="article-artifacts" aria-labelledby={`${dialogId}-title`}>
-  <div class="artifact-header">
-    <div>
-      <h2 id={`${dialogId}-title`}>Artifacts</h2>
-      <p>{article.title}</p>
-    </div>
-    <form method="dialog">
-      <button type="submit" class="button" aria-label="Close artifacts"><Icon name="xmark" /></button>
-    </form>
-  </div>
+<ReportDrawer id={dialogId} title="Artifacts" icon="binoculars" article={article}>
   {artifactTypes.map(([type, label]) => {
     const artifacts = article.artifacts?.filter((artifact) => artifact.type === type);
     if (!artifacts?.length) return null;
@@ -37,34 +22,10 @@ const dialogId = `artifacts-${article.id}`;
     </section>;
   })}
   <p class="artifact-note">Use these values as hunting leads. Correlate a match with other telemetry before assigning it to a framework or incident.</p>
-  <a href={article.url}>Read the original report <Icon name="external" /></a>
-</dialog>
-
-<script>
-  document.addEventListener('click', (event) => {
-    const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-artifact-dialog]');
-    if (!button) return;
-    const dialog = document.getElementById(button.dataset.artifactDialog ?? '');
-    if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
-  });
-</script>
+</ReportDrawer>
 
 <style>
-  .artifact-action { margin-top: .3rem; }
-  .artifact-open { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 700; }
-  .artifact-open :global(svg) { color: var(--link); }
-  .article-artifacts {
-    position: fixed; inset: 0 0 0 auto; margin: 0;
-    width: min(100%, 32rem); max-width: none; height: 100dvh; max-height: none;
-    padding: clamp(1rem, 4vw, 1.6rem); overflow-y: auto;
-    border: 0; border-inline-start: 1px solid var(--border);
-    background: var(--panel); color: var(--text);
-  }
-  .article-artifacts::backdrop { background: #080c1988; }
-  .artifact-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-  .artifact-header h2 { margin: 0 0 .3rem; font-size: 1.65rem; }
-  .artifact-header p, .artifact-note { color: var(--muted); }
-  .article-artifacts h3 { margin: 1.15rem 0 .5rem; }
+  .artifact-group h3 { margin: 1.15rem 0 .5rem; }
   .artifact-values { list-style: none; padding: 0; margin: 0; }
   .artifact-values > li { border-top: 1px solid var(--border); padding: .65rem 0; }
   .artifact-strings { list-style: none; display: grid; gap: .35rem; padding: 0; margin: .45rem 0 0; }

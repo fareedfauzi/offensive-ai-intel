@@ -1,5 +1,6 @@
 ---
 import ArticleArtifacts from '../components/ArticleArtifacts.astro';
+import ArticleBehaviours from '../components/ArticleBehaviours.astro';
 import PublicationFeedLink from '../components/PublicationFeedLink.astro';
 import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -70,7 +71,10 @@ const filters = [
                 <button type="button" data-topic-pick={topic} aria-pressed="false">{topic}</button>
               ))}
             </div>}
-            {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+              {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+              {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
+            </div>}
             <footer class="research-card-footer">
               <span>{evidence[article.evidence_type]}</span>
               <a href={article.url} aria-label={`Read original research: ${article.title}`}>Read research <Icon name="external" /></a>

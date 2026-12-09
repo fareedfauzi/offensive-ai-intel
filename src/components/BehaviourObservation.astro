@@ -1,0 +1,28 @@
+---
+import { behaviourCategories, behaviourEvidence } from '../lib/behaviour-types';
+import type { Intelligence } from '../lib/schemas';
+
+interface Props {
+  behaviour: NonNullable<Intelligence['articles'][number]['behaviours']>[number];
+}
+const { behaviour } = Astro.props;
+---
+<div class="behaviour-observation">
+  <div class="observation-meta">
+    <span>{behaviourCategories[behaviour.category]}</span>
+    <span>{behaviourEvidence[behaviour.evidence]}</span>
+  </div>
+  <h3>{behaviour.title}</h3>
+  <p>{behaviour.observation}</p>
+  <p class="observation-telemetry"><strong>Where to look</strong> {behaviour.telemetry}</p>
+  <slot />
+</div>
+<style>
+  .behaviour-observation { padding: .78rem .9rem; border: 1px solid var(--border); border-radius: .55rem; background: var(--panel); }
+  .observation-meta { display: flex; flex-wrap: wrap; gap: .25rem .65rem; color: var(--muted); font-size: .78rem; }
+  .observation-meta span + span { color: var(--link); }
+  h3 { margin: .28rem 0 .28rem; font-size: 1.03rem; }
+  p { margin: .25rem 0; font-size: .9rem; }
+  .observation-telemetry { font-size: .8rem; color: var(--muted); }
+  .observation-telemetry strong { color: var(--text); margin-inline-end: .25rem; }
+</style>

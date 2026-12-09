@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DetectionViews from '../../components/DetectionViews.astro';
+import Filters from '../../components/Filters.astro';
+import BehaviourObservation from '../../components/BehaviourObservation.astro';
+import { behaviourCategories, behaviourEvidence } from '../../lib/behaviour-types';
+import { loadData } from '../../lib/data-loader';
+import { articlesRoute, knowledgeRoute } from '../../lib/routes';
+import { dateLabel, path } from '../../lib/utils';
+
+const records = [...loadData().articles].sort((a, b) => b.date.localeCompare(a.date)).flatMap((article) =>
+  (article.behaviours ?? []).map((behaviour) => ({ article, behaviour })),
+);
+const filters = [
+  { key: 'category', label: 'Behaviour', options: Object.entries(behaviourCategories) },
+  { key: 'evidence', label: 'Evidence', options: Object.entries(behaviourEvidence) },
+  { key: 'archive', label: 'Archive', options: [['intelligence', 'Articles'], ['knowledge', 'Knowledge Base']] as [string, string][] },
+];
+---
+<BaseLayout accent="amber" title="Behaviours" description="Search documented attack behaviours and hunting hypotheses from Articles and the Knowledge Base.">
+  <DetectionViews current="behaviours" />
+  <p class="behaviour-catalog-note">Correlate these leads with other telemetry before assessing AI involvement or autonomy.</p>
+  <div data-list data-query-filters data-result-label="behaviour">
+    <Filters label="Search behaviours" filters={filters} />
+    {!records.length && <p>No behaviours have been published yet.</p>}
+    <p data-no-results hidden>No behaviours match these filters.</p>
+    <ul class="behaviour-catalog">
+      {records.map(({ article, behaviour }) => {
+        const archive = article.section ?? 'intelligence';
+        return (
+          <li data-record={[article.title, article.publisher, behaviour.title, behaviour.observation, behaviour.telemetry,
+            behaviourCategories[behaviour.category], behaviourEvidence[behaviour.evidence]].join(' ')}
+            data-fields={JSON.stringify({ category: behaviour.category, evidence: behaviour.evidence, archive })}>
+            <BehaviourObservation behaviour={behaviour}>
+              <p class="behaviour-source">
+                <a href={path(archive === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + article.id}>{article.title}</a>
+                <small>{article.publisher} · {dateLabel(article.date)}</small>
+              </p>
+            </BehaviourObservation>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</BaseLayout>
+<style>
+  .behaviour-catalog-note { color: var(--muted); font-size: .85rem; }
+  .behaviour-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: .65rem; padding: 0; list-style: none; }
+  .behaviour-source { margin: .55rem 0 0; font-size: .82rem; }
+  .behaviour-source small { display: block; color: var(--muted); }
+</style>

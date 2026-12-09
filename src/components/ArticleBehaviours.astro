@@ -1,0 +1,18 @@
+---
+import ReportDrawer from './ReportDrawer.astro';
+import BehaviourObservation from './BehaviourObservation.astro';
+import type { Intelligence } from '../lib/schemas';
+
+interface Props { article: Intelligence['articles'][number] }
+const { article } = Astro.props;
+---
+<ReportDrawer id={`behaviours-${article.id}`} title="Behaviours" icon="crosshairs" article={article}>
+  <ul class="behaviour-drawer-list">
+    {article.behaviours?.map((behaviour) => <li><BehaviourObservation behaviour={behaviour} /></li>)}
+  </ul>
+  <p class="behaviour-note">Use these as hunting leads. Correlate with independent evidence to assess AI involvement and autonomy.</p>
+</ReportDrawer>
+<style>
+  .behaviour-drawer-list { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .7rem 0; }
+  .behaviour-note { color: var(--muted); font-size: .85rem; }
+</style>
