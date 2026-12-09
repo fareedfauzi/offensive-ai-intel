@@ -13,5 +13,5 @@ export function directoryCategoryRoute(category: string) {
 
 export const navigation = [
   ['Dashboard', ''], ['Articles', articlesRoute], ['KB', knowledgeRoute], ['Infra hunt', 'infrastructure/'],
-  ['Feeds', 'feeds/'], ['Directory', directoryRoute], ['Adversaries', adversariesRoute], ['Detections', 'detections/'], ['Key Takeaways', 'key-takeaways/'],
+  ['Feeds', 'feeds/'], ['Directory', directoryRoute], ['Adversaries', adversariesRoute], ['TH & DE', 'detections/'], ['Key Takeaways', 'key-takeaways/'],
 ] as const;
