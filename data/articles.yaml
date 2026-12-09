@@ -1167,3 +1167,15 @@
   section: knowledge
   research_categories: [defense, hunting]
   topics: [SOC Operations, Threat Investigation, Incident Response]
+- id: recorded-future-agentic-offensive-framework-risk-lists
+  title: 'Recorded Future Announces Agentic Offensive Framework Risk Lists, Identifying the Servers Behind AI Pentesting Tools'
+  date: '2026-12-08'
+  publisher: Recorded Future
+  url: https://www.recordedfuture.com/blog/agentic-offensive-framework-risk-lists
+  thumbnail: https://www.recordedfuture.com/blog/media_111fae92d15126a25cc5af808835c45db8e91f24b.png?width=1200&format=pjpg&optimize=medium
+  description: Recorded Future introduces daily risk lists for infrastructure associated with agentic offensive frameworks. The announcement explains how the lists use validation recency in risk scoring to help defenders prioritize review.
+  category: uncategorized
+  evidence_type: research
+  section: knowledge
+  research_categories: [hunting]
+  topics: [Infrastructure Intelligence, Risk Scoring, Agentic Offensive Frameworks]
