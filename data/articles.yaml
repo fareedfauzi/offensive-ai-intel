@@ -1155,3 +1155,15 @@
   topics: [ARTEX, Forensics, Simulation Dataset]
   ai_tools: [ARTEX]
   tools: [artex]
+- id: any-run-ai-powered-cyberattacks-2026
+  title: 'AI-Powered Cyberattacks in 2026: Why SOC Capacity Will Matter More Than Ever in 2027'
+  date: '2026-12-08'
+  publisher: ANY.RUN
+  url: https://any.run/cybersecurity-blog/ai-powered-cyberattacks-2026/
+  thumbnail: https://any.run/cybersecurity-blog/wp-content/uploads/2026/12/Agentic_Cyber_Attacks_2027_smm.png
+  description: ANY.RUN reviews several reported agentic cyberattacks from 2026 and uses those cases to outline SOC priorities for 2027, including threat validation, investigation capacity, and faster incident response.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [defense, hunting]
+  topics: [SOC Operations, Threat Investigation, Incident Response]
