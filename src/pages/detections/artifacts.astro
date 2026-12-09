@@ -5,15 +5,16 @@ import Filters from '../../components/Filters.astro';
 import Icon from '../../components/Icon.astro';
 import { artifactTypes } from '../../lib/artifact-types';
 import { loadData } from '../../lib/data-loader';
+import { loadRuleArtifacts } from '../../lib/detection-artifacts';
 import { articlesRoute, knowledgeRoute } from '../../lib/routes';
 import type { Intelligence } from '../../lib/schemas';
 import { dateLabel, options, path } from '../../lib/utils';
 
 type Publication = Intelligence['articles'][number];
-type Reference = Pick<Publication, 'id' | 'title' | 'publisher' | 'date' | 'section'> & {
+type Reference = Pick<Publication, 'id' | 'title' | 'publisher'> & {
   framework: string;
   context: string;
-};
+} & ({ source: 'report'; date: string; section: Publication['section'] } | { source: 'rule' });
 type Entry = { value: string; references: Reference[] };
 
 const byType = new Map(artifactTypes.map(([type]) => [type, new Map<string, Entry>()]));
@@ -24,22 +25,30 @@ for (const { id, title, publisher, date, section, artifacts } of publications) {
     for (const value of new Set(values)) {
       const entry = entries.get(value) ?? { value, references: [] };
       if (!entry.references.some((ref) => ref.id === id && ref.framework === framework && ref.context === context)) {
-        entry.references.push({ id, title, publisher, date, section, framework, context });
+        entry.references.push({ id, title, publisher, date, section, framework, context, source: 'report' });
       }
       entries.set(value, entry);
     }
   }
 }
+for (const { type, value, ...reference } of loadRuleArtifacts()) {
+  const entries = byType.get(type)!;
+  const entry = entries.get(value) ?? { value, references: [] };
+  entry.references.push({ ...reference, source: 'rule' });
+  entries.set(value, entry);
+}
 const groups = artifactTypes.map(([type, label]) => ({
   type, label, entries: [...byType.get(type)!.values()].sort((a, b) => a.value.localeCompare(b.value)),
 })).filter(({ entries }) => entries.length);
 const filters = [
+  { key: 'source', label: 'Source', options: [['report', 'Articles and KB'], ['rule', 'Detection rules']] as [string, string][] },
   { key: 'type', label: 'Artifact type', options: groups.map(({ type, label }): [string, string] => [type, label]) },
   { key: 'framework', label: 'Framework or context', options: options(groups.flatMap(({ entries }) => entries.flatMap(({ references }) => references.map(({ framework }) => framework)))) },
 ];
 ---
-<BaseLayout accent="amber" title="Artifacts" description="Search extracted indicators and their reporting context across Articles and the Knowledge Base.">
+<BaseLayout accent="amber" title="Artifacts" description="Search artifacts from Articles, Knowledge Base, and detection rules.">
   <DetectionViews current="artifacts" />
+  <p class="rule-artifact-warning"><Icon name="warning" /> <span><strong>Rule-derived artifacts</strong> are matching values from detection rules. A rule reference alone does not establish that the value was observed in an incident.</span></p>
   <div data-list data-query-filters data-result-label="artifact">
     <Filters label="Search artifacts" filters={filters} />
     <p hidden data-no-results>No artifacts match these filters.</p>
@@ -50,26 +59,34 @@ const filters = [
         <h2>{label}</h2>
         <ul class="artifact-catalog">
           {entries.map(({ value, references }) => {
-            const reportCount = new Set(references.map(({ id }) => id)).size;
+            const reportCount = new Set(references.filter(({ source }) => source === 'report').map(({ id }) => id)).size;
+            const ruleCount = new Set(references.filter(({ source }) => source === 'rule').map(({ id }) => id)).size;
+            const counts = [reportCount && (reportCount + (reportCount === 1 ? ' report' : ' reports')),
+              ruleCount && (ruleCount + (ruleCount === 1 ? ' rule' : ' rules'))].filter(Boolean).join(' · ');
             const frameworks = [...new Set(references.map(({ framework }) => framework))];
             return (
-              <li data-record={[value, label, ...references.flatMap(({ framework, context, title, publisher }) => [framework, context, title, publisher])].join(' ')}
-                data-fields={JSON.stringify({ type, framework: frameworks })}>
+              <li data-record={[value, label, ...(ruleCount ? ['rule-derived', 'detection rule'] : []), ...references.flatMap(({ framework, context, title, publisher }) => [framework, context, title, publisher])].join(' ')}
+                data-fields={JSON.stringify({ type, framework: frameworks, source: [...new Set(references.map(({ source }) => source))] })}>
                 <div class="catalog-artifact-heading">
                   <code>{value}</code>
                   <button class="button" type="button" data-copy-value={value} aria-label="Copy artifact" title="Copy artifact">
                     <Icon name="copy" />
                   </button>
                 </div>
-                <div class="catalog-artifact-context">{frameworks.join(' · ')}</div>
+                <div class="catalog-artifact-context">{frameworks.join(' · ')}{!!ruleCount && <span class="rule-source-label">Rule-derived</span>}</div>
                 <details>
-                  <summary>{reportCount} {reportCount === 1 ? 'report' : 'reports'} <span class="sr-only">for {value}</span></summary>
+                  <summary>{counts} <span class="sr-only">for {value}</span></summary>
                   <ul>
-                    {references.map(({ id, title, publisher, date, section, framework, context }) => (
+                    {references.map((reference) => (
                       <li>
-                        <a href={path(section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + id}>{title}</a>
-                        <small>{publisher} · {dateLabel(date)}</small>
-                        <p>{framework} · {context}</p>
+                        {reference.source === 'report' ? <>
+                          <a href={path(reference.section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + reference.id}>{reference.title}</a>
+                          <small>{reference.publisher} · {dateLabel(reference.date)}</small>
+                        </> : <>
+                          <a href={path('detections/') + '?rule=' + reference.id}>{reference.title}</a>
+                          <small>{reference.publisher} · Rule-derived</small>
+                        </>}
+                        <p>{reference.framework} · {reference.context}</p>
                       </li>
                     ))}
                   </ul>
@@ -103,6 +120,9 @@ const filters = [
   }
 </script>
 <style>
+  .rule-artifact-warning { display: flex; align-items: baseline; gap: .5rem; padding: .65rem .8rem; border-inline-start: 3px solid var(--accent); background: var(--wash); color: var(--muted); font-size: .86rem; }
+  .rule-artifact-warning strong, .rule-artifact-warning :global(svg) { color: var(--accent); }
+  .rule-source-label { margin-inline-start: .55rem; color: var(--accent); }
   .artifact-catalog-group { margin-top: 1.35rem; }
   .artifact-catalog-group h2 { font-size: 1.15rem; margin-bottom: .55rem; }
   .artifact-catalog { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); }
