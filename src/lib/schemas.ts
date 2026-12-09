@@ -237,7 +237,7 @@ export const schemas = {
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
     thumbnail: url.refine((value) => URL.parse(value)?.protocol === 'https:', 'Expected an HTTPS thumbnail URL').optional(),
     artifacts: z.array(z.strictObject({
-      type: z.enum(['user-agent', 'file-path', 'file-naming-pattern', 'command-output-marker', 'job-name', 'container-label', 'container-image', 'account-resource-name']), values: z.array(text).min(1), framework: text, context: text,
+      type: z.enum(['user-agent', 'file-path', 'file-naming-pattern', 'command-output-marker', 'job-name', 'container-label', 'container-image', 'account-resource-name', 'ja4', 'agent-record']), values: z.array(text).min(1), framework: text, context: text,
     })).optional(),
     behaviours: z.array(z.strictObject({
       category: z.enum(keys(behaviourCategories)), evidence: z.enum(keys(behaviourEvidence)),

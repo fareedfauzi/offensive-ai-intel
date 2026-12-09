@@ -7,4 +7,6 @@ export const artifactTypes = [
   ['container-label', 'Container and pod labels'],
   ['container-image', 'Container image names'],
   ['account-resource-name', 'Account & Resource Names'],
+  ['ja4', 'JA4 TLS fingerprints'],
+  ['agent-record', 'Agent record fields and names'],
 ] as const;
