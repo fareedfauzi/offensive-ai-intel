@@ -586,6 +586,12 @@
   publisher: BadByte
   url: https://badbyte.io/artex-backdoor-docker-image/
   artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Image analysis · BadByte confirmed that the two published Docker Hub tags referenced the backdoored build. Check cached image inventories and deployment manifests."
+      values:
+        - "tomicdd/artex:latest"
+        - "congdonglinux/artex:latest"
     - type: file-path
       framework: "ARTEX"
       context: "Container image analysis · Path of the analyzed binary inside the reported backdoored image. The binary name may also appear in other builds."
@@ -858,6 +864,12 @@
   publisher: StepSecurity
   url: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
   artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Hunting reference · Backdoored image repositories cited from BadByte. Check Docker Compose configuration and image inventories."
+      values:
+        - "tomicdd/artex"
+        - "congdonglinux/artex"
     - type: user-agent
       framework: "ARTEX"
       context: "Incident reporting · WorkOS request values cited by StepSecurity."
@@ -898,6 +910,12 @@
   publisher: MalwareMustDie
   url: https://blog.malwaremustdie.org/2026/11/mmd-072-2026-artex-detection-signature.html
   artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Hunting reference · Image repositories listed in the backdoor detection write-up, citing BadByte."
+      values:
+        - "tomicdd/artex"
+        - "congdonglinux/artex"
     - type: command-output-marker
       framework: "ARTEX-associated activity"
       context: "Hunting reference · Published execution-check strings for correlation across web request and process logs."
@@ -1034,6 +1052,12 @@
   publisher: SentinelOne
   url: https://www.sentinelone.com/blog/artex-unmasked-the-rise-of-ai-powered-artex-in-cybercrime-espionage/
   artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Hunting reference · Image repositories listed as indicators in SentinelOne’s reporting on the backdoored ARTEX build."
+      values:
+        - "tomicdd/artex"
+        - "congdonglinux/artex"
     - type: file-path
       framework: "ARTEX / Vapor Panda"
       context: "Incident reporting · Victim-host directory and file naming pattern published in the indicator tables."
@@ -1112,6 +1136,12 @@
   publisher: ThreatDefence
   url: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
   artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Hunting reference · Backdoored image repositories cited from BadByte. Check image inventory and relevant process telemetry."
+      values:
+        - "tomicdd/artex"
+        - "congdonglinux/artex"
     - type: file-path
       framework: "ARTEX-associated activity"
       context: "Hunting reference · Incident-reported JSP filenames and victim-host directory cited in the guide."
@@ -1459,6 +1489,13 @@
   date: '2026-12-02'
   publisher: OpenAttacks
   url: https://openattacks.ai/
+  artifacts:
+    - type: container-image
+      framework: "ARTEX"
+      context: "Catalog reference · OpenAttacks indexes the repositories from BadByte’s backdoored image analysis."
+      values:
+        - "tomicdd/artex"
+        - "congdonglinux/artex"
   description: A community-maintained catalog of publicly reported AI-related attacks and security research, with original citations, evidence notes, and defensive context.
   category: uncategorized
   evidence_type: research
@@ -1617,6 +1654,26 @@
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
   artifacts:
+    - type: container-label
+      framework: "ARTEX"
+      context: "Source review · ARTEX v0.7.1 Docker labels. Bare strings are label keys, while the key=value entry includes a documented value. Search container metadata on the agent host."
+      values:
+        - "artex.task"
+        - "artex.component"
+        - "artex.managed_by=artex-runner"
+    - type: container-label
+      framework: "ARTEX"
+      context: "Unreleased code review · Pod label in the Kubernetes worker implementation at publication. Search pod metadata on environments running that code."
+      values:
+        - "artex.task_hash"
+    - type: container-image
+      framework: "ARTEX"
+      context: "Source review · Names documented for ARTEX v0.7.1. These identify framework components in container inventories and deployment manifests."
+      values:
+        - "ghcr.io/baarai/artex"
+        - "ghcr.io/baarai/artex-runner"
+        - "artex-worker:local"
+        - "artex-egress-guard:local"
     - type: file-path
       framework: "ARTEX"
       context: "Incident observation · DIVD victim-host filenames. Numeric intent prefixes are a hunting lead."
