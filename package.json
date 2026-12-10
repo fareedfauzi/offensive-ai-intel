@@ -10,7 +10,8 @@
     "build": "npm run validate && astro build",
     "test": "tsx --test tests/*.test.ts",
     "sync:infrastructure": "tsx scripts/collectors/sync.ts",
-    "sync:iocs": "tsx scripts/sync-ioc-feed.ts"
+    "sync:iocs": "tsx scripts/sync-ioc-feed.ts",
+    "audit:iocs": "tsx scripts/audit-curated-iocs.ts"
   },
   "repository": {
     "type": "git",

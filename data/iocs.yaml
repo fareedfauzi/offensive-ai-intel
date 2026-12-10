@@ -1,3 +1,649 @@
+- id: ioc-101-32-51-86
+  indicator: 101.32.51.86
+  type: ipv4
+  article: ahnlab-asec-10-15-95875
+  notes: ARTEX infrastructure published by AhnLab ASEC.
+  supporting_articles: []
+  reference: https://asec.ahnlab.com/en/95875/
+  date_added: 2026-12-10
+  network:
+    asn: 132203
+    name: TENCENT-NET-AP-CN - Tencent Building, Kejizhongyi Avenue
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-101-35-6-190
+  indicator: 101.35.6.190
+  type: ipv4
+  article: ahnlab-asec-10-15-95875
+  notes: ARTEX infrastructure published by AhnLab ASEC.
+  supporting_articles: []
+  reference: https://asec.ahnlab.com/en/95875/
+  date_added: 2026-12-10
+  network:
+    asn: 45090
+    name: TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-101-35-238-205
+  indicator: 101.35.238.205
+  type: ipv4
+  article: ahnlab-asec-10-15-95875
+  notes: ARTEX infrastructure published by AhnLab ASEC.
+  supporting_articles: []
+  reference: https://asec.ahnlab.com/en/95875/
+  date_added: 2026-12-10
+  network:
+    asn: 45090
+    name: TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-101-36-127-225
+  indicator: 101.36.127.225
+  type: ipv4
+  article: ahnlab-asec-10-15-95875
+  notes: ARTEX infrastructure published by AhnLab ASEC.
+  supporting_articles: []
+  reference: https://asec.ahnlab.com/en/95875/
+  date_added: 2026-12-10
+  network:
+    asn: 135377
+    name: UCLOUD-HK-AS-AP - UCLOUD INFORMATION TECHNOLOGY (HK) LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-101-43-9-229
+  indicator: 101.43.9.229
+  type: ipv4
+  article: ahnlab-asec-10-15-95875
+  notes: ARTEX infrastructure published by AhnLab ASEC.
+  supporting_articles: []
+  reference: https://asec.ahnlab.com/en/95875/
+  date_added: 2026-12-10
+  network:
+    asn: 45090
+    name: TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-22-91-156
+  indicator: 31.22.91.156
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles:
+    - previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 30893
+    name: NOACKHOSTING-AS No ACK Group Holding AB
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-142-140-158
+  indicator: 103.142.140.158
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 41378
+    name: KirinoNET Kirino LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-28-219-97
+  indicator: 104.28.219.97
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 13335
+    name: CLOUDFLARENET - Cloudflare, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-28-225-223
+  indicator: 104.28.225.223
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 13335
+    name: CLOUDFLARENET - Cloudflare, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-28-251-98
+  indicator: 104.28.251.98
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 13335
+    name: CLOUDFLARENET - Cloudflare, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-28-251-99
+  indicator: 104.28.251.99
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 13335
+    name: CLOUDFLARENET - Cloudflare, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-125-103-213-41
+  indicator: 125.103.213.41
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 17506
+    name: UCOM - ARTERIA Networks Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-128-242-115-131
+  indicator: 128.242.115.131
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 2914
+    name: NTT-DATA-2914 - NTT America, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-150-136-38-110
+  indicator: 150.136.38.110
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 31898
+    name: ORACLE-BMC-31898 - Oracle Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-212-107-28-51
+  indicator: 212.107.28.51
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 41378
+    name: KirinoNET Kirino LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-216-176-239-231
+  indicator: 216.176.239.231
+  type: ipv4
+  article: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
+  notes: Network indicator published by Amazon Threat Intelligence in its ARTEX campaign report.
+  supporting_articles: []
+  reference: https://aws.amazon.com/cn/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/
+  date_added: 2026-12-10
+  network:
+    asn: 152900
+    name: ONIDEL-AS-AP - Onidel Pty Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-74-82-199-230
+  indicator: 74.82.199.230
+  type: ipv4
+  article: bitrise-artex-incident
+  campaign: Bitrise incident
+  notes: Source address documented in the Bitrise incident timeline.
+  supporting_articles: []
+  reference: https://bitrise.io/artex-incident-report
+  date_added: 2026-12-10
+  network:
+    asn: 25820
+    name: IT7NET - IT7 Networks Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-74-211-97-67
+  indicator: 74.211.97.67
+  type: ipv4
+  article: bitrise-artex-incident
+  campaign: Bitrise incident
+  notes: Source address documented in the Bitrise incident timeline.
+  supporting_articles: []
+  reference: https://bitrise.io/artex-incident-report
+  date_added: 2026-12-10
+  network:
+    asn: 25820
+    name: IT7NET - IT7 Networks Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-95-40-73-129
+  indicator: 95.40.73.129
+  type: ipv4
+  article: bitrise-artex-incident
+  campaign: Bitrise incident
+  notes: Source address documented in the Bitrise incident timeline.
+  supporting_articles: []
+  reference: https://bitrise.io/artex-incident-report
+  date_added: 2026-12-10
+  network:
+    asn: 16509
+    name: AMAZON-02 - Amazon.com, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-118-100-234-120
+  indicator: 118.100.234.120
+  type: ipv4
+  article: bitrise-artex-incident
+  campaign: Bitrise incident
+  notes: Source address documented in the Bitrise incident timeline.
+  supporting_articles: []
+  reference: https://bitrise.io/artex-incident-report
+  date_added: 2026-12-10
+  network:
+    asn: 4788
+    name: TTSSB-MY - TM TECHNOLOGY SERVICES SDN. BHD.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-197-251-16
+  indicator: 185.197.251.16
+  type: ipv4
+  article: bitrise-artex-incident
+  campaign: Bitrise incident
+  notes: Source address documented in the Bitrise incident timeline.
+  supporting_articles: []
+  reference: https://bitrise.io/artex-incident-report
+  date_added: 2026-12-10
+  network:
+    asn: 51167
+    name: CONTABO Contabo GmbH
+    basis: routing
+    checked_at: 2026-12-10
+- article: chainstack-11-03-security-incident-nov-2026
+  campaign: Chainstack incident
+  indicator: silverbullet.icu
+  type: domain
+  notes: Host referenced by the injected second-stage loader.
+  first_seen: 2026-10-26
+  id: ioc-silverbullet-icu
+  reference: https://chainstack.com/security-incident-nov-2026/
+  date_added: 2026-12-10
+  supporting_articles: []
+- article: chainstack-11-03-security-incident-nov-2026
+  campaign: Chainstack incident
+  indicator: 185.242.233.68
+  type: ipv4
+  notes: Address linked to VPN peer impersonation and attacker-operated relay traffic.
+  first_seen: 2026-10-30
+  network:
+    asn: 55933
+    name: Cloudie Limited
+    basis: report
+  id: ioc-185-242-233-68
+  reference: https://chainstack.com/security-incident-nov-2026/
+  date_added: 2026-12-10
+  supporting_articles: []
+- id: ioc-103-122-245-194
+  indicator: 103.122.245.194
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-198
+  indicator: 103.122.245.198
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-199
+  indicator: 103.122.245.199
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-204
+  indicator: 103.122.245.204
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-214
+  indicator: 103.122.245.214
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-215
+  indicator: 103.122.245.215
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-216
+  indicator: 103.122.245.216
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-217
+  indicator: 103.122.245.217
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-218
+  indicator: 103.122.245.218
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-122-245-219
+  indicator: 103.122.245.219
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 152918
+    name: LNL-AS-AP - Liberally Network LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-168-112-237
+  indicator: 104.168.112.237
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-236-172-197
+  indicator: 192.236.172.197
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-198-44-123-66
+  indicator: 198.44.123.66
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-204-44-66-81
+  indicator: 204.44.66.81
+  type: ipv4
+  article: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
+  notes: Operator infrastructure published by Check Point Research. Range-only entries are intentionally excluded.
+  supporting_articles: []
+  reference: https://research.checkpoint.com/2026/hacking-on-autopilot-inside-artex-cybercrime-campaigns/
+  date_added: 2026-12-10
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-38-20-248
+  indicator: 45.38.20.248
+  type: ipv4
+  article: clandestine-artex-banco-do-brasil-2026-12-05
+  campaign: Banco do Brasil targeting
+  notes: ARTEX operator host identified in the published open-directory investigation.
+  supporting_articles: []
+  reference: https://x.com/akaclandestine/status/2129304301818593506
+  date_added: 2026-12-10
+  network:
+    asn: 215659
+    name: MOEMOEKYUN Aokigahara SRL
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-158-220-98
+  indicator: 23.158.220.98
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 7361
+    name: DATAZONE - DataZone Networks LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-249-90
+  indicator: 23.248.249.90
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-38-244-50-120
+  indicator: 38.244.50.120
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: "ARTEX host used against South Korean financial organizations. Also in Cairn reporting: Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers. Also in ARTEX reporting"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+    - hunt-io-11-04-artex-south-korea-bank-infrastructure
+    - socprime-art-ex-detection
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+    - zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 174
+    name: COGENT-174 - Cogent Communications, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-101-53-80-20
+  indicator: 101.53.80.20
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 395793
+    name: ARISK-COMMUNICATIONS-INC - Arisk Communications inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-248-148-84
+  indicator: 103.248.148.84
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 395793
+    name: ARISK-COMMUNICATIONS-INC - Arisk Communications inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-124-155-252-63
+  indicator: 124.155.252.63
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 9304
+    name: HUTCHISON-AS-AP - HGC Global Communications Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-201-79-246
+  indicator: 154.201.79.246
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles:
+    - zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 402506
+    name: ZENIX - Zenixcloud
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-203-160-133-172
+  indicator: 203.160.133.172
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 131429
+    name: MOBIFONE-AS-VN - MOBIFONE Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-205-214-59-31
+  indicator: 205.214.59.31
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles:
+    - zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 3257
+    name: GTT-BACKBONE GTT Communications Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-209-209-85-38
+  indicator: 209.209.85.38
+  type: ipv4
+  article: crowdstrike-10-07-unknown-threat-actor-uses-artex-to-target-south-korean-finance
+  campaign: Unattributed (Korea finance)
+  notes: Proxy addresses in the South Korea campaign
+  supporting_articles: []
+  reference: https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/
+  date_added: 2026-12-10
+  network:
+    asn: 215748
+    name: Westeros Westeros Communications (THAILAND) CO., LTD.
+    basis: routing
+    checked_at: 2026-12-10
 - article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
   campaign: VAPOR PANDA
   indicator: nginxmysql.com
@@ -6,6 +652,26 @@
   supporting_articles:
     - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
   id: ioc-nginxmysql-com
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: sqlserver-sqlite.com
+  type: domain
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  id: ioc-sqlserver-sqlite-com
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: www.ddduuuppp.com
+  type: domain
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  id: ioc-www-ddduuuppp-com
   reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
   date_added: 2026-12-10
 - article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
@@ -25,16 +691,6 @@
   date_added: 2026-12-10
 - article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
   campaign: VAPOR PANDA
-  indicator: sqlserver-sqlite.com
-  type: domain
-  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
-  supporting_articles:
-    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
-  id: ioc-sqlserver-sqlite-com
-  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
-  date_added: 2026-12-10
-- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
-  campaign: VAPOR PANDA
   indicator: 89.46.234.50
   type: ipv4
   notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
@@ -46,16 +702,6 @@
     basis: routing
     checked_at: 2026-12-10
   id: ioc-89-46-234-50
-  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
-  date_added: 2026-12-10
-- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
-  campaign: VAPOR PANDA
-  indicator: www.ddduuuppp.com
-  type: domain
-  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
-  supporting_articles:
-    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
-  id: ioc-www-ddduuuppp-com
   reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
   date_added: 2026-12-10
 - article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
@@ -86,56 +732,1610 @@
   id: ioc-84-75-40-95
   reference: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
   date_added: 2026-12-10
-- article: nviso-artex-fog0003-zqagent
-  campaign: ZQAgent
-  indicator: 37.122.150.15
+  supporting_articles: []
+- id: ioc-45-145-228-25
+  indicator: 45.145.228.25
   type: ipv4
-  notes: ZQAgent command-and-control infrastructure identified by NVISO.
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
   network:
-    asn: 215381
-    name: RockHoster ROCKHOSTER PRIVATE LIMITED
+    asn: 139659
+    name: LUCID-AS-AP - LUCIDACLOUD LIMITED
     basis: routing
     checked_at: 2026-12-10
-  id: ioc-37-122-150-15
-  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
-  date_added: 2026-12-10
-- article: nviso-artex-fog0003-zqagent
-  campaign: ZQAgent
-  indicator: bloonspace.com
-  type: domain
-  notes: ZQAgent command-and-control infrastructure identified by NVISO.
-  id: ioc-bloonspace-com
-  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
-  date_added: 2026-12-10
-- article: chainstack-11-03-security-incident-nov-2026
-  campaign: Chainstack incident
-  indicator: 185.242.233.68
+- id: ioc-82-158-88-233
+  indicator: 82.158.88.233
   type: ipv4
-  notes: Address linked to VPN peer impersonation and attacker-operated relay traffic.
-  first_seen: 2026-10-30
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
   network:
-    asn: 55933
-    name: Cloudie Limited
-    basis: report
-  id: ioc-185-242-233-68
-  reference: https://chainstack.com/security-incident-nov-2026/
-  date_added: 2026-12-10
-- article: chainstack-11-03-security-incident-nov-2026
-  campaign: Chainstack incident
-  indicator: silverbullet.icu
-  type: domain
-  notes: Host referenced by the injected second-stage loader.
-  first_seen: 2026-10-26
-  id: ioc-silverbullet-icu
-  reference: https://chainstack.com/security-incident-nov-2026/
-  date_added: 2026-12-10
-- article: greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf
-  campaign: PaperCut campaign
-  indicator: 45.142.193.132
+    asn: 402506
+    name: ZENIX - Zenixcloud
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-88-229-22-232
+  indicator: 88.229.22.232
   type: ipv4
-  notes: Source reported by GreyNoise as coordinating or executing the campaign.
-  id: ioc-45-142-193-132
-  reference: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 47331
+    name: TTNET TTNet A.S.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-102-216-154-102
+  indicator: 102.216.154.102
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 329014
+    name: Vilcom Networks Limited - Vilcom Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-54-154-32
+  indicator: 103.54.154.32
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 10111
+    name: ZEONET-AS-AP - Zeofast Network
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-54-154-40
+  indicator: 103.54.154.40
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 10111
+    name: ZEONET-AS-AP - Zeofast Network
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-36-136-23
+  indicator: 154.36.136.23
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-36-136-197
+  indicator: 154.36.136.197
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-64-252-77
+  indicator: 154.64.252.77
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+    - workos-art-ex-incident-bulletin
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-169-128-55-214
+  indicator: 169.128.55.214
+  type: ipv4
+  article: datadog-security-labs-11-09-artex-agentic-attacks-aws-environments
+  notes: ARTEX activity in AWS environments
+  supporting_articles: []
+  reference: https://securitylabs.datadoghq.com/articles/artex-agentic-attacks-aws-environments/
+  date_added: 2026-12-10
+  network:
+    asn: 1405
+    name: CAELUS-AS - Caelus Technology LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-seize-the-means-comrade-duckdns-org
+  indicator: seize-the-means-comrade.duckdns.org
+  type: domain
+  article: etugen-11-13-staging-server-llm-token-heist
+  notes: Operator staging and relay infrastructure published by Etugen.
+  supporting_articles: []
+  reference: https://etugen.io/blog/staging-server-llm-token-heist/
+  date_added: 2026-12-10
+- id: ioc-31-58-77-28
+  indicator: 31.58.77.28
+  type: ipv4
+  article: etugen-11-13-staging-server-llm-token-heist
+  notes: Operator staging and relay infrastructure published by Etugen.
+  supporting_articles: []
+  reference: https://etugen.io/blog/staging-server-llm-token-heist/
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-62-84-98-53
+  indicator: 62.84.98.53
+  type: ipv4
+  article: etugen-11-13-staging-server-llm-token-heist
+  notes: Operator staging and relay infrastructure published by Etugen.
+  supporting_articles: []
+  reference: https://etugen.io/blog/staging-server-llm-token-heist/
+  date_added: 2026-12-10
+  network:
+    asn: 216071
+    name: VDSINA SERVERS TECH FZCO
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-207-5-195-93
+  indicator: 207.5.195.93
+  type: ipv4
+  article: eye-security-machine-speed
+  notes: Source address observed in Eye Security’s incident response report.
+  supporting_articles: []
+  reference: https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/
+  date_added: 2026-12-10
+  network:
+    asn: 399647
+    name: RUMBLE - Rumble USA Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-227-197-229
+  indicator: 23.227.197.229
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29802
+    name: HVC-AS - HIVELOCITY, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-227-198-206
+  indicator: 23.227.198.206
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29802
+    name: HVC-AS - HIVELOCITY, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-31-226-238
+  indicator: 31.31.226.238
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 56566
+    name: SATT-AS SATT a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-34-156-218-56
+  indicator: 34.156.218.56
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 396982
+    name: GOOGLE-CLOUD-PLATFORM - Google LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-5-45-97
+  indicator: 45.5.45.97
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 266107
+    name: AS266107 - EVEN TELECOM
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-71-45-246
+  indicator: 45.71.45.246
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 265830
+    name: AS265830 - FULL CONECTION LTDA
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-161-237-184
+  indicator: 45.161.237.184
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 61512
+    name: AS61512 - GIG@NET SOCIEDAD ANONIMA
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-172-90-130
+  indicator: 45.172.90.130
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 265570
+    name: AS265570 - INALAMBRICO DEDICADO S.A. DE C.V.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-23-55-118
+  indicator: 46.23.55.118
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 197296
+    name: UNITED_NETWORKS_SE United Networks SE
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-23-55-171
+  indicator: 46.23.55.171
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 197296
+    name: UNITED_NETWORKS_SE United Networks SE
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-33-102-18
+  indicator: 46.33.102.18
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29208
+    name: QUANTCOM-AS Quantcom, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-167-234-222
+  indicator: 46.167.234.222
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 16019
+    name: VODAFONE-CZ-AS Vodafone Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-175-172-34
+  indicator: 46.175.172.34
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 50590
+    name: Netberry-AS PE "NETBERRY"
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-49-238-57-250
+  indicator: 49.238.57.250
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 131210
+    name: YASHTEL1-AS-AP - 2713/4 lakshmi building adipampa road v.v.mohalla
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-59-126-49-238
+  indicator: 59.126.49.238
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-60-249-180-219
+  indicator: 60.249.180.219
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-66-165-246-73
+  indicator: 66.165.246.73
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29802
+    name: HVC-AS - HIVELOCITY, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-80-78-226-43
+  indicator: 80.78.226.43
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 39184
+    name: UltraNET-AS UltraNET Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-80-250-56-25
+  indicator: 80.250.56.25
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 43513
+    name: NANO-AS Sia Nano IT
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-80-253-237-154
+  indicator: 80.253.237.154
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 44206
+    name: SIBSET-KRS-AS Sibirskie Seti Ltd.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-81-177-186-247
+  indicator: 81.177.186.247
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 199833
+    name: UgSelhoz-AS OOO SET
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-84-245-108-83
+  indicator: 84.245.108.83
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 5578
+    name: AS-BENESTRA SWAN, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-87-229-96-242
+  indicator: 87.229.96.242
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29278
+    name: RACKHOST-HU-AS Rackhost Zrt.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-87-255-201-8
+  indicator: 87.255.201.8
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 200590
+    name: asnls NLS Kazakhstan LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-89-28-166-14
+  indicator: 89.28.166.14
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 41302
+    name: MART-AS KVS Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-89-40-206-70
+  indicator: 89.40.206.70
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 9009
+    name: M247 M247 Europe SRL
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-89-203-148-103
+  indicator: 89.203.148.103
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 25512
+    name: CDT-AS CD-Telematika a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-91-92-103-116
+  indicator: 91.92.103.116
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 39251
+    name: NETGUARD NETGUARD LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-91-103-248-111
+  indicator: 91.103.248.111
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 201884
+    name: am-ispsupport ISP SUPPORT LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-91-205-93-210
+  indicator: 91.205.93.210
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 203488
+    name: DALUNET DaLuNET s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-91-234-162-115
+  indicator: 91.234.162.115
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 21430
+    name: WIA-AS WIA spol. s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-93-183-128-31
+  indicator: 93.183.128.31
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 25374
+    name: ESCOMBG-AS ESCOM Ltd. - Haskovo
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-158-45-246
+  indicator: 103.158.45.246
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 141308
+    name: BYTRIXNP-AS - Bytrix Net Pvt. Ltd.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-109-120-37-30
+  indicator: 109.120.37.30
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 47165
+    name: OMKC-AS Omskie kabelnye seti Ltd.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-109-237-233-52
+  indicator: 109.237.233.52
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 50449
+    name: RU-KVANTZ Limited Liability Company "Kvant"
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-112-120-34-17
+  indicator: 112.120.34.17
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 4760
+    name: HKTIMS-AP - HKT Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-121-143-99-191
+  indicator: 121.143.99.191
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 4766
+    name: KIXS-AS-KR-KR - Korea Telecom
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-122-45-170-63
+  indicator: 122.45.170.63
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 17858
+    name: POWERVIS-AS-KR-KR - LG POWERCOMM
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-122-117-135-202
+  indicator: 122.117.135.202
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-128-0-182-166
+  indicator: 128.0.182.166
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 30764
+    name: PODA-AS PODA a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-146-70-100-98
+  indicator: 146.70.100.98
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 9009
+    name: M247 M247 Europe SRL
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-146-70-143-155
+  indicator: 146.70.143.155
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 9009
+    name: M247 M247 Europe SRL
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-149-255-35-138
+  indicator: 149.255.35.138
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29802
+    name: HVC-AS - HIVELOCITY, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-151-237-57-129
+  indicator: 151.237.57.129
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 200845
+    name: AVATEL-AS AVATEL TELECOM, SA
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-167-250-91-129
+  indicator: 167.250.91.129
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 262715
+    name: AS262715 - Caezar Provedor de Internet EIRELI
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-172-82-66-119
+  indicator: 172.82.66.119
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 49683
+    name: MASSIVEGRID MASSIVEGRID LTD
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-176-62-228-82
+  indicator: 176.62.228.82
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 49985
+    name: IP4ISP IP4ISP z.s.p.o
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-176-62-229-206
+  indicator: 176.62.229.206
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 49985
+    name: IP4ISP IP4ISP z.s.p.o
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-176-121-7-75
+  indicator: 176.121.7.75
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 41244
+    name: ZMM-AS Zahidna Multyservisna Merezha, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-176-226-140-53
+  indicator: 176.226.140.53
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 8369
+    name: INTERSVYAZ-AS Intersvyaz-2 JSC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-177-52-118-155
+  indicator: 177.52.118.155
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 262445
+    name: AS262445 - SulDigital Internet Ltda ME
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-177-129-204-54
+  indicator: 177.129.204.54
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 262940
+    name: AS262940 - Silva & Goncalves Informatica Ltda
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-178-72-246-229
+  indicator: 178.72.246.229
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 41046
+    name: NEJTV-AS O2 Czech Republic, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-178-77-217-52
+  indicator: 178.77.217.52
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 16019
+    name: VODAFONE-CZ-AS Vodafone Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-181-188-202-22
+  indicator: 181.188.202.22
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 52468
+    name: AS52468 - UFINET PANAMA S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-19-2-152
+  indicator: 185.19.2.152
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 204666
+    name: TLAPNET-CZ Jiri Tlapak
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-25-249-207
+  indicator: 185.25.249.207
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 60791
+    name: HGDATA HGdata s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-52-173-122
+  indicator: 185.52.173.122
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 202131
+    name: Wave-net ISP Alliance a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-67-78-178
+  indicator: 185.67.78.178
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 62104
+    name: CSISP Computer Service Internet Service Provider S.L.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-74-60-80
+  indicator: 185.74.60.80
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 204666
+    name: TLAPNET-CZ Jiri Tlapak
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-90-164-4
+  indicator: 185.90.164.4
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 35493
+    name: Belnet Belnet Snina, s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-90-164-218
+  indicator: 185.90.164.218
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 35493
+    name: Belnet Belnet Snina, s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-93-93-158
+  indicator: 185.93.93.158
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 41676
+    name: JMDI JMDI Jacek Maleszko
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-152-181-15
+  indicator: 185.152.181.15
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 39201
+    name: wavecom WaveCom Informatikai Kft.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-160-21-61
+  indicator: 185.160.21.61
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 51661
+    name: ALLSTARNET UVT Internet s.r.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-15-92-155
+  indicator: 187.15.92.155
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 147049
+    name: PACKETHUBSA-AS-AP - PacketHub S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-15-95-47
+  indicator: 187.15.95.47
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 147049
+    name: PACKETHUBSA-AS-AP - PacketHub S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-103-56-47
+  indicator: 187.103.56.47
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 262807
+    name: AS262807 - Redfox Telecomunicacoes Ltda.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-188-75-131-212
+  indicator: 188.75.131.212
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 196735
+    name: AS-JONCZ PODA a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-188-75-152-58
+  indicator: 188.75.152.58
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 196735
+    name: AS-JONCZ PODA a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-188-120-212-214
+  indicator: 188.120.212.214
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 49985
+    name: IP4ISP IP4ISP z.s.p.o
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-188-130-130-111
+  indicator: 188.130.130.111
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 201179
+    name: TERALINETELECOM-AS Teraline Telecom LLP
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-189-1-185-123
+  indicator: 189.1.185.123
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 28667
+    name: AS28667 - VERO S.A
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-190-47-106-10
+  indicator: 190.47.106.10
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 22047
+    name: AS22047 - VTR BANDA ANCHA S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-191-187-225-252
+  indicator: 191.187.225.252
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 28573
+    name: AS28573 - Claro NXT Telecomunicacoes Ltda
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-86-97-83
+  indicator: 193.86.97.83
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 13036
+    name: TMOBILE-CZ T-Mobile Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-86-97-86
+  indicator: 193.86.97.86
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 13036
+    name: TMOBILE-CZ T-Mobile Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-86-97-89
+  indicator: 193.86.97.89
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 13036
+    name: TMOBILE-CZ T-Mobile Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-86-97-133
+  indicator: 193.86.97.133
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 13036
+    name: TMOBILE-CZ T-Mobile Czech Republic a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-228-206-214
+  indicator: 193.228.206.214
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 62240
+    name: Clouvider Clouvider Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-194-1-227-97
+  indicator: 194.1.227.97
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 5578
+    name: AS-BENESTRA SWAN, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-197-248-143-246
+  indicator: 197.248.143.246
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 37061
+    name: Safaricom Limited - Safaricom Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-202-126-93-163
+  indicator: 202.126.93.163
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 9484
+    name: MOBINET-AS-MN - Mobinet LLC. AS Mobinet Internet Service Provider
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-211-21-221-71
+  indicator: 211.21.221.71
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-211-73-189-137
+  indicator: 211.73.189.137
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 18049
+    name: TINP-TW - Taiwan Infrastructure Network Technologie
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-211-73-189-140
+  indicator: 211.73.189.140
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 18049
+    name: TINP-TW - Taiwan Infrastructure Network Technologie
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-211-75-35-49
+  indicator: 211.75.35.49
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-212-49-22-46
+  indicator: 212.49.22.46
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3327
+    name: CITIC CITIC Telecom CPC Netherlands B.V.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-212-81-208-106
+  indicator: 212.81.208.106
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3262
+    name: SARENET SAREnet, S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-212-158-152-61
+  indicator: 212.158.152.61
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 25248
+    name: BlueTone-AS RADIOKOMUNIKACE a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-212-158-152-157
+  indicator: 212.158.152.157
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 25248
+    name: BlueTone-AS RADIOKOMUNIKACE a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-213-81-174-19
+  indicator: 213.81.174.19
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 6855
+    name: SK-TELEKOM Slovak Telekom, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-213-184-245-27
+  indicator: 213.184.245.27
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 42772
+    name: A1-BY-AS Unitary enterprise A1
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-213-191-117-153
+  indicator: 213.191.117.153
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 29208
+    name: QUANTCOM-AS Quantcom, a.s.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-216-183-125-200
+  indicator: 216.183.125.200
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 62240
+    name: Clouvider Clouvider Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-216-183-125-201
+  indicator: 216.183.125.201
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 62240
+    name: Clouvider Clouvider Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-83-251-183
+  indicator: 220.83.251.183
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 4766
+    name: KIXS-AS-KR-KR - Korea Telecom
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-117-140-186
+  indicator: 220.117.140.186
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 4766
+    name: KIXS-AS-KR-KR - Korea Telecom
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-132-193-35
+  indicator: 220.132.193.35
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-133-207-128
+  indicator: 220.133.207.128
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-134-98-202
+  indicator: 220.134.98.202
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 3462
+    name: HINET - Data Communication Business Group
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-220-174-100-46
+  indicator: 220.174.100.46
+  type: ipv4
+  article: fbi-ic3-psa261205
+  notes: "Address the FBI lists for Super Intelligence-enabled agentic attacks (ARTEX and similar frameworks) seen since October 2026. The FBI notes cloud and VPS addresses get reassigned: corroborate before blocking"
+  supporting_articles: []
+  reference: https://www.ic3.gov/PSA/2026/PSA261205
+  date_added: 2026-12-10
+  network:
+    asn: 4134
+    name: CHINANET-BACKBONE - No.31,Jin-rong Street
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-b8t-shop
+  indicator: b8t.shop
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-cdn-js-static-com
+  indicator: cdn.js-static.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-cdn-netlfjs-com
+  indicator: cdn.netlfjs.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-js-static-com
+  indicator: js-static.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-jsnetlify-com
+  indicator: jsnetlify.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: medbooksource.com
+  type: domain
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  id: ioc-medbooksource-com
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+  supporting_articles: []
+- id: ioc-netlifyjs-com
+  indicator: netlifyjs.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-newssjs-com
+  indicator: newssjs.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- id: ioc-static-js-com
+  indicator: static-js.com
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: traffic-analyzer.net
+  type: domain
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  id: ioc-traffic-analyzer-net
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+  supporting_articles: []
+- id: ioc-x1opay-co
+  indicator: x1opay.co
+  type: domain
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
 - article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   campaign: Retail card-skimming campaign
@@ -150,32 +2350,21 @@
   id: ioc-155-254-22-215
   reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
-- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
-  campaign: Retail card-skimming campaign
-  indicator: 209.126.4.170
+  supporting_articles: []
+- id: ioc-172-245-89-137
+  indicator: 172.245.89.137
   type: ipv4
-  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
-  network:
-    asn: 40021
-    name: CONTABO-40021 - Contabo Inc.
-    basis: routing
-    checked_at: 2026-12-10
-  id: ioc-209-126-4-170
+  article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Gambit retail card-theft operator (Hermes, Strix and Cairn)
+  notes: Skimmer host
+  supporting_articles: []
   reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
-- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
-  campaign: Retail card-skimming campaign
-  indicator: 213.21.239.62
-  type: ipv4
-  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
   network:
-    asn: 211443
-    name: SINOWORLDWIDE SINO WORLDWIDE TRADING LIMITED
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
     basis: routing
     checked_at: 2026-12-10
-  id: ioc-213-21-239-62
-  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
-  date_added: 2026-12-10
 - article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   campaign: Retail card-skimming campaign
   indicator: 172.245.224.188
@@ -189,22 +2378,730 @@
   id: ioc-172-245-224-188
   reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
+  supporting_articles: []
 - article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   campaign: Retail card-skimming campaign
-  indicator: medbooksource.com
-  type: domain
+  indicator: 209.126.4.170
+  type: ipv4
   notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
-  id: ioc-medbooksource-com
+  network:
+    asn: 40021
+    name: CONTABO-40021 - Contabo Inc.
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-209-126-4-170
   reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
+  supporting_articles: []
 - article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   campaign: Retail card-skimming campaign
-  indicator: traffic-analyzer.net
-  type: domain
+  indicator: 213.21.239.62
+  type: ipv4
   notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
-  id: ioc-traffic-analyzer-net
+  network:
+    asn: 211443
+    name: SINOWORLDWIDE SINO WORLDWIDE TRADING LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-213-21-239-62
   reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   date_added: 2026-12-10
+  supporting_articles: []
+- article: greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf
+  campaign: PaperCut campaign
+  indicator: 45.142.193.132
+  type: ipv4
+  notes: Source reported by GreyNoise as coordinating or executing the campaign.
+  id: ioc-45-142-193-132
+  reference: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  date_added: 2026-12-10
+  network:
+    asn: 213388
+    name: IIC-AS IIC RAIL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+  supporting_articles: []
+- id: ioc-45-158-196-75
+  indicator: 45.158.196.75
+  type: ipv4
+  article: greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf
+  campaign: PaperCut campaign
+  notes: Source reported by GreyNoise as executing the PaperCut campaign.
+  supporting_articles: []
+  reference: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  date_added: 2026-12-10
+  network:
+    asn: 207461
+    name: host-industry HOSTING INDUSTRY LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-112-213-124-132
+  indicator: 112.213.124.132
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-112-213-124-159
+  indicator: 112.213.124.159
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-112-213-124-163
+  indicator: 112.213.124.163
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-134-122-200-114
+  indicator: 134.122.200.114
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-134-122-200-115
+  indicator: 134.122.200.115
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-134-122-200-116
+  indicator: 134.122.200.116
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-163-167-5
+  indicator: 192.163.167.5
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-163-167-6
+  indicator: 192.163.167.6
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-163-167-7
+  indicator: 192.163.167.7
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-163-167-10
+  indicator: 192.163.167.10
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-229-115-229
+  indicator: 192.229.115.229
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-192-229-115-230
+  indicator: 192.229.115.230
+  type: ipv4
+  article: hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion
+  notes: Infrastructure published by Hunt.io for the documented government intrusion activity.
+  supporting_articles: []
+  reference: https://hunt.io/blog/chinese-operators-claude-deepseek-government-intrusion
+  date_added: 2026-12-10
+  network:
+    asn: 138995
+    name: ANTBOX1-AS-AP - Antbox Networks Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-redhatupdating432-dnsrd-com
+  indicator: redhatupdating432.dnsrd.com
+  type: domain
+  article: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  campaign: Hermes operator against Thailand's Ministry of Finance (Hades, VShell)
+  notes: Resolves to the staging server 43.246.208.207 (predates the Hermes activity)
+  supporting_articles: []
+  reference: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  date_added: 2026-12-10
+- id: ioc-43-246-208-207
+  indicator: 43.246.208.207
+  type: ipv4
+  article: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  campaign: Hermes operator against Thailand's Ministry of Finance (Hades, VShell)
+  notes: Staging server with open directories (Hermes results, Hades and VShell builds), VShell C2 on 21083, Hades Windows C2 on 443, Hermes web UI on 8878; AS132883 TOPIDC, Hong Kong
+  supporting_articles: []
+  reference: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  date_added: 2026-12-10
+  network:
+    asn: 132883
+    name: TOPWAY-AS-AP - TOPWAY GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-97-0-57
+  indicator: 103.97.0.57
+  type: ipv4
+  article: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  campaign: Hermes operator against Thailand's Ministry of Finance (Hades, VShell)
+  notes: SSH client of the Hermes environment, connecting to 43.246.208.207; AS133073, Hong Kong
+  supporting_articles: []
+  reference: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  date_added: 2026-12-10
+  network:
+    asn: 133073
+    name: SZKF-AS-AP - TELEGLOBAL COMMUNICATION SERVICES LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-118-107-222-232
+  indicator: 118.107.222.232
+  type: ipv4
+  article: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  campaign: Hermes operator against Thailand's Ministry of Finance (Hades, VShell)
+  notes: Same CN=www certificate family as the staging server; AS55720, Malaysia
+  supporting_articles: []
+  reference: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  date_added: 2026-12-10
+  network:
+    asn: 55720
+    name: GIGABIT-MY - Gigabit Hosting Sdn Bhd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-202-181-27-115
+  indicator: 202.181.27.115
+  type: ipv4
+  article: hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
+  campaign: Hermes operator against Thailand's Ministry of Finance (Hades, VShell)
+  notes: Hades Linux C2 on 12443; AS134196, Hong Kong
+  supporting_articles: []
+  reference: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
+  date_added: 2026-12-10
+  network:
+    asn: 134196
+    name: ANYUN-INTERNET-TECHNOLOGY-HK-CO-LIMITED - ANYUN INTERNET TECHNOLOGY (HK) CO.,LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-226-250
+  indicator: 23.248.226.250
+  type: ipv4
+  article: hunt-io-11-04-artex-south-korea-bank-infrastructure
+  notes: ARTEX-associated operator infrastructure identified by Hunt.io. Network base addresses are excluded.
+  supporting_articles:
+    - zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  reference: https://hunt.io/blog/artex-south-korea-bank-infrastructure
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-130-94-31-86
+  indicator: 130.94.31.86
+  type: ipv4
+  article: hunt-io-11-04-artex-south-korea-bank-infrastructure
+  notes: ARTEX-associated operator infrastructure identified by Hunt.io. Network base addresses are excluded.
+  supporting_articles: []
+  reference: https://hunt.io/blog/artex-south-korea-bank-infrastructure
+  date_added: 2026-12-10
+  network:
+    asn: 154177
+    name: LIGHT4-AS-AP - LIGHT NODE LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-251-11-39
+  indicator: 156.251.11.39
+  type: ipv4
+  article: hunt-io-11-04-artex-south-korea-bank-infrastructure
+  notes: ARTEX-associated operator infrastructure identified by Hunt.io. Network base addresses are excluded.
+  supporting_articles: []
+  reference: https://hunt.io/blog/artex-south-korea-bank-infrastructure
+  date_added: 2026-12-10
+  network:
+    asn: 399077
+    name: TERAEXCH - Tcloudnet
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-178-159-122
+  indicator: 193.178.159.122
+  type: ipv4
+  article: huntback-11-23-numa-ukraine-municipal-platform
+  notes: Source infrastructure documented in Huntback’s incident investigation.
+  supporting_articles: []
+  reference: https://huntback.io/blog/ai-agent-ukraine-police-network-municipal-platform-breach
+  date_added: 2026-12-10
+  network:
+    asn: 218974
+    name: UFO-TECHNOLOGIES-LIMITED UFO TECHNOLOGIES LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-223-55-96
+  indicator: 104.223.55.96
+  type: ipv4
+  article: jpcert-12-10-aof-attack-infrastructure
+  notes: Attack infrastructure highlighted in JPCERT/CC’s long-term tracking report.
+  supporting_articles: []
+  reference: https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html
+  date_added: 2026-12-10
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-207-241-172-54
+  indicator: 207.241.172.54
+  type: ipv4
+  article: jpcert-12-10-aof-attack-infrastructure
+  notes: Attack infrastructure highlighted in JPCERT/CC’s long-term tracking report.
+  supporting_articles: []
+  reference: https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html
+  date_added: 2026-12-10
+  network:
+    asn: 206216
+    name: ADVIN-AS Advin Services LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-56-206-187
+  indicator: 31.56.206.187
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Sep 27-Oct 20, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-59-92-155
+  indicator: 31.59.92.155
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Oct 4-20, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56594
+    name: cb-byo-ip CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-46-8-227-73
+  indicator: 46.8.227.73
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Sep 27-Oct 19, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-64-44-24-195
+  indicator: 64.44.24.195
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, from Oct 15, 2026"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 20278
+    name: NEXEON - Nexeon Technologies, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-94-183-184-98
+  indicator: 94.183.184.98
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Oct 13-19, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-94-183-184-254
+  indicator: 94.183.184.254
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Oct 3-20, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-95-182-99-112
+  indicator: 95.182.99.112
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  campaign: NorForge AIA0001 (Chinese-language, e-commerce access)
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Oct 4-19, 2026. Matches the partly redacted address of a NorForge AIA0001 Cairn panel on port 8000"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-176-65-144-71
+  indicator: 176.65.144.71
+  type: ipv4
+  article: jpcert-at-2026-0030-unauthorized-access
+  notes: "Case E: attacks with AI pentest platforms (Cairn, CyberStrikeAI, ARTEX) on Japanese web apps and WSUS servers, Sep 23-Oct 17, 2026"
+  supporting_articles:
+    - anchor-japan-art-ex-infrastructure
+    - jpcert-12-10-aof-attack-infrastructure
+  reference: https://www.jpcert.or.jp/at/2026/at260030.html
+  date_added: 2026-12-10
+  network:
+    asn: 209413
+    name: DEDIK-CH DEDIK SERVICES LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-234-26-163
+  indicator: 104.234.26.163
+  type: ipv4
+  article: kaspersky-securelist-11-02-121715
+  campaign: CyberStrikeAI education campaign
+  notes: CyberStrikeAI campaign infrastructure published by Kaspersky Securelist.
+  supporting_articles: []
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  date_added: 2026-12-10
+  network:
+    asn: 134677
+    name: IDC-AS-AP - Dromatics Systems Pte Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-186-245-144
+  indicator: 185.186.245.144
+  type: ipv4
+  article: kaspersky-securelist-11-02-121715
+  campaign: CyberStrikeAI education campaign
+  notes: CyberStrikeAI campaign infrastructure published by Kaspersky Securelist.
+  supporting_articles: []
+  reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
+  date_added: 2026-12-10
+  network:
+    asn: 40824
+    name: WZ-US-40824 - Webzilla Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-144-172-64-60
+  indicator: 144.172.64.60
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: Storm-0940 sign-ins, password spray and Graph activity
+  supporting_articles:
+    - socprime-art-ex-detection
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 14956
+    name: ROUTERHOSTING - RouterHosting LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-144-172-64-99
+  indicator: 144.172.64.99
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: Storm-0940 sign-ins, password spray and Graph activity
+  supporting_articles:
+    - guardz-10-27-artex-agentic-ai-framework
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 14956
+    name: ROUTERHOSTING - RouterHosting LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-144-172-64-128
+  indicator: 144.172.64.128
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: Storm-0940 sign-ins, password spray and Graph activity
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 14956
+    name: ROUTERHOSTING - RouterHosting LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-15-88-186
+  indicator: 187.15.88.186
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: VPN exits, relevant to October 15 and 16, 2026 only
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 212238
+    name: CDNEXT Datacamp Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-15-89-186
+  indicator: 187.15.89.186
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: VPN exits, relevant to October 15 and 16, 2026 only
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 212238
+    name: CDNEXT Datacamp Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-187-15-90-217
+  indicator: 187.15.90.217
+  type: ipv4
+  article: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
+  campaign: Storm-0940
+  notes: VPN exits, relevant to October 15 and 16, 2026 only
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/
+  date_added: 2026-12-10
+  network:
+    asn: 212238
+    name: CDNEXT Datacamp Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-65-87-223-26
+  indicator: 65.87.223.26
+  type: ipv4
+  article: microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  notes: Attack infrastructure published by Microsoft Threat Intelligence.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  date_added: 2026-12-10
+  network:
+    asn: 203662
+    name: PL-3K33 3K33 sp. z o.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-157-22-126-128
+  indicator: 157.22.126.128
+  type: ipv4
+  article: microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  notes: Attack infrastructure published by Microsoft Threat Intelligence.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  date_added: 2026-12-10
+  network:
+    asn: 213954
+    name: GTS-AS Global Transit Systems LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-199-19-77-18
+  indicator: 199.19.77.18
+  type: ipv4
+  article: microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  notes: Attack infrastructure published by Microsoft Threat Intelligence.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  date_added: 2026-12-10
+  network:
+    asn: 203662
+    name: PL-3K33 3K33 sp. z o.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-199-19-77-84
+  indicator: 199.19.77.84
+  type: ipv4
+  article: microsoft-threat-intelligence-11-05-threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets
+  notes: Attack infrastructure published by Microsoft Threat Intelligence.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/05/threat-actors-use-agentic-ai-tooling-to-find-and-abuse-exposed-secrets/
+  date_added: 2026-12-10
+  network:
+    asn: 203662
+    name: PL-3K33 3K33 sp. z o.o.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-77-229-35
+  indicator: 31.77.229.35
+  type: ipv4
+  article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  notes: ARTEX servers
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+  network:
+    asn: 218877
+    name: GUARD Samuel Dierich
+    basis: routing
+    checked_at: 2026-12-10
+- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  indicator: 85.11.167.52
+  type: ipv4
+  notes: Command-and-control server documented by Microsoft.
+  first_seen: 2026-11-04
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 197170
+    name: TECHTIES-AS TechTies Inc.
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-85-11-167-52
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+- id: ioc-85-11-168-45
+  indicator: 85.11.168.45
+  type: ipv4
+  article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  notes: ARTEX servers
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+  network:
+    asn: 207144
+    name: BG-SOFCOMPANY-AS SOFCOMPANY Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-91-92-240-238
+  indicator: 91.92.240.238
+  type: ipv4
+  article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  notes: ARTEX servers
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+  network:
+    asn: 6461
+    name: ZAYO-6461 - Zayo Bandwidth
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-178-16-54-129
+  indicator: 178.16.54.129
+  type: ipv4
+  article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  notes: ARTEX servers
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+  network:
+    asn: 6461
+    name: ZAYO-6461 - Zayo Bandwidth
+    basis: routing
+    checked_at: 2026-12-10
 - article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
   campaign: Storm-3358
   indicator: 199.19.95.66
@@ -253,19 +3150,799 @@
   id: ioc-199-19-95-68
   reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
   date_added: 2026-12-10
-- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
-  campaign: Storm-3358
-  indicator: 85.11.167.52
+- article: nviso-artex-fog0003-zqagent
+  campaign: ZQAgent
+  indicator: bloonspace.com
+  type: domain
+  notes: ZQAgent command-and-control infrastructure identified by NVISO.
+  id: ioc-bloonspace-com
+  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
+  date_added: 2026-12-10
+  supporting_articles: []
+- article: nviso-artex-fog0003-zqagent
+  campaign: ZQAgent
+  indicator: 37.122.150.15
   type: ipv4
-  notes: Command-and-control server documented by Microsoft.
-  first_seen: 2026-11-04
-  supporting_articles:
-    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ZQAgent command-and-control infrastructure identified by NVISO.
   network:
-    asn: 197170
-    name: TECHTIES-AS TechTies Inc.
+    asn: 215381
+    name: RockHoster ROCKHOSTER PRIVATE LIMITED
     basis: routing
     checked_at: 2026-12-10
-  id: ioc-85-11-167-52
-  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  id: ioc-37-122-150-15
+  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
   date_added: 2026-12-10
+  supporting_articles: []
+- id: ioc-203-175-125-189
+  indicator: 203.175.125.189
+  type: ipv4
+  article: oasis-security-05-28-hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  campaign: Hephaestus
+  notes: Hephaestus campaign infrastructure published by Oasis Security.
+  supporting_articles: []
+  reference: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+  date_added: 2026-12-10
+  network:
+    asn: 139952
+    name: TRIDATA-AS-ID - PT Trisari Data Indonusa
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-3-111-51-43
+  indicator: 3.111.51.43
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 16509
+    name: AMAZON-02 - Amazon.com, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-49-77-53-54
+  indicator: 49.77.53.54
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 4134
+    name: CHINANET-BACKBONE - No.31,Jin-rong Street
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-68-210-145-158
+  indicator: 68.210.145.158
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 8075
+    name: MICROSOFT-CORP-MSN-AS-BLOCK - Microsoft Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-52-155-138
+  indicator: 103.52.155.138
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 401701
+    name: COGNETCLOUD-2 - cognetcloud INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-219-250-32
+  indicator: 104.219.250.32
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 22612
+    name: NAMECHEAP-NET - Namecheap, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-121-237-115-93
+  indicator: 121.237.115.93
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 4134
+    name: CHINANET-BACKBONE - No.31,Jin-rong Street
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-146-38-170
+  indicator: 156.146.38.170
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 60068
+    name: CDN77 Datacamp Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-162-35-180-125
+  indicator: 162.35.180.125
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 19318
+    name: IS-AS-1 - Interserver, Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-186-244-215-55
+  indicator: 186.244.215.55
+  type: ipv4
+  article: previdian-11-16-artex-traffic-previdian-threat-intelligence-report-november-2026
+  notes: ARTEX traffic source published in Previdian’s November threat-intelligence report.
+  supporting_articles: []
+  reference: https://blog.previdian.com/artex-traffic-previdian-threat-intelligence-report-november-2026/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-193-32-148-31
+  indicator: 193.32.148.31
+  type: ipv4
+  article: previdian-artex-monai-honeypot
+  notes: ARTEX-linked host observed by Previdian Research.
+  supporting_articles: []
+  reference: https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/
+  date_added: 2026-12-10
+  network:
+    asn: 3258
+    name: XTOM-JAPAN xTom Japan Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-31-56-209-81
+  indicator: 31.56.209.81
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 209373
+    name: SWISSNET-AS SWISSNET LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-64-90-7-157
+  indicator: 64.90.7.157
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-85-189-58-207
+  indicator: 85.189.58.207
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 3257
+    name: GTT-BACKBONE GTT Communications Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-89-117-145-158
+  indicator: 89.117.145.158
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 40021
+    name: CONTABO-40021 - Contabo Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-102-220-160-54
+  indicator: 102.220.160.54
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 197769
+    name: VPSDEDICATED-AS VPS Dedicated LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-102-220-160-56
+  indicator: 102.220.160.56
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 197769
+    name: VPSDEDICATED-AS VPS Dedicated LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-102-220-160-65
+  indicator: 102.220.160.65
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 197769
+    name: VPSDEDICATED-AS VPS Dedicated LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-103-27-108-213
+  indicator: 103.27.108.213
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 132883
+    name: TOPWAY-AS-AP - TOPWAY GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-12-61-65
+  indicator: 154.12.61.65
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-26-214-22
+  indicator: 154.26.214.22
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 8796
+    name: FD-298-8796 - FASTNET DATA INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-26-214-75
+  indicator: 154.26.214.75
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 8796
+    name: FD-298-8796 - FASTNET DATA INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-240-236-18
+  indicator: 156.240.236.18
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 399077
+    name: TERAEXCH - Tcloudnet
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-162-217-248-165
+  indicator: 162.217.248.165
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 213535
+    name: YOTTASRC YottaSrc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-168-138-192-210
+  indicator: 168.138.192.210
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 31898
+    name: ORACLE-BMC-31898 - Oracle Corporation
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-177-74-185-216
+  indicator: 177.74.185.216
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 52783
+    name: AS52783 - ALCANS TELECOM LTDA
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-19-40-39
+  indicator: 185.19.40.39
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 210558
+    name: services-1337-gmbh 1337 Services GmbH
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-185-38-142-63
+  indicator: 185.38.142.63
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 47674
+    name: NETSOLUTIONS Net Solutions - Consultoria Em Tecnologias De Informacao, Sociedade Unipessoal LDA
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-202-61-160-141
+  indicator: 202.61.160.141
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-202-61-160-143
+  indicator: 202.61.160.143
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-202-61-160-146
+  indicator: 202.61.160.146
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 152194
+    name: CTGSERVERLIMITED-AS-AP - CTG Server Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-207-180-249-248
+  indicator: 207.180.249.248
+  type: ipv4
+  article: reversinglabs-art-ex-fork-detection
+  notes: ARTEX-associated infrastructure (consoles and command and control)
+  supporting_articles: []
+  reference: https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks
+  date_added: 2026-12-10
+  network:
+    asn: 51167
+    name: CONTABO Contabo GmbH
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-249-89-172
+  indicator: 45.249.89.172
+  type: ipv4
+  article: sophos-12-02-backstage-at-an-artex-financial-campaign
+  campaign: ARTEX financial campaign
+  notes: Infrastructure published by Sophos for the documented ARTEX financial campaign.
+  supporting_articles: []
+  reference: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 142594
+    name: SPEEDYPAGELTD-AS-AP - SpeedyPage Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-85-202-161-25
+  indicator: 85.202.161.25
+  type: ipv4
+  article: sophos-12-02-backstage-at-an-artex-financial-campaign
+  campaign: ARTEX financial campaign
+  notes: Infrastructure published by Sophos for the documented ARTEX financial campaign.
+  supporting_articles: []
+  reference: https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 142594
+    name: SPEEDYPAGELTD-AS-AP - SpeedyPage Ltd
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-254-165-112
+  indicator: 23.254.165.112
+  type: ipv4
+  article: stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  notes: Attack infrastructure documented in StepSecurity's ARTEX incident analysis.
+  supporting_articles: []
+  reference: https://www.stepsecurity.io/blog/artex-ai-pentesting-tool-attackers-leaked-secrets
+  date_added: 2026-12-10
+  network:
+    asn: 54290
+    name: HOSTWINDS - Hostwinds LLC.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-down-zhzy999-net
+  indicator: down.zhzy999.net
+  type: domain
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026)
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+- id: ioc-ftp-zhzy999-net
+  indicator: ftp.zhzy999.net
+  type: domain
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026)
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+- id: ioc-www-zhzy999-net
+  indicator: www.zhzy999.net
+  type: domain
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: Payload host active in ARTEX operator toolkits (ThreatDefence, November 20, 2026)
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+- id: ioc-36-50-135-20
+  indicator: 36.50.135.20
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 150862
+    name: MAYTINHVPSTTT-VN - VPSTTT COMPUTER COMPANY LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-50-236-159-26
+  indicator: 50.236.159.26
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 7922
+    name: COMCAST-7922 - Comcast Cable Communications, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-95-133-168-226
+  indicator: 95.133.168.226
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+- id: ioc-103-229-52-185
+  indicator: 103.229.52.185
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: www.zhzy999.net, payload host active in ARTEX operator toolkits
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 135918
+    name: DVS-AS-VN - VIET DIGITAL TECHNOLOGY LIABILITY COMPANY
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-192-80-202
+  indicator: 104.192.80.202
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 398478
+    name: PEG-HK - PEG TECH INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-172-86-84-225
+  indicator: 172.86.84.225
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ftp.zhzy999.net, payload host active in ARTEX operator toolkits
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 14956
+    name: ROUTERHOSTING - RouterHosting LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-177-104-169-18
+  indicator: 177.104.169.18
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: Address active in ARTEX operator toolkits
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 53107
+    name: AS53107 - EVEO S.A.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-203-160-86-12
+  indicator: 203.160.86.12
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 10099
+    name: UNICOM-Global - China Unicom Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-204-194-50-136
+  indicator: 204.194.50.136
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 140869
+    name: TGL-AS-AP - Turing Group Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-204-194-54-78
+  indicator: 204.194.54.78
+  type: ipv4
+  article: threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  notes: ARTEX-associated address from ThreatDefence intelligence
+  supporting_articles: []
+  reference: https://threatdefence.com/article/artex-agentic-attack-framework-detection-hunting
+  date_added: 2026-12-10
+  network:
+    asn: 140869
+    name: TGL-AS-AP - Turing Group Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-104-194-150-21
+  indicator: 104.194.150.21
+  type: ipv4
+  article: wiz-10-22-artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  campaign: Storm-0940
+  notes: Attacks on IT and software vendors
+  supporting_articles: []
+  reference: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  date_added: 2026-12-10
+  network:
+    asn: 198983
+    name: TornadoDatacenter Joseph Hofmann trading as 'Tornado Datacenter GmbH & Co. KG'
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-167-88-172-97
+  indicator: 167.88.172.97
+  type: ipv4
+  article: wiz-10-22-artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  campaign: Storm-0940
+  notes: Attacks on IT and software vendors
+  supporting_articles: []
+  reference: https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors
+  date_added: 2026-12-10
+  network:
+    asn: 14956
+    name: ROUTERHOSTING - RouterHosting LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-95-169-20-166
+  indicator: 95.169.20.166
+  type: ipv4
+  article: workos-art-ex-incident-bulletin
+  campaign: WorkOS incident
+  notes: Network indicator identified in the WorkOS incident investigation.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
+  date_added: 2026-12-10
+  network:
+    asn: 25820
+    name: IT7NET - IT7 Networks Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-183-1-65-106
+  indicator: 183.1.65.106
+  type: ipv4
+  article: workos-art-ex-incident-bulletin
+  campaign: WorkOS incident
+  notes: Network indicator identified in the WorkOS incident investigation.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
+  date_added: 2026-12-10
+  network:
+    asn: 140318
+    name: CHINATELECOM-GUANGDONG-HEYUAN-5G-NETWORK - CHINATELECOM Guangdong province Heyuan 5G network
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-203-190-1-60
+  indicator: 203.190.1.60
+  type: ipv4
+  article: workos-art-ex-incident-bulletin
+  campaign: WorkOS incident
+  notes: Network indicator identified in the WorkOS incident investigation.
+  supporting_articles:
+    - stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
+  reference: https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
+  date_added: 2026-12-10
+  network:
+    asn: 8849
+    name: MELBICOM-EU-AS Melbikomas UAB
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-240e-3b2-195a-8b20-b282-e2ff-fe48-d1ca
+  indicator: 240e:3b2:195a:8b20:b282:e2ff:fe48:d1ca
+  type: ipv6
+  article: workos-art-ex-incident-bulletin
+  campaign: WorkOS incident
+  notes: Network indicator identified in the WorkOS incident investigation.
+  supporting_articles: []
+  reference: https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
+  date_added: 2026-12-10
+  network:
+    asn: 4134
+    name: CHINANET-BACKBONE - No.31,Jin-rong Street
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-240e-3b2-1959-e4b0-b282-e2ff-fe48-d1ca
+  indicator: 240e:3b2:1959:e4b0:b282:e2ff:fe48:d1ca
+  type: ipv6
+  article: workos-art-ex-incident-bulletin
+  campaign: WorkOS incident
+  notes: Network indicator identified in the WorkOS incident investigation.
+  supporting_articles: []
+  reference: https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident
+  date_added: 2026-12-10
+  network:
+    asn: 4134
+    name: CHINANET-BACKBONE - No.31,Jin-rong Street
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-226-251
+  indicator: 23.248.226.251
+  type: ipv4
+  article: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  notes: Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-226-252
+  indicator: 23.248.226.252
+  type: ipv4
+  article: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  notes: Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-226-253
+  indicator: 23.248.226.253
+  type: ipv4
+  article: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  notes: Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-248-226-254
+  indicator: 23.248.226.254
+  type: ipv4
+  article: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  notes: Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 138415
+    name: YANCYLIMITED-AS-HK - Yancy Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-161-8-161-140
+  indicator: 161.8.161.140
+  type: ipv4
+  article: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
+  notes: Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/inside-global-ai-assisted-hacking-campaign
+  date_added: 2026-12-10
+  network:
+    asn: 7029
+    name: WINDSTREAM - Windstream Communications LLC
+    basis: routing
+    checked_at: 2026-12-10
