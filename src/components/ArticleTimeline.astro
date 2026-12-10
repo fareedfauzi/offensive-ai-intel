@@ -81,17 +81,10 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 </div>
               )}
             </dl>
-<<<<<<< HEAD
-            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+            {(!!article.artifacts?.length || !!article.behaviours?.length || !!reportIocs.length) && <div class="report-drawer-actions">
               {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
               {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
-=======
-            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length || !!reportIocs.length) && <div class="report-drawer-actions">
-              {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
-              {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
-              {!!article.statistics?.length && <ArticleStatistics article={article} />}
               {!!reportIocs.length && <ArticleIocs article={article} iocs={reportIocs} />}
->>>>>>> ef8e88ef115b2f3263dc11663c1f342f23f0219f
             </div>}
           </article>
         );

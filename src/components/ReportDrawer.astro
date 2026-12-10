@@ -5,11 +5,7 @@ import type { Intelligence } from '../lib/schemas';
 interface Props {
   id: string;
   title: string;
-<<<<<<< HEAD
-  icon: 'binoculars' | 'crosshairs';
-=======
-  icon: 'binoculars' | 'crosshairs' | 'chart' | 'globe';
->>>>>>> ef8e88ef115b2f3263dc11663c1f342f23f0219f
+  icon: 'binoculars' | 'crosshairs' | 'globe';
   article: Pick<Intelligence['articles'][number], 'title' | 'url'>;
 }
 const { id, title, icon, article } = Astro.props;
