@@ -3515,3 +3515,31 @@
       title: "Decoy interaction reveals agent task decisions"
       observation: "The preprint describes controlled observations of agents interacting with an isolated decoy. Treat the recorded actions as experimental observations."
       telemetry: "Decoy audit logs, authorized session traces"
+- id: jpcert-12-10-aof-attack-infrastructure
+  title: "What Tracking AI-Enabled Attack Infrastructure Reveals About Long-Term Response"
+  date: '2026-12-10'
+  publisher: JPCERT/CC Eyes
+  url: https://blogs.jpcert.or.jp/ja/2026/12/midterm_report_aof_attacks.html
+  thumbnail: https://blogs.jpcert.or.jp/ja/.assets/thumbnail/JPCERT07-800wi.jpg
+  description: JPCERT/CC's interim report on agentic offensive framework activity documents target-specific intrusion methods, shifts from direct traffic to VPNs and proxies after blocking, and short-lived or recurring infrastructure. The analysis covers Japanese cases and activity against organizations overseas.
+  category: agentic
+  evidence_type: observed
+  affected_countries: [JP]
+  ai_tools: [ARTEX]
+  tools: [artex]
+  behaviours:
+    - category: adaptation
+      evidence: incident
+      title: Related activity resumes from different sources after a block
+      observation: JPCERT/CC observed attacks move from direct framework-server traffic to VPN and proxy sources after defenders blocked the originating addresses. Correlate requests across sources by target, timing, and session evidence.
+      telemetry: Firewall and WAF enforcement logs, reverse-proxy access logs, application audit events
+    - category: cadence
+      evidence: research
+      title: Infrastructure briefly becomes active and can return
+      observation: The report describes infrastructure used shortly after setup and often inactive within two to three days. Some servers alternated between active and inactive periods. Check historical sightings when investigating older alerts.
+      telemetry: Time-stamped passive service observations, historical proxy and firewall logs
+    - category: discovery
+      evidence: incident
+      title: Related activity spans multiple application surfaces
+      observation: JPCERT/CC documented activity against web applications, member portals, APIs, and mail services, with methods varying by organization. Correlate unusual access across services on the same incident timeline.
+      telemetry: Web access logs, API gateway events, mail service and authentication logs
