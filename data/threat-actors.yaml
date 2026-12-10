@@ -546,3 +546,18 @@
   - crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
   references:
   - https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+- id: cybersuperman
+  name: CyberSuperMan
+  aliases: [airsuperMAN]
+  motivation: financial
+  countries: []
+  actor_type: criminal
+  services: [CyberStrikeAI, ARTEX]
+  ai_use: [agent-orchestration, post-exploitation, fraud]
+  usage: Group-IB tracks CyberSuperMan as a financially motivated operator whose exposed agent workspaces documented lender intrusion activity, a WordPress supply-chain kit, and preparation for payout fraud.
+  evidence_type: observed
+  first_reported: '2026-12-10'
+  campaigns: []
+  articles: [group-ib-12-10-cybersuperman-ai-agent]
+  references:
+  - https://www.group-ib.com/blog/cybersuperman-ai-agent/

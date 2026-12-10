@@ -2435,6 +2435,244 @@
     name: host-industry HOSTING INDUSTRY LIMITED
     basis: routing
     checked_at: 2026-12-10
+- id: ioc-23-132-132-30
+  indicator: 23.132.132.30
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-132-132-45
+  indicator: 23.132.132.45
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-132-132-70
+  indicator: 23.132.132.70
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-132-132-134
+  indicator: 23.132.132.134
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-153-36-167
+  indicator: 23.153.36.167
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 400619
+    name: AROSS-AS - AROSSCLOUD INC.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-23-153-36-230
+  indicator: 23.153.36.230
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 400619
+    name: AROSS-AS - AROSSCLOUD INC.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-38-55-150-245
+  indicator: 38.55.150.245
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 400619
+    name: AROSS-AS - AROSSCLOUD INC.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-148-66-13-70
+  indicator: 148.66.13.70
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 45753
+    name: NETSEC-HK - Netsec Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-148-66-13-106
+  indicator: 148.66.13.106
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 45753
+    name: NETSEC-HK - Netsec Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-148-66-59-46
+  indicator: 148.66.59.46
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 45753
+    name: NETSEC-HK - Netsec Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-154-36-161-241
+  indicator: 154.36.161.241
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 979
+    name: NETLAB-SDN - NetLab Global
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-233-235-221
+  indicator: 156.233.235.221
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 137899
+    name: ILAYERLIMITED-AS-AP - I LAYER LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-238-235-191
+  indicator: 156.238.235.191
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 401701
+    name: COGNETCLOUD-2 - cognetcloud INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-156-240-9-93
+  indicator: 156.240.9.93
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 139646
+    name: HONG7-AS-AP - HONG KONG LIGHTLAYER TECHNOLOGY CO., LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-182-16-82-194
+  indicator: 182.16.82.194
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 45753
+    name: NETSEC-HK - Netsec Limited
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-186-241-121-142
+  indicator: 186.241.121.142
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 402169
+    name: USCLOUD INC - Uscloud Inc
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-186-244-247-196
+  indicator: 186.244.247.196
+  type: ipv4
+  article: group-ib-12-10-cybersuperman-ai-agent
+  campaign: CyberSuperMan
+  notes: CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.
+  supporting_articles: []
+  reference: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  date_added: 2026-12-10
+  network:
+    asn: 400619
+    name: AROSS-AS - AROSSCLOUD INC.
+    basis: routing
+    checked_at: 2026-12-10
 - id: ioc-112-213-124-132
   indicator: 112.213.124.132
   type: ipv4
@@ -3618,6 +3856,20 @@
     name: SPEEDYPAGELTD-AS-AP - SpeedyPage Ltd
     basis: routing
     checked_at: 2026-12-10
+- id: ioc-204-194-55-189
+  indicator: 204.194.55.189
+  type: ipv4
+  article: sophos-12-08-agentic-ai-framework-web-application-attack
+  campaign: Cairn web application campaign
+  notes: Malicious Cairn orchestration server published by Sophos Counter Threat Unit.
+  supporting_articles: []
+  reference: https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+  date_added: 2026-12-10
+  network:
+    asn: 140869
+    name: TGL-AS-AP - Turing Group Limited
+    basis: routing
+    checked_at: 2026-12-10
 - id: ioc-23-254-165-112
   indicator: 23.254.165.112
   type: ipv4
@@ -3944,5 +4196,42 @@
   network:
     asn: 7029
     name: WINDSTREAM - Windstream Communications LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-asdqwe-faoiai68-xyz
+  indicator: asdqwe.faoiai68.xyz
+  type: domain
+  article: zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack
+  campaign: China-nexus Cairn campaign
+  notes: Cairn orchestration or SNOWLIGHT and VSHELL staging infrastructure published by Zscaler ThreatLabz.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+  date_added: 2026-12-10
+- id: ioc-170-205-30-211
+  indicator: 170.205.30.211
+  type: ipv4
+  article: zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack
+  campaign: China-nexus Cairn campaign
+  notes: Cairn orchestration or SNOWLIGHT and VSHELL staging infrastructure published by Zscaler ThreatLabz.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+  date_added: 2026-12-10
+  network:
+    asn: 206216
+    name: ADVIN-AS Advin Services LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-170-205-31-53
+  indicator: 170.205.31.53
+  type: ipv4
+  article: zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack
+  campaign: China-nexus Cairn campaign
+  notes: Cairn orchestration or SNOWLIGHT and VSHELL staging infrastructure published by Zscaler ThreatLabz.
+  supporting_articles: []
+  reference: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+  date_added: 2026-12-10
+  network:
+    asn: 206216
+    name: ADVIN-AS Advin Services LLC
     basis: routing
     checked_at: 2026-12-10

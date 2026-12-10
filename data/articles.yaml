@@ -3657,3 +3657,172 @@
       title: Duplicate records must be deduplicated before measuring activity
       observation: Hash comparison reduced multiple archive records across ports and servers to fewer distinct files. Count unique content and corroborated sessions before using archive volume as a proxy for operations or victims.
       telemetry: File hashes, archive identifiers, host and port observations, file timestamps, ARTEX session and task identifiers
+- id: group-ib-12-10-cybersuperman-ai-agent
+  title: "CyberSuperMan’s Intrusion: How an AI Agent Targeted Micro-Lending Platforms"
+  date: '2026-12-10'
+  publisher: Group-IB
+  url: https://www.group-ib.com/blog/cybersuperman-ai-agent/
+  thumbnail: https://www.group-ib.com/wp-content/uploads/facebook_-1200x630-2026-12-10t103913.491.png
+  description: Group-IB reconstructed an end-to-end intrusion from exposed CyberStrikeAI workspaces and operator infrastructure, linking CyberSuperMan to a compromised South American lender, a Central Asian WordPress supply-chain kit, and preparations for payout fraud.
+  category: autonomous
+  evidence_type: observed
+  behaviours:
+    - category: cadence
+      evidence: incident
+      title: Agent workspace sustained a multi-day intrusion
+      observation: A CyberStrikeAI workspace ran for about 54 hours and generated thousands of Razor templates and hundreds of purpose-built scripts while the operator maintained polling after the victim service went offline.
+      telemetry: Agent workspace timestamps, web-server access logs, render-service requests, script creation, keepalive logs
+    - category: discovery
+      evidence: incident
+      title: Automated harvesting crossed container, identity, database, and cloud layers
+      observation: The agent collected Kubernetes configuration, Azure tokens, SQL connection strings, Active Directory data, linked-server mappings, and cloud resources before selecting follow-on actions.
+      telemetry: Kubernetes audit and secret access, Azure sign-ins and resource logs, SQL audit, Active Directory and certificate-service events
+    - category: pivot
+      evidence: incident
+      title: One database identity opened paths into linked servers and Azure
+      observation: The operation used a low-privileged database login to reach 16 linked SQL instances, enable command execution, and pursue access to Active Directory, Azure, storage, and payment data.
+      telemetry: SQL linked-server queries, xp_cmdshell events, process creation, Azure control-plane logs, storage access
+    - category: persistence
+      evidence: incident
+      title: Reverse tunnels and watchdog loops maintained access
+      observation: Chisel reverse SOCKS tunnels, local port forwards, a watchdog loop, webshells, and generated bootstraps were used to preserve and extend access across the victim environment.
+      telemetry: Network connections, service and process creation, scheduled execution, web-root file changes, command history
+  artifacts:
+    - type: file-path
+      framework: CyberStrikeAI
+      context: Recovered installation and operation files from the exposed agent workspace.
+      values: [/root/CyberStrikeAI/, oob.py, collector.py, ensure_tunnel.py, pfwd.py, ldr.ps1, adddns.py, dumphashes.py, jwtforge.py]
+    - type: file-naming-pattern
+      framework: CyberStrikeAI
+      context: Generated Razor templates and WordPress attack-kit files documented by Group-IB.
+      values: ['*.cshtml', 'zz27556*.php', 'zz27556*.zip', 'bf_*.sh', 'big_*.sh']
+    - type: command-output-marker
+      framework: CyberStrikeAI
+      context: Output and state strings preserved in recovered operation records.
+      values: ['status: confirmed', 'result: verified', 'HTTP 503']
+    - type: agent-record
+      framework: CyberStrikeAI
+      context: Conversation identifier for the recovered workspace used to reconstruct the intrusion timeline.
+      values: [3d21d86d-5d8d-495c-b1e8-dcbf72d4ca15]
+  statistics:
+    - value: 54
+      label: Intrusion duration in hours (about)
+      context: Time from the recovered workspace opening until the exploited render service became unavailable.
+    - value: 2192
+      label: Generated Razor webshell templates
+      context: Templates recovered from the primary operator directory.
+    - value: 600
+      label: Rendered PDFs carrying command output
+      context: Genuine PDF renders created through the victim's document-rendering service on November 1.
+    - value: 15598805
+      label: Financial records tallied across datasets
+      context: Sum of the eight dataset row counts reported in the agent's recovered notes.
+    - value: 120
+      label: SQL login hashes collected
+      context: Login hashes retrieved during movement through the SQL estate.
+    - value: 16
+      label: Linked SQL instances reached
+      context: Instances queried from the 23 linked servers identified on the initial SQL system.
+  sectors: [Financial services]
+  industries: [Lending, Fintech, Payments]
+  threat_actors: [CyberSuperMan]
+  ai_tools: [CyberStrikeAI, ARTEX]
+  actors: [cybersuperman]
+  tools: [cyberstrikeai, artex]
+  affected_countries: []
+- id: zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack
+  title: China-Nexus Threat Actor Weaponizes Cairn in Large-Scale AI-Assisted Attack
+  date: '2026-12-09'
+  publisher: Zscaler ThreatLabz
+  url: https://www.zscaler.com/blogs/security-research/china-nexus-threat-actor-weaponizes-cairn-large-scale-ai-assisted-attack
+  thumbnail: https://www.zscaler.com/sites/default/files/images/blogs/cairn_blog_cover.jpg
+  description: Zscaler observed an unidentified Chinese-speaking actor using Cairn with Claude Code and DeepSeek-Flash-Cyber against more than 50 organizations, including government, cryptocurrency, aviation, semiconductor, and telecommunications targets.
+  category: autonomous
+  evidence_type: observed
+  behaviours:
+    - category: adaptation
+      evidence: incident
+      title: Operator hints redirected agents after stalled paths
+      observation: Cairn combined facts, intents, and operator-injected hints; prompts imposed time limits and told agents to change targets, fingerprints, or search scope instead of repeating failed approaches.
+      telemetry: Cairn intent and fact logs, prompt history, target transitions, web request sequences
+    - category: discovery
+      evidence: incident
+      title: Agents searched for origin infrastructure and high-value secrets
+      observation: The actor directed agents to pivot through FOFA, certificates, favicon hashes, and DNS records to find origins behind CDNs, then search compromised hosts for wallet keys, configuration files, databases, and signer services.
+      telemetry: External asset-search queries, DNS and certificate lookups, filesystem access, process and database discovery
+    - category: execution
+      evidence: incident
+      title: AI-assisted development iterated on malware and evasion
+      observation: The DeepSeek harness was used to modify Mimikatz for Defender evasion and develop a DLL-sideloading package with encryption, anti-analysis, persistence, and obfuscation options.
+      telemetry: Build logs, compiler activity, Defender detections, file creation, DLL loading, test execution
+    - category: cadence
+      evidence: incident
+      title: Rules constrained request rate while expanding campaign scale
+      observation: Prompts limited traffic and destructive actions for stealth, but instructed agents to move to new targets after 45 minutes without progress, supporting attacks across more than 50 organizations.
+      telemetry: Web and WAF logs, agent task timestamps, target lists, proxy and Tor activity
+  artifacts:
+    - type: file-path
+      framework: Shellcode Loader Pro
+      context: DLL-sideloading package components described in the actor's AI-assisted development environment.
+      values: [javaw.exe, jli.dll, carpad.log]
+    - type: file-naming-pattern
+      framework: Cairn
+      context: High-value credential and wallet files explicitly included in operator search instructions.
+      values: ['*.pem', '*.key', '.env', config.php, wp-config.php, settings.py, wallet.dat]
+  statistics:
+    - value: 50
+      label: Organizations targeted (more than)
+      context: Zscaler reported attacks against more than 50 organizations across multiple sectors and regions.
+    - value: 1
+      label: Zero-day vulnerabilities exploited (at least)
+      context: The investigation confirmed exploitation of at least one previously unknown vulnerability.
+  sectors: [Government, Financial services, Transportation, Technology, Religion]
+  industries: [Cryptocurrency, Aviation, Semiconductor, Telecommunications]
+  threat_actors: [Unidentified Chinese-speaking threat actor]
+  ai_tools: [Cairn, Claude Code, DeepSeek-Flash-Cyber]
+  tools: [cairn]
+  affected_countries: [TW]
+- id: sophos-12-08-agentic-ai-framework-web-application-attack
+  title: Agentic AI Framework Drives Web Application Attack
+  date: '2026-12-08'
+  publisher: Sophos Counter Threat Unit
+  url: https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack
+  thumbnail: https://images.contentstack.io/v3/assets/blt38f1f401b66100ad/blt43fcaf2214bff23a/6b16ea4f9f2155e56be8b8be/agenticframeweb2612-Getty2286338951.jpg
+  description: Sophos investigated a fast, noisy intrusion against a US organization in which likely agentic orchestration exploited a web application, pivoted through linked SQL servers, elevated privileges, and established persistence.
+  category: agentic
+  evidence_type: observed
+  behaviours:
+    - category: cadence
+      evidence: incident
+      title: Hundreds of detections accumulated within three hours
+      observation: The intrusion produced hundreds of behavioral detections over a three-hour window, consistent with rapid automated reconnaissance, execution, and follow-on activity.
+      telemetry: EDR detections, process creation, command lines, network and application logs
+    - category: pivot
+      evidence: incident
+      title: SQL injection became cross-system command execution
+      observation: The attacker reached an internal SQL Server through an Azure application identity, enabled xp_cmdshell, enumerated linked servers, and used existing SQL identities to execute commands on downstream systems.
+      telemetry: Web and SQL audit logs, xp_cmdshell configuration, sqlcmd execution, linked-server activity, Windows process events
+    - category: persistence
+      evidence: incident
+      title: Scheduled tasks and SQL Agent jobs preserved privileged execution
+      observation: After attaining privileged execution on multiple SQL systems, the actor created scheduled tasks and malicious SQL Agent jobs and attempted to deploy ASPX webshells.
+      telemetry: Task Scheduler events, SQL Agent job history, web-root file changes, IIS logs, endpoint detections
+  artifacts:
+    - type: file-naming-pattern
+      framework: Agentic worker activity
+      context: Marker and webshell naming observed on compromised hosts.
+      values: ['agent_*', 'favicon_.aspx']
+    - type: file-path
+      framework: Agentic worker activity
+      context: Native tooling and execution surfaces highlighted in the incident.
+      values: [schtasks.exe, sqlcmd.exe, certutil.exe, powershell.exe]
+  statistics:
+    - value: 3
+      label: High-tempo attack window in hours
+      context: Sophos observed hundreds of behavioral detections during this period.
+    - value: 3
+      label: Additional incidents linked to the infrastructure
+      context: Each involved an internet-facing web application vulnerable to SQL injection or arbitrary file upload.
+  ai_tools: [Cairn, CyberStrikeAI]
+  tools: [cairn, cyberstrikeai]
+  affected_countries: [US]

@@ -51,6 +51,11 @@ const verifiedSources: Record<string, { note: string; campaign?: string; indicat
     note: 'Source reported by GreyNoise as executing the PaperCut campaign.',
     campaign: 'PaperCut campaign', indicators: ['45.158.196.75'],
   },
+  'group-ib-12-10-cybersuperman-ai-agent': {
+    note: 'CyberSuperMan, airsuperMAN, ARTEX, CyberStrikeAI, payout-console, or operator infrastructure published by Group-IB.',
+    campaign: 'CyberSuperMan',
+    indicators: ['156.240.9.93', '156.233.235.221', '182.16.82.194', '148.66.59.46', '148.66.13.106', '148.66.13.70', '154.36.161.241', '23.132.132.30', '23.132.132.70', '186.244.247.196', '23.153.36.167', '23.153.36.230', '186.241.121.142', '23.132.132.45', '23.132.132.134', '38.55.150.245', '156.238.235.191'],
+  },
   'hunt-io-07-14-chinese-operators-claude-deepseek-government-intrusion': {
     note: 'Infrastructure published by Hunt.io for the documented government intrusion activity.',
     indicators: ['112.213.124.132', '112.213.124.159', '112.213.124.163', '192.229.115.229', '192.229.115.230', '192.163.167.5', '192.163.167.7', '134.122.200.114', '134.122.200.115', '192.163.167.6', '192.163.167.10', '134.122.200.116'],
@@ -89,6 +94,10 @@ const verifiedSources: Record<string, { note: string; campaign?: string; indicat
     note: 'Infrastructure published by Sophos for the documented ARTEX financial campaign.',
     campaign: 'ARTEX financial campaign', indicators: ['45.249.89.172', '85.202.161.25'],
   },
+  'sophos-12-08-agentic-ai-framework-web-application-attack': {
+    note: 'Malicious Cairn orchestration server published by Sophos Counter Threat Unit.',
+    campaign: 'Cairn web application campaign', indicators: ['204.194.55.189'],
+  },
   'stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets': {
     note: 'Attack infrastructure documented in StepSecurity\'s ARTEX incident analysis.',
     indicators: ['23.254.165.112'],
@@ -101,6 +110,10 @@ const verifiedSources: Record<string, { note: string; campaign?: string; indicat
   'zscaler-10-21-inside-global-ai-assisted-hacking-campaign': {
     note: 'Work server, jump server, proxy API, or upstream proxy published in Zscaler’s IOC table.',
     indicators: ['23.248.226.250', '23.248.226.251', '23.248.226.252', '23.248.226.253', '23.248.226.254', '38.244.50.120', '154.201.79.246', '205.214.59.31', '161.8.161.140'],
+  },
+  'zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack': {
+    note: 'Cairn orchestration or SNOWLIGHT and VSHELL staging infrastructure published by Zscaler ThreatLabz.',
+    campaign: 'China-nexus Cairn campaign', indicators: ['170.205.30.211', 'asdqwe.faoiai68.xyz', '170.205.31.53'],
   },
 };
 

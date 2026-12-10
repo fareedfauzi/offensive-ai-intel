@@ -23,6 +23,7 @@
   - nebusec-11-28-artexpot-honeypots-that-hack-artex-back
   - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
   - sophos-12-02-backstage-at-an-artex-financial-campaign
+  - group-ib-12-10-cybersuperman-ai-agent
 
 - id: cyberstrikeai
   name: CyberStrikeAI
@@ -35,6 +36,8 @@
   - kaspersky-securelist-11-02-121715
   - unit-42-11-11-artex-and-ai-powered-red-teaming-tools
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
+  - group-ib-12-10-cybersuperman-ai-agent
+  - sophos-12-08-agentic-ai-framework-web-application-attack
 
 - id: cairn
   name: Cairn
@@ -47,6 +50,8 @@
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
   - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
   - okta-11-30-how-attackers-use-agentic-offensive-frameworks
+  - zscaler-12-09-china-nexus-cairn-large-scale-ai-assisted-attack
+  - sophos-12-08-agentic-ai-framework-web-application-attack
 
 - id: pentagi
   name: PentAGI
