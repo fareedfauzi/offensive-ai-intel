@@ -62,7 +62,10 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 <span>{article.publisher}</span>
                 <time datetime={article.date}>{dateLabel(article.date)}</time>
               </div>
-              <p class="research-description">{article.description}</p>
+              <div class="research-summary" data-summary>
+                <p class="research-description" id={`summary-${article.id}`} data-summary-text>{article.description}</p>
+                <button type="button" class="summary-toggle" data-summary-toggle aria-controls={`summary-${article.id}`} hidden>Show more</button>
+              </div>
             </ResearchCardIntro>
             <dl class="article-details">
               {metadata.filter(({ values }) => values.length).map(({ label, values, links }) => (

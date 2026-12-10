@@ -71,7 +71,10 @@ const filters = [
             <ResearchCardIntro thumbnail={article.thumbnail}>
               <h2 class="record-title">{article.title}</h2>
               <div class="meta"><span>{article.publisher}</span><time datetime={article.date}>{dateLabel(article.date)}</time></div>
-              <p class="research-description">{article.description}</p>
+              <div class="research-summary" data-summary>
+                <p class="research-description" id={`summary-${article.id}`} data-summary-text>{article.description}</p>
+                <button type="button" class="summary-toggle" data-summary-toggle aria-controls={`summary-${article.id}`} hidden>Show more</button>
+              </div>
             </ResearchCardIntro>
             {tools.length > 0 && <p class="research-tools"><strong>AI tools and models</strong> {tools.join(', ')}</p>}
             {topics.length > 0 && <div class="research-topics" aria-label="Research topics">
@@ -104,4 +107,5 @@ const filters = [
 </BaseLayout>
 <script>
   import '../lib/editorial-filters';
+  import '../lib/summary-clamp';
 </script>

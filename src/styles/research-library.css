@@ -66,7 +66,18 @@
   font-size: .71rem;
   font-weight: 700;
 }
-.research-description { font-size: .88rem; }
+.research-summary { display: grid; gap: .15rem; justify-items: start; }
+.research-description {
+  font-size: .88rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.research-description.is-expanded { display: block; -webkit-line-clamp: unset; }
+.summary-toggle {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  color: var(--link); font: 650 .74rem var(--font-mono);
+}
+.summary-toggle:is(:hover, :focus-visible) { text-decoration: underline; }
+.summary-toggle[hidden] { display: none; }
 .research-card .research-tools { margin-block: .12rem; color: var(--muted); font-size: .76rem; }
 .research-tools strong { color: var(--heading); margin-right: .3rem; }
 .research-topics button {
