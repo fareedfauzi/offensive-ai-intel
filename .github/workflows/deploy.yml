@@ -45,15 +45,17 @@ jobs:
       - run: npm test
       - name: Collect and validate feed summaries
         run: npm run sync:infrastructure -- --require-success
+      - name: Refresh combined IOC feed
+        run: npm run sync:iocs
       - name: Verify static output before committing
         run: npm run build
-      - name: Save validated snapshot
+      - name: Save validated feed data
         id: snapshot
         if: "!inputs.dry_run"
         run: |
-          git add -- data/external-intelligence/snapshot.json
+          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure feed summaries'
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
             git push origin HEAD:main
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
