@@ -35,6 +35,7 @@ for (const list of document.querySelectorAll<HTMLElement>('[data-list]')) {
     for (const group of groups) group.hidden = !group.querySelector('[data-record]:not([hidden])');
     if (counter) counter.textContent = `${visible} ${resultLabel}${visible === 1 ? '' : 's'}`;
     if (empty) empty.hidden = visible !== 0 || records.length === 0;
+    list.dispatchEvent(new Event('list:update'));
   }
 
   if (records.length) {

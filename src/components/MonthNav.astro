@@ -1,0 +1,33 @@
+---
+import { monthId, monthSpan, shortMonth, yearOf } from '../lib/month-groups';
+const { months } = Astro.props as { months: { key: string; count: number }[] };
+const counts = new Map(months.map(({ key, count }) => [key, count]));
+const span = monthSpan(months.map(({ key }) => key));
+const latest = span.at(-1) ?? '';
+const years = [...new Set(span.map(yearOf))].reverse();
+const activeYear = yearOf(latest);
+---
+<nav class="month-nav" aria-label="Jump to a month" data-month-nav>
+  <button type="button" class="month-nav-toggle" data-month-toggle aria-expanded="false">
+    <span>Calendar</span>
+    <span class="month-nav-current" data-month-current>{shortMonth(latest)} {activeYear}</span>
+  </button>
+  <div class="month-nav-body" data-month-body>
+  <p class="month-nav-title">Calendar</p>
+  <div class="month-nav-years" aria-label="Year">
+    {years.map((year) => <button type="button" data-year={year} aria-pressed={year === activeYear}>{year}</button>)}
+  </div>
+  {years.map((year) => (
+    <ol class="month-nav-months" data-year-grid={year} hidden={year !== activeYear}>
+      {span.filter((key) => key.startsWith(year)).map((key) => (
+        <li>
+          <a href={`#${monthId(key)}`} data-month={key} data-empty={counts.get(key) ? undefined : 'true'}
+            aria-disabled={counts.get(key) ? undefined : 'true'}>
+            {shortMonth(key)}<span class="month-nav-count" data-month-count>{counts.get(key) ?? 0}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ))}
+  </div>
+</nav>

@@ -3,6 +3,8 @@ import ArticleArtifacts from '../components/ArticleArtifacts.astro';
 import ArticleIocs from '../components/ArticleIocs.astro';
 import { networkIocsByArticle } from '../lib/network-iocs';
 import ArticleBehaviours from '../components/ArticleBehaviours.astro';
+import MonthNav from '../components/MonthNav.astro';
+import { groupByMonth, monthId } from '../lib/month-groups';
 import CountryFlag from '../components/CountryFlag.astro';
 import PublicationFeedLink from '../components/PublicationFeedLink.astro';
 import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
@@ -23,6 +25,7 @@ import { dateLabel, lastUpdated, options } from '../lib/utils';
 const data = loadData();
 const indicators = networkIocsByArticle(data.iocs);
 const articles = data.articles.filter(({ section }) => section === 'knowledge').sort((a, b) => b.date.localeCompare(a.date));
+const groups = groupByMonth(articles, (article) => article.date);
 const research = Object.entries(researchCategories).map(([id, category]) => ({
   id: id as keyof typeof researchCategories, ...category,
 }));
@@ -43,14 +46,20 @@ const filters = [
   rss={{ title: publicationFeeds.knowledge.title, href: publicationFeedPath('knowledge') }}>
   <PublicationFeedLink slot="heading-actions" feed="knowledge" />
   <div class="research-library" data-list data-query-filters data-result-label="publication" data-category-filter="research">
+    <MonthNav months={groups.map(({ key, entries }) => ({ key, count: entries.length }))} />
+    <div class="library-main">
     <EditorialCategories categories={categories} label="Research categories" />
     <div class="research-filters">
       <Filters label="Search research" filters={filters}>
         <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
       </Filters>
     </div>
-    <div class="research-grid">
-      {articles.map((article) => {
+    <div class="article-groups">
+      {groups.map(({ key: month, entries }) => (
+      <section class="article-month" data-group aria-labelledby={monthId(month)}>
+        <h2 id={monthId(month)}>{dateLabel(`${month}-01`, true)}</h2>
+        <div class="research-grid">
+      {entries.map((article) => {
         const reportIocs = indicators.get(article.id) ?? [];
         const classification = article.research_categories ?? [];
         const topics = [...new Set(article.topics ?? [])];
@@ -100,12 +109,17 @@ const filters = [
           </article>
         );
       })}
+        </div>
+      </section>
+      ))}
     </div>
     {!articles.length && <p class="empty">No research publications have been added yet.</p>}
     <p class="empty" data-no-results hidden>No research matches these filters. Try another topic or reset the filters.</p>
+    </div>
   </div>
 </BaseLayout>
 <script>
   import '../lib/editorial-filters';
   import '../lib/summary-clamp';
+  import '../lib/month-nav';
 </script>

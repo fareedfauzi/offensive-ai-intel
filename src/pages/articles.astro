@@ -9,6 +9,8 @@ import '../styles/research-library.css';
 import Empty from '../components/Empty.astro';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import ArticleTimeline from '../components/ArticleTimeline.astro';
+import MonthNav from '../components/MonthNav.astro';
+import { groupByMonth } from '../lib/month-groups';
 import { loadData } from '../lib/data-loader';
 import { lastUpdated, path } from '../lib/utils';
 import { knowledgeRoute } from '../lib/routes';
@@ -25,6 +27,10 @@ const categoryCards = [
   })),
 ];
 const filters = articleFilterOptions(articles);
+const groups = groupByMonth(
+  [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)),
+  (article) => article.date,
+);
 const advanced = ['month', 'sector', 'industry', 'actor'];
 ---
 <BaseLayout accent="purple" title="Articles" description="Incident reports and threat intelligence on AI-enabled offensive cyber operations." updated={lastUpdated(data)}
@@ -38,17 +44,21 @@ const advanced = ['month', 'sector', 'industry', 'actor'];
     window.addEventListener('hashchange', redirectKnowledgeEntry);
   </script>
   <div class="research-library article-library" data-list data-query-filters data-result-label="article" data-category-filter="category">
+    <MonthNav months={groups.map(({ key, entries }) => ({ key, count: entries.length }))} />
+    <div class="library-main">
     <EditorialCategories categories={categoryCards} label="Article classifications" />
     <div class="research-filters">
       <Filters label="Search articles" filters={filters} advancedKeys={advanced} dateRange>
         <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
       </Filters>
     </div>
-    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} iocs={data.iocs} />
+    <ArticleTimeline groups={groups} actors={data['threat-actors']} tools={data.tools} iocs={data.iocs} />
     <Empty message={!articles.length && 'No articles have been published yet.'} />
+    </div>
   </div>
 </BaseLayout>
 <script>
   import '../lib/editorial-filters';
   import '../lib/summary-clamp';
+  import '../lib/month-nav';
 </script>

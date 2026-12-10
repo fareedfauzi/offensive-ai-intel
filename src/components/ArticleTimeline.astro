@@ -7,26 +7,21 @@ import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
+import { groupByMonth, monthId } from '../lib/month-groups';
 import CountryFlag from './CountryFlag.astro';
 import { articleFields } from '../lib/article-filters';
 import { countryName } from '../lib/countries';
 import { dateLabel, path, toolLink } from '../lib/utils';
-const { articles, actors, tools, iocs } = Astro.props as {
-  articles: Intelligence['articles']; actors: Intelligence['threat-actors']; tools: Intelligence['tools']; iocs: Intelligence['iocs'];
+const { groups, actors, tools, iocs } = Astro.props as {
+  groups: ReturnType<typeof groupByMonth<Intelligence['articles'][number]>>;
+  actors: Intelligence['threat-actors']; tools: Intelligence['tools']; iocs: Intelligence['iocs'];
 };
 const indicators = networkIocsByArticle(iocs);
-const months = new Map<string, typeof articles>();
-for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))) {
-  const key = article.date.slice(0, 7);
-  const group = months.get(key) ?? [];
-  group.push(article);
-  months.set(key, group);
-}
 ---
 <div class="article-groups">
-  {[...months].map(([month, entries]) => (
-    <section class="article-month" data-group aria-labelledby={`month-${month}`}>
-      <h2 id={`month-${month}`}>{dateLabel(`${month}-01`, true)}</h2>
+  {groups.map(({ key: month, entries }) => (
+    <section class="article-month" data-group aria-labelledby={monthId(month)}>
+      <h2 id={monthId(month)}>{dateLabel(`${month}-01`, true)}</h2>
       <div class="research-grid">
       {entries.map((article) => {
         const reportIocs = indicators.get(article.id) ?? [];
