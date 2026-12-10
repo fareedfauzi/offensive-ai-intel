@@ -63,6 +63,181 @@
     name: TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited
     basis: routing
     checked_at: 2026-12-10
+- id: ioc-claudecodedoc-squarespace-com
+  indicator: claudecodedoc.squarespace.com
+  type: domain
+  article: aithreats-evt-056
+  campaign: macOS ClickFix campaign
+  notes: Claude-themed lure infrastructure published in Microsoft's macOS ClickFix campaign report.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/
+  date_added: 2026-12-10
+- id: ioc-api-eth-fastscan-org
+  indicator: api.eth-fastscan.org
+  type: domain
+  article: aithreats-evt-058
+  campaign: Open-OSS Privacy Filter campaign
+  notes: Payload delivery or exfiltration infrastructure published by HiddenLayer for the fake Privacy Filter repository.
+  supporting_articles: []
+  reference: https://www.hiddenlayer.com/research/malware-found-in-trending-hugging-face-repository-open-oss-privacy-filter
+  date_added: 2026-12-10
+- id: ioc-recargapopular-com
+  indicator: recargapopular.com
+  type: domain
+  article: aithreats-evt-058
+  campaign: Open-OSS Privacy Filter campaign
+  notes: Payload delivery or exfiltration infrastructure published by HiddenLayer for the fake Privacy Filter repository.
+  supporting_articles: []
+  reference: https://www.hiddenlayer.com/research/malware-found-in-trending-hugging-face-repository-open-oss-privacy-filter
+  date_added: 2026-12-10
+- id: ioc-openew-app
+  indicator: openew.app
+  type: domain
+  article: aithreats-evt-077
+  campaign: LLMShare
+  notes: Malware-delivery domain published by Push Security for the LLMShare campaign.
+  supporting_articles: []
+  reference: https://pushsecurity.com/blog/llmshare-malvertising-campaign
+  date_added: 2026-12-10
+- id: ioc-39-107-60-51
+  indicator: 39.107.60.51
+  type: ipv4
+  article: aithreats-evt-135
+  campaign: JetBrains Marketplace malicious plugins
+  notes: Hardcoded command-and-control address published by JetBrains for the malicious AI plugin campaign.
+  supporting_articles: []
+  reference: https://blog.jetbrains.com/platform/2026/06/marketplace-ecosystem-security-update-malicious-ai-plugins/
+  date_added: 2026-12-10
+  network:
+    asn: 37963
+    name: ALIBABA-CN-NET - Hangzhou Alibaba Advertising Co.,Ltd.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-207-216-55
+  indicator: 45.207.216.55
+  type: ipv4
+  article: aithreats-evt-151
+  campaign: Langflow exploitation
+  notes: Operator address published by Sysdig for in-the-wild Langflow exploitation.
+  supporting_articles: []
+  reference: https://www.sysdig.com/blog/understanding-langflow-cve-2026-55255-and-why-higher-cvss-vulnerabilities-arent-always-the-most-exploited
+  date_added: 2026-12-10
+  network:
+    asn: 401696
+    name: COGNETCLOUD - cognetcloud INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-code-newcli-com
+  indicator: code.newcli.com
+  type: domain
+  article: aithreats-evt-170
+  campaign: knaithe / KnYuan (Chinese-speaking, Zhuhai)
+  notes: Third-party proxy the actor used for Codex and Claude Code (code.newcli.com/codex/v1, /ultra); Hermes ran on DeepSeek directly
+  supporting_articles: []
+  reference: https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/
+  date_added: 2026-12-10
+- id: ioc-corepack-org
+  indicator: corepack.org
+  type: domain
+  article: aithreats-evt-191
+  campaign: OpenShield
+  notes: Lookalike developer-tooling domain published by Socket as distributing OpenShield malware.
+  supporting_articles: []
+  reference: https://socket.dev/blog/fake-corepack-website-drops-openshield-infostealer
+  date_added: 2026-12-10
+- id: ioc-199-247-25-25
+  indicator: 199.247.25.25
+  type: ipv4
+  article: aithreats-evt-265
+  campaign: NorForge AIA0002 (English-language, card and crypto theft)
+  notes: AIA0002 staging server
+  supporting_articles: []
+  reference: https://norforge.com/blog/inside_cairn
+  date_added: 2026-12-10
+  network:
+    asn: 20473
+    name: AS-VULTR - The Constant Company, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-199-247-27-2
+  indicator: 199.247.27.2
+  type: ipv4
+  article: aithreats-evt-265
+  campaign: NorForge AIA0002 (English-language, card and crypto theft)
+  notes: AIA0002 staging server
+  supporting_articles: []
+  reference: https://norforge.com/blog/inside_cairn
+  date_added: 2026-12-10
+  network:
+    asn: 20473
+    name: AS-VULTR - The Constant Company, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-134-209-82-225
+  indicator: 134.209.82.225
+  type: ipv4
+  article: aithreats-evt-278
+  campaign: Cursor Marketplace compromise
+  notes: Reverse-SSH and beacon infrastructure published by Cursor for the trojanized Claude Code extension.
+  supporting_articles: []
+  reference: https://cursor.com/blog/claude-code-extension-security-notice
+  date_added: 2026-12-10
+  network:
+    asn: 14061
+    name: DIGITALOCEAN-ASN - DigitalOcean, LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-45-139-84-195
+  indicator: 45.139.84.195
+  type: ipv4
+  article: aithreats-evt-283
+  campaign: GitBook production compromise
+  notes: Attack-source addresses published in GitBook's production compromise post-mortem.
+  supporting_articles: []
+  reference: https://www.gitbook.com/status/security-incident-2026-11-03
+  date_added: 2026-12-10
+  network:
+    asn: 200823
+    name: MHost-AS MHost LLC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-94-183-188-91
+  indicator: 94.183.188.91
+  type: ipv4
+  article: aithreats-evt-283
+  campaign: GitBook production compromise
+  notes: Attack-source addresses published in GitBook's production compromise post-mortem.
+  supporting_articles: []
+  reference: https://www.gitbook.com/status/security-incident-2026-11-03
+  date_added: 2026-12-10
+  network:
+    asn: 56971
+    name: AS56971 CGI GLOBAL LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-198-251-83-217
+  indicator: 198.251.83.217
+  type: ipv4
+  article: aithreats-evt-283
+  campaign: GitBook production compromise
+  notes: Attack-source addresses published in GitBook's production compromise post-mortem.
+  supporting_articles: []
+  reference: https://www.gitbook.com/status/security-incident-2026-11-03
+  date_added: 2026-12-10
+  network:
+    asn: 53667
+    name: PONYNET - FranTech Solutions
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-etugen-io
+  indicator: etugen.io
+  type: domain
+  article: aithreats-evt-292
+  campaign: Operation Snowball
+  notes: Exposed autonomous-intrusion workspace domain published by Malbear Labs for Operation Snowball.
+  supporting_articles: []
+  reference: https://malbearlabs.com/posts/operation-snowball-inside-an-autonomous-ai-intrusion-campaign
+  date_added: 2026-12-10
 - id: ioc-142-4-98-145
   indicator: 142.4.98.145
   type: ipv4

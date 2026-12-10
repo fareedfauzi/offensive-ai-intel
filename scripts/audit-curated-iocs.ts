@@ -19,6 +19,42 @@ const wizCsv = 'https://raw.githubusercontent.com/wiz-sec-public/wiz-research-io
 const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
 
 const verifiedSources: Record<string, { note: string; campaign?: string; indicators: string[] }> = {
+  'aithreats-evt-056': {
+    note: 'Claude-themed lure infrastructure published in Microsoft\'s macOS ClickFix campaign report.',
+    campaign: 'macOS ClickFix campaign', indicators: ['claudecodedoc.squarespace.com'],
+  },
+  'aithreats-evt-058': {
+    note: 'Payload delivery or exfiltration infrastructure published by HiddenLayer for the fake Privacy Filter repository.',
+    campaign: 'Open-OSS Privacy Filter campaign', indicators: ['api.eth-fastscan.org', 'recargapopular.com'],
+  },
+  'aithreats-evt-077': {
+    note: 'Malware-delivery domain published by Push Security for the LLMShare campaign.',
+    campaign: 'LLMShare', indicators: ['openew.app'],
+  },
+  'aithreats-evt-135': {
+    note: 'Hardcoded command-and-control address published by JetBrains for the malicious AI plugin campaign.',
+    campaign: 'JetBrains Marketplace malicious plugins', indicators: ['39.107.60.51'],
+  },
+  'aithreats-evt-151': {
+    note: 'Operator address published by Sysdig for in-the-wild Langflow exploitation.',
+    campaign: 'Langflow exploitation', indicators: ['45.207.216.55'],
+  },
+  'aithreats-evt-191': {
+    note: 'Lookalike developer-tooling domain published by Socket as distributing OpenShield malware.',
+    campaign: 'OpenShield', indicators: ['corepack.org'],
+  },
+  'aithreats-evt-278': {
+    note: 'Reverse-SSH and beacon infrastructure published by Cursor for the trojanized Claude Code extension.',
+    campaign: 'Cursor Marketplace compromise', indicators: ['134.209.82.225'],
+  },
+  'aithreats-evt-283': {
+    note: 'Attack-source addresses published in GitBook\'s production compromise post-mortem.',
+    campaign: 'GitBook production compromise', indicators: ['94.183.188.91', '45.139.84.195', '198.251.83.217'],
+  },
+  'aithreats-evt-292': {
+    note: 'Exposed autonomous-intrusion workspace domain published by Malbear Labs for Operation Snowball.',
+    campaign: 'Operation Snowball', indicators: ['etugen.io'],
+  },
   'ahnlab-asec-10-15-95875': {
     note: 'ARTEX infrastructure published by AhnLab ASEC.',
     indicators: ['101.32.51.86', '101.35.238.205', '101.35.6.190', '101.36.127.225', '101.43.9.229'],
