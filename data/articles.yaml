@@ -3551,8 +3551,6 @@
   description: A private report combining published ARTEX incident reporting with a separately scoped review of exposed archives. It documents affected organizations and countries, recovered files, task and verification records, data-access findings, and defensive checks while withholding organization names and the source document.
   category: agentic
   evidence_type: reported
-  section: knowledge
-  research_categories: [tradecraft, hunting, defense]
   topics: [ARTEX, Archive Analysis, Incident Response, Identity Security, Data Exposure]
   sectors: [Financial services, Government, Healthcare, Information technology, Logistics, Retail]
   industries: [Banking, Digital assets, E-commerce, Public health, Software, Telecommunications]
