@@ -1,6 +1,7 @@
 ---
 import ArticleArtifacts from './ArticleArtifacts.astro';
 import ArticleBehaviours from './ArticleBehaviours.astro';
+import ArticleStatistics from './ArticleStatistics.astro';
 import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
@@ -48,9 +49,12 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
               <RecentPublicationBadge date={article.date} />
               <span data-category={article.category}>{categories[article.category]}</span>
               <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
+              {article.source_access === 'private' && <span>Private report</span>}
             </div>
             <ResearchCardIntro thumbnail={article.thumbnail}>
-              <h3 class="record-title"><a href={article.url}>{article.title} <Icon name="external" /></a></h3>
+              <h3 class="record-title">{article.url
+                ? <a href={article.url}>{article.title} <Icon name="external" /></a>
+                : article.title}</h3>
               <div class="meta">
                 <span>{article.publisher}</span>
                 <time datetime={article.date}>{dateLabel(article.date)}</time>
@@ -74,9 +78,10 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 </div>
               )}
             </dl>
-            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length) && <div class="report-drawer-actions">
               {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
               {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
+              {!!article.statistics?.length && <ArticleStatistics article={article} />}
             </div>}
           </article>
         );

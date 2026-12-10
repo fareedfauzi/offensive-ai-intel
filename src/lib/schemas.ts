@@ -233,7 +233,8 @@ const indicatorChecks = {
 
 export const schemas = {
   articles: z.strictObject({
-    id, title: text, date, publisher: text, url, description: text,
+    id, title: text, date, publisher: text, url: url.optional(), description: text,
+    source_access: z.enum(['public', 'private']).default('public'),
     category: z.enum(keys(categories)), evidence_type: z.enum(keys(evidence)),
     thumbnail: url.refine((value) => URL.parse(value)?.protocol === 'https:', 'Expected an HTTPS thumbnail URL').optional(),
     artifacts: z.array(z.strictObject({
@@ -243,6 +244,9 @@ export const schemas = {
       category: z.enum(keys(behaviourCategories)), evidence: z.enum(keys(behaviourEvidence)),
       title: text, observation: text, telemetry: text,
     })).optional(),
+    statistics: z.array(z.strictObject({
+      value: z.number().int().nonnegative(), label: text, context: text,
+    })).optional(),
     section: z.enum(['intelligence', 'knowledge']).optional(),
     research_categories: z.array(z.enum(keys(researchCategories))).optional(),
     topics: z.array(text).optional(),
@@ -250,6 +254,8 @@ export const schemas = {
     actors: ids, tools: ids,
     affected_countries: z.array(z.string().refine(isCountryCode, 'Expected an ISO 3166-1 alpha-2 country code'))
       .refine((codes) => new Set(codes).size === codes.length, 'Duplicate affected country').default([]),
+  }).refine((row) => row.source_access === 'private' || !!row.url, {
+    path: ['url'], message: 'Public reports require a URL',
   }),
   infrastructure: z.strictObject({
     id, name: text, family: text, tool: id.optional(), platform: text, signal: text, query: text,

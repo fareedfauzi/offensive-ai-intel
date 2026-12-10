@@ -3543,3 +3543,115 @@
       title: Related activity spans multiple application surfaces
       observation: JPCERT/CC documented activity against web applications, member portals, APIs, and mail services, with methods varying by organization. Correlate unusual access across services on the same incident timeline.
       telemetry: Web access logs, API gateway events, mail service and authentication logs
+- id: etugen-private-artex-threat-report
+  title: 'ARTEX Threat Report: Global Campaigns and Archive Findings, Names Withheld'
+  date: '2026-12-08'
+  publisher: Etugen
+  source_access: private
+  description: A private report combining published ARTEX incident reporting with a separately scoped review of exposed archives. It documents affected organizations and countries, recovered files, task and verification records, data-access findings, and defensive checks while withholding organization names and the source document.
+  category: agentic
+  evidence_type: reported
+  section: knowledge
+  research_categories: [tradecraft, hunting, defense]
+  topics: [ARTEX, Archive Analysis, Incident Response, Identity Security, Data Exposure]
+  sectors: [Financial services, Government, Healthcare, Information technology, Logistics, Retail]
+  industries: [Banking, Digital assets, E-commerce, Public health, Software, Telecommunications]
+  threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
+  ai_tools: [ARTEX]
+  actors: [storm-0940, storm-3358, vapor-panda]
+  tools: [artex]
+  affected_countries: [ID, JP, KR, QA, SG, US, VN]
+  statistics:
+    - value: 604
+      label: ARTEX-named files
+      context: File-name search results distributed across 79 servers; names alone did not establish malicious use.
+    - value: 423
+      label: Standalone ARTEX name matches
+      context: Results remaining on 34 servers after filtering names in which the letters appeared inside unrelated words.
+    - value: 188190
+      label: Files in five additional server archives
+      context: Total archive inventory, separate from the 604 ARTEX-named files; only selected evidence files were reviewed.
+    - value: 27476
+      label: Vietnam vaccination records
+      context: Records in the 1–8 November package; the report matched the dump count to its summary and notes that archived detail copies were incomplete.
+    - value: 70
+      label: Indonesian postal support tickets
+      context: Tickets counted across three files; the archive report associated them with 55 employees.
+    - value: 2250
+      label: Customer tenants with sign-in attempts (more than)
+      context: Microsoft-reported scope for the US software-provider incident; the report does not treat every attempt as successful access.
+    - value: 151000
+      label: Failed password attempts (more than)
+      context: More than this number across 327 accounts at eight organizations during 10–14 October; this was a separate phase from later authenticated application access.
+    - value: 200
+      label: Organizations targeted by VAPOR PANDA (more than)
+      context: More than 200 organizations in at least 14 countries, as summarized from CrowdStrike reporting.
+    - value: 76
+      label: Findings in a separate intrusion work set
+      context: The non-ARTEX Singapore archive recorded 51 verified, 16 partly verified, and nine unverified findings.
+    - value: 197
+      label: Qatari test-system assets reviewed
+      context: Complete asset rows read for ARTEX task 32; the source file exceeded the archive read limit beyond those rows.
+    - value: 7
+      label: Qatari task findings reviewed
+      context: Six marked confirmed and one marked false positive, with four linked checks marked verified.
+  artifacts:
+    - type: file-path
+      framework: ARTEX archive
+      context: Recovered console, startup, runtime, task-response, and progress files. Treat each as a file lead and correlate its path, host, hash, and timestamp.
+      values: [artex_ui.out, artex-stdout.log, artex-out.log, artex-err.log, artex_tasks.out, artex4_hdr.txt, artex4_body.txt, artex_dbscan_state.json, artex_cardscan.progress, artex_cardscan.jsonl]
+    - type: file-path
+      framework: ARTEX task archive
+      context: Relational task, asset, finding, and verification tables used to reconstruct the Qatari test-system sequence.
+      values: [tasks.csv, task_asset_links.csv, assets.csv, findings.csv, finding_checks.csv, finding_traffic_bindings.csv, finding_retests.csv]
+    - type: file-path
+      framework: ARTEX session archive
+      context: Session and verification reports associated with the South Korean crypto-exchange and Japanese external-service cases; the report assigns different confidence to each case.
+      values: [report_1179.md, verification_report.md, finding_20892_report.md]
+    - type: file-naming-pattern
+      framework: ARTEX archive
+      context: Naming leads observed across recovered server archives. A matching name is not proof of execution, compromise, or common ownership.
+      values: ['artex-*.log', 'artex_*.out', 'artex-task*.sql', 'finding_*_report.md']
+    - type: command-output-marker
+      framework: ARTEX archive
+      context: Response and startup strings preserved in recovered files. A 403 or isolated string is insufficient for attribution.
+      values: ['no permission', 'HTTP/2 403', '403 Forbidden', 'db ready, starting artex']
+    - type: agent-record
+      framework: ARTEX task records
+      context: Status values used by the recovered task, finding, and check tables to distinguish completion, confirmation, false alarms, and retest results.
+      values: ['status: done', 'status: confirmed', 'status: false_positive', 'result: verified']
+    - type: file-path
+      framework: Defensive content
+      context: Experimental detection content found by the same archive search. These files are defensive artifacts, not evidence of an attack.
+      values: [artex_enrich_scan_velocity.yml, artex_recording_proxy_ca.yml, artex_navigator_layer.json]
+  behaviours:
+    - category: identity
+      evidence: incident
+      title: Application identity access precedes customer-tenant activity
+      observation: The report separates an unsuccessful employee-password wave from later authenticated application access in customer tenants. Reconstruct each tenant independently and do not equate sign-in attempts with successful access.
+      telemetry: Application and service-principal sign-ins, credential and permission changes, directory audit events, resource-access logs
+    - category: discovery
+      evidence: incident
+      title: Task, asset, finding, and check records reconstruct data access
+      observation: In the Qatari test-system case, shared task, asset, finding, and check identifiers connect target selection to verified access to order and digital-wallet information. Payment loss was not established.
+      telemetry: Application audit logs, database access, order and wallet history, payment and reconciliation records
+    - category: adaptation
+      evidence: incident
+      title: Findings are retested and classified individually
+      observation: A separate non-ARTEX intrusion archive records 76 findings retested one by one, including verified, partly verified, and unverified results. Preserve the result and evidence file for each finding rather than collapsing them into one incident count.
+      telemetry: Finding tables, verification records, command-output files, remediation and asset-retirement records
+    - category: pivot
+      evidence: incident
+      title: Repository identity, build execution, and exposed services form a cross-system path
+      observation: Notes from the separate Singapore intrusion describe movement from a leaked SSH key to repository access, build-server command execution, an unauthenticated Docker service, and internal databases. The report did not independently connect to the systems.
+      telemetry: Source-control audit logs, CI/CD job history, SSH authentication, Docker API events, database authentication and query logs
+    - category: discovery
+      evidence: incident
+      title: Broadly authorized test accounts expose records outside their scope
+      observation: The Vietnam and Indonesia archive cases describe test accounts or endpoints returning records outside the expected authority boundary, including bulk exports and support-ticket data.
+      telemetry: Object-level authorization decisions, export jobs, API query limits, database reads, support-system audit logs
+    - category: cadence
+      evidence: research
+      title: Duplicate records must be deduplicated before measuring activity
+      observation: Hash comparison reduced multiple archive records across ports and servers to fewer distinct files. Count unique content and corroborated sessions before using archive volume as a proxy for operations or victims.
+      telemetry: File hashes, archive identifiers, host and port observations, file timestamps, ARTEX session and task identifiers

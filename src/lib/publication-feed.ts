@@ -34,13 +34,16 @@ export function publicationFeedResponse(feed: PublicationFeed, site: URL | undef
     .filter(({ section }) => (section === 'knowledge') === (feed === 'knowledge'))
     .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 
-  const items = entries.map((entry) => `    <item>
+  const items = entries.map((entry) => {
+    const entryUrl = entry.url ?? new URL(`${path(route)}#${entry.id}`, site).href;
+    return `    <item>
       <title>${xml(entry.title)}</title>
-      <link>${xml(entry.url)}</link>
+      <link>${xml(entryUrl)}</link>
       <guid isPermaLink="false">${xml(`urn:offensive-ai-intel:publication:${entry.id}`)}</guid>
       <pubDate>${new Date(entry.date).toUTCString()}</pubDate>
       <description>${xml(`${entry.publisher} — ${entry.description}`)}</description>
-    </item>`).join('\n');
+    </item>`;
+  }).join('\n');
 
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">

@@ -5,7 +5,7 @@ import type { Intelligence } from '../lib/schemas';
 interface Props {
   id: string;
   title: string;
-  icon: 'binoculars' | 'crosshairs';
+  icon: 'binoculars' | 'crosshairs' | 'chart';
   article: Pick<Intelligence['articles'][number], 'title' | 'url'>;
 }
 const { id, title, icon, article } = Astro.props;
@@ -25,7 +25,9 @@ const { id, title, icon, article } = Astro.props;
     </form>
   </div>
   <slot />
-  <a href={article.url}>Read the original report <Icon name="external" /></a>
+  {article.url
+    ? <a href={article.url}>Read the original report <Icon name="external" /></a>
+    : <p class="private-source-note">Private report · source link withheld</p>}
 </dialog>
 <script>
   document.addEventListener('click', (event) => {
@@ -50,4 +52,5 @@ const { id, title, icon, article } = Astro.props;
   .report-drawer-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
   .report-drawer-header h2 { margin: 0 0 .3rem; font-size: 1.65rem; }
   .report-drawer-header p { color: var(--muted); }
+  .private-source-note { color: var(--muted); font-size: .85rem; font-weight: 700; }
 </style>

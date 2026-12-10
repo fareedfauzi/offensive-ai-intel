@@ -24,6 +24,7 @@ function report(key: keyof typeof reportIds, label: string) {
   const id = reportIds[key];
   const article = data.articles.find((record) => record.id === id);
   if (!article) throw new Error(`Missing Key Takeaways source: ${id}`);
+  if (!article.url) throw new Error(`Key Takeaways source is private: ${id}`);
   return { label, href: path(article.section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + id, title: article.title, original: article.url, date: article.date };
 }
 const link = (href: string, label: string) => ({ href, label, title: label });

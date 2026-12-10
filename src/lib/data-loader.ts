@@ -69,9 +69,11 @@ export function loadData(directory = pathToFileURL(resolve('data') + '/')): Inte
   };
   const articleUrls = new Set<string>();
   for (const row of data.articles) {
-    const url = new URL(row.url);
-    url.hash = '';
-    duplicate('articles', row.id, url.href, articleUrls, 'article URL');
+    if (row.url) {
+      const url = new URL(row.url);
+      url.hash = '';
+      duplicate('articles', row.id, url.href, articleUrls, 'article URL');
+    }
     validate('articles', row.id, 'threat-actors', row.actors);
     validate('articles', row.id, 'tools', row.tools);
   }
