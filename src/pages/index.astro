@@ -19,12 +19,6 @@ const rows = articles.map(articleFields);
 const options = articleFilterOptions(articles);
 const countries = countArticleValues(articles, 'affected_countries');
 const articlesWithCountries = rows.filter(({ country }) => country.length).length;
-const reportedStatistics = articles.flatMap((article) => (article.statistics ?? []).map((statistic) => ({
-  ...statistic,
-  articleTitle: article.title,
-  articleHref: articleLink(`#${article.id}`),
-  fields: articleFields(article),
-})));
 const legacyArticleIds = data.articles.map(({ id }) => id);
 const legacyArticleFilters = ['year', 'month', 'category', 'country', 'evidence', 'from', 'to', ...articleBreakdowns.map(({ filter }) => filter)];
 const articlesPath = articleLink();
@@ -38,7 +32,6 @@ const cards = [
 ] as const;
 const payload = JSON.stringify({
   rows, categories, evidence, flagBase: path('flags/'),
-  reportedStatistics,
   countryNames: Object.fromEntries([...countries.keys()].map((code) => [code, countryName(code)])),
 }).replaceAll('<', '\\u003c');
 ---
@@ -106,17 +99,6 @@ const payload = JSON.stringify({
           <div data-dashboard-legend="classifications"></div>
         </DashboardPanel>
       </div>
-    </section>
-    <section aria-labelledby="dashboard-reported-figures" class="dashboard-section">
-      <h2 id="dashboard-reported-figures">Reported figures</h2>
-      <DashboardPanel id="reported-statistics" title="Quantitative findings" description="Source-scoped figures extracted from reports; values are not combined across incidents or archive sets." wide>
-        <div class="reported-statistics" data-reported-statistics>
-          {reportedStatistics.map(({ value, label, context, articleTitle, articleHref }) => <article>
-            <strong>{value.toLocaleString('en-US')}</strong>
-            <div><h4>{label}</h4><p>{context}</p><a href={articleHref}>{articleTitle}</a></div>
-          </article>)}
-        </div>
-      </DashboardPanel>
     </section>
     <section aria-labelledby="dashboard-geography" class="dashboard-section">
       <h2 id="dashboard-geography">Geographic intelligence</h2>
