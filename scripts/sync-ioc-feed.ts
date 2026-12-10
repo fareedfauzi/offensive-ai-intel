@@ -17,6 +17,13 @@ const sources = [
   { id: 'threatbook-csai', name: 'ThreatBook CSAI', format: 'endpoint', url: 'https://threatbook.io/hubfs/Feeds/CSAI.txt' },
   { id: 'artex-and-friends', name: 'ARTEX and Friends', format: 'plain', url: 'https://raw.githubusercontent.com/brunomarx/artex-and-friends/refs/heads/main/live/all.txt' },
   { id: 'wiz', name: 'Wiz Research', format: 'wiz', url: 'https://raw.githubusercontent.com/wiz-sec-public/wiz-research-iocs/refs/heads/main/reports/agentic_attacks_in_the_wild_iocs.csv' },
+  {
+    id: 'defensive-networks-artex',
+    name: 'Defensive Networks ARTEX IOC Feed',
+    format: 'defensive-networks',
+    url: 'https://github.com/Defensive-Networks/ARTEX_IOC_FEED',
+    feedUrl: 'https://raw.githubusercontent.com/Defensive-Networks/ARTEX_IOC_FEED/refs/heads/main/data/iocs.csv',
+  },
 ] as const;
 
 function normalizeIP(original: string) {
@@ -55,6 +62,18 @@ function parseWiz(body: string) {
   });
 }
 
+function parseDefensiveNetworks(body: string) {
+  const [header, ...rows]: string[][] = parse(body, { bom: true, skip_empty_lines: true, max_record_size: 65_536 });
+  const indicator = header?.indexOf('indicator') ?? -1;
+  const type = header?.indexOf('type') ?? -1;
+  if (indicator < 0 || type < 0) throw new Error('Unexpected Defensive Networks CSV header');
+  return rows.flatMap((row) => {
+    const indicatorType = row[type]?.trim().toLowerCase();
+    const ip = (indicatorType === 'ipv4' || indicatorType === 'ipv6') && normalizeIP(row[indicator] ?? '');
+    return ip ? [ip] : [];
+  });
+}
+
 async function download(url: string, limit = maxBytes) {
   const response = await fetch(url, {
     headers: { Accept: 'text/plain, text/csv;q=0.9' },
@@ -84,9 +103,10 @@ function compareIPs(left: string, right: string) {
 
 export async function collectIocFeed() {
   const results = await Promise.all(sources.map(async (source) => {
-    const body = await downloadText(source.url);
+    const body = await downloadText('feedUrl' in source ? source.feedUrl : source.url);
     const values = source.format === 'plain' ? parsePlain(body)
-      : source.format === 'endpoint' ? parseEndpoints(body) : parseWiz(body);
+      : source.format === 'endpoint' ? parseEndpoints(body)
+        : source.format === 'wiz' ? parseWiz(body) : parseDefensiveNetworks(body);
     const unique = new Set(values);
     if (!unique.size) throw new Error(`${source.id}: no valid public IP addresses`);
     console.log(`${source.id}: ${unique.size.toLocaleString('en-US')} IPs`);
