@@ -63,6 +63,36 @@
     name: TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited
     basis: routing
     checked_at: 2026-12-10
+- id: ioc-142-4-98-145
+  indicator: 142.4.98.145
+  type: ipv4
+  article: aws-11-20-cairn-agents-found-zero-day
+  campaign: Chinese-nexus Cairn university campaign
+  notes: Address published by Amazon Threat Intelligence from records dated September 8 to 10, 2026.
+  supporting_articles: []
+  first_seen: 2026-09-08
+  reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  date_added: 2026-12-10
+  network:
+    asn: 54600
+    name: PEG-SV - PEG TECH INC
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-142-4-107-34
+  indicator: 142.4.107.34
+  type: ipv4
+  article: aws-11-20-cairn-agents-found-zero-day
+  campaign: Chinese-nexus Cairn university campaign
+  notes: Address published by Amazon Threat Intelligence from records dated September 8 to 10, 2026.
+  supporting_articles: []
+  first_seen: 2026-09-08
+  reference: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  date_added: 2026-12-10
+  network:
+    asn: 54600
+    name: PEG-SV - PEG TECH INC
+    basis: routing
+    checked_at: 2026-12-10
 - id: ioc-31-22-91-156
   indicator: 31.22.91.156
   type: ipv4
@@ -495,6 +525,85 @@
   network:
     asn: 215659
     name: MOEMOEKYUN Aokigahara SRL
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-licensering-com
+  indicator: licensering.com
+  type: domain
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: Payload-staging domain published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+- id: ioc-5-255-101-162
+  indicator: 5.255.101.162
+  type: ipv4
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: Exfiltration-forwarding address published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+  network:
+    asn: 60404
+    name: Liteserver The Infrastructure Group B.V.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-62-106-66-187
+  indicator: 62.106.66.187
+  type: ipv4
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: C2 receiver published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+  network:
+    asn: 62005
+    name: BV-EU-AS BlueVPS OU
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-64-95-13-164
+  indicator: 64.95.13.164
+  type: ipv4
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: Payload command-and-control address published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+  network:
+    asn: 399629
+    name: BLNWX - BL Networks
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-84-200-205-145
+  indicator: 84.200.205.145
+  type: ipv4
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: Reconnaissance and staging VPS published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+  network:
+    asn: 214036
+    name: ULTAHOST-AS Ultahost, Inc.
+    basis: routing
+    checked_at: 2026-12-10
+- id: ioc-194-61-120-233
+  indicator: 194.61.120.233
+  type: ipv4
+  article: cloudsek-11-29-caught-in-4k-rhysida-files
+  campaign: Rhysida affiliate operation
+  notes: SOCKS proxy exit published in CloudSEK's IOC table.
+  supporting_articles: []
+  reference: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  date_added: 2026-12-10
+  network:
+    asn: 62005
+    name: BV-EU-AS BlueVPS OU
     basis: routing
     checked_at: 2026-12-10
 - id: ioc-23-158-220-98
@@ -3120,6 +3229,42 @@
     name: WZ-US-40824 - Webzilla Inc.
     basis: routing
     checked_at: 2026-12-10
+- id: ioc-c-doghodl-com
+  indicator: c.doghodl.com
+  type: domain
+  article: microsoft-12-08-clickfix-ai-coding-agent
+  campaign: ClickFix OpenCode campaign
+  notes: Historical upload mirror and fallback published by Microsoft.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  date_added: 2026-12-10
+- id: ioc-pt-macbookboost-pro
+  indicator: pt.macbookboost.pro
+  type: domain
+  article: microsoft-12-08-clickfix-ai-coding-agent
+  campaign: ClickFix OpenCode campaign
+  notes: Browser-extension WebSocket fallback published by Microsoft.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  date_added: 2026-12-10
+- id: ioc-pt-macosboost-pro
+  indicator: pt.macosboost.pro
+  type: domain
+  article: microsoft-12-08-clickfix-ai-coding-agent
+  campaign: ClickFix OpenCode campaign
+  notes: Secondary browser-extension WebSocket fallback published by Microsoft.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  date_added: 2026-12-10
+- id: ioc-wln-link
+  indicator: wln.link
+  type: domain
+  article: microsoft-12-08-clickfix-ai-coding-agent
+  campaign: ClickFix OpenCode campaign
+  notes: Primary campaign infrastructure for installer delivery, AI tasking, uploads, and WebSocket command traffic.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  date_added: 2026-12-10
 - id: ioc-144-172-64-60
   indicator: 144.172.64.60
   type: ipv4

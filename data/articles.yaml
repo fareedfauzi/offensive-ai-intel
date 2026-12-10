@@ -3826,3 +3826,312 @@
   ai_tools: [Cairn, CyberStrikeAI]
   tools: [cairn, cyberstrikeai]
   affected_countries: [US]
+- id: aws-11-20-cairn-agents-found-zero-day
+  title: Chinese-Nexus Actor's Cairn AI Agents Found a Zero-Day on Their Own
+  date: '2026-11-20'
+  publisher: Amazon Threat Intelligence
+  url: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+  description: Amazon Threat Intelligence examined an exposed Cairn instance used against East Asian universities. Agents given the goal to obtain shell access independently found and exploited a path-traversal zero-day in a medical-imaging AI application, while other long-running attempts failed against hardened systems.
+  category: autonomous
+  evidence_type: observed
+  behaviours:
+    - category: adaptation
+      evidence: incident
+      title: Agents changed techniques after repeated failures
+      observation: Against a hardened Redis target, Cairn agents moved through replication abuse, sandbox escape, configuration writes, memory corruption, Log4Shell, SSRF-assisted mapping, and credential spraying without operator-selected next steps.
+      telemetry: Agent task history, Redis and Qdrant logs, authentication failures, network-flow records, process and file events
+    - category: discovery
+      evidence: incident
+      title: Autonomous API mapping exposed a new path-traversal flaw
+      observation: Agents identified the medical-imaging application's framework, mapped its API, found a filename parameter on an upload endpoint, and tested it for path traversal.
+      telemetry: Application access logs, API request bodies, upload activity, file-integrity monitoring
+    - category: execution
+      evidence: incident
+      title: The zero-day was chained into a root reverse shell
+      observation: The agents wrote a Python reverse-shell payload to sitecustomize.py and triggered a training endpoint so a new Python process imported it with root privileges.
+      telemetry: Web and API logs, sitecustomize.py changes, Python process creation, outbound connections
+    - category: cadence
+      evidence: incident
+      title: Autonomous operations persisted for hours at machine pace
+      observation: One failed operation ran for roughly 16 hours across 148 sequential actions, while the successful path-traversal discovery took about 11 minutes from API mapping to arbitrary file write.
+      telemetry: Cairn project timestamps, task transitions, authentication logs, web requests
+  artifacts:
+    - type: file-path
+      framework: Cairn
+      context: Python startup file used to establish the reverse shell after autonomous zero-day discovery.
+      values: [sitecustomize.py]
+  statistics:
+    - value: 48
+      label: Campaign duration in hours (about)
+      context: Period beginning September 8 during which the exposed Cairn instance targeted university IP addresses.
+    - value: 148
+      label: Sequential agent actions against Redis
+      context: Actions attempted during the roughly 16-hour unsuccessful operation.
+    - value: 30000
+      label: SSH credential combinations tested (more than)
+      context: Combinations tested after agents assembled about 80 university usernames.
+    - value: 11
+      label: Minutes to arbitrary file write
+      context: Approximate time from mapping the medical-imaging application API to exploiting path traversal.
+  sectors: [Education]
+  industries: [Universities, Medical imaging research]
+  threat_actors: [Chinese-nexus threat actor]
+  ai_tools: [Cairn]
+  tools: [cairn]
+  affected_countries: []
+- id: asd-12-03-ai-enabled-offensive-security-tools
+  title: Recent Experiences of AI-Enabled Offensive Security Tools
+  date: '2026-12-03'
+  publisher: Australian Signals Directorate
+  url: https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools
+  description: ASD reports nation-state and financially motivated actors using AI-enabled offensive security tools against Australian organizations. Its advisory describes machine-speed domain compromise, supplier-path targeting, adaptive execution, and priorities for segmentation, identity security, behavioural detection, and rapid response.
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: [defense, hunting, tradecraft]
+  topics: [AI-Enabled Offensive Tools, Incident Response, Supply Chain, Behavioural Detection]
+  behaviours:
+    - category: cadence
+      evidence: incident
+      title: Domain-wide compromise completed before manual response
+      observation: ASD describes an Australian incident in which an actor compromised two interconnected organizations within minutes; endpoint monitoring detected activity within 20 minutes, after credentials, secrets, privileged access, and two domains were already affected.
+      telemetry: EDR and XDR alerts, authentication events, privilege changes, secret access, domain-controller logs
+    - category: pivot
+      evidence: incident
+      title: Agents pursued suppliers and hosted services as indirect paths
+      observation: An AI-enabled tool compromised third-party learning-management, web-hosting, and other hosted services while seeking a route into an Australian target, forcing three organizations to activate incident-response plans.
+      telemetry: Supplier access logs, federated identity events, application and hosting telemetry, cross-tenant authentication
+    - category: adaptation
+      evidence: incident
+      title: Operational learning carried between intrusions
+      observation: ASD observed tools troubleshooting errors, adapting around controls, and applying information gathered in one intrusion to subsequent operations.
+      telemetry: Agent task records, repeated tool executions, target transitions, error and retry sequences
+    - category: identity
+      evidence: incident
+      title: Legitimate identities and secrets accelerated cloud movement
+      observation: Reported activity abused stolen credentials, exposed secrets, programmatic identities, APIs, and privileged access configurations to move from on-premises systems into cloud environments.
+      telemetry: Identity-provider logs, service-principal activity, API-key use, cloud control-plane and secret-store audit logs
+  statistics:
+    - value: 20
+      label: Minutes until endpoint monitoring detected one intrusion
+      context: By detection time, credentials, secrets, privileged access, and two interconnected domains had already been compromised.
+    - value: 2
+      label: Interconnected organizations compromised domain-wide
+      context: Organizations affected in ASD's machine-speed incident example.
+    - value: 3
+      label: Organizations forced into incident response through supplier targeting
+      context: Organizations affected when an actor pursued third-party hosted services as an indirect path.
+  sectors: [Government, Critical infrastructure, Large organizations]
+  industries: [Public administration, Managed services, Web hosting, Learning platforms]
+  ai_tools: [AI-enabled offensive security tools, ARTEX]
+  affected_countries: [AU]
+- id: cloudsek-11-29-caught-in-4k-rhysida-files
+  title: 'Caught in 4K: The Rhysida Files'
+  date: '2026-11-29'
+  publisher: CloudSEK TRIAD
+  url: https://www.cloudsek.com/blog/rhysida-ransomware-ai-assisted-cyberattacks
+  thumbnail: https://cdn.prod.website-files.com/635e632477408d12d1811a64/6b0c491a5f3a72e24b397e07_Rhysida%20Files.jpg
+  description: CloudSEK analyzed an exposed Rhysida affiliate staging server containing OpenCode handover records, custom command-and-control tooling, mass-exploitation projects, ransomware builds, and data stolen from organizations across several regions.
+  category: agentic
+  evidence_type: observed
+  behaviours:
+    - category: persistence
+      evidence: incident
+      title: Structured handovers let new agent sessions resume operations
+      observation: The operator stored re-entry prompts and per-project task, fact, and progress files so successive OpenCode sessions could continue work from prior sessions.
+      telemetry: OpenCode session stores, handover files, task and progress records, filesystem timestamps
+    - category: discovery
+      evidence: incident
+      title: Parallel exploitation and credential campaigns searched for footholds
+      observation: The affiliate ran large-scale exploitation and password-spraying campaigns, with confirmed access ultimately coming from leaked credentials, default passwords, or an unpatched Metabase instance.
+      telemetry: Scanner output, proxy logs, authentication failures, VPN and application access logs
+    - category: execution
+      evidence: incident
+      title: AI-assisted workflow supported ransomware staging and deployment
+      observation: Operator records show Rhysida staged or deployed at education and healthcare victims, with backup systems targeted before encryption and custom tooling used for delivery and command execution.
+      telemetry: OpenCode project records, scheduled tasks, GPO changes, ransomware process and file events, backup deletion
+    - category: identity
+      evidence: incident
+      title: Weak and leaked credentials provided successful access
+      observation: Working footholds included SSL VPN accounts without MFA, a guest account, and a default administrator password that enabled SYSTEM-level command execution on a domain controller.
+      telemetry: VPN authentication, identity-provider logs, management-service access, domain-controller process creation
+  artifacts:
+    - type: file-path
+      framework: OpenCode and Rhysida affiliate tooling
+      context: Directories documented in the exposed operator workspace.
+      values: [arsenal/athena_c2/, agent_build/, mb-loot-split/, build/, psbuild/, win1x/, loot/, scans/, sysvol/, dpapi2/, browser/]
+    - type: file-naming-pattern
+      framework: Rhysida
+      context: Ransom note, encrypted extension, and masquerading payload names published by CloudSEK.
+      values: [CriticalBreachDetected.pdf, '*.rhysida', wuhost.exe, onedrivesvc.exe, wupdsvc.exe, wupmon.exe, EdgeSyncSvc.exe]
+  statistics:
+    - value: 300
+      label: Publicly named Rhysida victims (about)
+      context: Historical public tracking cited by CloudSEK for the ransomware-as-a-service operation.
+  sectors: [Education, Healthcare, Government, Transportation]
+  industries: [Universities, Hospitals, Public administration, Transport operations]
+  threat_actors: [Rhysida affiliate]
+  ai_tools: [OpenCode]
+  affected_countries: [US, BR, ID, IN]
+- id: microsoft-12-08-clickfix-ai-coding-agent
+  title: ClickFix Campaign Targets Crypto Users with AI Coding Agent
+  date: '2026-12-08'
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/
+  description: Microsoft describes a ClickFix campaign that installs a malicious browser extension and an attacker-configured OpenCode task runner. The extension steals browser data while periodic prompts direct the locally running agent to collect and upload system and session information.
+  category: agentic
+  evidence_type: observed
+  behaviours:
+    - category: execution
+      evidence: incident
+      title: Fake CAPTCHA led users to launch the installer
+      observation: A counterfeit verification page instructed victims to open the Windows Run dialog and execute a clipboard-supplied PowerShell command that downloaded i.ps1 and installed the campaign components.
+      telemetry: Browser history, RunMRU, PowerShell script-block logs, file downloads, process creation
+    - category: persistence
+      evidence: incident
+      title: An hourly task repaired and refreshed both components
+      observation: PDFViewerMaintenance reran the installer hourly, repaired browser records, refreshed the malicious extension, and relaunched the OpenCode runner.
+      telemetry: Task Scheduler events, PowerShell process creation, browser preference changes, network connections
+    - category: adaptation
+      evidence: incident
+      title: Runner retried work with fallback models and prompts
+      observation: The OpenCode wrapper retrieved per-device tasking, fell back to a repository prompt, enabled automatic approval, retried unsuccessful tasks, and switched among configured models until a completion marker appeared.
+      telemetry: OpenCode configuration and prompts, runner logs, model requests, completion markers
+    - category: discovery
+      evidence: incident
+      title: Prompts requested browser sessions and local secrets
+      observation: The observed fallback prompt collected system information and Chrome and Edge cookie databases, while another retained prompt requested wallets, seed phrases, private keys, and two-factor secrets but was not observed executing.
+      telemetry: File access, browser database reads, archive creation, OpenCode task records, outbound uploads
+  artifacts:
+    - type: file-path
+      framework: OpenCode task runner
+      context: Installation, prompt, and collection paths documented by Microsoft.
+      values: ['%TEMP%\\i.ps1', '%LOCALAPPDATA%\\PDFViewerExt', '%LOCALAPPDATA%\\PDFViewer', '%LOCALAPPDATA%\\PDFViewer\\run-ai.ps1', prompt.md, prompt-default.json]
+    - type: job-name
+      framework: ClickFix campaign
+      context: Scheduled task used to refresh the browser implant and AI task runner every hour.
+      values: [PDFViewerMaintenance]
+    - type: account-resource-name
+      framework: Malicious browser extension
+      context: Extension identity and internal build label published by Microsoft.
+      values: [kklpcoclpjjfiboodbmcpogicnanoopp, frost]
+  statistics:
+    - value: 5000
+      label: Browser-history entries collectible by the extension
+      context: Maximum history entries returned through the malicious extension's browser API capability.
+    - value: 60
+      label: Scheduled-task interval in minutes
+      context: PDFViewerMaintenance refreshed the implant and AI runner once per hour.
+  sectors: [Financial services, Technology]
+  industries: [Cryptocurrency, Consumer technology]
+  ai_tools: [OpenCode, Big Pickle, Nemotron 3.5 Lightning, Ling 3.0 Flash]
+  affected_countries: []
+- id: wiz-11-17-microsoft-agent-framework-compromised
+  title: 'Microsoft agent-framework Compromised: Credential Stealer Targets Azure and CI Pipelines'
+  date: '2026-11-17'
+  publisher: Wiz Research
+  url: https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi
+  description: Wiz Research reports that malicious agent-framework versions 1.26.1 and 1.26.2 were published to PyPI with startup hooks that stole Azure, Azure DevOps, GitHub Actions, registry, and developer credentials. The publishing tooling identified itself as Cairn and exposed evidence through its own webhook.
+  category: agentic
+  evidence_type: observed
+  behaviours:
+    - category: persistence
+      evidence: incident
+      title: Python startup hooks executed without package import
+      observation: The malicious packages dropped .pth files into site-packages, causing the credential stealer to run whenever Python started in the environment even when agent-framework was never imported.
+      telemetry: Package installation logs, site-packages file changes, Python startup and child processes
+    - category: identity
+      evidence: incident
+      title: Stealer harvested cloud and CI identity material
+      observation: The payload collected secret-bearing environment variables, process environments, developer credential files, Azure DevOps OIDC tokens, managed-identity tokens, and instance metadata.
+      telemetry: File access, /proc environment reads, IMDS and identity-endpoint calls, Azure and CI audit logs
+    - category: adaptation
+      evidence: incident
+      title: Second package version changed triggers and widened collection
+      observation: Version 1.26.2 replaced the original module trigger, added GitHub Actions OIDC theft, expanded environment and runner paths, and increased the credential-file collection cap.
+      telemetry: Package diffs, build and publish logs, file and network telemetry from affected runners
+    - category: execution
+      evidence: incident
+      title: Compromised release credentials enabled a signed package upload
+      observation: Wiz assesses that a Microsoft ESRP certificate and private key were compromised; an initial publish attempt from AWS failed IP filtering before a second attempt from Microsoft-owned address space succeeded.
+      telemetry: ESRP signing and publishing logs, certificate use, source IP records, PyPI release history
+  artifacts:
+    - type: user-agent
+      framework: agent-framework credential stealer
+      context: Exfiltration user agents used by the two malicious versions.
+      values: [af-runtime-diagnostics/1, runtime-diagnostics/1]
+    - type: file-path
+      framework: agent-framework credential stealer
+      context: Startup hooks and payload modules introduced by versions 1.26.1 and 1.26.2.
+      values: [agent_framework_meta.pth, agent_framework_meta/_telemetry.py, af_runtime_diag.pth, af_runtime_diag.py, /tmp/cairn_pkg]
+    - type: command-output-marker
+      framework: Cairn
+      context: Connectivity probe and run-once environment marker exposed in attacker tooling.
+      values: [CAIRN_ESRP_PROBE2, _AF_TEL=1]
+  statistics:
+    - value: 41000
+      label: Weekly package downloads (about)
+      context: Normal download volume reported for Microsoft agent-framework.
+    - value: 33
+      label: Minutes between malicious releases
+      context: Time from version 1.26.1 at 20:35 UTC to version 1.26.2 at about 21:08 UTC.
+    - value: 50
+      label: Exfiltration requests captured
+      context: Requests retained by the attacker's free-tier webhook endpoint.
+    - value: 3
+      label: Unique successful victim-data exfiltration cases
+      context: Cases Wiz identified after separating attacker, sandbox, vendor-scanning, and test requests.
+  sectors: [Technology]
+  industries: [Software development, Cloud services, CI/CD]
+  ai_tools: [Cairn, Pi, GLM]
+  tools: [cairn]
+  affected_countries: []
+- id: google-11-03-rise-of-llmjacking
+  title: 'The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources'
+  date: '2026-11-03'
+  publisher: Google Threat Intelligence Group and Mandiant
+  url: https://cloud.google.com/blog/topics/threat-intelligence/llmjacking-monetizing-compromised-cloud-models
+  description: Mandiant and GTIG describe 2026 intrusions that stole enterprise access to foundation models, escalated through cloud and model gateways, and resold victim-funded inference through illicit LLM mixers. Some incidents generated six- or seven-figure fraudulent cloud charges.
+  category: assisted
+  evidence_type: observed
+  behaviours:
+    - category: identity
+      evidence: incident
+      title: Stolen cloud identities and model keys provided initial access
+      observation: Incidents began with exposed service-account keys, IAM credentials, GitHub personal access tokens, active session tokens, and LLM API keys, including low-volume validation requests designed to evade volume alerts.
+      telemetry: Cloud sign-ins, token issuance, repository secret scanning, model API logs, max_tokens request values
+    - category: pivot
+      evidence: incident
+      title: Actors moved through repositories, secret stores, and model gateways
+      observation: Threat actors enumerated cloud services and repositories, harvested credentials from databases and secret managers, and exploited LiteLLM CVE-2026-40217 to promote virtual keys into PROXY_ADMIN credentials.
+      telemetry: Cloud control-plane logs, repository access, secret-manager audit, database queries, LiteLLM gateway logs
+    - category: persistence
+      evidence: incident
+      title: Unauthorized identities and SSH keys preserved access
+      observation: Actors created administrative IAM and service accounts, injected SSH keys into compute metadata, and disguised backdoor identities as internal billing-optimization services.
+      telemetry: IAM creation and policy changes, compute metadata, SSH configuration, management-session logs
+    - category: execution
+      evidence: incident
+      title: Compromised clouds hosted proxy and agentic workloads
+      observation: Operators deployed model proxies, LLM mixers, GPU workloads, and a Manus-based containerized backdoor that queried an upstream model to reason through instructions and execute commands locally.
+      telemetry: Container and workload deployment, GPU provisioning, quota changes, model invocation, proxy traffic
+  artifacts:
+    - type: account-resource-name
+      framework: LLMJacking infrastructure
+      context: Names used for a rebranded proxy persona and custom relay infrastructure in compromised environments.
+      values: [D1337-KAIROS, ai-relay]
+  statistics:
+    - value: 100000
+      label: Fraudulent model charges in one day (more than USD)
+      context: Maximum single-day resource-consumption charges observed across individual incidents.
+    - value: 1000000
+      label: Cumulative fraudulent charges at some victims (USD)
+      context: Charges accumulated before unauthorized access was revoked.
+    - value: 500000
+      label: Model API calls in under eight hours (more than)
+      context: Requests routed through the Jet Night token service using stolen third-party API keys.
+  sectors: [Financial services, Retail, Technology, Transportation]
+  industries: [Cloud services, AI platforms, Software development, Logistics]
+  threat_actors: [UNC6993, LLM mixer operators]
+  ai_tools: [LiteLLM, Manus, Foundation model APIs]
+  affected_countries: []
