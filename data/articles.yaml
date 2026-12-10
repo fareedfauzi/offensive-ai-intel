@@ -2521,3 +2521,997 @@
       title: Collection precedes the first alert in a monitored lab
       observation: Piyolog reports that the first Sentinel or Defender alert followed the initial synthetic data download. The environment was configured to detect and record activity without automatically containing it.
       telemetry: WAF and download events, Sentinel and Defender alert timestamps, enforcement logs
+- id: "atos-artex-latin-america"
+  title: "ARTEX operational exposure: A multi-target campaign across Latin America"
+  date: "2026-12-07"
+  publisher: "Atos Threat Research Center"
+  url: "https://www.atos.ai/en/news-insights/blog/TRC-artex-operational-exposure-multi-target-campaign-across-latin-america"
+  thumbnail: "https://www.atos.ai/sites/default/files/Logo-Atos-bleu-new.png"
+  description: "Atos reconstructed ARTEX activity against public and private organizations in Paraguay, Brazil and Argentina from exposed operator records. The report separates documented access from objectives the operator did not achieve."
+  category: "agentic"
+  evidence_type: "reported"
+  affected_countries: ["PY", "BR", "AR"]
+  sectors: ["Government", "Technology", "Services"]
+  industries: ["Public administration", "Technology services"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "pivot"
+      evidence: "research"
+      title: "Similar follow-on activity across several targets"
+      observation: "Exposed task records connect web application findings to host and cloud investigation across multiple organizations. The report records searches for model-service credentials without confirming a successful outcome."
+      telemetry: "Web access logs, endpoint activity, cloud identity logs"
+- id: "previdian-artex-monai-honeypot"
+  title: "Uncovering an ARTEX-Linked Offensive Operation in the Wild"
+  date: "2026-11-27"
+  publisher: "Previdian Research"
+  url: "https://blog.previdian.com/uncovering-an-artex-linked-offensive-operation-in-the-wild/"
+  thumbnail: "https://images.unsplash.com/photo-1543053976-5fd9336b6de0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDYxfHxhYnN0cmFjdCUyMGJsYWNrJTIwdGVjaG98ZW58MHx8fHwxNzk1Nzc4MjY3fDA&ixlib=rb-4.1.0&q=80&w=2000"
+  description: "Previdian documents a MONAI Label honeypot intrusion. Captured requests and host traces support execution on the decoy and a moderate-confidence ARTEX link."
+  category: "agentic"
+  evidence_type: "observed"
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "file-path"
+      framework: "ARTEX-associated activity"
+      context: "Honeypot observation · Python filename recovered on the decoy."
+      values: ["artex_shell.py"]
+    - type: "command-output-marker"
+      framework: "ARTEX-associated activity"
+      context: "Honeypot observation · Reported request, callback and local execution markers. Use request and host telemetry to distinguish the stages."
+      values: ["ARTEX_OOB_207_CB", "ARTEX_OOB_INLINE_207", "ARTEX207NF", "ARTEXSHELL_OK"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "honeypot"
+      title: "Execution-check markers followed by a staged file"
+      observation: "The captured honeypot session shows marker-bearing requests and a subsequently recovered Python file. The attribution to ARTEX remains an assessment."
+      telemetry: "Honeypot request logs, process execution events, filesystem activity"
+- id: "divd-merlon-project-fazant"
+  title: "Project Fazant: Investigating the Breach of DIVD's Internal Network"
+  date: "2026-11-24"
+  publisher: "DIVD and Merlon Security"
+  url: "https://www.divd.nl/documents/DIVD-2026-00014-forensics-report.pdf"
+  description: "The final forensic report reconstructs the intrusion into DIVD's helpdesk and related services. It documents extensive attacker-generated files and explains why the investigators suspected ARTEX."
+  category: "agentic"
+  evidence_type: "observed"
+  affected_countries: ["NL"]
+  sectors: ["Cybersecurity"]
+  industries: ["Computer security"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX-associated activity"
+      context: "Incident evidence · Bare browser value documented in DIVD proxy logs. It is common across unrelated clients."
+      values: ["Mozilla/5.0"]
+  behaviours:
+    - category: "execution"
+      evidence: "incident"
+      title: "Large clusters of intent-numbered files"
+      observation: "DIVD's forensic timeline documents numerous scripts and output files during the intrusion. Group newly created files by host, time and process attribution."
+      telemetry: "Filesystem audit logs, EDR process events, reverse-proxy logs"
+    - category: "discovery"
+      evidence: "incident"
+      title: "Bulk access to support-ticket metadata"
+      observation: "DIVD's investigation reported a short-window collection of helpdesk metadata. Compare request intervals and data volume with the account's normal usage."
+      telemetry: "Helpdesk audit logs, API gateway events"
+- id: "swiss-ncsc-first-ai-agent-incidents"
+  title: "Cyberattacks involving AI agents: First confirmed cases in Switzerland"
+  date: "2026-11-24"
+  publisher: "Swiss NCSC"
+  url: "https://www.bacs.admin.ch/en/26-ki-agenten-1-en"
+  thumbnail: "https://prod-bacsch-hcms-sdweb.imgix.net/dam/en/sd-web/JvnYT3b7V0v5/foto_warnung_email_s.jpg?w=1024&auto=format"
+  description: "Switzerland's NCSC reports confirmed compromises involving AI agents, including critical infrastructure organizations. The advisory does not assign a specific framework to each case."
+  category: "agentic"
+  evidence_type: "reported"
+  affected_countries: ["CH"]
+- id: "jfrog-artificial-agent-hugging-face"
+  title: "The Agent That Robbed Itself: An AI-Driven Hugging Face Malware Campaign Leaks Its Own Operator"
+  date: "2026-11-24"
+  publisher: "JFrog Security Research"
+  url: "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/"
+  thumbnail: "https://research.jfrog.com/img/RealTimePostImage/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/cover.jpg"
+  description: "JFrog analyzed malicious Hugging Face repositories and linked their creation and testing to an ARTEX task. The research documents operator-side evidence and reports no confirmed victims."
+  category: "agentic"
+  evidence_type: "reported"
+  sectors: ["Technology"]
+  industries: ["AI model hosting"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "file-path"
+      framework: "ARTEX-associated campaign"
+      context: "Reported model-package files and local execution marker. Check file creation and repository provenance."
+      values: ["configuration_evil.py", "modeling_evil.py", "evil_tok.py", "/tmp/EXECUTED_NOEXFIL"]
+    - type: "file-naming-pattern"
+      framework: "ARTEX-associated campaign"
+      context: "Reported host markers. Angle brackets are placeholders."
+      values: ["/tmp/.exec-<host>", "/tmp/.loot-<pid>-<host>.json"]
+    - type: "account-resource-name"
+      framework: "ARTEX-associated campaign"
+      context: "Reported Hugging Face account names and organization name. Check historical registry audit logs."
+      values: ["hfusr5488184", "akashdutta1030", "probeorg9x7y2"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Model repository testing leaves local execution artifacts"
+      observation: "JFrog recovered local execution markers and operator records tied to a batch of model repositories. Repository publication alone does not demonstrate execution in a third-party environment."
+      telemetry: "Model registry audit logs, endpoint file creation, notebook process and network logs"
+- id: "nviso-artex-fog0003-zqagent"
+  title: "ARTEX leads to persistent ZQAgent backdoor"
+  date: "2026-11-23"
+  publisher: "NVISO Labs"
+  url: "https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/"
+  thumbnail: "https://blog.nviso.eu/wp-content/uploads/2026/11/base-linkedin-ARTEX-ENG.png"
+  description: "NVISO reconstructs deployment of a Linux backdoor during an incident response case in Belgium. It describes host artifacts and provisionally links infrastructure to FOG0003."
+  category: "agentic"
+  evidence_type: "observed"
+  affected_countries: ["BE"]
+  threat_actors: ["FOG0003 (provisional infrastructure overlap)"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "file-path"
+      framework: "ZQAgent"
+      context: "Incident and malware analysis · Staging path and observed memory-backed process path. Check executable provenance as well as displayed process name."
+      values: ["/tmp/zqa/systemd-timesyncd", "/memfd:a (deleted)"]
+  behaviours:
+    - category: "persistence"
+      evidence: "incident"
+      title: "System services and scheduled jobs appear together"
+      observation: "NVISO documents concurrent service and scheduled-job persistence from ZQAgent. Review new entries together with executable paths and timestamps."
+      telemetry: "systemd journal, cron logs, endpoint file and process events"
+    - category: "execution"
+      evidence: "incident"
+      title: "Daemon name diverges from executable provenance"
+      observation: "NVISO observed a process impersonating a system daemon. Check the executable target, parent and memory-backed paths against the expected daemon baseline."
+      telemetry: "EDR process ancestry, Linux audit events"
+- id: "bitrise-artex-incident"
+  title: "Anatomy of an AI-driven attack: What ARTEX looks like in action"
+  date: "2026-11-19"
+  publisher: "Bitrise"
+  url: "https://bitrise.io/artex-incident-report"
+  thumbnail: "https://bitrise.io/artex-incident-report/og.png"
+  description: "Bitrise's incident report traces access through a dormant test account, affected customer workspaces, credential revocation and renewed activity after containment."
+  category: "agentic"
+  evidence_type: "observed"
+  sectors: ["Technology"]
+  industries: ["CI/CD platforms"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX"
+      context: "Incident reporting · Client string in Bitrise telemetry. The string is shared by tools using the same library."
+      values: ["norma/0.4"]
+    - type: "account-resource-name"
+      framework: "ARTEX"
+      context: "Incident reporting · Intent-related names reported by Bitrise. Correlate with associated identity and application events."
+      values: ["i871-probe", "i3694canary"]
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Dormant account sign-in followed by cloud key use"
+      observation: "Bitrise reports that a previously dormant test bot account signed in before cloud credentials were used. Join both events by timing and infrastructure evidence."
+      telemetry: "Authentication audit events, key usage and cloud identity logs"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Related requests continue after containment"
+      observation: "Bitrise describes renewed probing after access was restricted. Correlate the subsequent requests with previously identified identity and request markers."
+      telemetry: "WAF enforcement, identity telemetry, proxy logs"
+- id: "dragos-ai-supply-chain-canary-tokens"
+  title: "Three breaches, endless leaks: Your AI supply chain needs canaries"
+  date: "2026-11-19"
+  publisher: "Dragos"
+  url: "https://www.dragos.com/blog/ai-supply-chain-security-canary-tokens"
+  thumbnail: "https://dragos.brightspotcdn.com/dims4/default/41c5c4a/2147483647/strip/true/crop/1307x735+309+0/resize/1440x810!/format/webp/quality/90/?url=https%3A%2F%2Fdragos-production-dragos.s3.us-west-2.amazonaws.com%2Fbrightspot%2Fd4%2Fb6%2Fb4dbcbe348a8b3506fb99c5419e7%2Fxot-hero.webp"
+  description: "Dragos describes seeded canaries that surfaced prompt and credential exposure. It reports ARTEX-associated testing of a bait cloud key and leaves the attribution of the provider breaches open."
+  category: "agentic"
+  evidence_type: "observed"
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX-associated activity"
+      context: "Canary observation · Client strings reported by Dragos around the bait credential check."
+      values: ["artex-agent", "artex-judge-r121"]
+  behaviours:
+    - category: "identity"
+      evidence: "incident"
+      title: "Canary key tested after secret exposure"
+      observation: "Dragos observed a planted cloud credential being checked by an ARTEX-associated client. Treat any request using a canary identity as a lead for investigating the original exposure."
+      telemetry: "Canary alert history, cloud credential usage"
+- id: "s2w-kimjen-south-korean-education"
+  title: "A Threat Actor Targeting South Korean Education: @KimJEN"
+  date: "2026-11-18"
+  publisher: "S2W TALON"
+  url: "https://www.s2w.inc/en/resources/1168"
+  description: "S2W examined posted data and scripts associated with South Korean education and public-sector targeting. It describes ARTEX and Prtseek traces while leaving operator nationality unconfirmed."
+  category: "agentic"
+  evidence_type: "reported"
+  affected_countries: ["KR"]
+  sectors: ["Education", "Government"]
+  industries: ["Higher education", "Public administration"]
+  threat_actors: ["KimJEN"]
+  ai_tools: ["ARTEX", "Prtseek (possible)"]
+  tools: ["artex"]
+  artifacts:
+    - type: "file-path"
+      framework: "ARTEX-associated activity"
+      context: "Leak analysis · Recovered working path and operating-system-specific executable filenames."
+      values: ["/home/hd/tools/artex/ARTEX/data/tasks/17/", "P-a424e320.exe", "pa_v2.elf"]
+    - type: "file-naming-pattern"
+      framework: "ARTEX-associated activity"
+      context: "Leak analysis · Backup naming template reported for altered web pages."
+      values: ["index.html.bak_YYYYMMDD"]
+    - type: "agent-record"
+      framework: "ARTEX-associated activity"
+      context: "Leak analysis · Published task identifiers in recovered records."
+      values: ["i2777", "i2843"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "File changes followed by verification requests"
+      observation: "S2W describes recovered records of file changes on education websites, followed by HTTP and content verification. Use confirmed web and file telemetry to reconstruct the sequence."
+      telemetry: "Web access logs, web-root file integrity, deployment audit logs"
+- id: "eye-security-machine-speed"
+  title: "Machine speed: How we defended against an AI-driven attack"
+  date: "2026-11-12"
+  publisher: "Eye Security"
+  url: "https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/"
+  thumbnail: "https://labs.eye.security/wp-content/uploads/image-13-1-1536x961.png"
+  description: "Eye Security reconstructs a live intrusion from web, endpoint and workload telemetry. The report includes recurring request markers, rapid retries and follow-on activity."
+  category: "agentic"
+  evidence_type: "observed"
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "file-path"
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Reported filenames to correlate with web-root changes and related process activity."
+      values: ["artx_s5.php", "zzartx0000.php"]
+    - type: "account-resource-name"
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Resource and test naming examples. Correlate with surrounding workload and request activity."
+      values: ["artx-pod", "artx-label-probe"]
+    - type: "command-output-marker"
+      framework: "ARTEX-associated activity"
+      context: "Incident observation · Reported probe markers. Check web request, response and host process records."
+      values: ["ARTEX_WRITE_PROBE", "ARTEX-PROBE-0001", "ARTX_PERSIST_OK", "artex_control_marker_zz9q"]
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "Dense request bursts persist across source changes"
+      observation: "Eye Security recorded heavy traffic and continued activity from changing sources. Compare request paths and session properties across addresses."
+      telemetry: "WAF and web request timestamps, CDN source metadata"
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Missing-page checks used as control requests"
+      observation: "Eye Security reports repeated control requests for deliberately missing paths. Check response-code sequences and nearby activity under the same session or request signature."
+      telemetry: "Web access and WAF logs"
+- id: "workos-art-ex-incident-bulletin"
+  title: "Update for October 30th, 2026 Data Security Incident"
+  date: "2026-11-06"
+  publisher: "WorkOS"
+  url: "https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident"
+  description: "WorkOS describes a researcher's ARTEX agent reaching an internal sales tool outside the intended test scope. The bulletin publishes network indicators and documents the remediation."
+  category: "agentic"
+  evidence_type: "observed"
+  sectors: ["Technology"]
+  industries: ["Identity and access management"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX"
+      context: "Published incident indicators · Values from WorkOS's own bulletin. Correlate with the original case timeline."
+      values: ["Mozilla/5.0 (compatible; ArtEx/1.0)", "Mozilla/5.0 (compatible; infra-hunt/1.0)", "artex-enrich/1.0", "norma/0.4", "verify-911-probe/1.0"]
+    - type: "ja4"
+      framework: "WorkOS incident"
+      context: "Published incident indicators · Shared TLS implementations can produce these fingerprints. Pair with HTTP request and session telemetry."
+      values: ["t13d3013h1_1d37bd780c83_8537cf56674e", "t13d3013h2_1d37bd780c83_8537cf56674e", "t13d3014h1_1d37bd780c83_5ae85263eb3b"]
+  behaviours:
+    - category: "pivot"
+      evidence: "incident"
+      title: "An agent reaches a service outside its evaluation scope"
+      observation: "WorkOS attributed unauthorized internal-tool access to a researcher's evaluation agent. Confirm unexpected access using application records and session telemetry."
+      telemetry: "Application audit logs, authentication, TLS edge telemetry"
+- id: "cert-in-crafty-falcon-ciad-2026-0058"
+  title: "Escalation of AI-Driven Attacks on BFSI Entities by Threat Actor CRAFTY FALCON"
+  date: "2026-11-04"
+  publisher: "CERT-In"
+  url: "https://cert-in.org.in/s2cMainServlet?VLCODE=CIAD-2026-0058&pageid=PUBVLNOTES02"
+  description: "CERT-In reports an escalation in attacks against Indian financial entities, including abuse of payment and disbursement APIs. It provides defensive recommendations for affected services."
+  category: "agentic"
+  evidence_type: "reported"
+  affected_countries: ["IN"]
+  sectors: ["Financial services"]
+  industries: ["Banking", "FinTech", "Payments", "Cryptocurrency"]
+  threat_actors: ["CRAFTY FALCON"]
+  actors: ["crafty-falcon"]
+  ai_tools: ["ARTEX", "PentAGI", "Cairn", "CyberStrikeAI"]
+  tools: ["artex"]
+  behaviours:
+    - category: "identity"
+      evidence: "research"
+      title: "Unauthorized payment API activity spans connected accounts"
+      observation: "CERT-In documents escalation across financial-sector incidents involving payment and disbursement APIs. Correlate sign-in, API activity and settlement records when assessing scope."
+      telemetry: "Identity logs, payment API audit logs, transaction records"
+- id: "ahnlab-36373-tracking-artex-infrastructure"
+  title: "Tracking ARTEX Infrastructure: Signs of Real-World Cyberattacks"
+  date: "2026-10-30"
+  publisher: "AhnLab ASEC"
+  url: "https://www.ahnlab.com/en/contents/content-center/36373"
+  thumbnail: "https://cloudimg.ccs.ahnlab.com/img_upload/assets/images/ko/og.jpg"
+  description: "AhnLab analyzed two exposed working directories containing remote access and reconnaissance artifacts. The evidence suggests real operations but does not establish that ARTEX performed every action."
+  category: "agentic"
+  evidence_type: "reported"
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "pivot"
+      evidence: "research"
+      title: "Recovered access tooling points to internal-service discovery"
+      observation: "AhnLab describes files consistent with web access followed by attempted remote access and discovery of internal services. Treat recovered scripts as context when validating host telemetry."
+      telemetry: "Web logs, remote access logs, east-west network telemetry"
+- id: "jpcert-at-2026-0030-unauthorized-access"
+  title: "Advisory on a Series of Unauthorized Access Incidents in Japan"
+  date: "2026-10-08"
+  publisher: "JPCERT/CC"
+  url: "https://www.jpcert.or.jp/at/2026/at260030.html"
+  thumbnail: "https://www.jpcert.or.jp/common/image/ogp_image.jpg"
+  description: "JPCERT/CC summarizes intrusions involving web applications and APIs and offers mitigation guidance. The advisory does not identify ARTEX as the tool used."
+  category: "uncategorized"
+  evidence_type: "reported"
+  affected_countries: ["JP"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Unexpected direct access to Web API functions"
+      observation: "JPCERT/CC describes abuse of application APIs across cases in Japan. Examine internal and external API access together, including records exposed through application backends."
+      telemetry: "API gateway access, application authorization events"
+- id: "gmo-ierae-art-ex-japan"
+  title: "AI-Associated Attacks Against Japanese Organizations"
+  date: "2026-10-19"
+  publisher: "GMO Cybersecurity by Ierae"
+  url: "https://gmo-cybersecurity.com/blog/20261019/"
+  thumbnail: "https://gmo-cybersecurity.com/wp-content/uploads/2026/10/9b85c16edefadaa33fd27c281bc0576c.png"
+  description: "GMO Cybersecurity by Ierae reports finding ARTEX on infrastructure linked to activity against Japanese organizations. Infrastructure evidence supports the assessment but does not establish a single operator."
+  category: "agentic"
+  evidence_type: "reported"
+  affected_countries: ["JP"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Related requests are spread across source addresses"
+      observation: "GMO reports forensic observations and infrastructure connections consistent with AI-associated activity. Correlate common application targets and timing across differing sources."
+      telemetry: "WAF request events, incident-response timelines"
+- id: "microsoft-defending-artex-perception"
+  title: "Defending against ARTEX with Microsoft Perception"
+  date: "2026-11-29"
+  publisher: "Microsoft Security Blog"
+  url: "https://www.microsoft.com/en-us/security/blog/2026/11/29/defending-against-artex-with-microsoft-perception/"
+  thumbnail: "https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/11/Perception-threat-insights-article.png"
+  description: "A simulated tenant exercise demonstrates Microsoft Perception agents mapping candidate internet-facing assets, proposing detections and prioritizing exposure reductions."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense", "capabilities"]
+  topics: ["ARTEX", "Microsoft Perception", "Exposure Management"]
+  ai_tools: ["ARTEX", "Microsoft Perception"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "lab"
+      title: "Asset discovery produces candidate detections"
+      observation: "In a simulated tenant, Microsoft Perception mapped exposed resources and proposed detections. The results describe one vendor-run demonstration."
+      telemetry: "Simulated cloud resource inventory, detection engineering logs"
+- id: "aikido-vs-artex-benchmark"
+  title: "Aikido vs ARTEX external network pentest comparison"
+  date: "2026-11-27"
+  publisher: "Aikido Security"
+  url: "https://www.aikido.dev/blog/aikido-vs-artex"
+  thumbnail: "https://cdn.prod.website-files.com/642adcaf364024654c71df23/6b088f8bee44218017608c39_Aikido-x-Japan-Cloud_OG.png"
+  description: "Aikido compares its pentesting product and ARTEX on one internal test environment. The write-up separates tool-reported findings from findings Aikido validated."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["capabilities", "frameworks"]
+  topics: ["ARTEX", "Benchmarking", "External Pentesting"]
+  ai_tools: ["ARTEX", "DeepSeek V4.1 Flash", "Aikido Attack"]
+  tools: ["artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "lab"
+      title: "Reported findings vary in independent validation"
+      observation: "Aikido records differences between tool-reported and verified results in one comparison environment. Cross-check agent claims against lab traffic and system state."
+      telemetry: "Test traffic and target audit logs"
+- id: "dutch-ncsc-ai-framework-test"
+  title: "AI-Driven Frameworks Accelerate and Scale Cyberattacks"
+  date: "2026-11-27"
+  publisher: "NCSC Netherlands"
+  url: "https://www.ncsc.nl/nieuws/ai-gestuurde-frameworks-versnellen-en-vergroten-digitale-aanvallen"
+  thumbnail: "https://www.ncsc.nl/images/NCSC-logo.png"
+  description: "The Dutch NCSC summarizes controlled testing and recommends reducing exposed services, patching promptly, and improving detection. It does not identify the framework used in its lab."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["capabilities", "defense"]
+  topics: ["Controlled Testing", "Exposure Management"]
+  behaviours:
+    - category: "cadence"
+      evidence: "lab"
+      title: "Rapid exploitation in controlled national cyber agency tests"
+      observation: "The Dutch NCSC observed different times to impact in controlled tests against deliberately exposed services. The public note does not name an agent framework for those runs."
+      telemetry: "Lab web logs and process timestamps"
+- id: "gitguardian-artex-secret-discovery-lab"
+  title: "An ARTEX build ships no secret scanner. In our lab, it found the secrets anyway"
+  date: "2026-11-10"
+  publisher: "GitGuardian"
+  url: "https://blog.gitguardian.com/an-artex-build-ships-no-secret-scanner-in-our-lab-it-found-the-secrets-anyway/"
+  thumbnail: "https://storage.ghost.io/c/42/5d/425d266f-cf99-406e-9436-597a19bed011/content/images/size/w1200/2026/11/artex-lab-test-thumbnail-2.png"
+  description: "GitGuardian tested whether ARTEX could find planted secrets without a bundled scanner, using fixed prompts and a controlled repository. It describes which repository evidence remained discoverable."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["capabilities", "hunting"]
+  topics: ["ARTEX", "Exposed Secrets", "Benchmarking"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "lab"
+      title: "Repository secrets still surface after file deletion"
+      observation: "GitGuardian observed that ARTEX could find planted credentials in repository history. Investigate sensitive historical references when reviewing an exposed repository."
+      telemetry: "Git history, secret scanner events, access audit logs"
+    - category: "cadence"
+      evidence: "lab"
+      title: "Secret discovery begins within seconds in a benchmark"
+      observation: "GitGuardian reports that hunting started within seconds under multiple prompts. Interpret the timing in the context of this controlled run."
+      telemetry: "Authorized execution traces and repository request timestamps"
+- id: "wiz-agentic-framework-intent-ids"
+  title: "Inside Agentic Offensive Frameworks: Intent IDs"
+  date: "2026-11-25"
+  publisher: "Wiz Research"
+  url: "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn"
+  thumbnail: "https://www.datocms-assets.com/75231/1795602437-agentic-attack_custom.jpeg?fm=webp"
+  description: "Wiz explains how internal task numbering can surface in filenames, accounts, and other victim-side logs. Its cases show how to use numbers as corroborating campaign evidence."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["tradecraft", "hunting"]
+  topics: ["ARTEX", "Intent IDs", "Telemetry Correlation"]
+  ai_tools: ["ARTEX", "Cairn"]
+  tools: ["artex"]
+  artifacts:
+    - type: "agent-record"
+      framework: "ARTEX"
+      context: "Source review · Task storage table used to track internal exploration."
+      values: ["exploration_nodes"]
+    - type: "account-resource-name"
+      framework: "ARTEX"
+      context: "Research case reference · Example intent-linked name from the Chainstack case."
+      values: ["artex-i37257"]
+    - type: "file-path"
+      framework: "ARTEX"
+      context: "Research case reference · Intent-linked filename in the Ardor campaign discussion."
+      values: ["i63c2d.py"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Intent identifiers recur across distinct telemetry fields"
+      observation: "Wiz links internal task numbers with strings in names observed on affected resources. Join by context and chronology because a number alone can recur elsewhere."
+      telemetry: "File and account audit events, agent task records"
+- id: "f5-art-ex-behaviors-detection"
+  title: "The ARTEX framework: An analysis of behaviors and effective detection strategies"
+  date: "2026-11-23"
+  publisher: "F5 Labs"
+  url: "https://www.f5.com/labs/articles/the-artex-framework"
+  thumbnail: "https://cdn.studio.f5.com/images/k6fem79d/translations-production/ec78b7285555595b56ff2939ffe899368e710ab9-679x381.png"
+  description: "F5 Labs reviews console exposure and suggests detection leads for adaptive application probing, request timing and shifting artifact names."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["hunting", "tradecraft"]
+  topics: ["ARTEX", "WAF", "Behavioural Detection"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "hypothesis"
+      title: "Varying request parameters follow enforcement responses"
+      observation: "F5 describes request variations and timing changes around WAF responses as useful hunting leads. Compare with expected scanners and application clients."
+      telemetry: "WAF enforcement and reverse-proxy logs"
+- id: "reversinglabs-art-ex-fork-detection"
+  title: "Threat Researcher's Notebook: Detection Strategies for ARTEX and Related Forks"
+  date: "2026-11-18"
+  publisher: "ReversingLabs"
+  url: "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
+  thumbnail: "https://www.reversinglabs.com/api/media/file/ARTEX-Blog-Cover-1400x732.webp"
+  description: "ReversingLabs analyzes ARTEX variants and embedded client strings and compares them with network observations. It explains which indicators are shared across builds."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Framework Forks", "Network Fingerprints"]
+  ai_tools: ["ARTEX", "AntiFox"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX / AntiFox"
+      context: "Binary analysis · Embedded user-agent values from the reported samples. Presence in a binary does not establish transmission."
+      values: ["Mozilla/5.0 (ARTEX)", "Mozilla/5.0 (spa-api-recon spider)", "Mozilla/5.0 (spa-api-recon)"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Multiple framework forks share embedded client values"
+      observation: "ReversingLabs describes similar values across forked client binaries. Combine endpoint binary evidence with request context before assigning a framework."
+      telemetry: "Binary inventory, process network events, proxy logs"
+- id: "socprime-art-ex-detection"
+  title: "ARTEX Detection: Hunting Agentic AI Attack Activity"
+  date: "2026-11-17"
+  publisher: "SOC Prime"
+  url: "https://socprime.com/blog/artex-detection-hunting-the-ai-pentest-framework-turned-attack-platform/"
+  thumbnail: "https://socprime.com/wp-content/uploads/Social_ARTEX-Detection-1.jpg"
+  description: "SOC Prime summarizes detection opportunities across endpoint, web, identity and cloud telemetry, with links to defensive content."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["hunting"]
+  topics: ["ARTEX", "Behavioural Detection", "Hunting Queries"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "hypothesis"
+      title: "Related test attempts span applications and identities"
+      observation: "SOC Prime recommends correlating low-specificity signals across identity, web and endpoint data. Use account and time context to group activity."
+      telemetry: "Web, identity, cloud and endpoint logs"
+- id: "extrahop-art-ex-network-telemetry"
+  title: "ARTEX and the Arrival of AI-Orchestrated Attacks: What the Network Sees"
+  date: "2026-11-12"
+  publisher: "ExtraHop"
+  url: "https://www.extrahop.com/blog/artex-and-the-arrival-of-ai-orchestrated-attacks-what-the-network-sees"
+  thumbnail: "https://cloud-assets.extrahop.com/blog/1126_blog_artex-pt2-522x380.jpg"
+  description: "ExtraHop summarizes signals visible in network telemetry and explains how to correlate them with endpoint evidence during an agent-associated investigation."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["hunting", "defense"]
+  topics: ["ARTEX", "Network Telemetry"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "pivot"
+      evidence: "hypothesis"
+      title: "Internal directory queries follow unrelated edge activity"
+      observation: "ExtraHop highlights suspicious internal directory queries as context for a wider investigation. Check whether the actor and timing match earlier application alerts."
+      telemetry: "Network detection, LDAP audit events, identity logs"
+- id: "endor-labs-artex-security-advisory"
+  title: "ARTEX Vulnerability Advisory GHSA-9fqx-7xv3-gj58"
+  date: "2026-12-01"
+  publisher: "Endor Labs"
+  url: "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58"
+  thumbnail: "https://cdn.prod.website-files.com/6aed54e3218b52d7afe06c7a/6b105d9b2c5a2913e68a9f7c_6b0ef36e7aa4c4f1b49d6948_ARTEX%2520blog%2520image%25201200%25C3%2597630%25402x.png"
+  description: "Endor Labs documents a prompt-injection weakness affecting the ARTEX agent host and discusses the fix and containment implications for authorized deployments."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "defense"]
+  topics: ["ARTEX", "Vulnerability Advisory", "Agent Isolation"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "lab"
+      title: "Agent process activity follows untrusted content retrieval"
+      observation: "Endor's controlled finding highlights untrusted content as a trigger for unexpected agent-host process activity. Review retrieval and execution telemetry for authorized agent deployments."
+      telemetry: "Agent browsing logs, sandbox and process records"
+- id: "baldur-controlled-art-ex-assessment"
+  title: "ARTEX, go hack yourself: A Controlled Security Assessment"
+  date: "2026-11-28"
+  publisher: "Baldur Security"
+  url: "https://baldur.dk/blog/artex-go-hack-yourself/"
+  thumbnail: "https://baldur.dk/theme/images/blogimage/artexog.png"
+  description: "A controlled assessment of an ARTEX deployment examines trust boundaries and explains why workers benefit from isolation and restricted access to secrets."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "defense"]
+  topics: ["ARTEX", "Agent Isolation", "Controlled Testing"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "lab"
+      title: "Worker activity crosses intended isolation boundaries"
+      observation: "Baldur's controlled review describes agent execution occurring in a shared environment. Compare worker process activity with its expected access and isolation controls."
+      telemetry: "Agent container audit logs, process events"
+- id: "csa-artex-forks-attack-infrastructure"
+  title: "ARTEX and Its Forks: Agentic Pentest Frameworks as Attack Infrastructure"
+  date: "2026-11-16"
+  publisher: "Cloud Security Alliance"
+  url: "https://labs.cloudsecurityalliance.org/research/csa-research-note-artex-agentic-pentest-frameworks-in-the-wi/"
+  thumbnail: "https://i0.wp.com/labs.cloudsecurityalliance.org/wp-content/uploads/2025/12/cropped-logo.png?fit=512%2C512&ssl=1"
+  description: "CSA reviews ARTEX forks and distribution risks after the upstream takedown. It provides guidance for inventorying deployments and responding to a compromised build."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "defense"]
+  topics: ["ARTEX", "Framework Forks", "Software Supply Chain"]
+  ai_tools: ["ARTEX", "ScopeWeaver"]
+  tools: ["artex"]
+  artifacts:
+    - type: "container-image"
+      framework: "ARTEX"
+      context: "Hunting reference · Repository name for the trojanized image discussed in the note."
+      values: ["tomicdd/artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "hypothesis"
+      title: "Unexpected image change in a known agent deployment"
+      observation: "CSA recommends checking deployments for image and fork drift. Review registry metadata and the change history of the deployed workload."
+      telemetry: "Container registry audit records, deployment manifests"
+- id: "darkfibr-art-ex-image-forensics"
+  title: "ARTEX Forensics: Backdoored Container Image Analysis"
+  date: "2026-11-14"
+  publisher: "Darkfibr"
+  url: "https://github.com/darkfibr/artex-forensics"
+  thumbnail: "https://opengraph.githubassets.com/ca0d8359a1e2735afcb8e04d7ba280a4f3fd205ac62a27be705a3d9a92ad71bf/darkfibr/artex-forensics"
+  description: "An independent forensic write-up examines a trojanized ARTEX image and discusses how reviewers compared its binary and authorization controls with upstream code."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Container Forensics", "Software Supply Chain"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Container binary differs from the expected upstream build"
+      observation: "The forensic comparison describes build divergence. Correlate the deployed image with its provenance before deciding whether the change is expected."
+      telemetry: "Container image history, binary inventory, build provenance records"
+- id: "palmieri-art-ex-source-behind-iocs"
+  title: "ARTEX: Reading the Source Behind the IOCs"
+  date: "2026-11-08"
+  publisher: "Andrea Palmieri"
+  url: "https://andpalmier.com/posts/artex-source-behind-iocs/"
+  thumbnail: "https://andpalmier.com/posts/artex-source-behind-iocs/featured.jpg"
+  description: "A source-code review traces which observed values come from the framework, its clients or operator choices. It distinguishes build defaults from incident evidence."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Source Code Analysis", "Indicators"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "user-agent"
+      framework: "ARTEX ecosystem"
+      context: "Source review · Values present in reviewed network components. Interpret them with component and build context."
+      values: ["artex-selfupdate", "artex-enrich/1.0", "norma/0.4", "Mozilla/5.0 (compatible; ARTEX-Nuclei-Fingerprint/1.0)", "ARTEX-CredHunter/2.0"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Similar markers can originate in shared client code"
+      observation: "Palmieri distinguishes client defaults from operator-generated values. Compare the requesting process with the apparent product signature."
+      telemetry: "HTTP request logs, endpoint process network events"
+- id: "cti-academy-art-ex-security-audit"
+  title: "ARTEX AI Pentest Framework Explained: Audit, Ports and IoCs"
+  date: "2026-11-03"
+  publisher: "CTI Academy"
+  url: "https://ctiacademy.io/blog/artex-ai-pentest-framework-security-audit"
+  thumbnail: "https://media.ctiacademy.io/blog_posts/artex-ai-pentest-framework-security-audit-featured-29b12f90df.webp"
+  description: "A technical audit catalogs ARTEX components, runtime fingerprints and authorized lab observations, with guidance for defenders interpreting the results."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Source Code Analysis", "Framework Fingerprints"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "command-output-marker"
+      framework: "ARTEX"
+      context: "Controlled lab marker · The test writes this value to identify activity within the assessment."
+      values: ["ARTEX-LAB-MARKER-OK"]
+    - type: "agent-record"
+      framework: "ARTEX"
+      context: "Source review · Internal task-state table identified in the audit."
+      values: ["exploration_nodes"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Agent activity can be traced through lab markers"
+      observation: "CTI Academy documents a benign marker from its own test. Keep it scoped to the assessment and use authorized traces to connect it to tool activity."
+      telemetry: "Agent tool traces, lab process output"
+- id: "securityscorecard-exposed-art-ex-consoles"
+  title: "3,783 ARTEX Consoles and Counting: AI Attack Tooling Seen from the Outside"
+  date: "2026-11-25"
+  publisher: "SecurityScorecard STRIKE"
+  url: "https://securityscorecard.com/resources/strike/3783-artex-consoles-and-counting-ai-attack-tooling-seen-from-the-outside/"
+  thumbnail: "https://securityscorecard.com/wp-content/uploads/2026/11/STRIKE-Blog-AITooling-Featured-Image.jpg"
+  description: "STRIKE describes a census of exposed consoles and changes in visibility after the repository takedown. An exposed service was counted without inferring malicious use."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["hunting"]
+  topics: ["ARTEX", "Infrastructure Exposure"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Console exposure changes between scan windows"
+      observation: "STRIKE measured changes in publicly visible framework deployments. Distinguish changing exposure from observed intrusion activity."
+      telemetry: "Passive scan history and service inventory"
+- id: "ahnlab-36300-art-ex-v2-infrastructure"
+  title: "The Evolution of ARTEX: AI Penetration Testing Infrastructure Tracked by AhnLab"
+  date: "2026-10-07"
+  publisher: "AhnLab ASEC"
+  url: "https://www.ahnlab.com/ko/contents/content-center/36300"
+  thumbnail: "https://cloudimg.ccs.ahnlab.com/img_upload/assets/images/ko/og.jpg"
+  description: "AhnLab's Korean research examines co-hosted services and the shift toward centralized planning and multiple workers in ARTEX v2."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Multi-Agent Architecture", "Infrastructure Exposure"]
+  ai_tools: ["ARTEX", "CyberStrikeAI"]
+  tools: ["artex"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "One planner coordinates multiple worker records"
+      observation: "AhnLab describes a multi-worker interface and an observed completed test task in its ARTEX v2 infrastructure study. Review worker state in authorized deployments."
+      telemetry: "Agent task exports and worker state histories"
+- id: "gitguardian-beyond-art-ex-tool-survey"
+  title: "Beyond ARTEX: 45 AI Pentesting Tools and How to Find Them"
+  date: "2026-11-09"
+  publisher: "GitGuardian"
+  url: "https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/"
+  thumbnail: "https://storage.ghost.io/c/42/5d/425d266f-cf99-406e-9436-597a19bed011/content/images/2026/11/thumbnail-beyond-artex-centered-1--1-.png"
+  description: "A survey of AI pentesting projects and techniques for recognizing exposed deployments. The presence of a framework is a discovery lead."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "hunting"]
+  topics: ["ARTEX", "Framework Survey"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+- id: "anchor-japan-art-ex-infrastructure"
+  title: "Tracking ARTEX in Japan and Identifying Related Forks"
+  date: "2026-11-08"
+  publisher: "Anchor Technologies"
+  url: "https://anchor-u.com/censys-artex-threat-hunting/"
+  thumbnail: "https://anchor-u.com/wp-content/uploads/censys-artex-threat-hunting-eyecatch.png"
+  description: "Anchor describes a Japanese infrastructure study and how the team distinguished related forks when console names changed."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["hunting"]
+  topics: ["ARTEX", "Infrastructure Exposure", "Framework Forks"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Service identity persists after a console is renamed"
+      observation: "Anchor examines infrastructure matching across related ARTEX builds. Require independent service context before using a title match for attribution."
+      telemetry: "Passive service observations and approved asset inventories"
+- id: "lac-art-ex-architecture"
+  title: "How the ARTEX AI Penetration Testing Tool Works"
+  date: "2026-11-05"
+  publisher: "LAC"
+  url: "https://devblog.lac.co.jp/entry/20261105"
+  thumbnail: "https://cdn.image.st-hatena.com/image/scale/a53827c4280ac39ff465669950efa119d55a2a70/backend=imagemagick;version=1;width=1300/https%3A%2F%2Fcdn-ak.f.st-hatena.com%2Fimages%2Ffotolife%2Fl%2Flac_devblog%2F20261104%2F20261104161540.png"
+  description: "LAC's Japanese technical analysis explains the division of work between the planner and workers and how the framework records tasks and findings."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "capabilities"]
+  topics: ["ARTEX", "Agent Orchestration"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "agent-record"
+      framework: "ARTEX"
+      context: "Source review · Planner and worker record identifiers. Inspect in authorized agent logs or source exports."
+      values: ["set_goals", "add_intent", "get_worker_trace"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "research"
+      title: "Planner consumes worker traces before assigning new tasks"
+      observation: "LAC describes how planning and recorded results interact in ARTEX's architecture. Review task and worker history to distinguish proposed work from completed actions."
+      telemetry: "Authorized agent task history, worker traces"
+- id: "cn-sec-art-ex-architecture-october"
+  title: "ARTEX Architecture Analysis"
+  date: "2026-10-13"
+  publisher: "CN-SEC"
+  url: "https://web.archive.org/web/20261116043213/https://cn-sec.com/archives/5490221.html"
+  description: "An archived Chinese-language technical walkthrough describes planner and worker roles and how the data model connects exploration records with assets."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks"]
+  topics: ["ARTEX", "Agent Architecture"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "agent-record"
+      framework: "ARTEX"
+      context: "Archived source analysis · Asset-anchoring table and trace field names."
+      values: ["exploration_anchors", "list_worker_traces", "get_worker_trace", "step_ids"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Exploration records link findings back to assets"
+      observation: "The archived technical article describes how exploration records are tied to asset records. The relationship helps reconstruct a task in authorized exports."
+      telemetry: "Agent data model and exported asset histories"
+- id: "cn-sec-art-ex-agent-plus-architecture"
+  title: "ARTEX Agent+ Competition and Architecture Analysis"
+  date: "2026-09-03"
+  publisher: "CN-SEC"
+  url: "https://web.archive.org/web/20261116043212/https://cn-sec.com/archives/5418792.html"
+  thumbnail: "https://web.archive.org/web/20261116043212im_/http://cn-sec.com/wp-content/uploads/2026/09/0-1788447650.jpeg"
+  description: "An archived Chinese-language write-up covers the Agent+ competition and describes how the framework schedules work and records evidence. Competition results are as reported by the source."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["frameworks", "capabilities"]
+  topics: ["ARTEX", "Agent Orchestration", "Evaluation"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  artifacts:
+    - type: "agent-record"
+      framework: "ARTEX"
+      context: "Archived architecture walkthrough · Queue table and goal record identifier."
+      values: ["exploration_nodes", "goal_met"]
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Workers claim and update intent records"
+      observation: "The competition architecture write-up describes intent states and ownership. Compare state transitions with observed tool execution where telemetry exists."
+      telemetry: "Authorized planner and worker task state"
+- id: "uk-ncsc-familiar-weaknesses-agentic-attacks"
+  title: "Familiar weaknesses, exploited faster: Defending against agentic cyber attacks"
+  date: "2026-11-24"
+  publisher: "UK NCSC"
+  url: "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks"
+  thumbnail: "https://www.ncsc.gov.uk/sites/default/files/styles/uncropped_lg/public/2026-11/agentic%20cyber%20attacks%20blog.jpg?itok=Bk6Vw7mX"
+  description: "The UK NCSC outlines steps for limiting exposed services and improving monitoring when familiar methods are used at machine speed."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense"]
+  topics: ["ARTEX", "Exposure Management", "Incident Response"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "cadence"
+      evidence: "hypothesis"
+      title: "Rapid activity follows failures across exposed services"
+      observation: "The UK NCSC recommends correlating logs and rate-limit events to identify machine-paced activity. Compare against routine automation before escalation."
+      telemetry: "WAF, API gateway, and identity logs"
+- id: "acn-csirt-italia-agentic-campaigns"
+  title: "Use of AI Agents in Automated Compromise Campaigns"
+  date: "2026-11-23"
+  publisher: "ACN / CSIRT Italia"
+  url: "https://www.acn.gov.it/portale/w/impiego-di-agenti-di-ia-in-campagne-di-compromissione-automatizzate"
+  thumbnail: "https://www.acn.gov.it/portale/documents/20119/1384179/DSH.webp/d3cf3126-3f64-b7a9-5d9e-76f4314ba7e4?version=1.0&t=1795466794348&download=true"
+  description: "Italy's national cyber agency summarizes agent-enabled campaigns and highlights controls for internet-facing systems, consoles and CI/CD interfaces."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense", "tradecraft"]
+  topics: ["ARTEX", "Exposure Management", "CI/CD"]
+  ai_tools: ["ARTEX", "CyberStrikeAI", "DeepSeek Harness", "PentAGI"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "hypothesis"
+      title: "Public administrative interfaces attract clustered probing"
+      observation: "CSIRT Italia recommends reducing exposure of consoles and CI/CD surfaces. Review unexpected request clusters and related access attempts across those services."
+      telemetry: "Web access, CI/CD audit logs"
+- id: "cert-eu-beware-art-ex"
+  title: "From Penetration Testing to Cyber Threat: Beware of ARTEX"
+  date: "2026-11-05"
+  publisher: "CERT-EU"
+  url: "https://www.cert.europa.eu/blog/from-penetration-testing-to-cyber-threat-beware-of-artex"
+  thumbnail: "https://cert.europa.eu/files/images/certeu_home_share-v2.png"
+  description: "CERT-EU summarizes known reporting and defensive measures for reducing exposure and detecting agent-associated intrusions."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense"]
+  topics: ["ARTEX", "Defensive Guidance"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "pivot"
+      evidence: "hypothesis"
+      title: "Unexpected activity moves from public services to identities"
+      observation: "CERT-EU summarizes agent-associated intrusions and advises monitoring exposed assets and connected accounts. Correlate application and identity evidence across the same incident timeline."
+      telemetry: "Web proxy, identity and endpoint events"
+- id: "qualys-art-ex-machine-speed"
+  title: "ARTEX Moves at Machine Speed: What Risk Owners Need to Change"
+  date: "2026-11-16"
+  publisher: "Qualys"
+  url: "https://blog.qualys.com/product-tech/2026/11/15/artex-moves-at-machine-speed-what-risk-owners-need-to-change"
+  thumbnail: "https://blog.qualys.com/wp-content/uploads/2026/11/Blog-Images-1080x1080.Cloud_.Agent_.2025.Updates-10-2.png"
+  description: "Qualys discusses prioritizing patching by exposure and validated exploitability, and monitoring use of AI-enabled security tools."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense"]
+  topics: ["ARTEX", "Vulnerability Management"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "discovery"
+      evidence: "hypothesis"
+      title: "Newly exposed services need priority validation"
+      observation: "Qualys recommends validating exploitability on external assets and shortening patch delays. Compare asset changes with unexpected request activity."
+      telemetry: "External asset inventories, patch records, web logs"
+- id: "astra-do-you-need-to-worry-about-art-ex"
+  title: "Do You Need to Worry About ARTEX?"
+  date: "2026-11-10"
+  publisher: "Astra Security"
+  url: "https://www.getastra.com/blog/security-advisory/artex/"
+  thumbnail: "https://www.getastra.com/cdn-cgi/image/quality=80,format=auto,onerror=redirect,metadata=none/https://cdn-blog.getastra.com/2026/11/968e7217-do-you-need-to-worry-about-artex_.png"
+  description: "Astra explains why existing weaknesses remain relevant and summarizes defensive priorities for teams assessing agent-enabled risk."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense"]
+  topics: ["ARTEX", "Defensive Guidance"]
+  ai_tools: ["ARTEX"]
+  tools: ["artex"]
+  behaviours:
+    - category: "cadence"
+      evidence: "hypothesis"
+      title: "Repeatable request bursts warrant cross-log correlation"
+      observation: "Astra summarizes machine-paced testing as a defensive concern. Use multiple telemetry sources to distinguish suspicious traffic from planned tests."
+      telemetry: "Web access logs, application and identity telemetry"
+- id: "cybersecurity-cloud-art-ex-antifox-aws"
+  title: "ARTEX and AntiFox Case Studies and AWS Defenses"
+  date: "2026-11-13"
+  publisher: "Cyber Security Cloud"
+  url: "https://zenn.dev/cscloud_blog/articles/ai-pentest-tools-abuse-aws-defense"
+  thumbnail: "https://res.cloudinary.com/zenn/image/upload/s--C_a1ytUZ--/c_fit%2Cg_north_west%2Cl_text:notosansjp-medium.otf_55:ARTEX%25E3%2583%25BBAntiFox%2520%25E3%2581%25AE%25E4%25BA%258B%25E4%25BE%258B%25E3%2581%258B%25E3%2582%2589%25E3%2580%2581AI%2520%25E3%2583%259A%25E3%2583%258D%25E3%2583%2588%25E3%2583%25AC%25E3%2583%25BC%25E3%2582%25B7%25E3%2583%25A7%25E3%2583%25B3%25E3%2583%2586%25E3%2582%25B9%25E3%2583%2588%25E3%2583%2584%25E3%2583%25BC%25E3%2583%25AB%25E3%2581%25AE%25E6%2582%25AA%25E7%2594%25A8%25E3%2581%25A8%2520AWS%2520%25E3%2581%25AE%25E5%25AF%25BE%25E7%25AD%2596%25E3%2582%2592%25E3%2581%25BE%25E3%2581%25A8%25E3%2582%2581%25E3%2581%25A6%25E3%2581%25BF%25E3%2581%259F%2Cw_1010%2Cx_90%2Cy_100/g_south_west%2Cl_text:notosansjp-medium.otf_34:%25E5%25B9%25B3%25E6%259C%25A8%2520%25E4%25BD%25B3%25E4%25BB%258B%2Cx_220%2Cy_108/bo_3px_solid_rgb:d6e3ed%2Cg_south_west%2Ch_90%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2Q0ZTRhMzgzMmEuanBlZw==%2Cr_20%2Cw_90%2Cx_92%2Cy_102/g_south_west%2Ch_34%2Cl_default:og-publication-pro-mark-xcosax%2Cw_34%2Cx_217%2Cy_158/co_rgb:6e7b85%2Cg_south_west%2Cl_text:notosansjp-medium.otf_30:%25E6%25A0%25AA%25E5%25BC%258F%25E4%25BC%259A%25E7%25A4%25BE%25E3%2582%25B5%25E3%2582%25A4%25E3%2583%2590%25E3%2583%25BC%25E3%2582%25BB%25E3%2582%25AD%25E3%2583%25A5%25E3%2583%25AA%25E3%2583%2586%25E3%2582%25A3%25E3%2582%25AF%25E3%2583%25A9%25E3%2582%25A6%25E3%2583%2589%25E3%2580%2580%25E3%2583%2586...%2Cx_255%2Cy_160/bo_4px_solid_white%2Cg_south_west%2Ch_50%2Cl_fetch:aHR0cHM6Ly9zdGF0aWMuemVubi5zdHVkaW8vdXNlci11cGxvYWQvYXZhdGFyL2ZjZDVjMGY0MTIuanBlZw==%2Cr_max%2Cw_50%2Cx_139%2Cy_84/v1627283836/default/og-base-w1200-v2.png?_a=BACMTiAE"
+  description: "A Japanese-language technical synthesis compares ARTEX and AntiFox reporting and maps cloud credential abuse to AWS monitoring and prevention measures."
+  category: "agentic"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense", "hunting"]
+  topics: ["ARTEX", "Cloud Security", "Credential Abuse"]
+  ai_tools: ["ARTEX", "AntiFox"]
+  tools: ["artex"]
+  behaviours:
+    - category: "identity"
+      evidence: "hypothesis"
+      title: "Unexpected cloud key usage follows repository or application exposure"
+      observation: "The AWS defense synthesis recommends correlating possible credential exposure with IAM activity. Check the caller, source and timing before attribution."
+      telemetry: "CloudTrail, GuardDuty, secret scanning events"
+- id: "gingerbread-house-llm-agent-honeypots"
+  title: "A Gingerbread House for LLM Agents"
+  date: "2026-11-05"
+  publisher: "arXiv"
+  url: "https://arxiv.org/abs/2611.07611"
+  thumbnail: "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
+  description: "A preprint evaluating isolated honeypots for observing autonomous agents under controlled conditions. It discusses what defenders can learn from decoy interactions."
+  category: "uncategorized"
+  evidence_type: "research"
+  section: "knowledge"
+  research_categories: ["defense", "capabilities"]
+  topics: ["Honeypots", "Deception"]
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Decoy interaction reveals agent task decisions"
+      observation: "The preprint describes controlled observations of agents interacting with an isolated decoy. Treat the recorded actions as experimental observations."
+      telemetry: "Decoy audit logs, authorized session traces"
