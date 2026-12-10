@@ -1,18 +1,22 @@
 import { isIP } from 'node:net';
 import { rename, unlink, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
+const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
 const maxBytes = 5 * 1024 * 1024;
+const asnMaxBytes = 20 * 1024 * 1024;
+const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
 
 const sources = [
-  { id: 'offensive-agency', format: 'plain', url: 'https://www.offensive.agency/api/v1/feeds/ips.txt' },
-  { id: 'threatbook-artex', format: 'endpoint', url: 'https://threatbook.io/hubfs/Feeds/ARTEX.txt' },
-  { id: 'threatbook-csai', format: 'endpoint', url: 'https://threatbook.io/hubfs/Feeds/CSAI.txt' },
-  { id: 'artex-and-friends', format: 'plain', url: 'https://raw.githubusercontent.com/brunomarx/artex-and-friends/refs/heads/main/live/all.txt' },
-  { id: 'wiz', format: 'wiz', url: 'https://raw.githubusercontent.com/wiz-sec-public/wiz-research-iocs/refs/heads/main/reports/agentic_attacks_in_the_wild_iocs.csv' },
+  { id: 'offensive-agency', name: 'offensive.agency', format: 'plain', url: 'https://www.offensive.agency/api/v1/feeds/ips.txt' },
+  { id: 'threatbook-artex', name: 'ThreatBook ARTEX', format: 'endpoint', url: 'https://threatbook.io/hubfs/Feeds/ARTEX.txt' },
+  { id: 'threatbook-csai', name: 'ThreatBook CSAI', format: 'endpoint', url: 'https://threatbook.io/hubfs/Feeds/CSAI.txt' },
+  { id: 'artex-and-friends', name: 'ARTEX and Friends', format: 'plain', url: 'https://raw.githubusercontent.com/brunomarx/artex-and-friends/refs/heads/main/live/all.txt' },
+  { id: 'wiz', name: 'Wiz Research', format: 'wiz', url: 'https://raw.githubusercontent.com/wiz-sec-public/wiz-research-iocs/refs/heads/main/reports/agentic_attacks_in_the_wild_iocs.csv' },
 ] as const;
 
 function normalizeIP(original: string) {
@@ -51,17 +55,21 @@ function parseWiz(body: string) {
   });
 }
 
-async function download(url: string) {
+async function download(url: string, limit = maxBytes) {
   const response = await fetch(url, {
     headers: { Accept: 'text/plain, text/csv;q=0.9' },
     signal: AbortSignal.timeout(20_000),
   });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const declared = Number(response.headers.get('content-length'));
-  if (declared > maxBytes) throw new Error('Response exceeds size limit');
+  if (declared > limit) throw new Error('Response exceeds size limit');
   const bytes = new Uint8Array(await response.arrayBuffer());
-  if (!bytes.length || bytes.length > maxBytes) throw new Error('Response is empty or exceeds size limit');
-  return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  if (!bytes.length || bytes.length > limit) throw new Error('Response is empty or exceeds size limit');
+  return bytes;
+}
+
+async function downloadText(url: string) {
+  return new TextDecoder('utf-8', { fatal: true }).decode(await download(url));
 }
 
 function compareIPs(left: string, right: string) {
@@ -76,25 +84,96 @@ function compareIPs(left: string, right: string) {
 
 export async function collectIocFeed() {
   const results = await Promise.all(sources.map(async (source) => {
-    const body = await download(source.url);
+    const body = await downloadText(source.url);
     const values = source.format === 'plain' ? parsePlain(body)
       : source.format === 'endpoint' ? parseEndpoints(body) : parseWiz(body);
     const unique = new Set(values);
     if (!unique.size) throw new Error(`${source.id}: no valid public IP addresses`);
     console.log(`${source.id}: ${unique.size.toLocaleString('en-US')} IPs`);
-    return unique;
+    return { source, values: unique };
   }));
-  return [...new Set(results.flatMap((values) => [...values]))].sort(compareIPs);
+  const combined = new Map<string, Set<string>>();
+  for (const { source, values } of results) {
+    for (const indicator of values) {
+      const attributed = combined.get(indicator) ?? new Set<string>();
+      attributed.add(source.id);
+      combined.set(indicator, attributed);
+    }
+  }
+  return [...combined].sort(([left], [right]) => compareIPs(left, right));
+}
+
+function addressValue(value: string) {
+  const address = ipaddr.parse(value);
+  return {
+    family: address.kind(),
+    value: address.toByteArray().reduce((number, byte) => (number << 8n) | BigInt(byte), 0n),
+  };
+}
+
+async function enrichAsns(indicators: [string, Set<string>][]) {
+  const targets = {
+    ipv4: [] as { indicator: string; value: bigint; sources: Set<string>; asn?: number; name?: string }[],
+    ipv6: [] as { indicator: string; value: bigint; sources: Set<string>; asn?: number; name?: string }[],
+  };
+  for (const [indicator, sourceIds] of indicators) {
+    const address = addressValue(indicator);
+    targets[address.family].push({ indicator, value: address.value, sources: sourceIds });
+  }
+  targets.ipv4.sort((a, b) => a.value < b.value ? -1 : a.value > b.value ? 1 : 0);
+  targets.ipv6.sort((a, b) => a.value < b.value ? -1 : a.value > b.value ? 1 : 0);
+  const positions = { ipv4: 0, ipv6: 0 };
+  const body = new TextDecoder('utf-8', { fatal: true }).decode(gunzipSync(await download(asnUrl, asnMaxBytes)));
+  for (const line of body.split(/\r?\n/)) {
+    if (!line) continue;
+    const [first, last, asnText, , name] = line.split('\t');
+    if (!first || !last || !asnText) continue;
+    const start = addressValue(first);
+    const end = addressValue(last);
+    if (start.family !== end.family) continue;
+    const list = targets[start.family];
+    let position = positions[start.family];
+    while (position < list.length && list[position].value < start.value) position++;
+    while (position < list.length && list[position].value <= end.value) {
+      const asn = Number(asnText);
+      if (Number.isSafeInteger(asn) && asn > 0) {
+        list[position].asn = asn;
+        list[position].name = name?.trim() || undefined;
+      }
+      position++;
+    }
+    positions[start.family] = position;
+  }
+  const records = [...targets.ipv4, ...targets.ipv6].map(({ indicator, sources: sourceIds, asn, name }) => ({
+    indicator, ...(asn ? { asn } : {}), ...(name ? { name } : {}), sources: [...sourceIds].sort(),
+  }));
+  const enriched = records.filter(({ asn }) => asn).length;
+  if (enriched < records.length * 0.9) throw new Error(`ASN coverage too low: ${enriched}/${records.length}`);
+  console.log(`ASN enrichment: ${enriched.toLocaleString('en-US')} of ${records.length.toLocaleString('en-US')} IPs`);
+  return records;
 }
 
 async function main() {
-  const indicators = await collectIocFeed();
+  const collected = await collectIocFeed();
+  const indicators = await enrichAsns(collected);
   const temporary = new URL(`./ioc.${process.pid}.tmp`, output);
+  const catalogTemporary = new URL(`./ioc-feed.${process.pid}.tmp`, catalogOutput);
   try {
-    await writeFile(temporary, `${indicators.join('\n')}\n`, { flag: 'wx' });
+    await Promise.all([
+      writeFile(temporary, `${indicators.map(({ indicator }) => indicator).join('\n')}\n`, { flag: 'wx' }),
+      writeFile(catalogTemporary, `${JSON.stringify({
+        version: 1,
+        updatedAt: new Date().toISOString(),
+        asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
+        sources: sources.map(({ id, name, url }) => ({ id, name, url })),
+        indicators,
+      })}\n`, { flag: 'wx' }),
+    ]);
     await rename(temporary, output);
+    await rename(catalogTemporary, catalogOutput);
   } finally {
     await unlink(temporary).catch(() => undefined);
+    await unlink(catalogTemporary).catch(() => undefined);
   }
   console.log(`combined: ${indicators.length.toLocaleString('en-US')} unique IPs`);
 }

@@ -22,6 +22,25 @@ const filters = [
   </a>
   <DetectionViews current="ioc" />
   <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
+  <section class="daily-ioc-feed" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} aria-labelledby="daily-feed-title">
+    <div class="daily-feed-heading">
+      <div><h2 id="daily-feed-title">Daily aggregated IP feed</h2><p>Public IPs normalized and deduplicated from five upstream feeds. ASN enrichment uses <a href="https://iptoasn.com/">IPtoASN</a>.</p></div>
+      <p>Updated <time data-feed-updated>loading…</time></p>
+    </div>
+    <div class="daily-feed-controls">
+      <label><span>Search IP, ASN, or ASN name</span><input type="search" data-feed-search placeholder="Search daily feed" /></label>
+      <label><span>Source</span><select data-feed-source><option value="">All sources</option></select></label>
+    </div>
+    <div class="ioc-table-frame">
+      <table class="ioc-table">
+        <caption class="sr-only">Daily aggregated IP indicators</caption>
+        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Source</th></tr></thead>
+        <tbody data-feed-body></tbody>
+      </table>
+    </div>
+    <div class="daily-feed-pagination"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
+  </section>
+  <h2 class="curated-ioc-title">Curated incident IOCs</h2>
   <div data-list data-query-filters data-result-label="indicator">
     <Filters label="Search indicators, ASNs or networks" filters={filters} />
     <p data-no-results hidden>No indicators match these filters.</p>
@@ -60,9 +79,21 @@ const filters = [
     </div>}
   </div>
 </BaseLayout>
+<script>
+  import '../../lib/ioc-feed-client';
+</script>
 <style>
   .ioc-text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: .65rem; }
   .ioc-note { color: var(--muted); font-size: .85rem; }
+  .daily-ioc-feed { margin: 1rem 0 1.4rem; padding: 1rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--panel); }
+  .daily-feed-heading, .daily-feed-controls, .daily-feed-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1rem; align-items: end; }
+  .daily-feed-heading h2, .curated-ioc-title { margin: 0; font-size: 1.2rem; }
+  .daily-feed-heading p, .daily-feed-pagination p { margin: .2rem 0 0; color: var(--muted); font-size: .8rem; }
+  .daily-feed-controls { justify-content: start; margin: .8rem 0; }
+  .daily-feed-controls label { display: grid; gap: .25rem; min-width: min(100%, 19rem); color: var(--heading); font-size: .76rem; font-weight: 700; }
+  .daily-feed-pagination { margin-top: .7rem; }
+  .daily-feed-pagination div { display: flex; gap: .4rem; }
+  .curated-ioc-title { margin-top: 1.3rem; }
   .ioc-table-frame { border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
   .ioc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
   .ioc-table th, .ioc-table td { padding: .55rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }

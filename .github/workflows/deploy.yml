@@ -53,7 +53,7 @@ jobs:
         id: snapshot
         if: "!inputs.dry_run"
         run: |
-          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt
+          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
             git push origin HEAD:main
