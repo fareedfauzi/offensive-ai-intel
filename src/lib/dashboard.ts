@@ -8,12 +8,16 @@ const root = document.querySelector<HTMLElement>('[data-dashboard]');
 if (root) void start(root);
 
 async function start(root: HTMLElement) {
+  type ReportedStatistic = {
+    value: number; label: string; context: string; articleTitle: string; articleHref: string; fields: AnalyticsArticle;
+  };
   function get<T extends HTMLElement = HTMLElement>(selector: string) {
     return root.querySelector<T>(selector)!;
   }
 
-  const { rows, categories, evidence, countryNames, flagBase } = JSON.parse(get('[data-dashboard-data]').textContent ?? '{}') as {
+  const { rows, categories, evidence, countryNames, flagBase, reportedStatistics } = JSON.parse(get('[data-dashboard-data]').textContent ?? '{}') as {
     rows: AnalyticsArticle[];
+    reportedStatistics: ReportedStatistic[];
     categories: Record<Category, string>;
     evidence: Record<Evidence, string>;
     countryNames: Record<string, string>;
@@ -384,6 +388,28 @@ async function start(root: HTMLElement) {
     get('[data-relationship-list]').replaceChildren(list);
   }
 
+  function reportFigures() {
+    const figures = reportedStatistics.filter(({ fields }) => matchesFilters(fields, active));
+    empty('reported-statistics', figures.length === 0);
+    const cards = figures.map(({ value, label, context, articleTitle, articleHref }) => {
+      const card = document.createElement('article');
+      const number = document.createElement('strong');
+      number.textContent = value.toLocaleString('en-US');
+      const body = document.createElement('div');
+      const heading = document.createElement('h4');
+      heading.textContent = label;
+      const detail = document.createElement('p');
+      detail.textContent = context;
+      const source = document.createElement('a');
+      source.href = articleHref;
+      source.textContent = articleTitle;
+      body.append(heading, detail, source);
+      card.append(number, body);
+      return card;
+    });
+    get('[data-reported-statistics]').replaceChildren(...cards);
+  }
+
   function update() {
     active = Object.fromEntries(inputs.map((input) => [input.dataset.dashboardFilter!, input.value]));
     visibleRows = rows.filter((row) => matchesFilters(row, active));
@@ -406,6 +432,7 @@ async function start(root: HTMLElement) {
     const classifications = new Map(rankValues(visibleRows, 'category').map(({ name, value }) => [name, value]));
     const evidenceCounts = new Map(rankValues(visibleRows, 'evidence').map(({ name, value }) => [name, value]));
     publication();
+    reportFigures();
     breakdownDonut('classifications', categoryKeys.map((category) => ({
       name: categories[category], value: classifications.get(category) ?? 0,
       itemStyle: { color: classificationColors[category] }, filters: { category },

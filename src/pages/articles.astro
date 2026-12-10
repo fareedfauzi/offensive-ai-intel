@@ -44,7 +44,7 @@ const advanced = ['month', 'sector', 'industry', 'actor'];
         <button type="button" class="button research-reset" data-research-reset>Reset filters</button>
       </Filters>
     </div>
-    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} />
+    <ArticleTimeline articles={articles} actors={data['threat-actors']} tools={data.tools} iocs={data.iocs} />
     <Empty message={!articles.length && 'No articles have been published yet.'} />
   </div>
 </BaseLayout>

@@ -265,6 +265,11 @@ export const schemas = {
   iocs: z.strictObject({
     id, indicator: text, type: z.enum(keys(iocTypes)), campaign: text.optional(),
     actor: id.optional(), tool: id.optional(), article: id.optional(),
+    supporting_articles: z.array(id).default([]),
+    network: z.discriminatedUnion('basis', [
+      z.strictObject({ basis: z.literal('report'), asn: z.number().int().positive(), name: text }),
+      z.strictObject({ basis: z.literal('routing'), asn: z.number().int().positive(), name: text, checked_at: date }),
+    ]).optional(),
     first_seen: date.optional(), date_added: date, reference: url, notes: text.optional(),
   }).refine((row) => indicatorChecks[row.type](row.indicator), {
     path: ['indicator'], message: 'Indicator does not match its declared type',

@@ -1,0 +1,19 @@
+---
+import ReportDrawer from './ReportDrawer.astro';
+import NetworkIocEntry from './NetworkIocEntry.astro';
+import type { Ioc } from '../lib/network-iocs';
+import type { Intelligence } from '../lib/schemas';
+
+const { article, iocs } = Astro.props as { article: Intelligence['articles'][number]; iocs: Ioc[] };
+---
+<ReportDrawer id={'ioc-' + article.id} title="IOC" icon="globe" article={article}>
+  <ul class="report-iocs">
+    {iocs.map((ioc) => (
+      <li><NetworkIocEntry ioc={ioc}><a href={ioc.reference}>Indicator source</a></NetworkIocEntry></li>
+    ))}
+  </ul>
+</ReportDrawer>
+<style>
+  .report-iocs { display: grid; gap: .5rem; list-style: none; padding: 0; margin: .7rem 0; }
+  .report-iocs a { font-size: .8rem; }
+</style>

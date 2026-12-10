@@ -3594,6 +3594,10 @@
       label: Qatari task findings reviewed
       context: Six marked confirmed and one marked false positive, with four linked checks marked verified.
   artifacts:
+    - type: user-agent
+      framework: Private source
+      context: Private source · Reported HTTP User-Agent. Match the full value and corroborate with other telemetry before attributing activity.
+      values: ['http/4.9.2']
     - type: file-path
       framework: ARTEX archive
       context: Recovered console, startup, runtime, task-response, and progress files. Treat each as a file lead and correlate its path, host, hash, and timestamp.

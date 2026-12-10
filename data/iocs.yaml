@@ -1,1 +1,271 @@
-[]
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: nginxmysql.com
+  type: domain
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  id: ioc-nginxmysql-com
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: 45.153.126.223
+  type: ipv4
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 25467
+    name: AKTON-AS Akton d.o.o.
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-45-153-126-223
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: sqlserver-sqlite.com
+  type: domain
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  id: ioc-sqlserver-sqlite-com
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: 89.46.234.50
+  type: ipv4
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 9009
+    name: M247 M247 Europe SRL
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-89-46-234-50
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: www.ddduuuppp.com
+  type: domain
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  id: ioc-www-ddduuuppp-com
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
+  campaign: VAPOR PANDA
+  indicator: 192.121.47.20
+  type: ipv4
+  notes: BLOODALCHEMY command-and-control infrastructure identified by CrowdStrike.
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 9009
+    name: M247 M247 Europe SRL
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-192-121-47-20
+  reference: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
+  date_added: 2026-12-10
+- article: crowdstrike-12-07-llm-assisted-campaign-against-apereo-cas
+  campaign: Apereo CAS campaign
+  indicator: 84.75.40.95
+  type: ipv4
+  notes: Command-and-control address in CrowdStrike’s incident indicator table.
+  network:
+    asn: 50049
+    name: RSL-AS-AP - RedSwitches
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-84-75-40-95
+  reference: https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/
+  date_added: 2026-12-10
+- article: nviso-artex-fog0003-zqagent
+  campaign: ZQAgent
+  indicator: 37.122.150.15
+  type: ipv4
+  notes: ZQAgent command-and-control infrastructure identified by NVISO.
+  network:
+    asn: 215381
+    name: RockHoster ROCKHOSTER PRIVATE LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-37-122-150-15
+  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
+  date_added: 2026-12-10
+- article: nviso-artex-fog0003-zqagent
+  campaign: ZQAgent
+  indicator: bloonspace.com
+  type: domain
+  notes: ZQAgent command-and-control infrastructure identified by NVISO.
+  id: ioc-bloonspace-com
+  reference: https://blog.nviso.eu/2026/11/23/artex-fog0003-zqagent-backdoor/
+  date_added: 2026-12-10
+- article: chainstack-11-03-security-incident-nov-2026
+  campaign: Chainstack incident
+  indicator: 185.242.233.68
+  type: ipv4
+  notes: Address linked to VPN peer impersonation and attacker-operated relay traffic.
+  first_seen: 2026-10-30
+  network:
+    asn: 55933
+    name: Cloudie Limited
+    basis: report
+  id: ioc-185-242-233-68
+  reference: https://chainstack.com/security-incident-nov-2026/
+  date_added: 2026-12-10
+- article: chainstack-11-03-security-incident-nov-2026
+  campaign: Chainstack incident
+  indicator: silverbullet.icu
+  type: domain
+  notes: Host referenced by the injected second-stage loader.
+  first_seen: 2026-10-26
+  id: ioc-silverbullet-icu
+  reference: https://chainstack.com/security-incident-nov-2026/
+  date_added: 2026-12-10
+- article: greynoise-09-09-ai-orchestrated-campaign-against-papercut-ng-mf
+  campaign: PaperCut campaign
+  indicator: 45.142.193.132
+  type: ipv4
+  notes: Source reported by GreyNoise as coordinating or executing the campaign.
+  id: ioc-45-142-193-132
+  reference: https://www.greynoise.io/blog/ai-orchestrated-campaign-against-papercut-ng-mf
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: 155.254.22.215
+  type: ipv4
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  network:
+    asn: 397373
+    name: H4Y-TECHNOLOGIES - H4Y Technologies LLC
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-155-254-22-215
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: 209.126.4.170
+  type: ipv4
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  network:
+    asn: 40021
+    name: CONTABO-40021 - Contabo Inc.
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-209-126-4-170
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: 213.21.239.62
+  type: ipv4
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  network:
+    asn: 211443
+    name: SINOWORLDWIDE SINO WORLDWIDE TRADING LIMITED
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-213-21-239-62
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: 172.245.224.188
+  type: ipv4
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  network:
+    asn: 36352
+    name: AS-COLOCROSSING - HostPapa
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-172-245-224-188
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: medbooksource.com
+  type: domain
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  id: ioc-medbooksource-com
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
+  campaign: Retail card-skimming campaign
+  indicator: traffic-analyzer.net
+  type: domain
+  notes: Staging, command, or exfiltration infrastructure identified by Gambit Security.
+  id: ioc-traffic-analyzer-net
+  reference: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
+  date_added: 2026-12-10
+- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  indicator: 199.19.95.66
+  type: ipv4
+  notes: WISP command-and-control nodes documented by Microsoft.
+  first_seen: 2026-11-02
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 7040
+    name: NETMINDERS - Netminders Server Hosting
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-199-19-95-66
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  indicator: 199.19.95.67
+  type: ipv4
+  notes: WISP command-and-control nodes documented by Microsoft.
+  first_seen: 2026-11-02
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 7040
+    name: NETMINDERS - Netminders Server Hosting
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-199-19-95-67
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  indicator: 199.19.95.68
+  type: ipv4
+  notes: WISP command-and-control nodes documented by Microsoft.
+  first_seen: 2026-11-02
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 7040
+    name: NETMINDERS - Netminders Server Hosting
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-199-19-95-68
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10
+- article: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
+  campaign: Storm-3358
+  indicator: 85.11.167.52
+  type: ipv4
+  notes: Command-and-control server documented by Microsoft.
+  first_seen: 2026-11-04
+  supporting_articles:
+    - threatdefence-11-16-artex-agentic-attack-framework-detection-hunting
+  network:
+    asn: 197170
+    name: TECHTIES-AS TechTies Inc.
+    basis: routing
+    checked_at: 2026-12-10
+  id: ioc-85-11-167-52
+  reference: https://www.microsoft.com/en-us/security/blog/2026/11/06/artex-abuse-expands-as-cybercriminals-target-financial-sector/
+  date_added: 2026-12-10

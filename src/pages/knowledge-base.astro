@@ -1,7 +1,8 @@
 ---
 import ArticleArtifacts from '../components/ArticleArtifacts.astro';
+import ArticleIocs from '../components/ArticleIocs.astro';
+import { networkIocsByArticle } from '../lib/network-iocs';
 import ArticleBehaviours from '../components/ArticleBehaviours.astro';
-import ArticleStatistics from '../components/ArticleStatistics.astro';
 import CountryFlag from '../components/CountryFlag.astro';
 import PublicationFeedLink from '../components/PublicationFeedLink.astro';
 import { publicationFeedPath, publicationFeeds } from '../lib/publication-feed';
@@ -20,6 +21,7 @@ import { evidence } from '../lib/schemas';
 import { dateLabel, lastUpdated, options } from '../lib/utils';
 
 const data = loadData();
+const indicators = networkIocsByArticle(data.iocs);
 const articles = data.articles.filter(({ section }) => section === 'knowledge').sort((a, b) => b.date.localeCompare(a.date));
 const research = Object.entries(researchCategories).map(([id, category]) => ({
   id: id as keyof typeof researchCategories, ...category,
@@ -49,6 +51,7 @@ const filters = [
     </div>
     <div class="research-grid">
       {articles.map((article) => {
+        const reportIocs = indicators.get(article.id) ?? [];
         const classification = article.research_categories ?? [];
         const topics = [...new Set(article.topics ?? [])];
         const tools = [...new Set(article.ai_tools)];
@@ -57,8 +60,7 @@ const filters = [
             data-record={[article.title, article.publisher, article.description, article.date, evidence[article.evidence_type],
               ...classification.map((id) => researchCategories[id].label), ...topics, ...tools,
               ...article.affected_countries.map(countryName),
-              ...(article.artifacts ?? []).flatMap(({ values }) => values),
-              ...(article.statistics ?? []).flatMap(({ label, context }) => [label, context])].join(' ')}
+              ...(article.artifacts ?? []).flatMap(({ values }) => values)].join(' ')}
             data-fields={JSON.stringify({ research: classification, topic: topics, tool: tools,
               year: article.date.slice(0, 4), evidence: article.evidence_type })}>
             <div class="research-card-categories">
@@ -81,10 +83,17 @@ const filters = [
               <strong>Affected countries</strong>
               {article.affected_countries.map((code) => <CountryFlag code={code} />)}
             </div>}
-            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length) && <div class="report-drawer-actions">
+<<<<<<< HEAD
+            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+              {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+              {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
+=======
+            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length || !!reportIocs.length) && <div class="report-drawer-actions">
               {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
               {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
               {!!article.statistics?.length && <ArticleStatistics article={article} />}
+              {!!reportIocs.length && <ArticleIocs article={article} iocs={reportIocs} />}
+>>>>>>> ef8e88ef115b2f3263dc11663c1f342f23f0219f
             </div>}
             <footer class="research-card-footer">
               <span>{evidence[article.evidence_type]}</span>

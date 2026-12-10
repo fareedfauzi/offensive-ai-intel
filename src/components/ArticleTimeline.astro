@@ -1,7 +1,8 @@
 ---
 import ArticleArtifacts from './ArticleArtifacts.astro';
+import ArticleIocs from './ArticleIocs.astro';
+import { networkIocsByArticle } from '../lib/network-iocs';
 import ArticleBehaviours from './ArticleBehaviours.astro';
-import ArticleStatistics from './ArticleStatistics.astro';
 import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
 import Icon from './Icon.astro';
@@ -10,9 +11,10 @@ import CountryFlag from './CountryFlag.astro';
 import { articleFields } from '../lib/article-filters';
 import { countryName } from '../lib/countries';
 import { dateLabel, path, toolLink } from '../lib/utils';
-const { articles, actors, tools } = Astro.props as {
-  articles: Intelligence['articles']; actors: Intelligence['threat-actors']; tools: Intelligence['tools'];
+const { articles, actors, tools, iocs } = Astro.props as {
+  articles: Intelligence['articles']; actors: Intelligence['threat-actors']; tools: Intelligence['tools']; iocs: Intelligence['iocs'];
 };
+const indicators = networkIocsByArticle(iocs);
 const months = new Map<string, typeof articles>();
 for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))) {
   const key = article.date.slice(0, 7);
@@ -27,6 +29,7 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
       <h2 id={`month-${month}`}>{dateLabel(`${month}-01`, true)}</h2>
       <div class="research-grid">
       {entries.map((article) => {
+        const reportIocs = indicators.get(article.id) ?? [];
         const relatedActors = actors.filter((actor) => article.actors.includes(actor.id));
         const relatedTools = tools.filter((tool) => article.tools.includes(tool.id));
         const actorLinks = new Map(relatedActors.flatMap(({ name, aliases, id }) =>
@@ -78,10 +81,17 @@ for (const article of [...articles].sort((a, b) => b.date.localeCompare(a.date) 
                 </div>
               )}
             </dl>
-            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length) && <div class="report-drawer-actions">
+<<<<<<< HEAD
+            {(!!article.artifacts?.length || !!article.behaviours?.length) && <div class="report-drawer-actions">
+              {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
+              {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
+=======
+            {(!!article.artifacts?.length || !!article.behaviours?.length || !!article.statistics?.length || !!reportIocs.length) && <div class="report-drawer-actions">
               {!!article.artifacts?.length && <ArticleArtifacts article={article} />}
               {!!article.behaviours?.length && <ArticleBehaviours article={article} />}
               {!!article.statistics?.length && <ArticleStatistics article={article} />}
+              {!!reportIocs.length && <ArticleIocs article={article} iocs={reportIocs} />}
+>>>>>>> ef8e88ef115b2f3263dc11663c1f342f23f0219f
             </div>}
           </article>
         );

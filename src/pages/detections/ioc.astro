@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DetectionViews from '../../components/DetectionViews.astro';
+import Filters from '../../components/Filters.astro';
+import Icon from '../../components/Icon.astro';
+import { loadData } from '../../lib/data-loader';
+import { networkIocs } from '../../lib/network-iocs';
+import { iocTypes } from '../../lib/schemas';
+import { dateLabel, defang, options, path } from '../../lib/utils';
+
+const data = loadData();
+const reports = new Map(data.articles.map((article) => [article.id, article]));
+const rows = networkIocs(data.iocs).sort((a, b) => a.type.localeCompare(b.type) || a.indicator.localeCompare(b.indicator));
+const filters = [
+  { key: 'type', label: 'Indicator type', options: [...new Set(rows.map(({ type }) => type))].map((type): [string, string] => [type, iocTypes[type]]) },
+  { key: 'campaign', label: 'Campaign', options: options(rows.map(({ campaign }) => campaign ?? '').filter(Boolean)) },
+];
+---
+<BaseLayout accent="amber" title="IOC" description="Search published domain and IP indicators, their incident context, and available ASN details.">
+  <a slot="heading-actions" class="button ioc-text-link" href={path('detections/ioc/ioc.txt')} target="_blank" rel="noopener noreferrer">
+    Open ioc.txt <Icon name="external" />
+  </a>
+  <DetectionViews current="ioc" />
+  <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
+  <div data-list data-query-filters data-result-label="indicator">
+    <Filters label="Search indicators, ASNs or networks" filters={filters} />
+    <p data-no-results hidden>No indicators match these filters.</p>
+    {!rows.length && <p>No network indicators have been published yet.</p>}
+    {rows.length > 0 && <div class="ioc-table-frame">
+      <table class="ioc-table">
+        <caption class="sr-only">Network indicators of compromise</caption>
+        <thead>
+          <tr>
+            <th scope="col">IOC</th>
+            <th scope="col">ASN number</th>
+            <th scope="col">ASN name</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => {
+            const publisher = (row.article ? reports.get(row.article)?.publisher : undefined) ?? new URL(row.reference).hostname;
+            const network = row.network;
+            const networkContext = network?.basis === 'report'
+              ? 'Network reported by source'
+              : network && 'RIPEstat routing lookup · ' + dateLabel(network.checked_at);
+            return (
+              <tr data-ioc-type={row.type} data-record={[row.indicator, defang(row.indicator, row.type), row.campaign, row.notes, publisher,
+                network?.name, network?.asn, network && 'AS' + network.asn].filter(Boolean).join(' ')}
+                data-fields={JSON.stringify({ type: row.type, campaign: row.campaign })}>
+                <td><code>{defang(row.indicator, row.type)}</code></td>
+                <td title={networkContext}>{network ? 'AS' + network.asn : '–'}</td>
+                <td title={networkContext}>{network?.name ?? '–'}</td>
+                <td><a href={row.reference}>{publisher}</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>}
+  </div>
+</BaseLayout>
+<style>
+  .ioc-text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: .65rem; }
+  .ioc-note { color: var(--muted); font-size: .85rem; }
+  .ioc-table-frame { border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
+  .ioc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
+  .ioc-table th, .ioc-table td { padding: .55rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+  .ioc-table th { color: var(--heading); background: var(--wash); }
+  .ioc-table th:first-child { width: 32%; border-radius: .55rem 0 0 0; }
+  .ioc-table th:nth-child(2) { width: 16%; }
+  .ioc-table th:nth-child(3) { width: 29%; }
+  .ioc-table th:last-child { border-radius: 0 .55rem 0 0; }
+  .ioc-table td { border-top: 1px solid var(--border); }
+  .ioc-table td:nth-child(2) { font-variant-numeric: tabular-nums; }
+  .ioc-table code { color: var(--accent); }
+  .ioc-table tbody tr:hover { background: var(--wash); }
+  @media (max-width: 520px) {
+    .ioc-table { font-size: .78rem; }
+    .ioc-table th, .ioc-table td { padding: .45rem .35rem; }
+    .ioc-table th:nth-child(2) { width: 18%; }
+  }
+</style>

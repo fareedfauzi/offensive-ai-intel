@@ -80,7 +80,7 @@ export function loadData(directory = pathToFileURL(resolve('data') + '/')): Inte
   const indicators = new Set<string>();
   for (const row of data.iocs) {
     duplicate('iocs', row.id, `${row.type}:${indicatorKey(row)}`, indicators, 'IOC');
-    validate('iocs', row.id, 'articles', [row.article]);
+    validate('iocs', row.id, 'articles', [row.article, ...row.supporting_articles]);
     validate('iocs', row.id, 'tools', [row.tool]);
     validate('iocs', row.id, 'threat-actors', [row.actor]);
   }

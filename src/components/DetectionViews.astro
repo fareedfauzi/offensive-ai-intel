@@ -2,11 +2,12 @@
 import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 
-const { current } = Astro.props as { current: 'rules' | 'artifacts' | 'behaviours' };
+const { current } = Astro.props as { current: 'rules' | 'artifacts' | 'behaviours' | 'ioc' };
 const views = [
   ['rules', 'Rules & Queries', 'detections/', 'shield'],
   ['artifacts', 'Artifacts', 'detections/artifacts/', 'binoculars'],
   ['behaviours', 'Behaviours', 'detections/behaviours/', 'crosshairs'],
+  ['ioc', 'IOC', 'detections/ioc/', 'globe'],
 ] as const;
 ---
 <nav class="detection-views" aria-label="Threat hunting library">
