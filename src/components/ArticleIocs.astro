@@ -62,7 +62,15 @@ const { article, iocs } = Astro.props as { article: Intelligence['articles'][num
   .ioc-value-row { display: flex; align-items: start; gap: .4rem; }
   .ioc-value-row code { min-width: 0; }
   .ioc-value-row :global(.copy-control) { display: inline-flex; flex: none; }
-  .ioc-value-row :global(.copy-control button) { width: 1.8rem; height: 1.8rem; padding: 0; display: grid; place-items: center; font-size: .7rem; }
+  .ioc-value-row :global(.copy-control button) {
+    width: 1.5rem; height: 1.5rem; min-height: 0; padding: 0; display: grid; place-items: center; line-height: 1;
+    font-size: .64rem; color: var(--muted); background: transparent; box-shadow: none;
+    border-color: color-mix(in srgb, var(--border) 80%, transparent); border-radius: .4rem;
+  }
+  .ioc-value-row :global(.copy-control button:hover) {
+    color: var(--heading);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  }
   .ioc-modal-table strong { color: var(--text); }
   .ioc-modal-note { margin-top: .6rem; }
 </style>

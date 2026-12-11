@@ -44,6 +44,10 @@ const unique = (values: string[]) => [...new Set(values)];
   .artifact-entry + .artifact-entry { margin-top: .9rem; }
   .detail-modal-value { align-items: center; }
   .detail-modal-value :global(.copy-control) { display: inline-flex; }
-  .detail-modal-value :global(.copy-control button) { width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; font-size: .72rem; color: var(--muted); background: transparent; border-color: var(--border); box-shadow: none; }
+  .detail-modal-value :global(.copy-control button) {
+    width: 1.5rem; height: 1.5rem; min-height: 0; padding: 0; display: grid; place-items: center; line-height: 1;
+    font-size: .64rem; color: var(--muted); background: transparent; box-shadow: none;
+    border-color: color-mix(in srgb, var(--border) 80%, transparent); border-radius: .4rem;
+  }
   .detail-modal-value :global(.copy-control button:hover) { color: var(--heading); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 </style>
