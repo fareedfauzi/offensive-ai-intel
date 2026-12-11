@@ -24,10 +24,9 @@ const filters = [
   <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
   <section class="ioc-section" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} aria-labelledby="daily-feed-title">
     <div class="ioc-section-heading">
-      <div><h2 id="daily-feed-title">Daily aggregated IP feed</h2><p>Public IPs normalized and deduplicated from six upstream feeds. ASN enrichment uses <a href="https://iptoasn.com/">IPtoASN</a>.</p></div>
+      <h2 id="daily-feed-title">Daily aggregated IP feed</h2>
       <p>Updated <time data-feed-updated>loading…</time></p>
     </div>
-    <p class="ioc-section-note">Includes data from <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED">Defensive Networks ARTEX IOC Feed</a>, licensed under <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md">CC BY-NC 4.0</a>.</p>
     <div class="ioc-controls">
       <label><span>Search IP, ASN, or ASN name</span><input type="search" data-feed-search placeholder="Search daily feed" /></label>
       <label><span>Source</span><select data-feed-source><option value="">All sources</option></select></label>
@@ -40,6 +39,12 @@ const filters = [
       </table>
     </div>
     <div class="ioc-section-footer"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
+    <details class="ioc-section-note">
+      <summary>Data attribution</summary>
+      <a href="https://iptoasn.com/">IPtoASN</a> ·
+      <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED">Defensive Networks ARTEX IOC Feed</a> ·
+      <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md">CC BY-NC 4.0</a>
+    </details>
   </section>
   <section class="ioc-section" data-curated-ioc aria-labelledby="curated-ioc-title">
     <div class="ioc-section-heading">
