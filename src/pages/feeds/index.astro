@@ -40,6 +40,11 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
     <a href={path('dashboard/feeds/')}><Icon name="chart" /> View Feed Analytics</a>
   </div>
 
+  <div class="catalog-ioc-link">
+    <p>We collect network indicators from these feeds. The IOC catalog lists the source for each entry.</p>
+    <a class="button" href={path('detections/ioc/')}><Icon name="crosshairs" /> View IOC Catalog</a>
+  </div>
+
   <dl class="catalog-kpis" aria-label="Feed coverage">
     {kpis.map(([label, value, from, icon]) => <div class="catalog-kpi">
       <dt><span>{label}</span><span class="catalog-icon"><Icon name={icon} /></span></dt>

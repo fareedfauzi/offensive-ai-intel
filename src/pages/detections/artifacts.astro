@@ -53,6 +53,12 @@ const filters = [
   <p class="rule-artifact-warning"><Icon name="warning" /> <span><strong>Rule- and query-derived artifacts</strong> are matching values from detection content. A rule or query reference alone does not establish that the value was observed in an incident.</span></p>
   <div data-list data-query-filters data-result-label="artifact">
     <Filters label="Search artifacts" filters={filters} />
+    <div class="artifact-copy-actions" data-copy-actions hidden>
+      <button class="button" type="button" data-copy-all title="Copy all matching artifacts">
+        <Icon name="copy" /> Copy all
+      </button>
+      <span class="artifact-copy-feedback" data-copy-feedback></span>
+    </div>
     <p hidden data-no-results>No artifacts match these filters.</p>
     {!groups.length && <p>No artifacts have been published yet.</p>}
     <p class="sr-only" role="status" data-copy-status></p>
@@ -105,21 +111,52 @@ const filters = [
 </BaseLayout>
 <script>
   const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const actions = document.querySelector<HTMLElement>('[data-copy-actions]');
+  const copyAll = actions?.querySelector<HTMLButtonElement>('[data-copy-all]');
+  const feedback = actions?.querySelector<HTMLElement>('[data-copy-feedback]');
+  const list = actions?.closest('[data-list]');
+  const matchingValues = () => [...(list?.querySelectorAll<HTMLButtonElement>(
+    '[data-record]:not([hidden]) [data-copy-value]',
+  ) ?? [])].map((button) => button.dataset.copyValue ?? '');
+
+  async function copy(text: string, message: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      if (status) status.textContent = message;
+      return true;
+    } catch {
+      if (status) status.textContent = 'Copy failed. Check clipboard permissions.';
+      return false;
+    }
+  }
+
+  if (actions && copyAll && feedback && list && navigator.clipboard) {
+    actions.hidden = false;
+    const update = () => {
+      copyAll.disabled = !list.querySelector('[data-record]:not([hidden])');
+      feedback.textContent = '';
+    };
+    update();
+    list.addEventListener('list:update', update);
+    copyAll.addEventListener('click', async () => {
+      const values = [...new Set(matchingValues())];
+      if (!values.length) return;
+      const message = `Copied ${values.length} ${values.length === 1 ? 'artifact' : 'artifacts'}.`;
+      const copied = await copy(values.join('\n'), message);
+      feedback.textContent = copied ? message : 'Copy failed. Check clipboard permissions.';
+    });
+  }
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy-value]')) {
     button.hidden = !navigator.clipboard;
     button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(button.dataset.copyValue ?? '');
-        if (status) status.textContent = 'Artifact copied.';
-        button.classList.add('copied');
-        button.title = 'Copied';
-        window.setTimeout(() => {
-          button.classList.remove('copied');
-          button.title = 'Copy artifact';
-        }, 1500);
-      } catch {
-        if (status) status.textContent = 'Copy failed. Select the artifact text to copy it.';
-      }
+      if (!(await copy(button.dataset.copyValue ?? '', 'Artifact copied.'))) return;
+      button.classList.add('copied');
+      button.title = 'Copied';
+      window.setTimeout(() => {
+        button.classList.remove('copied');
+        button.title = 'Copy artifact';
+      }, 1500);
     });
   }
 </script>
@@ -127,6 +164,10 @@ const filters = [
   .rule-artifact-warning { display: flex; align-items: baseline; gap: .5rem; padding: .65rem .8rem; border-inline-start: 3px solid var(--accent); background: var(--wash); color: var(--muted); font-size: .86rem; }
   .rule-artifact-warning strong, .rule-artifact-warning :global(svg) { color: var(--accent); }
   .rule-source-label { margin-inline-start: .55rem; color: var(--accent); }
+  .artifact-copy-actions:not([hidden]) { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; margin-block: .65rem; }
+  .artifact-copy-actions button:disabled { opacity: .55; cursor: default; }
+  .artifact-copy-feedback { color: var(--muted); font-size: .86rem; }
+  .artifact-copy-feedback:empty { display: none; }
   .artifact-catalog-group { margin-top: 1.35rem; }
   .artifact-catalog-group h2 { font-size: 1.15rem; margin-bottom: .55rem; }
   .artifact-catalog { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); }
