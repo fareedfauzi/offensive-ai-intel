@@ -1,7 +1,7 @@
 import type { DetectionRepository, DetectionRule, DetectionSummary } from './detection-library-data';
 
 import { openDetailModal } from './detail-modal';
-import { bodySearchText, matchesAllTerms, metadataSearchText, normalizeSearch, searchTerms } from './detection-search';
+import { bodySearchText, matchesAllTerms, metadataSearchText, searchTerms } from './detection-search';
 import { populateExternalReference } from './link-destination';
 
 const root = document.querySelector<HTMLElement>('[data-detection-library]')!;

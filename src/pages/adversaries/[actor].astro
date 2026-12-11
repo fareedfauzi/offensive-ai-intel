@@ -30,7 +30,7 @@ const { actor, events, tools, categories, operation, first, latest, reports } = 
 const actorArticles = new Set(actor.articles);
 const indicators = [...new Map(
   data.iocs
-    .filter((ioc) => actorArticles.has(ioc.article) || ioc.supporting_articles.some((id) => actorArticles.has(id)))
+    .filter((ioc) => (ioc.article ? actorArticles.has(ioc.article) : false) || ioc.supporting_articles.some((id) => actorArticles.has(id)))
     .map((ioc) => [`${ioc.type}:${ioc.indicator}`, ioc]),
 ).values()];
 const relatedDetections = data.detections.filter((rule) => rule.article && actor.articles.includes(rule.article));
