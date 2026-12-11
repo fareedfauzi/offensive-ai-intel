@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DetectionViews from '../../components/DetectionViews.astro';
 import Filters from '../../components/Filters.astro';
+import DetectionEvidenceNote from '../../components/DetectionEvidenceNote.astro';
 import BehaviourObservation from '../../components/BehaviourObservation.astro';
 import { behaviourCategories, behaviourEvidence } from '../../lib/behaviour-types';
 import { loadData } from '../../lib/data-loader';
@@ -19,7 +20,7 @@ const filters = [
 ---
 <BaseLayout accent="amber" title="Behaviours" description="Search documented attack behaviours and hunting hypotheses from Articles and the Knowledge Base.">
   <DetectionViews current="behaviours" />
-  <p class="behaviour-catalog-note">Correlate these leads with other telemetry before assessing AI involvement or autonomy.</p>
+  <DetectionEvidenceNote title="Hunting context">Correlate these leads with other telemetry before assessing AI involvement or autonomy.</DetectionEvidenceNote>
   <div data-list data-query-filters data-result-label="behaviour">
     <Filters label="Search behaviours" filters={filters} />
     {!records.length && <p>No behaviours have been published yet.</p>}
@@ -44,7 +45,6 @@ const filters = [
   </div>
 </BaseLayout>
 <style>
-  .behaviour-catalog-note { color: var(--muted); font-size: .85rem; }
   .behaviour-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: .65rem; padding: 0; list-style: none; }
   .behaviour-source { margin: .55rem 0 0; font-size: .82rem; }
   .behaviour-source small { display: block; color: var(--muted); }

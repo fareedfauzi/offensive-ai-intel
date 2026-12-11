@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+
+const { title } = Astro.props as { title: string };
+---
+<aside class="evidence-note" aria-label={title}>
+  <span class="evidence-icon" aria-hidden="true"><Icon name="crosshairs" /></span>
+  <p><strong>{title}</strong> <slot /></p>
+</aside>
+<style>
+  .evidence-note {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-block: .75rem;
+    padding: .55rem .75rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: linear-gradient(100deg, var(--wash), var(--panel));
+    color: var(--muted);
+    font-size: .85rem;
+  }
+  .evidence-icon {
+    display: grid;
+    flex: 0 0 1.65rem;
+    height: 1.65rem;
+    place-items: center;
+    border-radius: .4rem;
+    background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+    color: var(--accent);
+  }
+  .evidence-note p { margin: 0; line-height: 1.45; }
+  .evidence-note strong { display: inline-block; margin-inline-end: .4rem; color: var(--heading); }
+</style>

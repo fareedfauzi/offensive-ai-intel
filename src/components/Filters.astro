@@ -28,11 +28,19 @@ const advanced = filters.filter(({ key }) => advancedKeys.includes(key));
     </details>
   )}
 </div>
-<p class="results" data-count role="status" hidden></p>
+{Astro.slots.has('result-actions') ? (
+  <div class="filter-results-bar">
+    <p class="results" data-count role="status" hidden></p>
+    <slot name="result-actions" />
+  </div>
+) : <p class="results" data-count role="status" hidden></p>}
 <script>
   import '../lib/search';
 </script>
 <style>
+  .filter-results-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .4rem .8rem; margin-block: .55rem; min-height: 2.25rem; }
+  .filter-results-bar .results { margin: 0; }
+
   .advanced-filters { flex: 1 0 100%; border-top: 1px solid var(--border); padding-top: .4rem; }
   .advanced-filters summary { margin-top: 0; font-size: .8rem; min-height: 1.7rem; }
   .advanced-filters[open] > div { padding-block: .35rem .1rem; }
