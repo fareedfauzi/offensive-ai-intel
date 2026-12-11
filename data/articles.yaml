@@ -11183,3 +11183,43 @@
   topics: [ARTEX, Autonomous Operations, Infrastructure Exposure, Incident Response]
   ai_tools: [ARTEX, Cairn, CyberStrikeAI, PentAGI]
   tools: [artex]
+- id: forescout-12-08-ai-generated-malware
+  title: What 5,500+ AI-Generated Malware Reveal About Future Malicious Code
+  date: 2026-12-08
+  publisher: Forescout Vedere Labs
+  url: https://www.forescout.com/research-labs/research-what-5500-ai-generated-malware-reveal-about-future-malicious-code/
+  thumbnail: https://www.forescout.com/wp-content/uploads/2026/12/ai-malware-blog-dec-2026-Feature-Image.jpg
+  description: Forescout's Vedere Labs built its dataset from 5,338 VirusTotal and 201 MalwareBazaar samples matched by generation artefacts, and found commodity downloaders, infostealers and ransomware rather than novel capability. It also documents a newer class, living off the trusted AI services (LOT-AIs), in which 20 Python samples ask hosted model endpoints for commands at runtime.
+  category: assisted
+  evidence_type: research
+  section: knowledge
+  research_categories: ['capabilities', 'tradecraft', 'hunting', 'defense']
+  topics: ['AI-Generated Malware', 'LOT-AIS', 'RMM Abuse', 'Script Abuse', 'YARA']
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Downloaders pose as installers and deliver RMM agents"
+      observation: "Downloaders were the most common class in both datasets. Many masqueraded as Zoom, Webex, Adobe and DocuSign installers and delivered ScreenConnect, Action1 or PDQ Connect; second stages fetched multi-platform bot binaries or miners, escalated privileges, persisted, ran VM and sandbox checks, and installed RMM tools. Two thirds retrieved files rather than piping code to a shell, and about half contacted legitimate cloud or GitHub storage."
+      telemetry: "EDR process lineage for installer-named scripts spawning PowerShell, VBA or batch children, service creation for RMM agents, and proxy or DNS records for first-stage fetches"
+    - category: "discovery"
+      evidence: "research"
+      title: "Infostealers concentrate on browser, token and game-account data"
+      observation: "Infostealers and spyware made up roughly a quarter of the VirusTotal samples. They targeted browsers (74%), Discord tokens (70%), game and launcher accounts (41%), crypto wallets (32%) and payment cards (26%), so two thirds of the samples aimed at resaleable tokens rather than immediate cash-out. Almost 10% of the dataset may still hold false positives, so treat style markers as supporting evidence."
+      telemetry: "Access to browser credential stores and Discord leveldb token paths, game launcher config reads, and outbound posts to Discord webhooks or bot APIs"
+    - category: "execution"
+      evidence: "research"
+      title: "AI-supported implants request commands from hosted model endpoints"
+      observation: "LOT-AIs samples delegated logic at runtime to reputable AI services. AXYNTRAX Automation Suite exposed a webserver on port 8765, relayed attacker instructions to DeepSeek, Qwen, GLM, Moonshot or Yi, and ran the returned commands. LameHug contacted Qwen2.5-Coder-23B through HuggingFace to generate recon and stealing commands and sent them to a hardcoded SSH server. Two further samples pulled fake models that were Linux miner executables."
+      telemetry: "Egress from servers and non-developer endpoints to AI provider API domains and model hosting services, unexpected model downloads, and script processes reading their own command output before making HTTPS requests"
+    - category: "adaptation"
+      evidence: "research"
+      title: "Generation leaves stylistic residue in the payload"
+      observation: "The team built the dataset from two YARA clusters keyed on generation artefacts such as Unicode box drawing, emojis in comments, em-dashes, decorated banners, markdown fences, unfilled configuration placeholders and installed SDK calls. The latest Nivus Omega build showed Portuguese and English mixed in one file, a placeholder BTC wallet and an unimplemented decryptor, which dates the code to a model conversation."
+      telemetry: "Script content review and AI-artefact YARA scanning at triage time, combined with antivirus consensus and script-language context rather than style markers alone"
+    - category: "pivot"
+      evidence: "research"
+      title: "Ransomware builds add propagation and webhook-only command channels"
+      observation: "The latest Nivus Omega build checks for a sandbox, performs recon and exfiltration before encryption, spreads across the network and drops a ransom note, and moved C2 from Telegram to webhooks only. The Silence Group batch and PowerShell samples instead stored decryption keys on the victim host, which kept recovery possible and suggests the assistant imposed a constraint."
+      telemetry: "SMB and admin-share write bursts before mass file modification, webhook-only egress from PowerShell, and sandbox or VM artefact checks in the same process tree"
+  ai_tools: ['ChatGPT', 'DeepSeek', 'Qwen', 'GLM', 'Moonshot', 'Yi', 'Mistral', 'Claude', 'Hugging Face']
+  affected_countries: []
