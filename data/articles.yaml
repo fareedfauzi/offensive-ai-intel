@@ -11169,3 +11169,17 @@
       title: Tool or payload execution formed part of the activity
       observation: Check Point Research published the first evidence of cybercriminals on dark-web forums actively using ChatGPT to create functional malware (info-stealers, multi-layer encryption tools) and phishing infrastructure, just weeks after ChatGPT's November 2022 launch.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+- id: sekoia-artex-rise-of-autonomous-attacks
+  title: 'ARTEX and the rise of autonomous attacks: What I saw, and what we should do'
+  date: '2026-12-10'
+  publisher: Sekoia
+  url: https://www.sekoia.com/blog/artex-and-the-rise-of-autonomous-attacks-what-i-saw-and-what-we-should-do
+  thumbnail: https://cdn.prod.website-files.com/69b190e7f47e4c44b0ee07d8/6b1aba44208adf907473ca24_blog-artex-and-the-rise-of-autonomous-attacks-what-i-saw-and-what-we-should-do-img-cover.webp
+  description: Serge Haumont reviews published ARTEX cases alongside data from Infrawatch, Flare, and Sekoia AI Threat Watch. He explains where visible activity may skew the picture and recommends detection, retrospective hunting, faster patching, and automated response.
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: [frameworks, defense, hunting]
+  topics: [ARTEX, Autonomous Operations, Infrastructure Exposure, Incident Response]
+  ai_tools: [ARTEX, Cairn, CyberStrikeAI, PentAGI]
+  tools: [artex]
