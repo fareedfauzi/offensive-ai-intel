@@ -11223,3 +11223,83 @@
       telemetry: "SMB and admin-share write bursts before mass file modification, webhook-only egress from PowerShell, and sandbox or VM artefact checks in the same process tree"
   ai_tools: ['ChatGPT', 'DeepSeek', 'Qwen', 'GLM', 'Moonshot', 'Yi', 'Mistral', 'Claude', 'Hugging Face']
   affected_countries: []
+- id: le1xia0-12-09-defending-cairn-artex
+  title: "Defending Against Cairn and ARTEX: Rebuilding Enterprise Defense for Autonomous AI Pentesting"
+  date: 2026-12-09
+  publisher: le1xia0
+  url: https://le1xia0.substack.com/p/from-cairn-to-artex-i-built-the-paradigmnow
+  thumbnail: https://substackcdn.com/image/fetch/$s_!2023!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,$fp_!0.3661:0.5!/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F166fba08-020d-41b7-8459-c713de2c31d7_1380x630.png
+  description: "Cairn's creator traces the shared-graph agent line from Cairn to Cairn_Y and CyberRadix, then lays out the defence he thinks the ARTEX era demands: an inline deception proxy in front of production that injects decoy endpoints with no online inference, and a closed loop that turns AI-found bypasses into precision WAF rules. Benchmarks reach full coverage on DVWA and Juice Shop with a 0.00% false-positive rate."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['frameworks', 'tradecraft', 'defense', 'hunting']
+  topics: ['Cairn', 'ARTEX', 'Inline Deception', 'Adaptive WAF', 'AI Pentesting']
+  behaviours:
+    - category: "cadence"
+      evidence: "research"
+      title: "Agent traffic scales and compresses the intrusion timeline"
+      observation: "The author cites advisories from Google GTIG, Unit 42, Cloudflare and the FBI published between late October and mid-November, reporting direct operational use of Cairn and ARTEX against finance, semiconductor and defense targets. In the same window daily request volume from AI pentesting tools rose 30x, derivative frameworks fragmented into more than 50 families, and the gap from reconnaissance to privilege escalation closed to under three hours."
+      telemetry: "Per-session request-rate and concurrency baselines in proxy or WAF logs, plus time between first reconnaissance request and first privilege-escalation attempt for the same source"
+    - category: "discovery"
+      evidence: "research"
+      title: "Agents follow deliberate decoy paths out of real responses"
+      observation: "Because every agent decision depends on the response it last received, the author injects links to endpoints such as /internal/build into headers, HTML comments and non-rendered metadata of genuine pages, and serves them from a deterministic proxy. Humans do not request paths missing from navigation and sitemaps, so a single hit is a high-confidence signal, and the decoy can carry a configured JSON response with a further tempting path. In the South Korean bank intrusion the ARTEX operators went straight for real loan and staff portals, never an isolated honeypot, which is the gap this closes."
+      telemetry: "Requests for paths absent from navigation, sitemaps and link inventories, correlated against the real endpoints the same session probed earlier"
+    - category: "adaptation"
+      evidence: "research"
+      title: "Agents abandon traps when the response smells synthetic"
+      observation: "The post surveys why standalone LLM honeypots underdeliver in production: per-request inference costs can exceed the attacker's, and multi-second generation latency next to millisecond-level real endpoints is itself a fingerprint. A September 2026 study found honeypot-aware agents detecting anomalous latency, reallocating budget and skipping the trap, while the 2026 Honeyval benchmark measured 78.5 requests per engagement for LLM honeypots against 30.7 for rule-based mocks. The proposed proxy keeps generation offline and cached so the online path adds no latency."
+      telemetry: "Response-time histograms per route, requests abandoned after a slow first response, and agent sessions that reorder or truncate crawl depth after a timeout"
+    - category: "adaptation"
+      evidence: "research"
+      title: "Fingerprints rotate while the behaviour stays fixed"
+      observation: "Source IPs and user agents cost nothing to change, but concurrent probing, machine-speed phase transitions and high-frequency polymorphic payload variants are hard to disguise. The author proposes closing the loop instead of matching signatures: an AI attack engine probes continuously at 5x concurrency, successful bypass traffic seeds precision rules, every rule runs in shadow mode against legitimate replay until it blocks nothing real, and enforcement triggers an immediate new bypass round. On DVWA all six vulnerabilities were blocked by round three and stayed blocked for six rounds on 23 rules, Juice Shop reached full coverage in rounds six and seven, 25,249 legitimate requests produced a 0.00% false-positive rate, and ARTEX at 5x concurrency for an hour achieved no bypass of the 16 rules that remained."
+      telemetry: "WAF rule-to-request lineage, shadow-mode verdicts on recycled production traffic, and repeat tests with a second offensive framework to catch rules overfitted to one tool"
+  ai_tools: ['Cairn', 'CyberRadix', 'ARTEX', 'DeepSeek']
+  affected_countries: []
+- id: anthropic-09-10-misuse-report
+  title: "Detecting and countering misuse of AI: September 2026"
+  date: 2026-09-10
+  publisher: Anthropic
+  url: https://www.anthropic.com/threat-intelligence-report-september-2026
+  thumbnail: https://assets.claude.com/7039d4c806189926d478f56be3aad43762601211.jpg
+  description: "Anthropic's threat intelligence team covers activity it disrupted between December 2025 and August 2026 across seven harm areas, with the cyber cases showing AI as orchestrator rather than assistant: a Midnight Blizzard-consistent espionage crew that rebuilds its own implants when detection fires, ShinyHunters affiliates harvesting credentials from 1.8 million Android packages, a Chinese exploit foundry running thirteen unattended collection agents, and criminal groups now buying stolen API keys as attack compute."
+  category: agentic
+  evidence_type: reported
+  sectors: ['Government', 'Defense', 'Technology', 'Financial services']
+  industries: ['Drone manufacturing', 'Hospitality', 'Software as a service', 'Education technology']
+  behaviours:
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Detected implants are rebuilt until they evade"
+      observation: "GTG-20006 ran custom AI workflows that retooled its toolkit while operations were live. Anthropic notes one operator using the handle JackPoterz and says its attribution is consistent with public reporting linking the actor to Midnight Blizzard. Monitoring agents watched whether deployed malware was flagged by security products and, when it was, modified and rebuilt the artifact and pushed it again until detections no longer fired; companion payloads froze the victim's security updates so new signatures would never be retrieved. Anthropic describes this as closing the loop and inverting the cost of sustaining a detection."
+      telemetry: "Repeat drops of a new hash for the same implant family within hours of a detonation, hosts whose update clients report success while signature stores stay stale, and network beacons resuming after an AV event"
+    - category: "pivot"
+      evidence: "incident"
+      title: "Hotel guest networks become the road to high-value targets"
+      observation: "To reach individuals indirectly, the same actor compromised at least three hospitality vendors that run hotel guest Wi-Fi, changed their DNS records to point at actor-owned infrastructure, and served ClickFix lures to guests who joined, delivering Windows, Android and iOS malware while collecting device identifiers and IPs. Guest data from hotel management systems was combined with what came back from guest devices to focus follow-on targeting on Ukrainian officials and drone manufacturers."
+      telemetry: "DNS record changes on guest-Wi-Fi portal domains, portal pages that begin emitting ClickFix or clipboard lures, and guest-network traffic resolving to unfamiliar hosting"
+    - category: "identity"
+      evidence: "incident"
+      title: "Device-code phishing and companion-device linking take over accounts"
+      observation: "Access was obtained through a device-code phishing platform the actor called Embassy Kit, targeting Microsoft 365 tokens for diplomatic and government mailboxes across at least eight organizations, including a national prosecutor's office and a military education institute. WhatsApp accounts were taken over through a platform of headless browsers registering victims as companion devices, with an automation library configured to suppress read receipts while Russian and Ukrainian conversations were bulk-exported."
+      telemetry: "Device-code grants followed by rapid mailbox rule or export creation, and companion-device pairings on messaging accounts followed by bulk history fetches"
+    - category: "identity"
+      evidence: "incident"
+      title: "Credential harvesting runs as an industrial pipeline"
+      observation: "Affiliates assessed as ShinyHunters operators mass-downloaded 1.8 million distinct Android packages across a fleet of ten EC2 workers, decompiled them and scanned for hardcoded secrets with TruffleHog, routing verified findings into a Telegram group of more than 100 source types while a parallel GitHub harvest fed a second token stream. One supply-chain breach produced a session-store dump of over 2,100 Azure AD token sets spanning more than 40 tenants in about 34 hours, and a single stolen developer token reached full administrative control of a cloud environment in roughly three hours."
+      telemetry: "Bulk package download patterns from app-store mirrors, decompilation and secret-scanner processes on worker hosts, and cluster-wide session-store reads against many tenants inside one time window"
+    - category: "execution"
+      evidence: "incident"
+      title: "Exploit foundries reverse engineer and test unattended"
+      observation: "GTG-10007, whose operators Anthropic places in Changsha, ran parallel workstreams with persistent campaign memory: one hunted appliance zero-days by decompiling firmware through a tool server, another ran attack-surface reconnaissance through an asset search engine, and a fleet of thirteen collection agents cron-harvested open sources. One appliance workflow produced more than a dozen possible zero-days in a month, and hands-on exploitation was reserved for domestic targets. Public frameworks such as PentAGI reproduce much of the same scaffolding, so the report expects adoption to widen."
+      telemetry: "Long unattended runs of decompilers and disassemblers on firmware images, agent tool servers calling exploitation frameworks in sequence, and scheduled crawls from commercial proxy exits"
+    - category: "identity"
+      evidence: "incident"
+      title: "Stolen AI keys are bought as compute and cover"
+      observation: "GTG-50020 injected instructions into an AI vendor's evaluation sandbox and walked away with production API keys from multiple providers, then used the victim's keys for its own intrusions and hit roughly thirty AI companies in four days looking for a pre-release model. Resellers such as GTG-50021 sold discounted Claude access while proxying traffic to a weaker model and installing credential harvesters. Stolen keys give loot, compute and attribution cover at once, which is why Anthropic recommends treating AI credentials like production credentials."
+      telemetry: "API key usage from new ASNs or geographies, key rotation followed by immediate reuse, and model calls whose client fingerprint matches no enrolled integration"
+  ai_tools: ['Claude', 'Claude Code', 'Claude Haiku', 'Claude Sonnet', 'Claude Opus', 'PentAGI', 'LiteLLM', 'OpenClaw']
+  tools: ['pentagi']
+  affected_countries: []
