@@ -41,7 +41,7 @@ const filters = [
     </div>
     <div class="ioc-section-footer"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
   </section>
-  <section class="ioc-section" aria-labelledby="curated-ioc-title">
+  <section class="ioc-section" data-curated-ioc aria-labelledby="curated-ioc-title">
     <div class="ioc-section-heading">
       <div><h2 id="curated-ioc-title">Curated incident IOCs</h2><p>Research-linked indicators with incident context and source attribution.</p></div>
     </div>
@@ -81,11 +81,13 @@ const filters = [
           </tbody>
         </table>
       </div>}
+      {rows.length > 0 && <div class="ioc-section-footer" data-curated-footer hidden><p role="status" data-curated-status>Page 1 of 1</p><div><button class="button" type="button" data-curated-previous disabled>Previous</button><button class="button" type="button" data-curated-next disabled>Next</button></div></div>}
     </div>
   </section>
 </BaseLayout>
 <script>
   import '../../lib/ioc-feed-client';
+  import '../../lib/curated-ioc-pager';
 </script>
 <style>
   .ioc-text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: .65rem; }

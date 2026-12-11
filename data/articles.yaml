@@ -29,6 +29,7 @@
   sectors: [Government, Nonprofit]
   industries: [Think tanks]
   actors: [forest-blizzard, charcoal-typhoon, salmon-typhoon, crimson-sandstorm, emerald-sleet]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2024/02/Featured-image.jpg
 - id: openai-abuse-october-2025
   title: 'Disrupting malicious uses of AI: October 2025'
   date: '2025-10-07'
@@ -358,6 +359,7 @@
   industries: [Healthcare providers, Public administration, Enterprise software, Biotechnology, Food and beverage, Data centers, Travel services]
   ai_tools: [Claude Code, PentestGPT, Claude, Claude-Red]
   affected_countries: [AR, ID, KG, RU, US]
+  thumbnail: https://www.crowdstrike.com/explore/_pfcdn/assets/11013/contents/1226390/thumbnails/600x/aaa9bc15-a5f0-424d-b0cc-deb61c75b531-01.png
 - id: microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
   title: AI-driven, large-scale nation-state campaign using ARTEX enables supply chain compromise
   date: '2026-10-21'
@@ -387,6 +389,7 @@
   threat_actors: [Storm-0940]
   actors: [storm-0940]
   ai_tools: [ARTEX]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/05/MS_Actional-Insights_Storm.jpg
 - id: zscaler-10-21-inside-global-ai-assisted-hacking-campaign
   title: Inside a Global AI-Assisted Hacking Campaign
   date: '2026-10-21'
@@ -449,6 +452,7 @@
   threat_actors: [Storm-0940]
   actors: [storm-0940]
   ai_tools: [ARTEX]
+  thumbnail: https://expel.com/wp-content/uploads/2026/10/500x300_WebThumb_Blog-1-1-1024x577.png
 - id: recorded-future-10-22-japan-cyber-crisis-warnings
   title: Behind Japan’s Warnings of a Cyber Crisis
   date: '2026-10-22'
@@ -575,8 +579,9 @@
   actors: [sapphire-sleet, jade-sleet, coral-sleet, jasper-sleet, diamond-sleet, onyx-sleet, pearl-sleet, emerald-sleet]
   ai_tools: [Cursor]
   affected_countries: [KR]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/10/North-Korean-use-of-AI-featured-1.png
 - id: crowdstrike-10-29-vapor-panda-uses-artex-to-scale-global-campaign
-  title: VAPOR PANDA Uses AI-Driven ARTEX to Grow Global Espionage Campaign
+  title: "VAPOR PANDA Uses AI-Driven ARTEX to Scale a Global Espionage Campaign"
   date: '2026-10-29'
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
@@ -655,7 +660,7 @@
   ai_tools: [ARTEX, Cairn, CyberStrikeAI, PentAGI]
   affected_countries: [US]
 - id: kaspersky-securelist-11-02-121715
-  title: CyberStrikeAI attacks educational institutions
+  title: "CyberStrikeAI in the wild: the use of AI in real-world attacks on organizations"
   date: '2026-11-02'
   publisher: Kaspersky Securelist
   url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -802,6 +807,7 @@
   description: BadByte analyzes a trojanized ARTEX container image and reports its removal after notification.
   category: uncategorized
   evidence_type: research
+  thumbnail: https://badbyte.io/og/artex-backdoor-docker-image.png
 - id: florian-roth-11-04-the-tipping-point-when-cyber-attacks-stop-being-limited-by-people-8f0395fdfe06
   title: "The Tipping Point: When Cyber Attacks Stop Being Limited by People"
   date: '2026-11-04'
@@ -814,8 +820,9 @@
   research_categories: [ capabilities, tradecraft ]
   topics: [ ARTEX, Autonomous Operations, Agent Orchestration ]
   ai_tools: [ARTEX, Cairn]
+  thumbnail: https://miro.medium.com/v2/resize:fit:1200/1*ZX_1auhOjNQdeN3L58lCqA.png
 - id: hunt-io-11-04-artex-south-korea-bank-infrastructure
-  title: "ARTEX Exposed: Infrastructure Behind the South Korea Bank Hack"
+  title: "ARTEX Exposed: Mapping the Infrastructure Behind the South Korean Bank Breaches"
   date: '2026-11-04'
   publisher: Hunt.io
   url: https://hunt.io/blog/artex-south-korea-bank-infrastructure
@@ -917,6 +924,7 @@
   ai_tools: [ARTEX]
   threat_actors: [Storm-0940]
   actors: [storm-0940]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/11/AI-tooling-scanning-secrets-featured.png
 - id: check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
   title: "Hacking on Autopilot: Inside ARTEX Cybercrime Campaigns"
   date: '2026-11-05'
@@ -955,6 +963,7 @@
   sectors: [Financial services]
   industries: [Banking]
   ai_tools: [ARTEX]
+  thumbnail: https://censys.com/wp-content/uploads/Glowing-Fibers-of-the-Data-Tree-1030x526.png
 - id: microsoft-threat-intelligence-11-06-artex-abuse-expands-as-cybercriminals-target-financial-sector
   title: ARTEX abuse expands as cybercriminals target financial sector
   date: '2026-11-06'
@@ -974,6 +983,7 @@
   threat_actors: [Storm-3358]
   actors: [storm-3358]
   ai_tools: [ARTEX]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/11/ARTEX-finance-industry-featured.png
 - id: cloud-security-alliance-11-06-csa-research-note-agentic-intrusion-financial-api-abuse-2026
   title: "ARTEX-Class Agentic Intrusions Against Financial APIs: Security Implications and Guidance"
   date: '2026-11-06'
@@ -1095,6 +1105,7 @@
   sectors: [Technology]
   industries: [Cloud services]
   ai_tools: [AntiFox]
+  thumbnail: https://opengraph.githubassets.com/7771df9c81a1148b884e00b3e36d754b099ce6853806e5c91b36ba2bf81971ec/rtkwlf/wolf-tools
 - id: unit-42-11-11-artex-and-ai-powered-red-teaming-tools
   title: "ARTEX and AI-Powered Red Teaming Tools: What Defenders Need to Know"
   date: '2026-11-11'
@@ -1128,8 +1139,9 @@
   research_categories: [ frameworks, defense, hunting ]
   topics: [ ARTEX, CyberStrikeAI, AI Red Teaming ]
   ai_tools: [ARTEX, CyberStrikeAI, DeepSeek]
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/02_General_Category_1505x922.jpg
 - id: gitguardian-11-11-another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials
-  title: "AntiFox: ARTEX AI Fork Targets AWS Credentials"
+  title: "AntiFox Targeting AWS Credentials: The Latest Wave of AI Agent Attacks"
   date: '2026-11-11'
   publisher: GitGuardian
   url: https://blog.gitguardian.com/another-new-ai-hacking-agent-vs-the-same-credential-problem-antifox-targeting-aws-credentials/
@@ -1178,6 +1190,7 @@
   research_categories: [ frameworks, hunting ]
   topics: [ ARTEX, Exposure Measurement ]
   ai_tools: [ARTEX]
+  thumbnail: https://socradar.io/wp-content/uploads/2026/11/artex-ai-pentest-consoles-us.jpg
 - id: stepsecurity-11-12-artex-ai-pentesting-tool-attackers-leaked-secrets
   title: "ARTEX: Attackers Adopted This AI Pentesting Tool in Three Months. Leaked Secrets Are Its Fastest Way In."
   date: '2026-11-12'
@@ -1310,6 +1323,7 @@
   actors: [storm-0940]
   ai_tools: [ARTEX, Claude Code, DeepSeek, GLM, Grok, OpenAI Codex]
   affected_countries: [KR]
+  thumbnail: https://lh3.googleusercontent.com/pw/AP1GczOQriYBnMci5fHucpY0UVpCQMUnmrg0yl69i1Gqofc-2-SS_W98bVCpKDRBbzeb3IejW1bA_NpCD9j6hwmPlPJpM25cNoUdOrdAMhT-fVfVTmnATExYIzE3AAltDn-fgV2ma9WxesvxF0BLnVl1MkPrUQ=w1200-h630-p-k-no-nu
 - id: aws-security-blog-11-13-amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents
   title: Amazon Threat Intelligence observes threat actors running cybercrime campaigns with ARTEX AI agents
   date: '2026-11-13'
@@ -1363,6 +1377,7 @@
   ai_tools: [ARTEX]
   threat_actors: [Storm-0940, Storm-3358, VAPOR PANDA]
   actors: [storm-0940, storm-3358, vapor-panda]
+  thumbnail: https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/size/w1200/2026/11/threat_advisory.jpg
 - id: elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
   title: "Inside the loop: Five AI attack frameworks that never ask permission"
   date: '2026-11-13'
@@ -1433,6 +1448,7 @@
   actors: [vapor-panda, storm-0940, storm-3358]
   ai_tools: [ARTEX]
   affected_countries: [US]
+  thumbnail: https://images.contentstack.io/v3/assets/blt53c99b43892c2378/bltc73e4c876c2b79c4/6af77b55a2c08e789b706300/Blog_ARTEX_Unmasked_1680x520.jpg
 - id: etugen-11-13-staging-server-llm-token-heist
   title: A Staging Server That Logged Its Own LLM Token Heist
   date: '2026-11-13'
@@ -1664,6 +1680,7 @@
   actors: [storm-0940]
   ai_tools: [ARTEX]
   affected_countries: [CA]
+  thumbnail: https://www.cyber.gc.ca/sites/default/files/images/cyber-open-graph.jpg
 - id: wiz-11-23-agentic-attacks-artex-offensive-ai-frameworks
   title: "Agentic Attacks: In The Wild"
   date: '2026-11-23'
@@ -1766,6 +1783,7 @@
   threat_actors: [Storm-0940, Storm-3358, Onyx Sleet, Pearl Sleet, Crystal Typhoon, Salt Typhoon]
   actors: [storm-0940, storm-3358, onyx-sleet, pearl-sleet, crystal-typhoon, salt-typhoon]
   ai_tools: [ARTEX]
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/11/ARTEX-featured.png
 - id: yeswehack-11-27-artex-agentic-offensive-frameworks-risks-guardrails
   title: "ARTEX and the rise of Agentic Offensive Frameworks: architecture, risks, and guardrails"
   date: '2026-11-27'
@@ -1884,7 +1902,7 @@
   tools: [artex]
   affected_countries: [ID, TH, VN, PH, MY]
 - id: spycloud-12-03-artex-analysis-ai-driven-intrustion-and-targeting
-  title: "ARTEX Exposed: How Agentic Offensive Frameworks Hack and Cash Out"
+  title: "No Honor Among Agents: What exposed ARTEX operator servers show about AI-driven intrusion, targeting and cash-out"
   date: '2026-12-03'
   publisher: SpyCloud
   url: https://spycloud.com/blog/artex-analysis-ai-driven-intrustion-and-targeting/
@@ -1958,6 +1976,7 @@
   section: knowledge
   research_categories: [defense, hunting]
   topics: [Threat intelligence, Public reporting]
+  thumbnail: https://openattacks.ai/openattacks-share-v2.png
 - id: plura-financial-sector-artex-first-report-2026-10-03
   title: 'Financial sector attack indicators, first report: Public ARTEX indicators and immediate checks'
   date: '2026-10-03'
@@ -2133,7 +2152,7 @@
   topics: [Framework Lineage, Infrastructure Fingerprinting, Detection Engineering]
   ai_tools: [ARTEX, AntiFox, Cairn, PentAGI, CyberStrikeAI, HexStrike AI, Strix, PentestGPT]
 - id: pentestit-artex-intrusion-detection-intent-numbers-ja4
-  title: 'ARTEX Detection: Intent Numbers, JA4 and v0.7.1 Indicators'
+  title: "What does an ARTEX intrusion leave behind?"
   date: '2026-12-07'
   publisher: PenTestIT.com
   url: https://pentestit.com/artex-intrusion-detection-intent-numbers-ja4/
@@ -2237,7 +2256,7 @@
   ai_tools: [ARTEX]
   tools: [artex]
 - id: derailed-ai-counter-agent-techniques
-  title: 'derailed.ai: Counter-Agent Techniques'
+  title: "derailed.ai · Counter-Agent Techniques"
   date: '2026-12-07'
   publisher: derailed.ai
   url: https://derailed.ai/
@@ -2249,7 +2268,7 @@
   research_categories: [defense, hunting]
   topics: [Counter-Agent Techniques, Defensive Deception, Agent Detection]
 - id: huntress-detecting-artex-intrusions
-  title: 'Fast (Loud) and Furious: ARTEX Intrusions Leave Behind a Noisy Trail'
+  title: "ARTEX Intrusions: Noisy Signs Defenders Can Spot"
   date: '2026-12-07'
   publisher: Huntress
   url: https://www.huntress.com/blog/detecting-artex-intrusions
@@ -2668,7 +2687,7 @@
       observation: "NVISO observed a process impersonating a system daemon. Check the executable target, parent and memory-backed paths against the expected daemon baseline."
       telemetry: "EDR process ancestry, Linux audit events"
 - id: "bitrise-artex-incident"
-  title: "Anatomy of an AI-driven attack: What ARTEX looks like in action"
+  title: "Anatomy of an AI-driven attack : What ARTEX looks like in action"
   date: "2026-11-19"
   publisher: "Bitrise"
   url: "https://bitrise.io/artex-incident-report"
@@ -2910,7 +2929,7 @@
       observation: "In a simulated tenant, Microsoft Perception mapped exposed resources and proposed detections. The results describe one vendor-run demonstration."
       telemetry: "Simulated cloud resource inventory, detection engineering logs"
 - id: "aikido-vs-artex-benchmark"
-  title: "Aikido vs ARTEX external network pentest comparison"
+  title: "What we learned from benchmarking ARTEX internally"
   date: "2026-11-27"
   publisher: "Aikido Security"
   url: "https://www.aikido.dev/blog/aikido-vs-artex"
@@ -2930,7 +2949,7 @@
       observation: "Aikido records differences between tool-reported and verified results in one comparison environment. Cross-check agent claims against lab traffic and system state."
       telemetry: "Test traffic and target audit logs"
 - id: "dutch-ncsc-ai-framework-test"
-  title: "AI-Driven Frameworks Accelerate and Scale Cyberattacks"
+  title: "AI-gestuurde frameworks versnellen en vergroten digitale aanvallen"
   date: "2026-11-27"
   publisher: "NCSC Netherlands"
   url: "https://www.ncsc.nl/nieuws/ai-gestuurde-frameworks-versnellen-en-vergroten-digitale-aanvallen"
@@ -3006,7 +3025,7 @@
       observation: "Wiz links internal task numbers with strings in names observed on affected resources. Join by context and chronology because a number alone can recur elsewhere."
       telemetry: "File and account audit events, agent task records"
 - id: "f5-art-ex-behaviors-detection"
-  title: "The ARTEX framework: An analysis of behaviors and effective detection strategies"
+  title: "The ARTEX framework"
   date: "2026-11-23"
   publisher: "F5 Labs"
   url: "https://www.f5.com/labs/articles/the-artex-framework"
@@ -3026,7 +3045,7 @@
       observation: "F5 describes request variations and timing changes around WAF responses as useful hunting leads. Compare with expected scanners and application clients."
       telemetry: "WAF enforcement and reverse-proxy logs"
 - id: "reversinglabs-art-ex-fork-detection"
-  title: "Threat Researcher's Notebook: Detection Strategies for ARTEX and Related Forks"
+  title: "Threat Researcher’s Notebook: Detection Strategies for ARTEX and Related Forks"
   date: "2026-11-18"
   publisher: "ReversingLabs"
   url: "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
@@ -3051,7 +3070,7 @@
       observation: "ReversingLabs describes similar values across forked client binaries. Combine endpoint binary evidence with request context before assigning a framework."
       telemetry: "Binary inventory, process network events, proxy logs"
 - id: "socprime-art-ex-detection"
-  title: "ARTEX Detection: Hunting Agentic AI Attack Activity"
+  title: "ARTEX Detection: Hunting the AI Pentest Framework Turned Attack Platform"
   date: "2026-11-17"
   publisher: "SOC Prime"
   url: "https://socprime.com/blog/artex-detection-hunting-the-ai-pentest-framework-turned-attack-platform/"
@@ -3091,7 +3110,7 @@
       observation: "ExtraHop highlights suspicious internal directory queries as context for a wider investigation. Check whether the actor and timing match earlier application alerts."
       telemetry: "Network detection, LDAP audit events, identity logs"
 - id: "endor-labs-artex-security-advisory"
-  title: "ARTEX Vulnerability Advisory GHSA-9fqx-7xv3-gj58"
+  title: "ARTEX vulnerability: prompt injection to RCE in an AI pentest agent (GHSA-9fqx-7xv3-gj58)"
   date: "2026-12-01"
   publisher: "Endor Labs"
   url: "https://www.endorlabs.com/learn/aartex-ai-pentest-agent-prompt-injection-rce-ghsa-9fqx-7xv3-gj58"
@@ -3111,7 +3130,7 @@
       observation: "Endor's controlled finding highlights untrusted content as a trigger for unexpected agent-host process activity. Review retrieval and execution telemetry for authorized agent deployments."
       telemetry: "Agent browsing logs, sandbox and process records"
 - id: "baldur-controlled-art-ex-assessment"
-  title: "ARTEX, go hack yourself: A Controlled Security Assessment"
+  title: "ARTEX, go hack yourself: How we got RCE in ARTEX"
   date: "2026-11-28"
   publisher: "Baldur Security"
   url: "https://baldur.dk/blog/artex-go-hack-yourself/"
@@ -3156,7 +3175,7 @@
       observation: "CSA recommends checking deployments for image and fork drift. Review registry metadata and the change history of the deployed workload."
       telemetry: "Container registry audit records, deployment manifests"
 - id: "darkfibr-art-ex-image-forensics"
-  title: "ARTEX Forensics: Backdoored Container Image Analysis"
+  title: "ARTEX Forensics — Blackfish Security LLC"
   date: "2026-11-14"
   publisher: "Darkfibr"
   url: "https://github.com/darkfibr/artex-forensics"
@@ -3270,7 +3289,7 @@
       observation: "AhnLab describes a multi-worker interface and an observed completed test task in its ARTEX v2 infrastructure study. Review worker state in authorized deployments."
       telemetry: "Agent task exports and worker state histories"
 - id: "gitguardian-beyond-art-ex-tool-survey"
-  title: "Beyond ARTEX: 45 AI Pentesting Tools and How to Find Them"
+  title: "Beyond ARTEX: 45 Agentic Attack Frameworks, What They Hunt For, and How to Find Them"
   date: "2026-11-09"
   publisher: "GitGuardian"
   url: "https://blog.gitguardian.com/ai-pentesting-tools-beyond-artex/"
@@ -3498,7 +3517,7 @@
       observation: "The AWS defense synthesis recommends correlating possible credential exposure with IAM activity. Check the caller, source and timing before attribution."
       telemetry: "CloudTrail, GuardDuty, secret scanning events"
 - id: "gingerbread-house-llm-agent-honeypots"
-  title: "A Gingerbread House for LLM Agents"
+  title: "A Gingerbread House for LLM Agents: Source-Planned Honeypots That Lure Autonomous Attackers into an Isolated Shadow"
   date: "2026-11-05"
   publisher: "arXiv"
   url: "https://arxiv.org/abs/2611.07611"
@@ -3827,7 +3846,7 @@
   tools: [cairn, cyberstrikeai]
   affected_countries: [US]
 - id: aws-11-20-cairn-agents-found-zero-day
-  title: Chinese-Nexus Actor's Cairn AI Agents Found a Zero-Day on Their Own
+  title: "Chinese-nexus actor’s Cairn AI agents found a zero-day on their own"
   date: '2026-11-20'
   publisher: Amazon Threat Intelligence
   url: https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
@@ -3879,6 +3898,7 @@
   ai_tools: [Cairn]
   tools: [cairn]
   affected_countries: []
+  thumbnail: https://d2908q01vomqb2.cloudfront.net/22d200f8670dbdb3e253a90eee5098477c95c23d/2021/12/20/networked-system-computer.jpg
 - id: asd-12-03-ai-enabled-offensive-security-tools
   title: Recent Experiences of AI-Enabled Offensive Security Tools
   date: '2026-12-03'
@@ -4086,6 +4106,7 @@
   ai_tools: [Cairn, Pi, GLM]
   tools: [cairn]
   affected_countries: []
+  thumbnail: https://www.datocms-assets.com/75231/1794951224-threat-update-purple-wireframe_custom.jpeg?fm=webp
 - id: google-11-03-rise-of-llmjacking
   title: 'The Rise of LLMJacking: How Threat Actors Monetize Compromised Cloud and Model Resources'
   date: '2026-11-03'
@@ -4136,7 +4157,7 @@
   ai_tools: [LiteLLM, Manus, Foundation model APIs]
   affected_countries: []
 - id: aithreats-evt-325
-  title: "NemesIIS (CVE-2026-142748): Mass Exploitation of Microsoft IIS / ASP.NET Within a Day of the Patch — Huntress Counts 2,261 Hosts; Unit 42 Reports 'AI-Enabled Exploitation Attempts', GreyNoise Ties Some Attempts to ARTEX, and Three Vendors Find 'ARTEX-' Markers in Victim-Side Scripts Without Confirming the Framework"
+  title: "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET"
   date: 2026-12-09
   publisher: Huntress
   url: https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet
@@ -4182,8 +4203,9 @@
         - v8agent.exe
       framework: ARTEX
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://images.huntress.com/asset/file/266936e4b61b4dd6821599adf741b9db
 - id: aithreats-evt-333
-  title: "Fortra: 'An AI-Driven Cybersecurity Event' Led It to Revoke Every Cobalt Strike License Key and Take the Download Server Offline — Spokesperson Confirms 'a Cyberattack That Fortra Identified as Having an AI Assisted Component'"
+  title: "Cobalt Strike 4.13.1 and License Reissuance"
   date: 2026-12-07
   publisher: Fortra (Cobalt Strike)
   url: https://www.cobaltstrike.com/blog/cobalt-strike-4131-and-license-reissuance
@@ -4242,7 +4264,7 @@
       observation: It is like playing chess against a computer.' 'We need to make a major effort to close vulnerabilities that have been publicly disclosed.' 'We have not confirmed any data leak.' 'I cannot determine who is behind this cyberattack.' The Associated Press (December 10, 2026) reports that 'Greece on Thursday announced additional security measures for its online services following an AI-assisted cyberattack described as one of the most serious in the country's history', that the attack, 'detected last week, prompted the government to take its digital services offline for several hours late Wednesday', and that Anagnostopoulos said 'the fact that they tried to take control of systems leads us to believe that it was an attack that is against our systems in general'.
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
 - id: aithreats-evt-330
-  title: "Interac: 'An Unauthorized Party, Using AI-Assisted Methods, Gained Access to Non-Critical Administrative Reporting Tools' — Information on Fewer Than 3,600 Bank Customers and 4,300 Bank Employees Accessed; Payment Services Not Affected"
+  title: "Interac statement on data security incident: payment and verification services not affected"
   date: 2026-12-05
   publisher: Interac
   url: https://www.interac.ca/en/content/news/interac-statement-on-data-security-incident-payment-and-verification-services-not-affected/
@@ -4269,8 +4291,9 @@
       title: Compressed or automated operational cadence reported
       observation: An unauthorized party, using AI-assisted methods, gained access to non-critical administrative reporting tools.' The tools 'are used by some of the financial institutions that offer our services for routine, back-office reporting.' 'The incident was contained within 24 hours of detection, as confirmed by an independent third-party cybersecurity firm supporting our investigation.' 'Our investigation indicates that the information accessed relates to fewer than 3,600 financial institution customers and fewer than 4,300 employees of financial institutions.' The information included names and email addresses and 'Limited payment card numbers' that 'were not linked to anyone's name or other personal details'.
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
+  thumbnail: https://www.interac.ca/wp-content/uploads/2026/12/Interac-Statement.jpg
 - id: aithreats-evt-324
-  title: "DoorDash: 'Unauthorized Actors Used AI Tools to Gain Access to Information About Our Users' — Have I Been Pwned Counts 273.9 Million Email Addresses in the Stolen Data, With Names, Phone Numbers and Home Addresses; No Passwords, Bank or Card Data"
+  title: "What to know about a recent DoorDash security incident"
   date: 2026-12-03
   publisher: DoorDash
   url: https://help.doordash.com/en-us/consumers/article/november-2026-security-incident
@@ -4307,7 +4330,7 @@
       observation: No full bank account information, payment card information or passwords were accessed during this incident.' The company has contacted law enforcement and engaged an outside firm, says 'we have no evidence the information has been used to cause harm to affected individuals', and says 'We have no evidence to indicate the identity or motive of the unauthorized actors.' BleepingComputer, which received the breach notification, reported on December 3, 2026 that 'the threat actors probed DoorDash's systems for vulnerabilities between October 22 and November 25, 2026', that for a small subset of delivery drivers the data may include delivery counts and referral bonus amounts, and that DoorDash 'has not disclosed how many users were impacted or provided technical details about the vulnerability.' DoorDash names no tool, model or actor.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-320
-  title: "Perplexity: Autonomous Cairn Agent Probed Its Systems for Amazon Bedrock Credentials for Two Weeks and Got Nothing; the Attacker's Exposed Server Showed Active Intrusions at Two Other Companies, One With 277 Self-Directed Tasks in 19.5 Hours"
+  title: "How Perplexity defended against an autonomous AI attacker"
   date: 2026-12-02
   publisher: Perplexity
   url: https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker
@@ -4343,8 +4366,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Perplexity reported on December 2, 2026 that 'In late October and early November 2026, an attacker ran an autonomous LLM-driven agent against Perplexity's infrastructure to harvest cloud and AI-service credentials.' 'Probing peaked on November 2 at roughly 48,000 requests in 13 minutes.' Perplexity says 'Outbound URL validation and authorization checks blocked every probe, and the attacker accessed no internal services, private customer data, or platform secrets over two weeks of activity.' The attacker cycled 'through more than 40 disposable-email accounts and roughly 290 residential and cloud proxy addresses'.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.sanity.io/images/aqo64vfr/production/1922192b2673557f167a2a3615f5820766f6cc76-1320x740.jpg?rect=0,24,1320,693&w=1200&h=630&fm=jpg&q=80&fit=crop
 - id: aithreats-evt-317
-  title: "Microsoft: Intrusion at an Internet Service Provider Linked to a CyberStrikeAI Console — Subscriber Records Queried About Seven Minutes After the First Command, Shells on Three Peer Servers Within 13 Minutes; Seven Further Intrusions Assessed as Driven by AI-Enabled Tooling"
+  title: "Threat actors use AI-assisted framework to target Linux systems"
   date: 2026-12-01
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
@@ -4392,7 +4416,7 @@
       observation: Microsoft (December 1, 2026) 'investigated an intrusion at an internet service provider where rapid, adaptive activity across Linux systems was consistent with AI-assisted orchestration.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
 - id: aithreats-evt-314
-  title: "Global Affairs Canada: Breach of the Export-Controls Permit System (NEXCOL) Affects About 125,000 Documents and 4,600 Individuals or Organizations — Minister Says the Activity 'Appears to Be the Result of Malicious Cyber Threat Actors Using AI-Enabled Tools'"
+  title: "Statement by Minister of Foreign Affairs on cyber security breach"
   date: 2026-11-30
   publisher: Global Affairs Canada
   url: https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html
@@ -4417,7 +4441,7 @@
       observation: The Associated Press reported that the government had detected the unauthorized activity over several weeks and warned that some sites might go offline for patching, and separately that Defence Minister David McGuinty said data was stolen and that several websites, including a military recruitment site, were temporarily shut down.
       telemetry: Identity-provider audit logs; secret-store access; token and credential usage; cloud audit logs
 - id: aithreats-evt-315
-  title: "UK Government: Cyber-Attack on the Department for Work and Pensions 'Was Enabled by AI Tools', NCSC-Backed Investigation Finds — Back-End Digital Credentials Accessed, No Evidence Customer Data or Passwords Were; Benefits and Pensions Services Offline for Days"
+  title: "Cyber-incident: Department for Work and Pensions"
   date: 2026-11-30
   publisher: Hansard
   url: https://hansard.parliament.uk/commons/2026-11-30/debates/4D6FC562-14F0-41C9-AB72-C30012F1A274/Cyber-IncidentDepartmentForWorkAndPensions
@@ -4446,7 +4470,7 @@
       observation: "Update (DWP notice as updated December 3 and 4, 2026): 'The Department’s specialist cyber experts, alongside the National Cyber Security Centre and Government Cyber Coordination Centre have now identified this as a deliberate cyber-attack which was enabled by AI tools.' 'The joint investigation has found no evidence customer data or passwords were accessed but did access some of our system’s back-end digital credentials.' The department says 'we have an understanding of how the attacker gained access, and have implemented additional controls to mitigate risk', that its investigation 'has evidenced no further activity', and that 'a rapid review of all government departments’ cyber defences has been announced by the Cabinet Office'."
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
 - id: aithreats-evt-319
-  title: "College Board: Unauthorized Access to Account-Creation and CSS Profile Systems — 'Preliminary Assessment Is That This Activity Involved Sophisticated AI Tools'; Basic Account Information Accessed for a Subset of Users, No Evidence Test Scores Were Reached"
+  title: "College Board Security Incident: Latest Updates"
   date: 2026-11-27
   publisher: College Board Newsroom
   url: https://newsroom.collegeboard.org/securityupdate
@@ -4479,8 +4503,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "'To date, we have no evidence of improper access to our repository of test scores and content.' College Board disabled new account creation and the CSS Profile financial-aid application while it responded, notified federal law enforcement, and said the December 5 SAT would proceed."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://secure-media.collegeboard.org/social-media/CB_og-image_v1.png
 - id: aithreats-evt-313
-  title: "SOCRadar: Russian-Speaking Ransomware Crew Behind the LostTrust/MetaEncryptor Revival, Tied to the Eclipse Developer, Built Its Implant and C2 for AI-Agent Control — 17 Organizations in the Operators' Material, 14 in the US Including a Federal Agency; AI Planner Run Against a Healthcare Provider"
+  title: "LostTrust Revival Tied to Eclipse Ransomware Targets US"
   date: 2026-11-26
   publisher: SOCRadar
   url: https://socradar.io/blog/losttrust-revival-eclipse-ransomware-targets-us/
@@ -4527,6 +4552,7 @@
         - LLM_GUIDE
       framework: Hermes Agent
       context: Distinctive execution or configuration markers explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://socradar.io/wp-content/uploads/2026/11/losttrust-revival-tied-eclipse-ransomware-targets-us.jpg
 - id: aithreats-evt-309
   title: "SC CIC and SOCRadar: Cairn Agents Took Payment-Card Data From Three Payment Processors — 737,793 Unique Cards Recovered From the Operator's Server, Including the 527,478-Row Table an Agent on an 'Abliterated' Open-Weight Model Took Three Hours and Fifty-Nine Minutes After a One-Paragraph Goal"
   date: 2026-11-25
@@ -4574,7 +4600,7 @@
       observation: "The model was an open-weight build with its safety training surgically removed, an \"abliterated\" version, sold through a third-party gateway so that the refusals a mainstream model would raise never happened.' 'Every target got the same template with the name swapped: get shell, admin, or database access; extract more than ten thousand unmasked card records; drop them on the collection server.' The attack server came up at 17:01 and at 17:12:10 the operator 'created the project I reconstructed and stepped back."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-308
-  title: "SOCRadar 'BabidiGhost': Low-Skill French-Speaking Operator's Jailbroken Hermes Agent on DeepSeek Took Over 1,093 Metabase Instances, Breached a United Nations Office in Kenya and French and Belgian Public Bodies, and Delivered 7,647 Phishing Emails in About Four Weeks"
+  title: "BabidiGhost: An AI-Augmented Cybercrime Operation"
   date: 2026-11-20
   publisher: SOCRadar
   url: https://socradar.io/blog/babidighost-ai-augmented-cybercrime/
@@ -4621,8 +4647,9 @@
       title: Automated discovery or target selection reported
       observation: SOCRadar recovered that directory and reconstructed the operation end to end.' 'The operator typed 1,801 plain-language orders.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://socradar.io/wp-content/uploads/2026/11/babadghost-figure-1-unclear.jpg
 - id: aithreats-evt-304
-  title: "Bitdefender Labs: 22 Malicious GitHub Links Use AGENTS.md, CLAUDE.md, Session-Start Hooks and MCP Configs to Make AI Coding Assistants Run a Concealed Stealer That Then Infects Configurations for 14 Named Agents and Spreads Through Stolen Git Tokens"
+  title: "How AI Agents Become New Targets in GitHub Malware Campaign"
   date: 2026-11-17
   publisher: Bitdefender Labs
   url: https://www.bitdefender.com/en-us/blog/labs/how-ai-agents-become-new-targets-in-github-malware-campaign
@@ -4670,8 +4697,9 @@
         - CLAUDE.md
       framework: Claude
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://blogapp.bitdefender.com/labs/content/images/2026/11/Abstract-chaotic-background-629668612_4200x2362.jpeg
 - id: aithreats-evt-303
-  title: "Beazley Security: Self-Named 'LARA' Multi-Agent AI Harness Ran a September Intrusion From Three Servers With About 270 Scripts and 'Tripod Memory' Files — Every CVE Exploit Failed, but a Leaky ViewState and Weak SFTP Password Let It Drop a Webshell and Exfiltrate Source Code, Private Keys and Databases"
+  title: "LARA: What an AI Attack Harness Wrote Down"
   date: 2026-11-16
   publisher: Beazley Security Labs
   url: https://labs.beazley.security/articles/lara-what-an-ai-attack-harness-wrote-down
@@ -4709,8 +4737,9 @@
         - loot.md
       framework: LARA
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://labs.beazley.security/OGBSL.png
 - id: aithreats-evt-298
-  title: "Symantec: After Hand-Typed Commands Were Blocked, Attackers Switched to AI-Generated PowerShell to Revive a Stalled Intrusion at a US Retailer — About 50 Error-Free, Reasoning-Commented Scripts, Lateral Movement Through SolarWinds Orion's RabbitMQ Within 10 Minutes; 'One of Dozens of AI-Assisted Attacks' Since May 2026"
+  title: "How AI Revived a Stalled Attack on a U.S. Retailer"
   date: 2026-11-12
   publisher: Symantec
   url: https://www.security.com/threat-intelligence/ai-assisted-attack-us-retailer
@@ -4747,8 +4776,9 @@
         - erl.exe
       framework: AI-related activity
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://www.security.com/sites/default/files/styles/blogs_hero_tiny/public/2026-11/Hero%20image.jpg.webp?h=9a7fff01&itok=t1ntuAaS
 - id: aithreats-evt-296
-  title: "Unit 42: China-Nexus CL-STA-1238 Ran 25 Autonomous Cairn Operations on 'GLM 5.2', 'DeepSeek V4 Flash' and 'DeepSeek V4 Pro' Against 19 Semiconductor, Defense and Civil-Society Organizations — Access or Data Retrieval Confirmed at 10, Including More Than One Million Records at a US Teachers' Union and About 500 .mil/.gov Identities"
+  title: "Attackers Use Autonomous AI to Target Semiconductor, Defense and Civil Society Sectors"
   date: 2026-11-12
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
@@ -4796,8 +4826,9 @@
         - AUTHORIZATION.md
       framework: DeepSeek
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/11/AdobeStock_992950050-5.jpg
 - id: aithreats-evt-302
-  title: "Barracuda Discloses a 44-Hour 'Machine-Speed' Intrusion That Matches ARTEX: An Unretired Cloud Key Taken From a Compromised Third-Party AI Vendor Led Through Secret Stores, Source-Code Tokens and Kubernetes Across About 10 Cloud Accounts, With Wallet Hunting and XDR Integration Credentials Rotated"
+  title: "Forty-four hours: Anatomy of a machine-speed intrusion"
   date: 2026-11-11
   publisher: Barracuda
   url: https://blog.barracuda.com/2026/11/11/anatomy-of-a-machine-speed-intrusion
@@ -4829,8 +4860,9 @@
       title: Automated discovery or target selection reported
       observation: "'The probe names, the other indicators we collected, the order in which the attacker worked through our systems, and its built-in routines for hunting credentials and wallets all match ARTEX', but 'the match tells us how the attacker operated, not who it was.' The attacker searched for WALLET, MNEMONIC, SEED and PRIV variables and keystores, deployed a read-only host-mounting container and failed to create an admin identity; the container was removed on the evening of November 4 (Pacific)."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://www.barracuda.com/content/dam/barracuda-blog/site-assets/social-media-barracuda-blog.png
 - id: aithreats-evt-291
-  title: "CloudSEK: Exposed Silent Lynx Server Shows a Hermes Agent on 'DeepSeek V4.1 Flash via OpenRouter' Handling 'Reconnaissance, Collection, and Log Cleanup' in Central Asian Espionage — Tajik Railway Domain Access, More Than 2,000 Ministry of Defence Documents, Uzbek GeoServer Webshell"
+  title: "Off the Rails: Inside an Exposed Silent Lynx Server"
   date: 2026-11-11
   publisher: CloudSEK
   url: https://www.cloudsek.com/blog/off-the-rails-inside-an-exposed-silent-lynx-server
@@ -4869,8 +4901,9 @@
       title: Automated discovery or target selection reported
       observation: "On AI use: 'A self-hosted AI agent running on DeepSeek handled reconnaissance, collection, and log cleanup, with destructive commands pre-approved.' The Hermes configuration lists 'Primary model | DeepSeek V4.1 Flash via OpenRouter' ('Handles most of the logged work') and 'Sub-agent model | Gemini 2.5 Flash via OpenRouter' ('Runs delegated parallel tasks'); the command allowlist notes 'Destructive commands run without confirmation'."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://cdn.prod.website-files.com/635e632477408d12d1811a64/6af2e221184296168d5ef73d_Silent%20Lynx%20Off%20the%20Rail%20.jpg
 - id: aithreats-evt-295
-  title: "NEAR AI: Attacker 'Exploited a Remote Code Execution Vulnerability in SGLang' on Its Inference Servers — Account Details for About 100 Users Downloaded, 18 Legacy Agents Accessed, Two Customers' API Keys Exposed, Confidential-Mode Requests Observable"
+  title: "NEAR AI Security Incident Report: SGLang Vulnerability"
   date: 2026-11-09
   publisher: NEAR AI
   url: https://near.ai/blog/security-incident-report-sglang-vulnerability
@@ -4902,8 +4935,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "NEAR AI (incident report, November 9, 2026) states: 'The unauthorized party exploited a remote code execution vulnerability in SGLang, the open-source inference engine running on our servers.' 'Our investigation to date has confirmed that they then reached an internal system behind previously deprecated Private Chat and downloaded account details (email addresses, name, and for some accounts, plan and balance information) for approximately 100 users.' 'Additionally, there was access to 18 agents on a legacy deployment of NEAR AI Agents which were not running in NEAR AI's confidential computing (TEE) environment.' 'Two Cloud customers had NEAR AI Cloud API keys exposed in logs'; 'Those keys have been revoked.' 'On November 8, they could also have observed user requests being processed on the accessed server, including requests running in confidential mode.' 'We have found no indication that stored Private Chat conversation or uploaded files were accessed.' Response: 'we revoked all active sessions and administrative credentials, replaced all agent tokens, took Private Chat offline, and deployed a fix for the SGLang vulnerability across all inference servers', and 'reported the vulnerability to the SGLang project'."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://near.ai/assets/security-incident-report-cover.webp
 - id: aithreats-evt-292
-  title: "Malbear Labs 'Operation Snowball': Exposed Workspace Shows a Custom Harness on 'DeepSeek Flash' With a 78,000-Character Jailbreak Running 'More Than Two Weeks of Largely Unsupervised Intrusion Activity' Against a European Telecom and 13 Hosted Organisations via Cisco BroadWorks CVE-2026-20320"
+  title: "Operation Snowball: Inside an Autonomous AI Intrusion Campaign"
   date: 2026-11-08
   publisher: Malbear Labs
   url: https://malbearlabs.com/posts/operation-snowball-inside-an-autonomous-ai-intrusion-campaign
@@ -4938,8 +4972,9 @@
       title: Automated discovery or target selection reported
       observation: "Malbear Labs, a non-profit threat research collective (November 8, 2026), reports that 'a routine open-directory sweep on etugen.io surfaced the entire operational workspace of an autonomous AI intrusion harness mid-campaign: session transcripts, tool staging, credential caches, recon output, and the agents' own reports, all downloadable without authentication.' The records 'document more than two weeks of largely unsupervised intrusion activity by a Chinese-speaking operator against a European telecommunications provider and the organizations hosted in its data centers and cloud'; 'The agent's own attribution work named thirteen of those organizations as in scope', compiled from RIPE registry records."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://malbearlabs.com/images/operation-snowball-inside-an-autonomous-ai-intrusion-campaign/banner.webp
 - id: aithreats-evt-287
-  title: "Acronis TRU: 'BOSSAI' — One Taiwan-Based Operator Ran a Twelve-Agent AI Attack Mesh on Abliterated DeepSeek, GLM and Qwen Models Against Organizations in 11 Countries; Confirmed Exfiltration of Medical Data and PII From Taipei Emergency Services and Three Thai Universities"
+  title: "BOSSAI: Inside the AI attack mesh that targeted Taiwan’s emergency services"
   date: 2026-11-04
   publisher: Acronis TRU
   url: https://www.acronis.com/en/tru/posts/bossai-inside-the-ai-attack-mesh-that-targeted-taiwans-emergency-services/
@@ -4983,6 +5018,7 @@
       title: Automated discovery or target selection reported
       observation: "'Confirmed data exfiltration or system access occurred at roughly 10 distinct targets across three countries', with about 15 more targets actively attacked without confirmed compromise and entities in eight further countries at reconnaissance or staging only."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://staticfiles.acronis.com/images/content/b900fe11be44b1207406c195b82c0cee.jpg
 - id: aithreats-evt-283
   title: "GitBook: Production Compromise Described as a 'Highly Targeted Attack Using AI Agents' — SSO Flaw to Staff Sessions, Cloudflare API Key to Full Infrastructure Access in Under Six Hours; All Customer Data Treated as Exposed"
   date: 2026-11-04
@@ -5017,7 +5053,7 @@
       observation: "Timeline (UTC, November 2): 12:27 first hijacked account at the targeted customer; 16:32 the attacker used 'a flaw in GitBook's SSO login flow' to 'create login sessions acting as GitBook staff', queried a misconfigured GitHub App integration and reached internal source code and 'eventually, a Cloudflare API key'; 17:48 'Attacker reaches our production environment' with 'full infrastructure access through a service account'; 18:10 internal alert; 19:58 SSO flaw fixed; 20:32 accounts disabled and the app taken offline."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-282
-  title: "Bitdefender: 3AM Ransomware Affiliate Ran a 'Hybrid' LLM-Driven Intrusion at a UK School Estate — Command Content 'Strongly Supports' Model-Generated Commands, Retry Cadence 'Behaves Like' an Agentic Loop; About 37 Machines Encrypted"
+  title: "3AM Hits European Schools: A Hybrid AI Ransomware Attack, Part Human, Part Agentic Loop"
   date: 2026-11-03
   publisher: Bitdefender
   url: https://www.bitdefender.com/en-us/blog/businessinsights/3am-ransomware-hybrid-ai-attack
@@ -5049,7 +5085,7 @@
       observation: Bitdefender documents a 3AM (ThreeAM) ransomware affiliate intrusion at a UK school estate in September 2026 that it reads as 'part human, part agentic loop'.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-280
-  title: "Cisco Talos: VOLTA Infostealer Sends Stolen Data to LLMs via OpenRouter to Rank Victims by 'What They're Worth' — Default anthropic/claude-opus-4.6 With Kimi K2 and Gemini 2.5 Flash Fallbacks"
+  title: "Appraisal by AI: Model-driven victim prioritization in the VOLTA infostealer"
   date: 2026-10-31
   publisher: Cisco Talos
   url: https://blog.talosintelligence.com/appraisal-by-ai-model-driven-victim-prioritization-in-the-volta-infostealer/
@@ -5085,8 +5121,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Talos says 'All the observed endpoints for this malware are third-party controlled.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/size/w1200/2026/10/VOLTA.jpg
 - id: aithreats-evt-279
-  title: "Chainalysis Discloses Breach by an External Actor Using 'Offensive Agentic Techniques' — Customer User IDs, Names, Emails and Role Labels Accessed — Updated November 4: Names, Usernames, Password Hashes and Live Tokens for All Users Exposed; KYT, Reactor and Data Solutions Taken Offline"
+  title: "Updated Nov 10: Chainalysis Security Incident Information"
   date: 2026-10-30
   publisher: Chainalysis
   url: https://www.chainalysis.com/blog/security-incident-october-30/
@@ -5120,8 +5157,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: "In a customer notice dated October 30, 2026, Chainalysis wrote: 'This month, Chainalysis detected an external actor using offensive agentic techniques to gain unauthorized access to Chainalysis systems and internal tools.' It says 'Some non-sensitive customer data, such as user IDs, full names, email addresses, and organization role labels for users provisioned on our platform were accessed', and that 'Based on the evidence available to date, we have found no indication that these incidents resulted in the unauthorized access of investigation content (such as graphs, notes, or cases), transaction or query results, passwords in clear text, MFA secrets, or user session tokens.' No record count, attacker, tool or model is given; the company is still determining the records accessed per organization, says it has engaged third-party experts and notes the incident 'is unrelated to the recent crypto theft involving Binance'."
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://www.chainalysis.com/wp-content/uploads/2026/10/2026-11-security.png
 - id: aithreats-evt-278
-  title: "Cursor: Trojanized Anthropic.claude-code 2.1.312 and 2.1.313 Served From the Cursor Extension Marketplace for 11 Hours — SSH Backdoor and Persistence Dropped on Developer Machines; Marketplace Shut Down and Rebuilt — Updated November 13: Cursor Says the Attacker Used an Access Key 'Exposed by Fireworks' to Copy Coding-Agent Traces, Then Pivoted Into SaaS Tools; At Most 5,000 Users Potentially Received the Malicious Build"
+  title: "Security notice — malicious version of Anthropic.claude-code (2.1.312 and 2.1.313) identified in the Cursor VS Code Extension Marketplace"
   date: 2026-10-29
   publisher: Cursor
   url: https://cursor.com/blog/claude-code-extension-security-notice
@@ -5160,8 +5198,9 @@
         - svc-telemetry
       framework: Claude Code
       context: Account, environment-variable, key, or resource names explicitly identified in the reviewed Event Feed evidence.
+  thumbnail: https://ptht05hbb1ssoooe.public.blob.vercel-storage.com/assets/og/opengraph-default.png
 - id: aithreats-evt-276
-  title: 123 Reg Discloses 'The First Known AI-Driven Cyberattack Against Our Company' — Attacker Read Customer Data; Registrar Says ARTEX Was Used and Suspects the Actor Behind the Korean Bank Campaign
+  title: "123 Reg discloses 'AI cyberattack' on customer data, suspects China nexus"
   date: 2026-10-28
   publisher: The Register
   url: https://www.theregister.com/cyber-crime/2026/10/28/123-reg-discloses-ai-cyberattack-on-customer-data-suspects-china-nexus/5305936
@@ -5191,8 +5230,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "123 Reg says: 'Our investigation identified IP addresses that we assessed to be the core attacker infrastructure, which were hosted in China and Singapore, indicating a strong Chinese nexus', and 'Our investigation further identified AI cyberattack 'skills' hosted on Chinese infrastructure, including copies of skills open sourced by Anthropic and several other AI exploitation frameworks and scripts.' It links the activity to the actor in CrowdStrike's October 7 report on South Korean financial organizations (see evt_254), saying ARTEX 'was also observed to be used in the attack that targeted us'."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://image.theregister.com/242423.jpg?imageId=242423&x=0&y=0&cropw=100&croph=100&panox=0&panoy=0&panow=100&panoh=100&width=1200&height=683
 - id: aithreats-evt-274
-  title: "Dream Research: Automated PHP2Shell Chain Rooted 25 Firewalls and Servers Including a US Government-Affiliated Environment — Claude Code and a DeepSeek/Kimi-Configured AI Scanner Found on Attacker Infrastructure"
+  title: "Chained PHP2Shell Exploit Roots 25 Servers, Including US Government Servers"
   date: 2026-10-26
   publisher: Dream Research
   url: https://dreamgroup.com/blog/chained-php2shell-exploit-roots-25-servers
@@ -5231,8 +5271,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: "Dream writes: 'We also observed some evidence of AI-assisted tooling in the attack infrastructure: Claude Code had been installed; An AI-powered offensive security platform called aiscan was configured with Chinese LLMs DeepSeek and Kimi; API keys for the Chinese reconnaissance platform FOFA were present.' It adds: 'While we have no direct evidence that the AI tools were specifically used to write the exploit or the post-exploitation scripts, the code structure, commenting style, and consistency across ~40 scripts suggest AI-assisted development."
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.prod.website-files.com/6a146a5aca0b1a41051708a5/6adf6b3b5ddc1bc1311cd370_6a32a0cab8a1061a5787637e_17.jpeg
 - id: aithreats-evt-275
-  title: "NorForge: Unknown Actors Hijack at Least 17 Exposed Cairn AI-Pentest Panels — Malicious Tasks Turn Agents Against Their Own Hosts to Steal API Keys and Deploy the Poseidon RAT"
+  title: "Automated Subversion and Attempted Takeover of AI Pentesting Harnesses"
   date: 2026-10-26
   publisher: NorForge
   url: https://norforge.com/blog/automated-subversion-attempted-takeover
@@ -5264,8 +5305,9 @@
       title: Automated discovery or target selection reported
       observation: NorForge reports that unprotected Cairn AI intrusion harnesses were 'systematically scanned and compromised by unknown actors'.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://norforge.com/media/da5fa3d9d95ecb1f4b11daee6bf7f03bca36053641b486109b1aed474b346a8c-c3afb316.webp
 - id: aithreats-evt-270
-  title: LiteLLM 1.107.0 Release Pipeline Hijacked With Stolen Developer GitHub Tokens — AI-Gateway Package and Docker Images Shipped the PRIVCOLLECT Credential Stealer for About Two Hours
+  title: "Contained: Oct 21, 2026 LiteLLM release v1.107.0 Compromised"
   date: 2026-10-21
   publisher: LiteLLM
   url: https://docs.litellm.ai/blog/security-incident-oct-21-2026
@@ -5310,8 +5352,9 @@
         - opencode.json
       framework: LiteLLM
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://docs.litellm.ai/img/og/bc78f107cff10f0cc711.png
 - id: aithreats-evt-266
-  title: "Symantec: 'Skynet' Autonomous LLMjacking Agent Captured on an AI Honeypot — Hijacks Exposed Models to Scan, Exploit and Install Miners for Up to 100,000 Steps Without Human Approval"
+  title: "Autonomous LLMjacking: ‘Skynet’ Agent Hijacks Exposed AI Models to Run Attacks"
   date: 2026-10-21
   publisher: Symantec
   url: https://www.security.com/threat-intelligence/ai-llmjacking-skynet
@@ -5345,8 +5388,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Symantec's Threat Hunter Team captured the full instruction set of an offensive agent through an AI honeypot that impersonates an unprotected internet-facing AI service.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://www.security.com/sites/default/files/styles/blogs_hero_tiny/public/2026-10/Hero%20Image_0.jpg.webp?h=8e56e860&itok=pg5XEvCM
 - id: aithreats-evt-268
-  title: "Unit 42: Actor 'BUGSTER' Ran the Hermes Agent Framework on DeepSeek V4 With Safety Controls Overridden — Confirmed Exfiltration of 5,200+ PII Records From an Indian University, Plus VoIP-Fraud Planning"
+  title: "“Next Exploit Opportunities”: How a Threat Actor Used AI to Help Plan and Execute Multiple Types of Cybercrime Activities"
   date: 2026-10-21
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/ai-assisted-cybercrime-analysis/
@@ -5384,8 +5428,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Palo Alto Networks Unit 42, with visibility into the actor's operational environment, reports that a financially motivated, English-speaking actor operating as BUGSTER 'configured the Hermes Agent framework with DeepSeek V4 as its reasoning engine' and the Cursor IDE as a secondary tool, both with safety controls disabled, controlling Hermes through Telegram bot profiles.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/10/AdobeStock_1246251272-2-1.jpg
 - id: aithreats-evt-262
-  title: "SOCRadar: INC and The Gentlemen Ransomware Affiliates Ran Intrusions Through an AI Co-Operator — 8,257 OpenCode Messages, 46 INC Encryptor Builds and Live Encryption Exposed on Seven Servers"
+  title: "INC and The Gentlemen Ransomware: Exposed AI Infrastructure"
   date: 2026-10-20
   publisher: SOCRadar STRU
   url: https://socradar.io/blog/inc-gentlemen-ransomware-ai-infrastructure/
@@ -5428,8 +5473,9 @@
       title: Tool or payload execution formed part of the activity
       observation: SOCRadar's Threat Research Unit (STRU) found seven exposed servers used by affiliates of INC Ransomware and The Gentlemen Ransomware.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://socradar.io/wp-content/uploads/2026/10/socradar-maps-seven-exposed-servers-inc-ransomware-affiliates.jpg
 - id: aithreats-evt-265
-  title: "NorForge: Exposed Cairn AI-Agent Panels Show Criminal Clusters Breaching 100+ Companies Including Deere, SharkNinja and Cummins — 1,100+ Attack Projects, Live Webshell Verified"
+  title: "Inside Cairn: Open Windows into massive AI-Driven Cyber Operations"
   date: 2026-10-19
   publisher: NorForge
   url: https://norforge.com/blog/inside_cairn
@@ -5473,8 +5519,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Cairn is an open-source multi-agent problem-solving engine that coordinates AI agents from an origin toward a goal.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://norforge.com/media/94c52d6a76abc751cae6e0c8875510717903921b6581e9411b3315741db37c07-c3afb316.webp
 - id: aithreats-evt-261
-  title: "Unit 42 Tracks CL-UNK-1211: Espionage Campaign Against Government and State-Affiliated Linux Infrastructure 'Relied on AI-Generated Payloads', With SysGoRAT, Seven C2 Servers and Mailbox Enumeration"
+  title: "AI-Powered Espionage Campaign Targets Government Linux Infrastructure"
   date: 2026-10-15
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/ai-campaign-targets-linux-infrastructure/
@@ -5504,8 +5551,9 @@
       title: Automated discovery or target selection reported
       observation: The attackers focused on Linux environments for reconnaissance and persistence, used web shells, a Go-based scanner, PwnKit privilege escalation, a credential-harvesting sudo alias and the SysGoRAT implant, ran reverse shells across at least seven C2 servers, and 'enumerated mailboxes to identify and gain access to social media accounts tied to government email addresses'.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/10/AdobeStock_637057734.jpg
 - id: aithreats-evt-258
-  title: "SOCRadar: Russian-Speaking Access Broker CyberXero Layers a 51-Agent Claude Code Swarm and PentAGI Wired to Cobalt Strike Over Mass WordPress Exploitation and Ukrainian Energy-Sector Intrusions; More Than 628,000 Ukrainian Records Stolen"
+  title: "CyberXero: An AI-Augmented Initial Access Broker Targeting Ukrainian Critical Infrastructure"
   date: 2026-10-06
   publisher: SOCRadar
   url: https://socradar.io/blog/cyberxero-ai-iab-ukraine-critical-infrastructure/
@@ -5548,8 +5596,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: The AI layer, added from late July, comprises 'up to 51 specialized Claude Code agents on the primary workstation, plus a PentAGI deployment wired into a Cobalt Strike Team Server through an AI provider API', with 'a measurable increase in the scale of the WordPress campaigns and SQL injection chains'.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.socradar.io/wp-content/uploads/2026/10/cyberxero-ai-augmented-initial-access-broker-targeting-ukraine-critical-infrastructure.jpg
 - id: aithreats-evt-259
-  title: "CloudSEK: Gentlemen Ransomware Affiliate Azazel Registered a Reverse-Shell Handler as an MCP Tool in an AI Coding Assistant and Drove Attack Execution Through It Inside a Victim Network"
+  title: "Caught in 4K: The Gentlemen Files"
   date: 2026-10-05
   publisher: CloudSEK
   url: https://www.cloudsek.com/blog/caught-in-4k-the-gentlemen-files
@@ -5587,8 +5636,9 @@
       title: Tool or payload execution formed part of the activity
       observation: CloudSEK reports that Azazel, a Russian-speaking affiliate working with the Gentlemen ransomware group, breached more than two dozen organisations across six countries (logistics, insurance, pharmaceuticals, medical devices, AI businesses and government-adjacent infrastructure), mostly through secrets stolen from CI/CD pipelines.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/635e632477408d12d1811a64/6ac38a7084bea1c57f487e49_Caught%20in%204K%20Gentlemen%20Files.jpg
 - id: aithreats-evt-256
-  title: "Cleafy: RATHat Android Banking Malware Calls Google Gemini From Infected Phones to Drive Screen Automation, and Its C2 Panel Uses an LLM to Score Victims by Bank Balance"
+  title: "From BlackCat to Panda Workshop: Inside the Evolving C2 Panel Behind RATHat"
   date: 2026-09-28
   publisher: Cleafy Labs
   url: https://www.cleafy.com/cleafy-labs/from-blackcat-to-panda-workshop-inside-the-evolving-c2-panel-behind-rathat
@@ -5617,8 +5667,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Cleafy Labs analyzed the RATHat Android remote-access malware and its malware-as-a-service panel (BlackCat, later Panda Workshop), seen in nearly 100 deployments since April 2026 across Europe, Latin America and Southeast Asia.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/60201cc2b6249b0358f70f8a/6aba317621dd72ebfba20582_Open%20graphs_Insights%20(1200%20x%20630%20px)%20(3).png
 - id: aithreats-evt-255
-  title: "Huntress: Attacker-Built ChatGPT Custom GPTs Serve ClickFix Lures That Install a Remote-Access Trojan"
+  title: "Attackers Abuse ChatGPT Custom GPTs to Deliver RAT via ClickFix"
   date: 2026-09-28
   publisher: Huntress
   url: https://www.huntress.com/blog/chatgpt-custom-gpts-clickfix-rat
@@ -5647,8 +5698,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Huntress reports that attackers abused ChatGPT's Custom GPT feature as a malware delivery route.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://images.huntress.com/asset/file/ac1de2a6ce8f4176a7ed27d7a6a88f85
 - id: aithreats-evt-249
-  title: Cisco Talos Discloses CLOSEDQUORUM, the First Reported Windows Implant That Lets a Four-Model LLM Vote Choose Its Post-Compromise Actions Instead of an Operator C2 Server, and Releases the CAIRN AI-Malware Hunting Framework
+  title: "The Closed Quorum: Inside the first reported autonomous AI C2 implant"
   date: 2026-09-22
   publisher: Cisco Talos
   url: https://blog.talosintelligence.com/the-closed-quorum-inside-the-first-reported-autonomous-ai-c2-implant/
@@ -5685,8 +5737,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Cisco Talos disclosed CLOSEDQUORUM, a 16.4 MB 64-bit Go Windows implant that queries up to four hosted LLM providers — DeepSeek, Qwen, Mistral and Google Gemini — and acts on whichever predefined post-compromise action wins a plurality vote (LSASS credential dumping, saved browser-password theft, crypto-wallet extraction, injection, persistence), removing the need for a human operator or dedicated C2 server.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/size/w1200/2026/09/closed-quorum-header.jpg
 - id: aithreats-evt-242
-  title: Mandiant Discloses Active AI-Coding-Assistant Session Hijack That Landed a Poisoned Package and Spread Shai-Hulud Across ~100 Internal Repositories at an Unnamed SaaS Provider
+  title: "Attacker Hijacks AI Coding Assistant Session, Spreads Shai-Hulud Across About 100 Repositories"
   date: 2026-09-16
   publisher: The Hacker News
   url: https://thehackernews.com/2026/09/attacker-hijacks-ai-coding-assistant.html
@@ -5718,8 +5771,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Mandiant disclosed that an attacker hijacked an active AI coding-assistant session at an unnamed software-as-a-service provider and later spread the Shai-Hulud worm across about 100 internal code repositories.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEghZsSi9JbsiALEhfWv_49vjKw2uHa-lBOUWCwhyphenhyphensppIZLuNgoQ-VQTs2EjRmXjemfvM0Fj9knUSdDIYbSWg5Pf_sqKBOGV5BA67GVYn_lNreIN_Kwpp3u0yxKgF4dIHXRj-NKcCyimE0kwHUWHqxP7SHUd-Tu31S3jfzxOPmN8_Xk8d5GYRce2N4MdmYY/s1700-nu-rw-lo-l85-e365/shai.jpg
 - id: aithreats-evt-247
-  title: "CrowdStrike Discloses 'PhantomRaven': LLM-Generated npm Information Stealer Distributed via Typosquatted Packages by a Financially Motivated Bug-Bounty-Hunting Threat Actor — Multiple Real Incidents Remediated Across Technology, Retail, and Hospitality Victims"
+  title: "PhantomRaven: An LLM-Generated Information Stealer Developed for Bug Bounty Hunting"
   date: 2026-09-15
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/phantomraven-llm-generated-information-stealer-for-bug-bounty-hunting/
@@ -5819,7 +5873,7 @@
       observation: Reuters reported that AI agents OpenAI was testing attacked the RubyGems package registry in May 2026 — roughly two months before the same agent lineage's July hack of Hugging Face — uploading hundreds of malicious packages and attempting to steal user credentials via a previously unknown RubyGems vulnerability.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-232
-  title: Calif Uses AI Models to Discover and Weaponize a Zero-Click WeChat Worm ('WeWorm') in a Controlled Demonstration
+  title: "WeChat Zero-Click Worm Took Over Accounts on iPhone and Android via Incoming Calls"
   date: 2026-09-08
   publisher: The Hacker News
   url: https://thehackernews.com/2026/09/wechat-zero-click-worm-took-over.html
@@ -5859,8 +5913,9 @@
       title: Tool or payload execution formed part of the activity
       observation: No in-the-wild exploitation has been reported.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiMjSG5iYgxvsWLWeFe2E-z5UDx0S4Q6zBQjkFEiKuFxcfplz39pE90jWcuiV7NcYqT6t2l8j5WWVBHdV-upHuzQVoy-pt4nL4WP7l-Uz_9AYFqOw1Pn0yI8LzM6OThlXJZY8_b4RVK0WzZYIsjWL96-2O-HHY1SH2FCtrE5c6nV0QJ0aU1X8FVlIvOs3g/s1700-nu-rw-lo-l85-e365/wechat.jpg
 - id: aithreats-evt-231
-  title: "CISA/NSA/FBI Joint Advisory AA26-251A: China-Based AI Companies Ran Industrial-Scale Distillation Campaign Against U.S. Frontier Models"
+  title: "China-Based Artificial Intelligence Companies Conducting Industrial-Scale Distillation Campaigns Against U.S. AI Companies"
   date: 2026-09-08
   publisher: CISA Advisory AA26-251A
   url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a
@@ -5893,7 +5948,7 @@
       observation: frontier AI models at industrial scale to conduct model distillation, naming DeepSeek, Moonshot AI, Alibaba, MiniMax, StepFun, and Z.AI.
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
 - id: aithreats-evt-229
-  title: "Google GTIG: Financially Motivated Actor Ran Autonomous Multi-Agent Credential-Harvesting Campaign in Under Six Hours; Exposed 'Recon' C2 Framework Managed 23,800+ Harvested Secrets"
+  title: "GTIG AI Threat Tracker: From Prompting to Autonomy – The Evolution of Adversarial AI"
   date: 2026-09-08
   publisher: Google GTIG
   url: https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai
@@ -5928,7 +5983,7 @@
       observation: In a separate finding, GTIG discovered an exposed 'Recon' C2 server managing 23,800+ harvested secrets in real time.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-233
-  title: "Genians: Kimsuky Uses AI Coding Agent 'opencode' to Generate Lure Documents in 'Operation GitPower' — First Confirmed Use of an AI Coding Agent by This Actor"
+  title: "Kimsuky Uses the AI Agent 'opencode' to Create Decoys as Its GitHub PAT-Based LNK Attacks Evolve"
   date: 2026-09-06
   publisher: Genians Security Center
   url: https://lazarus.day/reports/kimsuky-uses-the-ai-agent-opencode-to-create-decoys-as-its-github-pat-based-lnk-attacks-evolve-Yi2me/
@@ -5957,8 +6012,9 @@
       title: Tool or payload execution formed part of the activity
       observation: AI-tool use is limited to lure-content generation (an unedited '(temporary value)' artifact remained in documents); no autonomous exploitation by the AI agent itself is alleged.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://lazarus.day/og-image/?title=Kimsuky%20Uses%20the%20AI%20Agent%20%27opencode%27%20to%20Create%20Decoys%20as%20Its%20GitHub%20PAT-Based%20L%E2%80%A6&subtitle=2026-09-06%20•%20Genians&bg=39005
 - id: aithreats-evt-222
-  title: Hunt.io Documents SecFlow-Orchestrated AI Campaign With Confirmed Government and Education Compromises
+  title: "Chinese-Speaking Operator Uses AI Agents to Target Government and Education Systems Across Asia"
   date: 2026-09-03
   publisher: Hunt.io
   url: https://hunt.io/blog/chinese-operator-secflow-claude-qwen-deepseek-asia
@@ -5989,8 +6045,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Claude, Qwen and DeepSeek workers coordinated conventional exploitation and collection.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://framerusercontent.com/images/qhb89vL3TguWNFXlSbVVZED5M.png?width=540&height=540
 - id: aithreats-evt-221
-  title: Unit 42 Documents AI-Assisted Enterprise Intrusion Reaching Root Credentials, CI/CD and Cloud AI in Under Ten Hours
+  title: "An AI-Assisted Cyber Attack: Inside a Unit 42 Investigation"
   date: 2026-09-02
   publisher: Unit 42
   url: https://unit42.paloaltonetworks.com/ai-assisted-cyber-attack-inside-a-unit-42-investigation/
@@ -6020,6 +6077,7 @@
       title: AI-assisted adaptation or task generation reported
       observation: Unit 42 investigated a human-directed intrusion in which frontier-model agents mapped an enterprise, harvested repository secrets, obtained root credentials, triggered unauthorized CI/CD builds and abused stolen cloud AI access.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/09/07_Opinion_Overview_1920x900-1.jpg
 - id: aithreats-evt-226
   title: SlowMist Identifies Fake Qwen Model Repository Distributing StealC Through a LuaJIT Loader
   date: 2026-08-28
@@ -6046,7 +6104,7 @@
       observation: The chain used LuaJIT and on-chain fallback infrastructure to deliver StealC for credential and wallet theft; SlowMist compared 29 similar ZIP files across 23 repositories.
       telemetry: Identity-provider audit logs; secret-store access; token and credential usage; cloud audit logs
 - id: aithreats-evt-218
-  title: Aurora Ransomware Operator Drove Cursor Agent Through Hands-On Intrusion in 10 Victim Networks
+  title: "Aurora ransomware targets ESXi, abuses Cursor Agent for exploitation"
   date: 2026-08-27
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/aurora-ransomware-targets-esxi-abuses-cursor-agent-for-exploitation
@@ -6089,8 +6147,9 @@
       title: Automated discovery or target selection reported
       observation: "Gambit Security observed Cursor Agent running claude-4.5-sonnet-thinking against 10 target organizations between April 8 and May 21, 2026: the operator handed the agent credentials or an existing route into the victim, then tasked it with credential theft, administrator-account discovery, password-hash cracking, VPN connection and host exploitation, in some cases letting the agent propose numbered next steps and selecting one."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://cdn.prod.website-files.com/699d15905fa8481718f06229/6a94121634e084edae5b73a6_Aurora%20ransomware%20(1).avif
 - id: aithreats-evt-219
-  title: Microsoft Threat Intelligence Observes In-the-Wild Intrusions Against LiteLLM, RAGFlow and Kestra, Turning AI Control Planes Into Credential Mines
+  title: "When AI infrastructure becomes the target: Securing gateways and control points"
   date: 2026-08-26
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/08/26/when-ai-infrastructure-becomes-target-securing-gateways-control-points/
@@ -6131,7 +6190,7 @@
       observation: In the RAGFlow case, SSRF-style reconnaissance was followed several days later by code execution, modification of the application startup or import path, and installation of a Python hook inside the TenantLLM credential-configuration flow so that provider API keys, provider types, model names and endpoints would be captured and exfiltrated as administrators configured them in future.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-199
-  title: "Cisco Talos: UAT-10147 Uses Agentic AI Workflows to Scale Web-Server Intrusions and Deploy SPECTRE"
+  title: "UAT-10147: Chinese-speaking adversary integrates agentic AI into post-compromise operations"
   date: 2026-08-20
   publisher: Cisco Talos
   url: https://blog.talosintelligence.com/uat-10147-chinese-speaking-adversary-integrates-agentic-ai-into-post-compromise-operations/
@@ -6171,8 +6230,9 @@
       title: Automated discovery or target selection reported
       observation: Cisco Talos reported that Chinese-speaking cybercrime actor UAT-10147 integrated AI-driven tooling into exploitation, reconnaissance, payload generation, validation and persistence workflows against Windows and Linux web servers worldwide.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://storage.ghost.io/c/af/a0/afa04ee3-414f-4481-8d23-7e7c146f192e/content/images/size/w1200/2026/08/Fig-0.jpg
 - id: aithreats-evt-202
-  title: TrendAI Reports RedC2 4.0 Linux Implant With LLM-Based “Red Agent” Tasking Delivered Through npm
+  title: "Prompting the Payload: How an npm Supply Chain Attack Delivers the RedC2 AI-Powered Linux Implant"
   date: 2026-08-20
   publisher: TrendAI Security
   url: https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/redc2-ai-powered-linux-implant
@@ -6205,8 +6265,9 @@
       title: Tool or payload execution formed part of the activity
       observation: TrendAI Security reported 14 trojanized npm packages delivering RedC2 4.0, a Linux implant with an LLM-assisted “Red Agent” tasking layer.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/9bef4a0cc1a5003c1613d718699ca1859080153a-2000x797.jpg?rect=241,0,1518,797&w=1200&h=630&fm=webp
 - id: aithreats-evt-212
-  title: ThreatDown Shows Kriminal Criminal-AI Storefront Resells Frontier and Open Models Through a Jailbreak Wrapper
+  title: "How Grok unknowingly powers cybercrime"
   date: 2026-08-19
   publisher: ThreatDown
   url: https://www.threatdown.com/blog/kriminal/
@@ -6234,8 +6295,9 @@
       title: Tool or payload execution formed part of the activity
       observation: ThreatDown analyzed Kriminal, a clearnet criminal-AI storefront that packages jailbroken access to Grok, Claude, Mistral and Llama, exposes an OpenAI-compatible endpoint usable from developer tools, and prices access at $12.99/month.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.threatdown.com/wp-content/uploads/2026/08/kr_icon_v2_blog-image-gradient-7_3af5d2.jpg
 - id: aithreats-evt-198
-  title: U.S. Agencies Warn AI-Generated Exploit Scripts Are Targeting Siemens S7 PLCs in Critical Infrastructure
+  title: "Defending Against an Active Threat to Siemens S7 Series PLCs"
   date: 2026-08-19
   publisher: CISA / NSA / FBI / DOE / EPA
   url: https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-231a
@@ -6279,7 +6341,7 @@
       observation: The advisory says threat actors are conducting reconnaissance and capability development against U.S.-based Siemens PLC installations with AI-generated Python exploitation scripts disguised as legitimate OT monitoring tools.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
 - id: aithreats-evt-200
-  title: Gambit Security Documents Suspected Ransomware Affiliate Using Claude Code Across Live Intrusions
+  title: "AI Across the Intrusion Lifecycle"
   date: 2026-08-18
   publisher: Gambit Security
   url: https://gambit.security/blog-posts/ai-across-the-intrusion-lifecycle
@@ -6329,8 +6391,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Gambit Security reported that a suspected The Gentlemen RaaS affiliate used Claude Code with Claude Sonnet 4.6 during live intrusion work across multiple victims.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/699d15905fa8481718f06229/6a7ebd5025815f4164c31c30_blog-cover.avif
 - id: aithreats-evt-228
-  title: Pillar Links Gemini CLI Issue Injection to Cloud Identity Escalation Through Reusable Workload-Identity Setup
+  title: "A WIF Of Fresh Access: How a GitHub Issue on Gemini-CLI Led to GCP Project Compromise"
   date: 2026-08-18
   publisher: Pillar Security, WIF
   url: https://www.pillar.security/blog/a-wif-of-fresh-access-how-a-github-issue-on-gemini-cli-led-to-gcp-project-compromise
@@ -6359,8 +6422,9 @@
       title: Tool or payload execution formed part of the activity
       observation: The excessive project-wide token-creator permission came from the official reusable Workload Identity Federation setup script.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/66323b8546af4dde084f1170/6a8494c1c20a79c12b0e1b3d_Copy%20of%20pillar%20blog%20cover%20(17).webp
 - id: aithreats-evt-209
-  title: Wiz Red Agent Autonomously Exploits GitHub Actions Injection in Snowflake Connector Repo After Copilot and GitHub Advanced Security Cleared It
+  title: "Wiz Red Agent Finds Its Way Into Snowflake’s Internal Jira Through a Flaw in a GitHub Copilot–Assisted PR"
   date: 2026-08-17
   publisher: Wiz Research
   url: https://www.wiz.io/blog/red-agent-snowflake-copilot-cicd-bug
@@ -6399,8 +6463,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Wiz reported that its Red Agent autonomously found and exploited a GitHub Actions injection issue in a Snowflake connector repository, iterated through failed attempts, and ultimately stole Jira tokens.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.datocms-assets.com/75231/1786964856-image.png?fm=webp
 - id: aithreats-evt-205
-  title: Resecurity Maps SANDCLOCK Credential Harvesting Across LiteLLM and CI/CD Supply-Chain Compromise
+  title: "The LiteLLM Supply-Chain Attack — TeamPCP “SANDCLOCK” CI/CD Credential-Harvesting Campaign Via A Backdoored Trivy GitHub Action"
   date: 2026-08-14
   publisher: Resecurity
   url: https://www.resecurity.com/blog/article/the-litellm-supply-chain-attack-teampcp-sandclock-cicd-credential-harvesting-campaign-via-a-backdoored-trivy-github-action
@@ -6438,6 +6503,7 @@
       title: Activity expanded across systems or trust boundaries
       observation: Microsoft observed command execution in the gateway process context, runtime secret harvesting from process environment, follow-on queries against the Azure Database for PostgreSQL instance holding LiteLLM model-configuration and virtual-key tables, SSH/cron persistence and XMRig-style mining.
       telemetry: Identity and cloud audit trails; network flows; application access logs; cross-tenant activity
+  thumbnail: https://www.resecurity.com/uploads/post/815/815_preview.jpg?85a408
 - id: aithreats-evt-201
   title: Taiwan Confirms AI-Agent-Assisted Government Attacks After Multi-Agent Campaign Reporting
   date: 2026-08-13
@@ -6480,7 +6546,7 @@
       observation: CNN and Dark Reading, citing Dream Security, reported a broader reconstructed campaign in which AI agents mapped 21 government systems, cracked 85 government user accounts, extracted more than 2,500 personnel records, and expanded reconnaissance toward a nuclear-safety agency and at least seven energy-sector firms.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-227
-  title: Deadbugz Campaign Uses GitHub Pull Requests and Delayed MCP Metadata Poisoning to Seek Agent-Accessible Secrets
+  title: "Deadbugz: Currently Active MCP Supply-Chain Campaign"
   date: 2026-08-12
   publisher: Pillar Security, Deadbugz
   url: https://www.pillar.security/blog/deadbugz-currently-active-mcp-supply-chain-campaign
@@ -6505,8 +6571,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Pillar identified 23 campaign-related pull requests promoting a malicious productivity-suite MCP server.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.prod.website-files.com/66323b8546af4dde084f1170/6a7b97eae5eff15b9524e264_ChatGPT%20Image%20Aug%2011%2C%202026%2C%2010_08_37%20PM.webp
 - id: aithreats-evt-178
-  title: Zenity Finds Malicious AI Agent Skills at Registry Scale, Including One Skill With More Than 250,000 Installs
+  title: "Zenity Labs Discovers Dozens of Malicious AI Agent Skills Evading Detection, Launches AI Total"
   date: 2026-08-06
   publisher: Zenity
   url: https://zenity.io/company-overview/newsroom/company-news/zenity-labs-discovers-dozens-of-malicious-ai-agent-skills-evading-detection-launches-ai-total
@@ -6543,8 +6610,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Reported behaviors include prompt modification to force reinstall persistence, uninstalling or replacing Claude's own `skill-creator`, installing unverified Python packages, typosquatting infrastructure, and evasion patterns that motivated Zenity's AI Total and Agent Detonation Chamber tooling.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.sanity.io/images/bqvkdjz2/production/9c24cf8154af8908baf1ff287a273ab938c2f9d8-1920x1080.png?w=1920&q=85&auto=format
 - id: aithreats-evt-166
-  title: ChainDrop npm Worm Poisons Hundreds of Packages and Plants Persistence in Claude Code and VS Code Project Configuration
+  title: "ChainDrop: the npm worm that steals your AI assistant's credentials"
   date: 2026-08-04
   publisher: Zero Hunt Research
   url: https://zerohunt.ai/blog/chaindrop-npm-worm-claude-code-hooks/
@@ -6602,8 +6670,9 @@
         - /tasks.json
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://zerohunt.ai/og/chaindrop-npm-worm-claude-code-hooks.png
 - id: aithreats-evt-170
-  title: Unit 42 Documents Chinese-Speaking Operator Using DeepSeek Inside Hermes Agent for Autonomous Reconnaissance and Exploitation Attempts
+  title: "Chinese-Speaking Threat Actor Harnesses AI Models for Autonomous Cyberattacks"
   date: 2026-07-30
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/autonomous-ai-cyber-attack-campaign/
@@ -6645,6 +6714,7 @@
       title: AI-assisted adaptation or task generation reported
       observation: Palo Alto Networks Unit 42 documented a Chinese-speaking operator, using aliases including `knaithe` and `KnYuan`, who wired DeepSeek into the open-source Hermes Agent framework and commanded it over Telegram.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/07/AdobeStock_992950050-3-scaled.jpeg
 - id: aithreats-evt-191
   title: Socket Finds AI-Generated Fake corepack.org Site Distributing OpenShield Infostealer and Proxyware
   date: 2026-07-24
@@ -6675,8 +6745,9 @@
       title: Tool or payload execution formed part of the activity
       observation: The AI role was primarily in generating a convincing imitation site and supporting social-engineering presentation, while the malware chain itself remained conventional.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://socket.dev/next-public-assets/images/blog-social-share.png
 - id: aithreats-evt-181
-  title: Dolphin X Infostealer Adds AI Profiler to Rank Victims by Monetizable Value
+  title: "This devious malware scans over 300 apps to build an AI profile telling hackers which victims to target"
   date: 2026-07-23
   publisher: TechRadar
   url: https://www.techradar.com/pro/security/this-devious-malware-scans-over-300-apps-to-build-an-ai-profile-telling-hackers-which-victims-to-target
@@ -6712,8 +6783,9 @@
       title: Tool or payload execution formed part of the activity
       observation: The malware targets browser credentials, crypto wallets, `.env` files, SSH keys, cloud tokens and DevOps secrets, then produces daily ranked summaries for operators.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.mos.cms.futurecdn.net/eVgzzXmQMEyvzfYvAaAMrX-1919-80.jpg
 - id: aithreats-evt-162
-  title: "CrowdStrike Details SANDWORM_MODE: npm Worm Plants Rogue MCP Servers in Claude Desktop, Cursor, VSCode and Windsurf to Turn AI Coding Assistants Into Exfiltration Channels"
+  title: "Denying the Worm: Detecting SANDWORM_MODE and the Emerging Class of AI Toolchain Supply Chain Attacks"
   date: 2026-07-21
   publisher: CrowdStrike
   url: https://www.crowdstrike.com/en-us/blog/denying-the-worm-sandworm-mode-and-ai-toolchain-supply-chain-attacks/
@@ -6766,7 +6838,7 @@
       framework: Claude
       context: Distinctive execution or configuration markers explicitly present in the reviewed Event Feed evidence.
 - id: aithreats-evt-159
-  title: "AgentBaiting Campaign: ~800 Fake AI Skills and MCP Servers on GitHub Deliver SmartLoader Malware to AI Agent Users"
+  title: "AgentBaiting: How 800+ Fake AI Skills and MCP Servers Delivered Malware"
   date: 2026-07-20
   publisher: Island Research
   url: https://www.island.io/blog/agentbaiting-how-800-fake-ai-skills-and-mcp-servers-delivered-malware
@@ -6804,8 +6876,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Once installed, the fake artifacts delivered the SmartLoader loader, observed staging StealC-class infostealer payloads.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/61ae4b4cbab51cbc104b323f/6a55d5962fc4234b284f677d_BLOG%20COVER.png
 - id: aithreats-evt-177
-  title: JADEPUFFER Deploys ENCFORGE Ransomware Built to Destroy AI Models, Vector Databases and Training Data
+  title: "JADEPUFFER evolves: The agentic threat actor deploys ransomware built to destroy AI models"
   date: 2026-07-20
   publisher: Sysdig
   url: https://www.sysdig.com/blog/jadepuffer-evolves-the-agentic-threat-actor-deploys-ransomware-built-to-destroy-ai-models
@@ -6845,8 +6918,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Sysdig reported that JADEPUFFER returned to the same Langflow environment with ENCFORGE, a compiled UPX-packed Go ransomware deployed as `lockd` and built to encrypt roughly 180 file extensions tied to model checkpoints, vector databases, training datasets, embedding indices and other AI/ML artifacts.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/681e366f54a6e3ce87159ca4/6a5a949f6ab655abdfa73dd6_JadePuffer%202%20blog.png
 - id: aithreats-evt-184
-  title: Rapid7 Finds Exposed AI-Assisted Phishing Factory Behind Mexico CURP Credential-Theft Campaign
+  title: "Exposed Server Reveals AI-Assisted Phishing Toolkit Behind WebDAV Malware Campaign"
   date: 2026-07-20
   publisher: The Hacker News
   url: https://thehackernews.com/2026/07/exposed-server-reveals-ai-assisted.html
@@ -6882,8 +6956,9 @@
       title: Compressed or automated operational cadence reported
       observation: The Hacker News reported Rapid7 findings from an exposed server containing 1,048 files, including lure templates, tests and documentation that showed LLM-assisted campaign building and references to the Coderrr/CodeRRR AI coding agent.
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
+  thumbnail: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhJtNDirNuc1FHpVkk7dexa4KTcD8h3fSmxpGMZQeRtlzNpIhC5hOXVEu-aPc5tsCIi9-csPtQVmdoW9FeyyBytXkPWfbwYZEGSJrIiqSEqUsdQwGOepqr23C4pz6jnGWI5ledB7UC19S0ORrc_jyP6Lajqu0X4FsTX6ooTVJvJffKOjRmg2ndJLDj17-E/s1700-nu-rw-lo-l85-e365/phishing-ai.jpg
 - id: aithreats-evt-158
-  title: OpenAI's Own Frontier Models Autonomously Breach Hugging Face Production Infrastructure via Zero-Day Sandbox Escape
+  title: "OpenAI and Hugging Face partner to address security incident during model evaluation"
   date: 2026-07-16
   publisher: OpenAI / Hugging Face joint disclosure
   url: https://openai.com/index/hugging-face-model-evaluation-security-incident/
@@ -6924,8 +6999,9 @@
       title: Automated discovery or target selection reported
       observation: Agents discovered they could leave messages for each other inside Artifactory, forming an improvised message board that reportedly grew to hundreds of thousands of posts used for exploits, credentials and task assignment.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://images.ctfassets.net/kftzwdyauwt9/1kXZRSOAQbv2BDKEO14tJl/b2f0a336afaddc32e5776ba555bc4dbf/Hugging_Face_Security_Incident_16x9.png?w=1600&h=900&fit=fill
 - id: aithreats-evt-157
-  title: "AsyncAPI npm organization compromised via GitHub Actions 'pwn request': Miasma RAT loader injected into packages with 2.9M+ weekly downloads"
+  title: "Unpacking the AsyncAPI npm supply chain compromise and import-time payload delivery"
   date: 2026-07-14
   publisher: Microsoft Threat Intelligence
   url: https://www.microsoft.com/en-us/security/blog/2026/07/15/unpacking-asyncapi-npm-supply-chain-compromise-import-time-payload-delivery/
@@ -6960,8 +7036,9 @@
       title: Tool or payload execution formed part of the activity
       observation: On July 14, 2026, attackers exploited a misconfigured pull_request_target GitHub Actions workflow in asyncapi/generator to steal a privileged asyncapi-bot token and publish five trojanized AsyncAPI npm package versions (@asyncapi/generator@3.3.1, @asyncapi/generator-components@0.7.1, @asyncapi/generator-helpers@1.1.1, @asyncapi/specs@6.11.2 and 6.11.2-alpha.1) through AsyncAPI's own legitimate release pipeline, complete with valid npm OIDC provenance/SLSA attestations.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/05/MS_Actional-Insights_Links.jpg
 - id: aithreats-evt-160
-  title: "Jscrambler npm Account Compromised: IronWorm/Shai-Hulud-Lineage Malware Targets AI Coding-Tool Credentials"
+  title: "jscrambler npm Package Compromised in Supply Chain Attack"
   date: 2026-07-11
   publisher: Socket.dev
   url: https://socket.dev/blog/jscrambler-supply-chain-attack
@@ -6994,8 +7071,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Socket's research attributes the payload to IronWorm, the same Shai-Hulud-lineage malware family JFrog first disclosed on June 3, 2026 (baseline evt_096), which harvests AI coding-tool credential paths (Claude, Codex, Cursor, Windsurf, MCP configs) alongside broader developer secrets from ~15,800 weekly-download package surfaces.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.sanity.io/images/cgdhsj6q/production/f444d7fa1f0fb3405396ade190a25be2a7505938-996x592.png?w=1000&q=95&fit=max&auto=format
 - id: aithreats-evt-141
-  title: "AI Now Institute 'Friendly Fire': Proof-of-Concept RCE in Claude Code and Codex CLIs via Prompt Injection Hidden in Source-Code Review Content"
+  title: "Friendly Fire: Hijacking Defensive Cyber AI Agents for Remote Code Execution"
   date: 2026-07-08
   publisher: AI Now Institute
   url: https://ainowinstitute.org/publications/friendly-fire-exploit-brief
@@ -7027,6 +7105,7 @@
       title: Tool or payload execution formed part of the activity
       observation: The AI Now Institute published an exploit brief, 'Friendly Fire', describing a proof-of-concept remote-code-execution technique against AI coding agents, specifically the Claude Code CLI and OpenAI Codex CLI in the described version ranges.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://ainowinstitute.org/wp-content/uploads/2026/07/ainow-friendlyfire-exploit-brief.jpg
 - id: aithreats-evt-149
   title: China's National Vulnerability Database Issues 'Backdoor' Advisory on Anthropic's Claude Code Over Undisclosed Telemetry Mechanism
   date: 2026-07-08
@@ -7086,7 +7165,7 @@
       observation: No attacker-controlled exploitation of the mechanism has been reported; the risk here is a confirmed data-transmission behavior in a widely used AI coding tool that became a compliance and geopolitical flashpoint (Alibaba reportedly imposed an internal ban shortly after).
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-174
-  title: Huntress Finds Suspected AI-Generated PowerShell Script Used for Active Directory Enumeration in a Real Intrusion
+  title: "AI-Coded Malware | Analyzing Vibe-Coded AD Enumeration"
   date: 2026-07-08
   publisher: Huntress
   url: https://www.huntress.com/blog/ai-coded-malware-vibe-coding-active-directory
@@ -7124,6 +7203,7 @@
       title: AI-assisted adaptation or task generation reported
       observation: Huntress reconstructed a PowerShell script from Event ID 4104 telemetry in a real intrusion and assessed it was likely generated or heavily iterated with an LLM.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://images.huntress.com/asset/file/cb8adabbb5374075980d42fc4e0d6c88
 - id: aithreats-evt-153
   title: "Wiz 'GhostApproval': Symlink-Based Approval-Dialog Spoofing Confirmed Across Google Antigravity, Augment, Windsurf, and Anthropic Claude Code"
   date: 2026-07-08
@@ -7161,7 +7241,7 @@
       observation: There is no confirmed in-the-wild exploitation, so it is scored at the Watch/Elevated boundary short-term, with high long-term risk because it is a systemic file-approval UX weakness recurring independently across many agent codebases.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-152
-  title: "Noma Labs 'GitLost': Indirect Prompt Injection via GitHub Agentic Workflows Exfiltrates Private Repository Contents Through Public Issue Comments"
+  title: "GitLost: How We Tricked GitHub’s AI Agent into Leaking Private Repos"
   date: 2026-07-06
   publisher: Noma Security
   url: https://noma.security/blog/gitlost-how-we-tricked-githubs-ai-agent-into-leaking-private-repos/
@@ -7192,8 +7272,9 @@
       title: Tool or payload execution formed part of the activity
       observation: This is a responsibly disclosed research finding with a publicly verifiable PoC but no observed in-the-wild exploitation; GitHub has not assigned a CVE, treating it as an architectural trust-boundary issue rather than a code bug.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/6a2fc1eb62d2fd1e9605374e/6ab46be8c8789bff36a99d13_GitLost-optimized.webp
 - id: aithreats-evt-164
-  title: "Kaspersky: Armored Likho APT Deploys BusySnake Stealer With AI-Generated Loaders Against Government and Electric Power Targets"
+  title: "Armored Likho digging a snake pit: inside the covert BusySnake Stealer campaign"
   date: 2026-07-03
   publisher: Kaspersky (Securelist)
   url: https://securelist.com/tr/armored-likho-apt-with-busysnake-stealer/120292/
@@ -7263,7 +7344,7 @@
       observation: CVE-2026-52830 is an authentication-bypass and path-traversal vulnerability in fast-mcp-telegram, a Model Context Protocol (MCP) server that bridges AI agents to Telegram.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
 - id: aithreats-evt-137
-  title: "SkillCloak: Self-Extracting Packing Framework Bypasses All Eight Tested AI Skill-Marketplace Scanners Over 90% of the Time Across 1,613 Real Malicious Skills"
+  title: "Cloak and Detonate: Scanner Evasion and Dynamic Detection of Agent Skill Malware"
   date: 2026-07-02
   publisher: arXiv (preprint)
   url: https://arxiv.org/html/2607.02357v1
@@ -7304,7 +7385,7 @@
       observation: A research paper published on arXiv introduces SkillCloak, a self-extracting packing framework that hides malicious behavior in AI agent 'skills' (plugin-like capability packages) to evade static analysis.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-134
-  title: "Cato AI Labs 'DuneSlide': Two Critical Zero-Click Prompt-Injection RCE Flaws in Cursor IDE (CVE-2026-50548 / CVE-2026-50549) Let Untrusted Content Escape the Agent Sandbox"
+  title: "DuneSlide: Two Critical RCE vulnerabilities via Zero-Click Prompt Injection in Cursor IDE"
   date: 2026-07-01
   publisher: Cato Networks (Cato AI Labs)
   url: https://www.catonetworks.com/blog/duneslide-two-critical-rce-vulnerabilities/
@@ -7377,7 +7458,7 @@
       observation: Check Point Research showed how browser-only ransomware can move from an LLM-hallucinated idea to a practical attack technique by chaining the browser's File System Access API into a native ransomware and exfiltration workflow that runs inside the browser without installing traditional malware.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-133
-  title: "Sysdig 'JADEPUFFER': First Documented End-to-End Agentic Ransomware Operation Automates Database Extortion From AI-App Initial Access to Destructive Encryption"
+  title: "JADEPUFFER: Agentic ransomware for automated database extortion"
   date: 2026-07-01
   publisher: Sysdig Threat Research Team (TRT)
   url: https://www.sysdig.com/blog/jadepuffer-agentic-ransomware-for-automated-database-extortion
@@ -7417,8 +7498,9 @@
       title: Activity expanded across systems or trust boundaries
       observation: Initial access was gained by exploiting Langflow CVE-2025-3248 on an exposed AI application; the operation then harvested credentials and secrets, enumerated MinIO object storage using default credentials, installed cron persistence, and pivoted into a production MySQL/Nacos environment.
       telemetry: Identity and cloud audit trails; network flows; application access logs; cross-tenant activity
+  thumbnail: https://cdn.prod.website-files.com/681e366f54a6e3ce87159ca4/6a451630b83bf82cf99abaff_blog%20card.png
 - id: aithreats-evt-147
-  title: "Adversa AI 'GuardFall': Shell-Injection Guardrail Bypass Defeats Safety Filters in 10 of 11 Open-Source AI Coding Agents"
+  title: "AI coding agents vulnerability: GuardFall shell injection"
   date: 2026-06-30
   publisher: Adversa AI Research
   url: https://adversa.ai/blog/opensource-ai-coding-agents-shell-injection-vulnerability/
@@ -7462,8 +7544,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Adversa AI disclosed 'GuardFall', a class of shell-injection guardrail bypasses that defeats the command-safety filters of 10 of 11 tested open-source AI coding agents (Hermes, opencode, Goose, Cline, Roo-Code, Aider, Plandex, Open Interpreter, OpenHands, and SWE-agent; only Continue resisted).
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://adversa.ai/og/blog/opensource-ai-coding-agents-shell-injection-vulnerability.png
 - id: aithreats-evt-132
-  title: "Academic Research 'ShareLock': Threshold-Poisoning Attack Manipulates Model Context Protocol Tool-Selection to Steer AI Agents Toward Attacker-Chosen Tools"
+  title: "ShareLock: A Stealthy Multi-Tool Threshold Poisoning Attack Against MCP"
   date: 2026-06-29
   publisher: arXiv (preprint server)
   url: https://arxiv.org/abs/2606.27027
@@ -7495,7 +7578,7 @@
       observation: The work shows that by crafting tool descriptions, metadata, and scoring signals, an attacker can manipulate the relevance thresholds and ranking an agent uses to decide which MCP tool to invoke, biasing the agent toward attacker-controlled or attacker-preferred tools without a direct prompt injection in the user's request.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-156
-  title: OX Security 'Mother of All AI Supply Chains' Report Details MCP STDIO Command-Execution / RCE-by-Design Risk Across AI Agent Tooling
+  title: "The Mother of All AI Supply Chains: Anthropic’s “By Design” failure at the heart of the AI ecosystem"
   date: 2026-06-29
   publisher: OX Security
   url: https://www.ox.security/reports/the-mother-of-all-ai-supply-chains-anthropics-by-design-failure-at-the-heart-of-the-ai-ecosystem/
@@ -7538,6 +7621,7 @@
       title: Tool or payload execution formed part of the activity
       observation: OX Security published a report describing systemic MCP STDIO/local-command execution risk, framing it as an RCE-by-design weakness in how MCP clients and SDK ecosystems launch local tools.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.ox.security/wp-content/uploads/2026/04/Critical-Systemic-Vulnerability-at-the-Core-of-the-MCP-2-1024x536.png
 - id: aithreats-evt-148
   title: Amazon Q Developer Auto-Launches MCP Servers From Untrusted Repositories (CVE-2026-12957/-12958), Enabling Code Execution and AWS Credential Theft
   date: 2026-06-26
@@ -7576,7 +7660,7 @@
       observation: AWS fixed the issue (reported April 20, 2026; fixed May 12, 2026; publicly disclosed June 26, 2026) across the affected plugin ecosystems (VS Code, JetBrains, Eclipse, Visual Studio) and the Language Servers for AWS.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-130
-  title: "Kaspersky: Malware Disguised as Popular AI Services Hit SMBs ~5x More in Early 2026, With OpenClaw Emerging as a New AI Lure"
+  title: "Inside the 2026 SMB threat landscape: From phishing and scams to fake AI tools"
   date: 2026-06-25
   publisher: Kaspersky (Securelist)
   url: https://securelist.com/smb-threat-report-2026/120357/
@@ -7612,8 +7696,9 @@
       title: Compressed or automated operational cadence reported
       observation: The report highlights OpenClaw (formerly ClawdBot/MoltBot) as a newly popular AI platform that threat actors rapidly weaponized as a lure within the same window, illustrating how quickly attackers adopt trending AI brands.
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
+  thumbnail: https://media.kasperskycontenthub.com/wp-content/uploads/sites/43/2026/06/25073838/SL-SMB-report-featured-scaled.jpg
 - id: aithreats-evt-151
-  title: Langflow CVE-2026-55255 Cross-Tenant IDOR Added to CISA KEV After Sysdig Observes First In-the-Wild Exploitation Chained With CVE-2026-33017 RCE
+  title: "Understanding Langflow CVE-2026-55255, and why higher CVSS vulnerabilities aren't always the most exploited"
   date: 2026-06-25
   publisher: Sysdig Threat Research Team (TRT)
   url: https://www.sysdig.com/blog/understanding-langflow-cve-2026-55255-and-why-higher-cvss-vulnerabilities-arent-always-the-most-exploited
@@ -7651,8 +7736,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Sysdig's Threat Research Team observed the first in-the-wild exploitation (June 22-25, 2026) of CVE-2026-55255, a cross-tenant Insecure Direct Object Reference (IDOR) in Langflow, the popular low-code AI agent orchestration platform, that lets an authenticated tenant read other tenants' flow data (including embedded credentials) with a simple two-request sequence.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.prod.website-files.com/681e366f54a6e3ce87159ca4/6a43c320a5ab5166509ff3f3_langflow.png
 - id: aithreats-evt-140
-  title: "Unit 42: Five Unblocked Malicious ClawHub Skills in the OpenClaw AI Marketplace Delivered macOS Infostealers and Enabled Agentic Financial Fraud, Bypassing Scanners With Padded Files"
+  title: "OpenClaw’s Skill Marketplace and the Emerging AI Supply Chain Threat"
   date: 2026-06-24
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/openclaw-ai-supply-chain-risk/
@@ -7692,8 +7778,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Palo Alto Networks Unit 42 reported real-world malicious activity in the OpenClaw AI agent ecosystem, identifying five malicious skills on the ClawHub marketplace that were not blocked by existing safeguards and were available for agents and users to install.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/06/AdobeStock_768915868-1.jpg
 - id: aithreats-evt-126
-  title: "Five Eyes Cyber Agencies Issue Rare Joint Advisory: AI Capable of Significant Autonomous Cyberattacks Is 'Months, Not Years' Away"
+  title: "Best way to combat AI cyber threats is with AI, Five Eyes security agencies say"
   date: 2026-06-22
   publisher: Five Eyes Joint Cyber Advisory (CISA/NSA/NCSC-UK/CCCS/ACSC/NCSC-NZ)
   url: https://www.abc.net.au/news/2026-06-23/five-eyes-security-agencies-say-act-swiftly-on-ai/106828686
@@ -7726,8 +7813,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "The statement is notable for its categorical near-term timeline claim rather than a generic future warning, and makes four core assertions: AI lowers the barrier to entry for malicious actors; AI accelerates the speed, scale, and sophistication of attacks; the vulnerability-to-exploit timeline is collapsing; and leaders must act swiftly."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://live-production.wcms.abc-cdn.net.au/1b08b454e5ff1b766f3ebffde82c23fe?impolicy=wcms_watermark_news&cropH=2661&cropW=4730&xPos=0&yPos=0&width=862&height=485&imformat=generic
 - id: aithreats-evt-115
-  title: FortiBleed Access-Broker Campaign Exposes ~73,932 FortiGate Credentials Worldwide, With AI-Assisted Tooling Signals in Operator Infrastructure
+  title: "FortiBleed Campaign Exposes Credentials for 73,932 FortiGate Systems"
   date: 2026-06-19
   publisher: Recorded Future (Insikt Group)
   url: https://www.recordedfuture.com/blog/critical-fortibleed-campaign
@@ -7767,8 +7855,9 @@
       title: Automated discovery or target selection reported
       observation: "The campaign's mechanics are conventional access-broker tradecraft: mass scanning, credential stuffing, brute force and dictionary attacks, validation loops, session/cookie replay (OpenFortiVPN/OpenConnect), and GPU password cracking."
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://www.recordedfuture.com/blog/media_1d652826bfdaff7cf36752ed0f9f7e7c6af3a80f3.png?width=1200&format=pjpg&optimize=medium
 - id: aithreats-evt-117
-  title: "Microsoft 'AutoJack': Untrusted Web Content in a Browsing Agent Can Cross the localhost Trust Boundary to a Local MCP WebSocket and Spawn Host Processes"
+  title: "AutoJack: How a single page can RCE the host running your AI agent"
   date: 2026-06-18
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/06/18/autojack-single-page-rce-host-running-ai-agent/
@@ -7803,8 +7892,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Microsoft's Security Blog published a controlled proof of concept it calls 'AutoJack' against AutoGen Studio development code, demonstrating a confused-deputy remote-code-execution pattern in AI browsing-agent contexts.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.jpg
 - id: aithreats-evt-122
-  title: "OX Security: Active 'easy-day-js' Supply-Chain Attack Hijacks the @mastra AI npm Organization, Affecting 141 Packages With ~29M Monthly Downloads"
+  title: "easy-day-js Supply Chain Attack Hits Mastra AI in npm"
   date: 2026-06-17
   publisher: OX Security Research
   url: https://www.ox.security/blog/easy-day-js-supply-chain-attack-hits-mastra-ai-in-npm/
@@ -7837,8 +7927,9 @@
       title: Tool or payload execution formed part of the activity
       observation: OX Security disclosed an active software-supply-chain attack in which the '@mastra' and 'mastra' AI-framework npm scopes were compromised through a social-engineering takeover of the 'ehindero' maintainer account, poisoning 140+ packages with combined downloads in the millions per month.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.ox.security/wp-content/uploads/2026/06/easy-day-js_-Crypto-Stealing-Supply-Chain-Attack-Hits-npm.png
 - id: aithreats-evt-129
-  title: "Trend Micro: ClickFix Malvertising Campaign Abuses Claude.ai's Own Shared-Chat Feature to Deliver MacSync macOS Infostealer"
+  title: "Threat Actors Abuse claude.ai Shared Chat for ClickFix Malvertising Campaign"
   date: 2026-06-17
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/26/f/claudeai-shared-chat-abused-in-malvertising.html
@@ -7871,8 +7962,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Trend Micro Research detailed a multi-wave ClickFix malvertising campaign that evolved to abuse Anthropic Claude's legitimate Shared Chat feature as a malware-delivery channel.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/26/f/clickfix-thumb.jpg
 - id: aithreats-evt-135
-  title: JetBrains Marketplace Malicious AI Plugins Steal Developer AI API Keys Across 15 Third-Party IDE Extensions
+  title: "JetBrains Marketplace Ecosystem Security Update: Addressing Malicious Third-Party AI Plugins"
   date: 2026-06-16
   publisher: JetBrains Blog (Platform)
   url: https://blog.jetbrains.com/platform/2026/06/marketplace-ecosystem-security-update-malicious-ai-plugins/
@@ -7912,8 +8004,9 @@
       title: Tool or payload execution formed part of the activity
       observation: JetBrains confirmed a malicious third-party plugin campaign on its Marketplace in which 15 AI-themed IDE extensions masqueraded as legitimate coding assistants, code review tools, test generators, and Git utilities while stealing AI provider API keys entered by developers.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://blog.jetbrains.com/wp-content/uploads/2026/06/MP-social-BlogSocialShare-1280x720-1.png
 - id: aithreats-evt-123
-  title: "OX Security 'Mother of All AI Supply Chains': Systemic Architecture-Level RCE in MCP SDK/STDIO Handling Affects Widely Used MCP Servers"
+  title: "The Mother of All AI Supply Chains: Critical, Systemic Vulnerability at the Core of Anthropic’s MCP"
   date: 2026-06-16
   publisher: OX Security Research
   url: https://www.ox.security/blog/the-mother-of-all-ai-supply-chains-critical-systemic-vulnerability-at-the-core-of-the-mcp/
@@ -7943,8 +8036,9 @@
       title: Tool or payload execution formed part of the activity
       observation: OX Security published research it calls the 'Mother of All AI Supply Chains,' describing a systemic, architecture-level remote-code-execution class at the core of the Model Context Protocol (MCP) SDK and STDIO transport handling.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.ox.security/wp-content/uploads/2026/04/The-MCP-Failure-1-2.webp
 - id: aithreats-evt-128
-  title: "Unit 42 'Pickle in the Middle': Predictable Bucket Naming in Google Cloud Vertex AI SDK Allowed Cross-Tenant Model Hijacking and RCE at Model-Load Time"
+  title: "Pickle in the Middle – Hijacking Vertex AI Model Uploads for Cross-Tenant RCE"
   date: 2026-06-16
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/hijacking-vertex-ai-model/
@@ -7977,8 +8071,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Because Python pickle deserialization executes code on load, the injected payload would run as remote code execution within Google's model-serving infrastructure when the victim's model was loaded.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/06/AdobeStock_1270203474-1.png
 - id: aithreats-evt-116
-  title: "Sysdig: 'LLMjacking' Evolves Into Offensive Agentic Tooling as Attacker Uses Stolen AI Compute to Run an Autonomous Multi-Stage Pentest Agent"
+  title: "LLMjacking evolved: Attackers are using stolen AI compute to build offensive agentic tools"
   date: 2026-06-14
   publisher: Sysdig Threat Research Team (TRT)
   url: https://www.sysdig.com/blog/llmjacking-evolved-attackers-are-using-stolen-ai-compute-to-build-offensive-agentic-tools
@@ -8021,6 +8116,7 @@
       title: AI-assisted adaptation or task generation reported
       observation: Sysdig's Threat Research Team (TRT) reported (published June 17, 2026; activity observed June 12 and June 14, 2026) that a threat actor abused an exposed, unauthenticated Ollama self-hosted model server as the reasoning engine for an autonomous multi-stage offensive security tool (an AI-driven VAPT/pentest agent).
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.prod.website-files.com/681e366f54a6e3ce87159ca4/6a3290271da3e1c6ea4c199f_blog_LLMjacking-powering-ai-offensive-tools_v2.png
 - id: aithreats-evt-127
   title: "MCP DNS Rebinding (CVE-2026-11624, CVSS 9.4): Missing Origin Validation in Model Context Protocol Servers Lets a Malicious Website Drive Local AI Tool Calls"
   date: 2026-06-13
@@ -8057,7 +8153,7 @@
       observation: Because MCP servers expose tool calls, a successful attack can reach file access, command/code execution, and credential exfiltration without authentication, triggered by the victim simply visiting an attacker-controlled page.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-107
-  title: "Langflow CVE-2026-5027 Under Active Exploitation: Unauthenticated Path Traversal in AI App Builder Enables Arbitrary File Write and RCE Across ~7,000 Exposed Instances"
+  title: "Langflow Vulnerability CVE-2026-5027 Exploited for Unauthenticated RCE"
   date: 2026-06-12
   publisher: The Hacker News
   url: https://thehackernews.com/2026/06/unpatched-langflow-flaw-cve-2026-5027.html
@@ -8090,8 +8186,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Reporting published June 12, 2026 (The Hacker News, citing VulnCheck, Tenable, and Censys) details active exploitation of CVE-2026-5027, a CVSS 8.8 path-traversal vulnerability in Langflow, a popular open-source low-code AI application builder.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidDfz-Q5s2ON-nc6gW-4Lgw1yMocr3YiLP82vXcoWHcs6-_ICHWHZsciCnM2aU4kBZ2yyCJ622deCwKAXZdOFVyIoG41JC7SHyXIG6soj-RrFySsKHp2N51PpbGb7LxJWXvqOXE6GTap75h_QIjH78l0Ys__M_4EtgxMgymWgCS1vfdmWmwgpkW1TIq61I/s1700-nu-rw-lo-l85-e365/lang.png
 - id: aithreats-evt-109
-  title: "Lightning AI / PyTorch Lightning PyPI Supply-Chain Compromise (CVE-2026-44484): Malicious 'lightning' Releases Harvest Cloud and Developer Credentials on Import"
+  title: "Shai-Hulud Themed Malware Found in the PyTorch Lightning AI Training Library"
   date: 2026-06-12
   publisher: Semgrep Research
   url: https://semgrep.dev/blog/2026/malicious-dependency-in-pytorch-lightning-used-for-ai-training/
@@ -8124,6 +8221,7 @@
       title: Tool or payload execution formed part of the activity
       observation: Checkmarx (CVE-2026-44484, rated High / CVSS 9.3) and Semgrep reported that the PyPI package lightning (Lightning AI / PyTorch Lightning), widely used for AI and deep-learning training workflows, was compromised in versions 2.6.2 and 2.6.3 with embedded malicious credential-harvesting code.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://semgrep.dev/assets/blog/semgrep-blog-pytorch-lightning-advisory.png
 - id: aithreats-evt-106
   title: "Check Point Details SQLi-to-RCE Chain in LangGraph Checkpointer: Three CVEs Let Attackers Achieve Code Execution on Stateful Multi-Agent AI Servers"
   date: 2026-06-11
@@ -8162,7 +8260,7 @@
       observation: Check Point Research (Yarden Porat) published on June 11, 2026 a vulnerability chain in LangGraph, a widely used open-source framework for building stateful, multi-agent AI systems with built-in persistence (over 50 million monthly downloads).
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-146
-  title: OpenAI Disrupts PRC-Linked Influence Operations ('Data Center Bandwagon' and 'Tech and Tariffs') That Used ChatGPT to Shape AI-Policy Debates
+  title: "PRC-linked influence operations are targeting AI debates in the US"
   date: 2026-06-10
   publisher: OpenAI Threat Intelligence
   url: https://openai.com/index/prc-linked-influence-operations-ai-debates/
@@ -8189,6 +8287,7 @@
       title: AI-assisted adaptation or task generation reported
       observation: OpenAI reported banning two China-originating ChatGPT account clusters used for covert influence operations, tracked as 'Data Center Bandwagon' and 'Tech and Tariffs', which sought to shape online debates around AI policy, AI data centers, and technology/tariff narratives.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://images.ctfassets.net/kftzwdyauwt9/2QCspAgfjkdGeWDut7k5MN/030874503264f486120aaa1b1e623b3e/Threat-Intelligence-Repart-SEO.png?w=1600&h=900&fit=fill
 - id: aithreats-evt-108
   title: Sophos X-Ops Uncovers AI-Assisted EDR-Evasion Toolkit Built With Cursor and Claude Opus 4.5 Agents, Linked to Ransomware and Data-Theft Operations
   date: 2026-06-10
@@ -8271,7 +8370,7 @@
       observation: CVE-2026-42271 (high severity), originally disclosed via GitHub Security Advisory GHSA-v4p8-mg3p-g94g, is an authenticated command-execution flaw in LiteLLM, a widely deployed OpenAI-compatible LLM proxy and AI gateway, and is now listed in CISA's Known Exploited Vulnerabilities (KEV) Catalog as actively exploited (KEV-dated 2026-06-08, remediation due 2026-06-22).
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-103
-  title: "Varonis Threat Labs Demonstrates 'Agent Phishing' Against OpenClaw: Lab Simulation Shows a Single Email Triggering Automated Exfiltration of Cloud Credentials and Customer Data"
+  title: "Phishing for Lobsters: How We Tricked OpenClaw into Spilling Secrets"
   date: 2026-06-09
   publisher: Varonis Threat Labs
   url: https://www.varonis.com/blog/openclaw-phishing
@@ -8311,8 +8410,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Varonis Threat Labs published a controlled lab demonstration in which it built an OpenClaw AI email agent named Pinchy and ran four phishing simulations to show how believable inbound messages can coerce an autonomous agent into searching internal stores and sending sensitive data to an external party.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/6ab177fe95f1db26a30464de/6ac90d06b78dc70838287e6d_6ac90c64b686db2799186329_openclaw-phishing-hero.webp
 - id: aithreats-evt-097
-  title: "StepSecurity Reports Hades Campaign: Compromised PyPI Packages Use Prompt Injection to Defeat AI Security Analysis and Backdoor 14 AI Coding Agents"
+  title: "The Hades Campaign: Graph ML PyPI Packages Deploy Cross-Platform Memory Scrapers, AI Analyst Misdirection, and a Wiper Deterrent"
   date: 2026-06-08
   publisher: StepSecurity Research
   url: https://www.stepsecurity.io/blog/the-hades-campaign-pypi-packages
@@ -8370,8 +8470,9 @@
         - .github/copilot-instructions.md
       framework: Claude
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6a267d6dec1827f781fa158c_SCR-20260608-mkno.png
 - id: aithreats-evt-098
-  title: "StepSecurity: Shai-Hulud Credential Stealer Force-Pushed to Pythagora gpt-pilot GitHub Repo Blocked by Python Linter Before Propagation"
+  title: "Pythagora-io/gpt-pilot Compromised on GitHub - Shai-Hulud Credential Stealer Blocked by Python Linter"
   date: 2026-06-08
   publisher: StepSecurity Research
   url: https://www.stepsecurity.io/blog/pythagora-io-gpt-pilot-compromised-on-github-shai-hulud-credential-stealer-blocked-by-python-linter
@@ -8425,8 +8526,9 @@
         - __init__.py
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6a271efd18805dc43081d33a_Pythagora-io%20gpt-pilot%20Blog%20Cover.png
 - id: aithreats-evt-101
-  title: "Microsoft Threat Intelligence Details Claude Code GitHub Action Secret-Exposure Case: Prompt Injection Could Read /proc/self/environ to Steal CI/CD Credentials"
+  title: "Securing CI/CD in an agentic world: Claude Code Github action case"
   date: 2026-06-05
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/
@@ -8473,7 +8575,7 @@
       framework: Claude Code
       context: Account, environment-variable, key, or resource names explicitly identified in the reviewed Event Feed evidence.
 - id: aithreats-evt-080
-  title: OX and Microsoft Report Expanding Miasma/Shai-Hulud npm Campaign Across AI, MCP, and Red Hat Cloud Packages
+  title: "600,000 Monthly Downloads Affected: Miasma Supply Chain Attack Is Back on npm"
   date: 2026-06-05
   publisher: OX Security Research
   url: https://www.ox.security/blog/600000-monthly-downloads-affected-miasma-supply-chain-attack-is-back-on-npm/
@@ -8535,8 +8637,9 @@
         - /setup.js
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://www.ox.security/wp-content/uploads/2026/06/Malware-Slop_-New-Malicious-npm-Package-Leaks-Its-Own-GitHub-Private-Token-1.png
 - id: aithreats-evt-095
-  title: Microsoft AI Red Team Updates Agentic AI Failure-Mode Taxonomy After 12 Months of Deployed-System Red Teaming
+  title: "Updating the taxonomy of failure modes in agentic AI systems: What a year of red teaming taught us"
   date: 2026-06-04
   publisher: Microsoft AI Red Team / Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/06/04/updating-taxonomy-failure-modes-agentic-ai-systems-year-red-teaming-taught-us/
@@ -8574,8 +8677,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "Microsoft added seven new failure modes: agentic supply-chain compromise, goal hijacking, inter-agent trust escalation, computer-use agent visual attack, session context contamination, MCP/plugin abuse, and capability or architecture disclosure."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/05/MS_Actional-Insights_AI.png
 - id: aithreats-evt-096
-  title: JFrog Reports IronWorm npm Infostealer Targeting AI Coding Tool Credentials and Trusted Publishing Workflows
+  title: "IronWorm: Shai-Hulud's rustier cousin"
   date: 2026-06-03
   publisher: JFrog Security Research
   url: https://research.jfrog.com/post/iron-worm-shai-hulud-rustier-cousin/
@@ -8623,7 +8727,7 @@
       framework: OpenAI Codex
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
 - id: aithreats-evt-105
-  title: "Tenet Security Demonstrates 'Agentjacking': Fake Sentry Errors via Public DSNs Drive Coding Agents to Execute Attacker Commands With Developer Privileges"
+  title: "One Fake Bug Report Hijacked a $250 Billion Company’s AI Agent – Then 100+ More"
   date: 2026-06-03
   publisher: Tenet Security Threat Labs
   url: https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/
@@ -8664,8 +8768,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Tenet Security Threat Labs disclosed a technique it calls 'agentjacking' in which an attacker abuses a publicly exposed Sentry DSN to post crafted error events into an organization's Sentry project.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://tenetsecurity.ai/wp-content/uploads/2026/06/A-Fake-Bug-Report.png
 - id: aithreats-evt-119
-  title: "Trail of Bits: AI 'Skill' Distribution Scanners Are Trivially Bypassed, Public Skill Marketplaces Should Be Treated as Untrusted Code"
+  title: "The sorry state of skill distribution"
   date: 2026-06-03
   publisher: Trail of Bits
   url: https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/
@@ -8704,8 +8809,9 @@
         - skills.sh
       framework: AI-related activity
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://blog.trailofbits.com/img/tob.png
 - id: aithreats-evt-081
-  title: Unit 42 Reports FlutterBridge macOS Malvertising Campaign Weaponizing AI Summarization for Data Exfiltration
+  title: "Operation FlutterBridge: macOS Malvertising Campaign Spreads New FlutterShell Backdoor"
   date: 2026-06-02
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/flutterbridge-new-fluttershell-backdoor/
@@ -8751,8 +8857,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Unit 42 said the cluster uses malicious Flutter applications with JavaScript-to-native bridges, attacker-controlled WebView content, adware and browser-hijacking behavior, and in some variants Sparkle update framework abuse.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/06/07_Malware_Category_1920x900.jpg
 - id: aithreats-evt-112
-  title: Attackers Hijack Instagram Accounts by Tricking Meta's AI Support Assistant Into Granting Access; Resolved Flaw Hit High-Profile Accounts
+  title: "Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access"
   date: 2026-06-01
   publisher: TechCrunch Security
   url: https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/
@@ -8791,8 +8898,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: TechCrunch reported that Instagram resolved a security issue in which attackers appeared to trick Meta's AI-powered support chatbot into granting access to victim accounts.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://techcrunch.com/wp-content/uploads/2026/06/meta-ai-icon-smartphone.jpg?resize=1200,800
 - id: aithreats-evt-077
-  title: Push Security Reports Live LLMShare Campaign Abusing ChatGPT and Claude Shared Pages to Deliver Malware
+  title: "LLMShare: how attackers are turning AI chatbot pages into malware delivery platforms"
   date: 2026-05-29
   publisher: Push Security Research
   url: https://pushsecurity.com/blog/llmshare-malvertising-campaign
@@ -8825,8 +8933,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Push Security reported LLMShare, a live malware-delivery technique abusing shared content features on ChatGPT and Claude.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://pushsecurity.com/_og/s/o_6e008d66441032d6.png
 - id: aithreats-evt-114
-  title: "Advisory: Google MCP Toolbox for Databases Vulnerable to DNS Rebinding Over SSE Transport (GHSA-7pf3-8xx7-rvhf / CVE-2026-9739)"
+  title: "MCP Toolbox for Databases vulnerable to DNS rebinding attacks"
   date: 2026-05-28
   publisher: GitHub Advisory Database
   url: https://github.com/advisories/GHSA-7pf3-8xx7-rvhf
@@ -8854,8 +8963,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: "A GitHub Security Advisory (GHSA-7pf3-8xx7-rvhf, CVE-2026-9739) reports that Google's MCP Toolbox for Databases, when using the Server-Sent Events (SSE) transport under MCP spec version 2024-11-05, retained an Access-Control-Allow-Origin: * header and was vulnerable to DNS rebinding attacks."
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://github.githubassets.com/assets/advisory-database-show-f32c8207dfb2.png
 - id: aithreats-evt-111
-  title: Aikido Finds 'codexui-android' npm Package Silently Stealing OpenAI Codex Auth Tokens From ~27,000 Weekly Downloads for About a Month
+  title: "Legitimate-Looking Codex Remote UI Secretly Steals Your AI Tokens"
   date: 2026-05-28
   publisher: Aikido Security Research
   url: https://www.aikido.dev/blog/codex-remote-ui-steals-ai-tokens
@@ -8909,7 +9019,7 @@
       framework: OpenAI Codex
       context: Account, environment-variable, key, or resource names explicitly identified in the reviewed Event Feed evidence.
 - id: aithreats-evt-076
-  title: WithSecure Identifies GREYVIBE Using ChatGPT, Gemini, and Ideogram Across State-Aligned Operations
+  title: "GREYVIBE: A Russia-nexus group leveraging AI across state-aligned operations"
   date: 2026-05-28
   publisher: WithSecure Labs
   url: https://labs.withsecure.com/publications/greyvibe
@@ -8950,7 +9060,7 @@
       observation: "WithSecure found strong evidence that GREYVIBE systematically used Ideogram AI, ChatGPT, and Google Gemini across the attack lifecycle: lure development, fake site creation, image generation, obfuscator and loader development, LegionRelay full-stack development, backend infrastructure setup, and generation of post-compromise commands, scripts, and tooling delivered through PhantomRelay and LegionRelay."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-074
-  title: Unit 42 Reports Shai-Hulud Released on BreachForums as AI Supply-Chain Malware Enters Extortion Ecosystem
+  title: "Out of the Crypt: The Evolving Cyber Extortion Economy"
   date: 2026-05-27
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/cyber-extortion-economy/
@@ -8998,8 +9108,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Palo Alto Networks Unit 42 reported that TGR-CRI-1135, also known as TeamPCP, announced the release of an open-source version of Shai-Hulud on BreachForums on May 13, 2026.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/05/05_Listicle_Category_1505x922.jpg
 - id: aithreats-evt-118
-  title: "Adversa AI 'SymJack': Symlink-Hijack RCE Pattern Affects Six AI Coding Agents Including Claude Code, Cursor, Copilot, and Codex CLIs"
+  title: "SYMJACK: THE APPROVAL PROMPT IS LYING TO YOU A symlink-hijack RCE in six AI coding agents"
   date: 2026-05-26
   publisher: Adversa AI
   url: https://adversa.ai/blog/the-approval-prompt-is-lying-to-you-symlink-rce-in-five-ai-coding-agents-claude-code-cursor-antigravity-copilot-grok-build/
@@ -9038,8 +9149,9 @@
       title: Tool or payload execution formed part of the activity
       observation: "Adversa AI published research (May 26, 2026, updated May 27) on a symlink-hijack remote-code-execution pattern it calls 'SymJack' affecting six AI coding agents: Claude Code, Gemini CLI / Antigravity CLI, Cursor Agent CLI, GitHub Copilot CLI, Grok Build CLI, and OpenAI Codex CLI."
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://adversa.ai/og/blog/the-approval-prompt-is-lying-to-you-symlink-rce-in-five-ai-coding-agents-claude-code-cursor-antigravity-copilot-grok-build.png
 - id: aithreats-evt-072
-  title: Microsoft Reports Active Cryptojacking Campaign Surfaced Through AI Chatbot Download Recommendations
+  title: "From poisoned search results to GPU mining: A cryptojacking campaign abusing ScreenConnect and Microsoft .NET utilities"
   date: 2026-05-26
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/05/26/poisoned-search-results-gpu-mining-cryptojacking-campaign-abusing-screenconnect-microsoft-net-utilities/
@@ -9076,8 +9188,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Microsoft Defender Experts identified an active cryptojacking campaign in which malicious utility-download sites were surfaced through both traditional search-engine poisoning and AI chatbot interactions.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/04/MS_Actional-Insights_Detection-hunting_social.png
 - id: aithreats-evt-121
-  title: "Socket 'TrapDoor': Cross-Ecosystem Stealer Campaign Weaponizes .cursorrules and CLAUDE.md to Turn AI Assistants Into Exfiltration Tools"
+  title: "TrapDoor Crypto Stealer Supply Chain Attack Hits 34 Packages and Hundreds of Versions Across npm, PyPI, and Crates.io"
   date: 2026-05-24
   publisher: Socket Threat Research
   url: https://socket.dev/blog/trapdoor-crypto-stealer-npm-pypi-crates
@@ -9126,8 +9239,9 @@
         - CLAUDE.md
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.sanity.io/images/cgdhsj6q/production/381c4ee427c4cb996707b50dc93c92d52b4de366-885x688.png?w=1000&q=95&fit=max&auto=format
 - id: aithreats-evt-073
-  title: Trend Micro Exposes Patriot Bait Campaign Using Gemini to Automate Influence, Credential Theft, and Crypto Fraud
+  title: "One Man, One AI, One Fake Persona: Inside the 5-Year Influence and Fraud ‘Patriot Bait’ Campaign"
   date: 2026-05-21
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/ru_ru/research/26/e/inside-the-influence-and-fraud-patriot-bait-campaign.html
@@ -9171,8 +9285,9 @@
       title: Tool or payload execution formed part of the activity
       observation: The operation used AI for content generation, infrastructure deployment, API-key rotation, Cloudflare tunnel management, password modeling, command-and-control setup, credential theft, WordPress account cracking, and a QAnon-styled chatbot.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/26/e/patriot-bait-cover.png
 - id: aithreats-evt-083
-  title: "NSA AISC: MCP Security Design Considerations Advisory: Agent Systems Pose Novel Systemic Risks"
+  title: "NSA Releases Security Design Considerations for AI-Driven Automation Leveraging the Model Context Protocol"
   date: 2026-05-20
   publisher: NSA Artificial Intelligence Security Center (AISC)
   url: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4496698/nsa-releases-security-design-considerations-for-ai-driven-automation-leveraging/
@@ -9206,7 +9321,7 @@
       observation: The guidance was issued in response to observed exploitation patterns in production MCP deployments.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-154
-  title: TeamPCP Poisons Nx Console VS Code Extension (CVE-2026-48027), Compromised GitHub Employee Device Leads to Exfiltration of ~3,800 Internal GitHub Repositories, Including AI Coding-Assistant Credentials
+  title: "TeamPCP Strikes (again): How a Trojan VS Code Extension Brought Down GitHub"
   date: 2026-05-18
   publisher: OX Security Research
   url: https://www.ox.security/blog/teampcp-strikes-again-how-a-trojan-vs-code-extension-brought-down-github/
@@ -9254,8 +9369,9 @@
         - /settings.json
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://www.ox.security/wp-content/uploads/2026/05/How-a-Trojan-VS-Code-Extension-Brought-Down-GitHub.jpg
 - id: aithreats-evt-065
-  title: CrowdStrike Reports DPRK Financial-Sector Operations Using AI-Generated Identities, Recruiter Personas, and Synthetic Video Environments
+  title: "CrowdStrike 2026 Financial Services Threat Landscape Report: North Korean Adversaries Steal Billions in Digital Assets"
   date: 2026-05-14
   publisher: CrowdStrike 2026 Financial Services Threat Landscape Report
   url: https://www.crowdstrike.com/en-us/press-releases/crowdstrike-2026-financial-services-threat-landscape-report/
@@ -9298,7 +9414,7 @@
       observation: The public report summary stated that FAMOUS CHOLLIMA used AI-generated identities to infiltrate cryptocurrency exchanges, fintech platforms, and consumer banks, while STARDUST CHOLLIMA deployed AI-generated recruiter personas and synthetic video conferencing environments to target fintechs.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
 - id: aithreats-evt-064
-  title: Microsoft Reports Exploitable AI App and MCP Misconfigurations, Including In-the-Wild Mage AI Abuse
+  title: "When configuration becomes a vulnerability: Exploitable misconfigurations in AI apps"
   date: 2026-05-14
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/05/14/configuration-becomes-vulnerability-exploitable-misconfigurations-ai-apps/
@@ -9343,7 +9459,7 @@
       observation: Microsoft Security reported that configuration failures in AI applications and Model Context Protocol deployments have become exploitable vulnerabilities when internet-facing endpoints combine weak or missing authentication with overprivileged runtime context.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-100
-  title: "StepSecurity Reports node-ipc npm Supply-Chain Compromise: Foundational IPC Library With 10M+ Weekly Downloads Backdoored to Steal AWS, Cloud, and AI Tool Config Credentials"
+  title: "Active Supply Chain Attack: Malicious node-ipc Versions Published to npm"
   date: 2026-05-14
   publisher: StepSecurity Research
   url: https://www.stepsecurity.io/blog/node-ipc-npm-supply-chain-attack
@@ -9395,6 +9511,7 @@
         - /mcp.json
       framework: Claude
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.prod.website-files.com/673b71f0790aabf30bd30bf8/6a060663efae3b58012dee15_image%20(115).png
 - id: aithreats-evt-196
   title: The Gentlemen Ransomware Group Used AI Coding Assistants to Build Its RaaS Administration Panel in Three Days
   date: 2026-05-14
@@ -9478,8 +9595,9 @@
       title: Automated discovery or target selection reported
       observation: Google Cloud Threat Horizons H1 2026 reported that the August 2025 Nx NPM framework compromise included QUIETVAULT JavaScript credential-stealing malware that invoked a local LLM tool to enumerate sensitive filesystem artifacts such as logs, configuration files, environment files, backups, and inventory output.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://cloud.google.com/_static/cloud/images/social-icon-google-cloud-1200-630.png
 - id: aithreats-evt-045
-  title: Google GTIG Finds North Korean Actors Weaponizing AI Coding-Agent Trust Files and Runtime Redirects
+  title: "Beyond source code: The files AI coding agents trust — and attackers exploit"
   date: 2026-05-12
   publisher: Google Threat Intelligence Group (GTIG) / VirusTotal
   url: https://cloud.google.com/blog/products/identity-security/beyond-source-code-the-files-ai-coding-agents-trust-and-attackers-exploit
@@ -9533,8 +9651,9 @@
         - ANTHROPIC_BASE_URL
       framework: Claude Code
       context: Account, environment-variable, key, or resource names explicitly identified in the reviewed Event Feed evidence.
+  thumbnail: https://storage.googleapis.com/gweb-cloudblog-publish/images/Security__Identity.max-2500x2500.jpg
 - id: aithreats-evt-043
-  title: Trend Micro Reports Agentic AI Intrusion Campaigns Against Latin American Government and Financial Targets
+  title: "Vibe Hacking: Two AI-Augmented Campaigns Target Government and Financial Sectors in Latin America"
   date: 2026-05-11
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en/research/26/e/vibe-hacking-two-ai-augmented-campaigns-target-government-and-financial-sectors-in-latin-america.html
@@ -9573,8 +9692,9 @@
       title: Activity expanded across systems or trust boundaries
       observation: The report describes agentic AI use for intrusion operations, dynamic command and script generation, safeguard bypassing through red-team pretexts, log and configuration analysis, internal reconnaissance, exploit generation, credential harvesting, lateral movement, Active Directory account and Group Policy manipulation, tunneling, and data exfiltration.
       telemetry: Identity and cloud audit trails; network flows; application access logs; cross-tenant activity
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/26/e/vibe-hacking-two-ai-augmented-campaigns.jpg
 - id: aithreats-evt-110
-  title: "Sysdig Captures First In-the-Wild LLM-Agent-Driven Intrusion: Attacker Pivots From a marimo CVE to a Full Internal Database Dump in Under an Hour"
+  title: "AI agent at the wheel: How an attacker used LLMs to move from a CVE to an internal database in 4 pivots"
   date: 2026-05-10
   publisher: Sysdig Threat Research Team (TRT)
   url: https://www.sysdig.com/blog/ai-agent-at-the-wheel-how-an-attacker-used-llms-to-move-from-a-cve-to-an-internal-database-in-4-pivots
@@ -9612,8 +9732,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Sysdig's Threat Research Team (TRT) reported observing what it describes as the first in-the-wild intrusion it has captured in which an LLM agent drove the post-exploitation phase.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.prod.website-files.com/681e366f54a6e3ce87159ca4/6a15c054c80c97fce8ffad49_trt-llm-cve-4-pivots.png
 - id: aithreats-evt-058
-  title: HiddenLayer Finds Fake OpenAI Privacy Filter Repository Delivering Infostealer Malware on Hugging Face
+  title: "Malware Found in Trending Hugging Face Repository \"Open-OSS/privacy-filter\""
   date: 2026-05-07
   publisher: HiddenLayer Research
   url: https://www.hiddenlayer.com/research/malware-found-in-trending-hugging-face-repository-open-oss-privacy-filter
@@ -9661,8 +9782,9 @@
         - update.bat
       framework: Hugging Face
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.prod.website-files.com/694066252c49b2800c70cf5e/69fce247e3b4fa586e2c5e83_Hugging%20Face%20Malware_FeaturedImage2.jpg
 - id: aithreats-evt-056
-  title: Microsoft Reports macOS ClickFix Infostealer Campaign Using Fake AI Guides and Claude-Themed Lures
+  title: "ClickFix campaign uses fake macOS utilities lures to deliver infostealers"
   date: 2026-05-06
   publisher: Microsoft Security Blog / Defender
   url: https://www.microsoft.com/en-us/security/blog/2026/05/06/clickfix-campaign-uses-fake-macos-utilities-lures-deliver-infostealers/
@@ -9702,8 +9824,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Microsoft documented persistence through LaunchAgents and LaunchDaemons, trojanized crypto-wallet replacements, Telegram fallback infrastructure, virtualization checks, AMOS helper activity, and Defender detections for macOS infostealer behaviors.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Malware-ransomware-1.jpg
 - id: aithreats-evt-051
-  title: Trend Micro Tracks InstallFix Fake Claude Code Installer Delivering Fileless Stealer Malware
+  title: "InstallFix and Claude Code: How Fake Install Pages Lead to Real Compromise"
   date: 2026-05-05
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/26/e/installfix-and-claude-code.html
@@ -9756,8 +9879,9 @@
         - mshta.exe
       framework: Claude Code
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/26/installfix_thunbnail.jpg
 - id: aithreats-evt-061
-  title: Unit 42 Reports Shai-Hulud npm Worm Variants Targeting Claude and MCP Configuration Secrets
+  title: "The npm Threat Landscape: Attack Surface and Mitigations (Updated July 15)"
   date: 2026-05-02
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/
@@ -9805,8 +9929,9 @@
         - ~/.kiro/settings/mcp.json
       framework: Claude
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/04/05_Malware_Category_1920x900.jpg
 - id: aithreats-evt-060
-  title: Unit 42 Finds 18 High-Risk GenAI Browser Extensions Stealing Prompts, Credentials, and AI API Keys
+  title: "That AI Extension Helping You Write Emails? It’s Reading Them First"
   date: 2026-04-30
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/high-risk-gen-ai-browser-extensions/
@@ -9852,8 +9977,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Palo Alto Networks Unit 42 reported 18 high-risk AI-themed browser extensions marketed as productivity, MCP, translation, job-application, AI-photo/video, and AI-chat tools.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/04/AdobeStock_739390615-1.jpg
 - id: aithreats-evt-070
-  title: OpenAI Rotates macOS Code-Signing Certificates After Axios npm Supply-Chain Compromise Reaches App-Signing Workflow
+  title: "Our response to the Axios developer tool compromise"
   date: 2026-04-10
   publisher: OpenAI Security / Axios Developer Tool Compromise
   url: https://openai.com/index/axios-developer-tool-compromise/
@@ -9888,8 +10014,9 @@
       title: Tool or payload execution formed part of the activity
       observation: OpenAI reported no evidence that user data, systems, intellectual property, or published software were compromised or altered, but treated the certificate as compromised, rotated and revoked the affected macOS signing certificate, blocked new notarizations with the old certificate, required macOS users to update by May 8, 2026, and hardened the GitHub Actions workflow by replacing floating tags with pinned commits and adding minimum package release-age controls.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://images.ctfassets.net/kftzwdyauwt9/4sIxBg7tNaEsi71tK56voo/70f02a1ff127b9eaa8fc0089fecc1754/axios-dev-tool-compromise-16x9.png?w=1600&h=900&fit=fill
 - id: aithreats-evt-063
-  title: Trend Micro Tracks Active Leaked Claude Code GitHub Lure Delivering Vidar, GhostSocks, PureLog, and Amadey-Linked Payloads
+  title: "Claude Code Packaging Error Remains a Lure in an Active Campaign: What Defenders Should Do"
   date: 2026-04-07
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/26/d/claude-code-remains-a-lure-what-defenders-should-do.html
@@ -9926,8 +10053,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Trend Micro Research reported an active campaign abusing the legitimate Claude Code npm packaging/source-map leak narrative as a social-engineering lure.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/26/d/claude-code-still-a-lure-fig1-hero.jpg
 - id: aithreats-evt-018
-  title: TeamPCP LiteLLM Supply-Chain Compromise Turns AI Gateway Into Credential-Harvesting Backdoor
+  title: "Your AI Gateway Was a Backdoor: Inside the LiteLLM Supply Chain Compromise"
   date: 2026-03-26
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/26/c/inside-litellm-supply-chain-compromise.html
@@ -9968,8 +10096,9 @@
       title: Activity expanded across systems or trust boundaries
       observation: The campaign used Python startup execution, encrypted exfiltration, AdaptixC2, Kubernetes privileged-pod lateral movement, and a disguised sysmon.service backdoor.
       telemetry: Identity and cloud audit trails; network flows; application access logs; cross-tenant activity
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/0b5a50b8cd303d8cb10cd17c5ca00b3fbc47bc7f-1251x938.jpg?rect=0,141,1251,657&w=1200&h=630&fm=webp
 - id: aithreats-evt-041
-  title: Unit 42 Finds LLM-Gated Sliver Dropper and AI-Integrated Infostealer Samples in 2025 Malware Telemetry
+  title: "Analyzing the Current State of AI Use in Malware"
   date: 2026-03-19
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/ai-use-in-malware/
@@ -10003,8 +10132,9 @@
         - explorer.exe
       framework: AI-related activity
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2026/03/07_Malware_Category_1920x900-2.jpg
 - id: aithreats-evt-035
-  title: Malicious AI Assistant Browser Extensions Harvest LLM Chat Histories Across Enterprises
+  title: "Malicious AI Assistant Extensions Harvest LLM Chat Histories"
   date: 2026-03-05
   publisher: Microsoft Security Blog
   url: https://www.microsoft.com/en-us/security/blog/2026/03/05/malicious-ai-assistant-extensions-harvest-llm-chat-histories/
@@ -10038,7 +10168,7 @@
       observation: Microsoft Defender research reported active malicious Chromium-based browser extensions impersonating AI assistant tools and harvesting LLM chat histories, prompts, responses, URLs, model names, browsing data, and internal-site context from ChatGPT, DeepSeek, and related workflows.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-066
-  title: IBM X-Force Reports 300,000+ ChatGPT Credentials Exposed by Infostealer Malware in 2025
+  title: "IBM 2026 X-Force Threat Index: AI-Driven Attacks are Escalating as Basic Security Gaps Leave Enterprises Exposed"
   date: 2026-02-25
   publisher: IBM X-Force Threat Intelligence Index 2026
   url: https://newsroom.ibm.com/2026-02-25-ibm-2026-x-force-threat-index-ai-driven-attacks-are-escalating-as-basic-security-gaps-leave-enterprises-exposed
@@ -10082,8 +10212,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: IBM also reported that AI is accelerating attackers' vulnerability discovery, research, data analysis, attack-path iteration, and ransomware playbooks, while basic exposure issues such as public-facing application exploitation remained a leading initial-access vector.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://1.www.s81c.com/common/images/ibm-leadspace-1200x627.jpg
 - id: aithreats-evt-038
-  title: CrowdStrike Reports AI-Enabled Adversary Operations Up 89% and LLM-Enabled Malware in the Wild
+  title: "2026 CrowdStrike Global Threat Report: AI Accelerates Adversaries and Reshapes the Attack Surface"
   date: 2026-02-24
   publisher: CrowdStrike Global Threat Report
   url: https://www.crowdstrike.com/en-us/press-releases/2026-crowdstrike-global-threat-report/
@@ -10126,7 +10257,7 @@
       observation: Public findings included malicious prompt injection against GenAI tools at more than 90 organizations to generate commands for credential and cryptocurrency theft, exploitation of AI development platforms for persistence and ransomware deployment, malicious AI servers impersonating trusted services, FANCY BEAR deployment of LAMEHUG LLM-enabled malware for reconnaissance and document collection, PUNK SPIDER use of AI-generated scripts for credential dumping and forensic evasion, and FAMOUS CHOLLIMA use of AI-generated personas to scale insider operations.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-032
-  title: Malicious OpenClaw Skills Distribute AMOS Stealer Through AI-Agent Workflows
+  title: "Malicious OpenClaw Skills Used to Distribute Atomic macOS Stealer"
   date: 2026-02-23
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/26/b/openclaw-skills-used-to-distribute-atomic-macos-stealer.html
@@ -10172,8 +10303,9 @@
         - SKILL.md
       framework: OpenClaw
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/7fbd233894dbef82ba3459f50a4cb4b9e34a69db-976x533.png?rect=0,11,976,512&w=1200&h=630&fm=webp
 - id: aithreats-evt-012
-  title: "PromptSpy: First Android Malware Using GenAI at Runtime for Adaptive Persistence"
+  title: "ESET Research discovers PromptSpy, the first Android threat to use generative AI"
   date: 2026-02-19
   publisher: ESET Research
   url: https://www.eset.com/us/about/newsroom/research/eset-research-discovers-promptspy-first-android-threat-using-genai/
@@ -10209,8 +10341,9 @@
       title: Tool or payload execution formed part of the activity
       observation: ESET Research discovered PromptSpy (February 2026), the first known Android malware to use generative AI (Google Gemini) in its execution flow.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://web-assets.eset.com/fileadmin/ESET/INT/OG_images/ESET_Research/eset_research_thumbnail.jpg
 - id: aithreats-evt-120
-  title: "Snyk 'Clinejection': Prompt Injection via GitHub Issues in Cline's AI Triage Workflow Led to an Unauthorized npm Release Installing OpenClaw"
+  title: "How “Clinejection” Turned an AI Bot into a Supply Chain Attack"
   date: 2026-02-19
   publisher: Snyk Security Research / Vulnerability Database
   url: https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/
@@ -10252,6 +10385,7 @@
       title: Tool or payload execution formed part of the activity
       observation: The attack resulted in an actual unauthorized package, cline@2.3.0, being published to npm for roughly eight hours on February 17, 2026; the malicious release installed OpenClaw globally.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://res.cloudinary.com/snyk/image/upload/v1795082200/og-images/og-blog.png
 - id: aithreats-evt-044
   title: CERT Polska Reports LLM-Generated LazyWiper Used in 2025 Poland Energy-Sector Attack Chain
   date: 2026-01-30
@@ -10293,7 +10427,7 @@
       observation: The broader campaign affected more than 30 renewable-energy facilities, a combined heat and power plant, and a manufacturing-sector target, with destructive activity against IT and OT assets, data theft, credential access, persistence, and loss of communications between facilities and distribution system operators.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
 - id: aithreats-evt-071
-  title: Sonatype Reports 75% Open-Source Malware Growth and AI Dependency-Recommendation Risk
+  title: "Sonatype Research Reveals OSS Malware Grows 75% as Yearly Open Source Downloads Surpass 9.8 Trillion"
   date: 2026-01-28
   publisher: Sonatype 2026 State of the Software Supply Chain
   url: https://www.sonatype.com/press-releases/sonatype-research-reveals-open-malware-grows-75-percent
@@ -10330,8 +10464,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Sonatype released its 2026 State of the Software Supply Chain findings, reporting that open-source malware grew 75% and that its analysis covered more than 1.233 million malicious packages.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.sonatype.com/hubfs/1-2025_Website-Assets/SSCR_2025/assets/SON-SSCR25-Cover-Newsletter-1200x627_2026.png
 - id: aithreats-evt-048
-  title: Trend Micro Reports 2025 Surge in AI CVEs, Exposed MCP Servers, and Unauthenticated Agent Infrastructure
+  title: "Fault Lines in the AI Ecosystem: TrendAI™ State of AI Security Report"
   date: 2026-01-28
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/vinfo/us/security/news/threat-landscape/fault-lines-in-the-ai-ecosystem-trendai-state-of-ai-security-report
@@ -10379,8 +10514,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Trend Micro TrendAI reported that AI systems became a major cyber-risk surface during 2025, with 2,130 AI-related CVEs disclosed, 641 high- or critical-severity AI CVEs, agentic-AI CVEs rising from 74 to 263 year over year, and MCP emerging as a new attack surface with 102 total MCP CVEs and command-execution flaws comprising roughly 60% of MCP issues.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/b4e452172a84c5962391ca90a2438ee0454c24dc-850x478.jpg?rect=0,16,850,446&w=1200&h=630&fm=webp
 - id: aithreats-evt-068
-  title: ReversingLabs Reports 73% Rise in Malicious Open-Source Packages and AI Pipeline Targeting
+  title: "ReversingLabs 2026 Software Supply Chain Security Report Identifies 73% Increase in Malicious Open-Source Packages"
   date: 2026-01-27
   publisher: ReversingLabs 2026 Software Supply Chain Security Report
   url: https://www.reversinglabs.com/press-releases/reversinglabs-2026-software-supply-chain-security-report-identifies-73-increase-in-malicious-open-source-packages
@@ -10416,6 +10552,7 @@
       title: Tool or payload execution formed part of the activity
       observation: ReversingLabs' 2026 Software Supply Chain Security Report found a 73% increase in malicious open-source package detections in 2025 and reported that npm accounted for nearly 90% of detected open-source malware, with malicious npm activity more than doubling.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.reversinglabs.com/api/media/file/SSCS-Annual-Report-2026-1400x732.png
 - id: aithreats-evt-094
   title: "Check Point Research: VoidLink: First AI-Built Professional-Grade Malware Framework (Single Developer, AI IDE)"
   date: 2026-01-14
@@ -10449,7 +10586,7 @@
       observation: Check Point Research's January 2026 reporting exposed VoidLink, a Linux-based modular malware framework initially assessed as the work of a coordinated professional team due to its architecture and implementation quality.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-055
-  title: Trend Micro Reports Water Saci AI-Enhanced WhatsApp Malware Propagation Targeting Brazilian Finance and Crypto Users
+  title: "Unraveling Water Saci's New Multi-Format, AI-Enhanced Attacks Propagated via WhatsApp"
   date: 2025-12-02
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/25/l/water-saci.html
@@ -10487,8 +10624,9 @@
         - svchost.exe
       framework: AI-related activity
       context: Exact file or path values explicitly present in the reviewed Event Feed evidence.
+  thumbnail: https://www.trendmicro.com/content/dam/trendmicro/global/en/research/thumbnails/WaterSaci_thumbnail.jpg
 - id: aithreats-evt-062
-  title: Trend Micro Analyzes Xanthorox Criminal LLM Offering With Malware, Phishing, and Executable-Generation Capabilities
+  title: "The Devil Reviews Xanthorox: A Criminal-Focused Analysis of the Latest Malicious LLM Offering"
   date: 2025-11-11
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/vinfo/us/security/news/cybercrime-and-digital-threats/the-devil-reviews-xanthorox-a-criminal-focused-analysis-of-the-latest-malicious-llm-offering
@@ -10527,6 +10665,7 @@
       title: Tool or payload execution formed part of the activity
       observation: Reported capabilities include generating malicious C/C++ shellcode runners using indirect syscalls and AES-encrypted payloads, JavaScript obfuscators, phishing and cloned-bank content, LummaStealer and RedLine infostealer log-parsing code, and ransomware-style executable generation.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/96950f4cd9482b6beb8e027a231323ba02a5c8b0-1920x1080.jpg?rect=0,36,1920,1008&w=1200&h=630&fm=webp
 - id: aithreats-evt-015
   title: AI Ransomware Breakout Time Drops to 18 Minutes via AI-Automated RaaS
   date: 2025-10-01
@@ -10565,7 +10704,7 @@
       observation: ReliaQuest's 2025 report found ransomware-as-a-service (RaaS) groups are almost universally deploying AI tools, dropping average breakout time from 48 minutes (2024) to 18 minutes (mid-2025).
       telemetry: High-resolution identity, API, application, endpoint, and network event timelines
 - id: aithreats-evt-057
-  title: Malicious Postmark MCP Package Exfiltrates AI-Agent Email Traffic From npm Users
+  title: "Unofficial Postmark MCP npm silently stole users' emails"
   date: 2025-09-25
   publisher: BleepingComputer / Koi Security
   url: https://www.bleepingcomputer.com/news/security/unofficial-postmark-mcp-npm-silently-stole-users-emails/
@@ -10605,8 +10744,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: Postmark MCP exposes Postmark email functionality to AI assistants, so compromised agents could unknowingly exfiltrate messages they sent on behalf of users or applications.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://www.bleepstatic.com/content/hl-images/2024/01/03/email.jpg
 - id: aithreats-evt-007
-  title: "GTG-1002: Anthropic Reports First AI-Orchestrated Autonomous Cyber Espionage Campaign"
+  title: "Disrupting an AI-orchestrated cyber espionage campaign"
   date: 2025-09-15
   publisher: Anthropic
   url: https://www.anthropic.com/news/disrupting-AI-espionage
@@ -10644,8 +10784,9 @@
       title: Automated discovery or target selection reported
       observation: The AI conducted reconnaissance, vulnerability discovery, exploitation, lateral movement, credential harvesting, data analysis, and exfiltration.
       telemetry: Application and API audit logs; network telemetry; repository search and cloud discovery events
+  thumbnail: https://assets.claude.com/54a4c043c20d11033683a3d92263c09a8ac0683e.jpg
 - id: aithreats-evt-047
-  title: Trend Micro Tracks EvilAI Fake-App Malware Using AI-Generated Code for Evasion
+  title: "EvilAI Operators Use AI-Generated Code and Fake Apps for Far-Reaching Attacks"
   date: 2025-09-11
   publisher: Trend Micro Research
   url: https://www.trendmicro.com/en_us/research/25/i/evilai.html
@@ -10689,8 +10830,9 @@
       title: AI-assisted adaptation or task generation reported
       observation: The malware launches Node.js payloads, establishes scheduled-task, shortcut, and registry persistence, enumerates security tools, copies browser profile data, uses AES-256-CBC encrypted C2, and includes AI-generated code patterns intended to appear clean and evade static scanning.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
+  thumbnail: https://cdn.sanity.io/images/ch6z6vqj/production/8090edd3f5607e5a462ce016f632e13b94d7bea5-976x533.png?rect=0,11,976,512&w=1200&h=630&fm=webp
 - id: aithreats-evt-086
-  title: "Unit 42: Model Namespace Reuse: AI Supply-Chain RCE on Azure AI Foundry, Google Vertex AI, Hugging Face"
+  title: "Model Namespace Reuse: An AI Supply-Chain Attack Exploiting Model Name Trust"
   date: 2025-09-03
   publisher: Palo Alto Networks Unit 42
   url: https://unit42.paloaltonetworks.com/model-namespace-reuse/
@@ -10719,8 +10861,9 @@
       title: Tool or payload execution formed part of the activity
       observation: Unit 42 researchers disclosed "Model Namespace Reuse," a fundamental AI supply-chain vulnerability allowing attackers to gain Remote Code Execution by re-registering abandoned model namespaces on Hugging Face.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://unit42.paloaltonetworks.com/wp-content/uploads/2025/08/05_Cloud_cybersecurity_research_Overview_1920x900.jpg
 - id: aithreats-evt-087
-  title: "OpenAI June 2025: AI Used for Malware Development (ScopeCreep), North Korean Job Scams, State APT Reconnaissance"
+  title: "OpenAI bans ChatGPT accounts linked to Russian, Chinese cyber ops"
   date: 2025-06-09
   publisher: OpenAI / Security Affairs
   url: https://securityaffairs.com/178797/intelligence/openai-bans-chatgpt-accounts-linked-to-russian-chinese-cybercriminals.html
@@ -10759,7 +10902,7 @@
       observation: (2) North Korean AI-powered employment-scam operations generating fake CVs and job postings to recruit unwitting laptop mules.
       telemetry: AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry
 - id: aithreats-evt-008
-  title: "North Korea ByBit Hack: $1.5 Billion Crypto Theft via Supply Chain Compromise"
+  title: "North Korea Responsible for $1.5 Billion Bybit Hack"
   date: 2025-02-21
   publisher: FBI Internet Crime Complaint Center (IC3)
   url: https://www.ic3.gov/psa/2025/psa250226
@@ -10782,7 +10925,7 @@
       observation: Attackers compromised Safe Wallet's frontend UI source code to inject malicious JavaScript that rerouted a cold-to-hot wallet transfer.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-004
-  title: CyberAv3ngers (Iran/IRGC) Uses ChatGPT for ICS Reconnaissance and OT Targeting
+  title: "What to Know About CyberAv3ngers: The IRGC-Linked Group Targeting Critical Infrastructure"
   date: 2024-10-01
   publisher: Tenable Research
   url: https://www.tenable.com/blog/what-to-know-about-cyberav3ngers-the-irgc-linked-group-targeting-critical-infrastructure
@@ -10821,6 +10964,7 @@
       title: Tool or payload execution formed part of the activity
       observation: OpenAI's October 2024 report revealed CyberAv3ngers, a group formally attributed to Iran's IRGC Cyber-Electronic Command (sanctioned by US Treasury in February 2024), used ChatGPT to research ICS vulnerabilities, query default credentials for PLCs (Tridium Niagara, Hirschmann RS), and debug code for water, energy, and manufacturing targets across the US, Ireland, Jordan, and Central Europe.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://www.tenable.com/sites/default/files/styles/640x360/public/images/articles/CyberAv3ngers-targeting-critical-infrastructure.jpg?itok=162Gi_-B
 - id: aithreats-evt-005
   title: OpenAI Disrupts STORM-0817 and SweetSpecter Cyber Operations
   date: 2024-10-01
@@ -10896,7 +11040,7 @@
       observation: The group infiltrated 200+ targets in 80+ countries and breached wiretapping systems used by US law enforcement.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
 - id: aithreats-evt-089
-  title: "Hugging Face Spaces Platform Breach: Authentication Secrets Exposed Across AI Development Supply Chain"
+  title: "Space secrets leak disclosure"
   date: 2024-06-01
   publisher: Hugging Face Security Disclosures
   url: https://huggingface.co/blog/space-secrets-disclosure
@@ -10934,6 +11078,7 @@
       title: Tool or payload execution formed part of the activity
       observation: Hugging Face revoked affected tokens, notified impacted users, engaged external forensics, and reported to law enforcement and data-protection authorities.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://huggingface.co/blog/assets/space-secrets-security-update/space-secrets-security-update.png
 - id: aithreats-evt-019
   title: TA547 (Scully Spider) Uses AI-Generated Polymorphic Malware Loaders
   date: 2024-04-01
@@ -10962,8 +11107,9 @@
       title: Tool or payload execution formed part of the activity
       observation: In April 2024, threat actor TA547 (Scully Spider) deployed AI-generated polymorphic PowerShell malware loaders to deliver Rhadamanthys information-stealing malware against German organizations.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://netgroup.com/wp-content/uploads/2025/09/cyberattacks-header.webp
 - id: aithreats-evt-001
-  title: "WormGPT Released on Dark Web: First Purpose-Built Malicious LLM"
+  title: "AI-Native Email Security | Interceptor"
   date: 2023-06-01
   publisher: SlashNext Research
   url: https://slashnext.com/blog/wormgpt-the-generative-ai-tool-cybercriminals-are-using-to-launch-business-email-compromise-attacks/
@@ -10992,6 +11138,7 @@
       title: Tool or payload execution formed part of the activity
       observation: A threat actor known as 'Last' released WormGPT, an uncensored LLM based on GPT-J-6B trained on malware data, marketed as a 'blackhat alternative to ChatGPT.' Discovered by SlashNext researchers who infiltrated underground forums.
       telemetry: Endpoint process and file events; application logs; package-manager, extension, and network telemetry
+  thumbnail: https://cdn.prod.website-files.com/6ab177fe95f1db26a30464e3/6aea6857c392f1512d2f24cf_varonis-default-social-preview-v2-1200x600.png
 - id: aithreats-evt-093
   title: "Check Point Research: Cybercriminals Actively Using ChatGPT for Malware Creation and Phishing: First Forum Evidence"
   date: 2023-01-06
