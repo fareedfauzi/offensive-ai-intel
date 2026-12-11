@@ -1,10 +1,8 @@
 ---
-import { monthId, monthSpan, shortMonth, yearOf } from '../lib/month-groups';
+import { monthId, shortMonth, yearOf } from '../lib/month-groups';
 const { months } = Astro.props as { months: { key: string; count: number }[] };
-const counts = new Map(months.map(({ key, count }) => [key, count]));
-// Every month between the oldest and newest entry, so gaps show on the spine.
-const span = monthSpan(months.map(({ key }) => key));
-const years = [...new Set(span.map(yearOf))].reverse();
+const populatedMonths = months.filter(({ count }) => count > 0).sort((a, b) => b.key.localeCompare(a.key));
+const years = [...new Set(populatedMonths.map(({ key }) => yearOf(key)))];
 ---
 <nav class="month-timeline" aria-label="Timeline by month" data-month-nav>
   <p class="timeline-heading">Timeline</p>
@@ -12,13 +10,12 @@ const years = [...new Set(span.map(yearOf))].reverse();
     <section class="timeline-year" data-year-block={year}>
       <p class="timeline-year-label">{year}</p>
       <ol class="timeline-months">
-        {span.filter((key) => yearOf(key) === year).reverse().map((key) => (
+        {populatedMonths.filter(({ key }) => yearOf(key) === year).map(({ key, count }) => (
           <li class="timeline-node">
-            <a href={`#${monthId(key)}`} data-month={key} data-empty={counts.get(key) ? undefined : 'true'}
-              aria-disabled={counts.get(key) ? undefined : 'true'}>
+            <a href={`#${monthId(key)}`} data-month={key}>
               <span class="timeline-dot" aria-hidden="true"></span>
               <span class="timeline-label">{shortMonth(key)}</span>
-              <span class="timeline-count" data-month-count>{counts.get(key) ?? 0}</span>
+              <span class="timeline-count" data-month-count>{count}</span>
             </a>
           </li>
         ))}

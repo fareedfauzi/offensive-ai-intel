@@ -27,8 +27,10 @@ if (nav && list) {
   function markCurrent(key: string) {
     for (const link of links) {
       if (link.dataset.month === key) {
-        link.setAttribute('aria-current', 'true');
-        reveal(link);
+        if (!link.hasAttribute('aria-current')) {
+          link.setAttribute('aria-current', 'true');
+          reveal(link);
+        }
       } else {
         link.removeAttribute('aria-current');
       }
@@ -39,21 +41,17 @@ if (nav && list) {
     for (const link of links) {
       const count = visibleCount(link.dataset.month ?? '');
       link.querySelector('[data-month-count]')!.textContent = String(count);
-      if (count) link.removeAttribute('data-empty');
-      else link.setAttribute('data-empty', 'true');
-      link.setAttribute('aria-disabled', String(!count));
+      const node = link.closest<HTMLElement>('.timeline-node');
+      if (node) node.hidden = count === 0;
     }
     for (const block of blocks) {
-      block.hidden = ![...block.querySelectorAll<HTMLElement>('[data-month]')].some((link) => !link.hasAttribute('data-empty'));
+      block.hidden = !block.querySelector('.timeline-node:not([hidden])');
     }
+    nav!.hidden = blocks.every((block) => block.hidden);
   }
 
   for (const link of links) {
-    link.addEventListener('click', (event) => {
-      if (link.hasAttribute('data-empty')) {
-        event.preventDefault();
-        return;
-      }
+    link.addEventListener('click', () => {
       markCurrent(link.dataset.month ?? '');
     });
   }
@@ -74,7 +72,7 @@ if (nav && list) {
 
   function markTop() {
     const top = list!.querySelector<HTMLElement>('.article-month:not([hidden])');
-    if (top) markCurrent((top.getAttribute('aria-labelledby') ?? '').replace(/^month-/, ''));
+    markCurrent((top?.getAttribute('aria-labelledby') ?? '').replace(/^month-/, ''));
   }
 
   addEventListener('scroll', () => {
@@ -83,7 +81,9 @@ if (nav && list) {
 
   list.addEventListener('list:update', () => {
     sync();
-    if (links.find((link) => link.getAttribute('aria-current') === 'true')?.hasAttribute('data-empty')) markTop();
+    const current = nav.querySelector<HTMLElement>('.timeline-node:not([hidden]) [aria-current]');
+    if (current) reveal(current);
+    else markTop();
   });
   sync();
   markTop();
