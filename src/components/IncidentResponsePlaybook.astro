@@ -1,4 +1,5 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import {
   Activity, ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Cloud, Code2, Eye,
   FileSearch, GitBranch, Globe2, KeyRound, Network, PackageCheck, RefreshCcw, RotateCcw,
@@ -70,7 +71,7 @@ const telemetry = ['Application', 'Endpoint', 'Identity', 'Cloud', 'Internal net
           {id === 'ir-investigate' && <p class="ir-note">Ask what informed each change in behavior and which steps a person directed or an agent executed. <a href="#artifacts">Forensic artifact inventory</a></p>}
           {id === 'ir-eradicate' && <p class="ir-note"><a href="#defend">Defensive Minimalism and hardening</a></p>}
           {id === 'ir-learn' && <p class="ir-note"><a href="#threat-intelligence">Threat Intelligence</a> · <a href={path('detections/')}>Detection catalog</a> · <a href="#ir-prepare-tab">Update preparation</a></p>}
-          {!!references[index].length && <div class="ir-sources">{references[index].map(({ label: sourceLabel, original }) => <a href={original}>{sourceLabel}</a>)}</div>}
+          {!!references[index].length && <div class="ir-sources">{references[index].map(({ label: sourceLabel, original }) => <ExternalLink href={original} label={sourceLabel} />)}</div>}
         </article>;
       })}
     </div>

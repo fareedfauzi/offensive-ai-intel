@@ -1,11 +1,11 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import ArticleArtifacts from './ArticleArtifacts.astro';
 import ArticleIocs from './ArticleIocs.astro';
 import { networkIocsByArticle } from '../lib/network-iocs';
 import ArticleBehaviours from './ArticleBehaviours.astro';
 import RecentPublicationBadge from './RecentPublicationBadge.astro';
 import ResearchCardIntro from './ResearchCardIntro.astro';
-import Icon from './Icon.astro';
 import { categories, evidence, type Intelligence } from '../lib/schemas';
 import { groupByMonth, monthId } from '../lib/month-groups';
 import CountryFlag from './CountryFlag.astro';
@@ -43,15 +43,18 @@ const indicators = networkIocsByArticle(iocs);
               ...(article.artifacts ?? []).flatMap(({ values }) => values),
               categories[article.category], evidence[article.evidence_type]].join(' ')}
             data-fields={JSON.stringify(articleFields(article))}>
-            <div class="research-card-categories">
-              <RecentPublicationBadge date={article.date} />
-              <span data-category={article.category}>{categories[article.category]}</span>
-              <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
-              {article.source_access === 'private' && <span>Private report</span>}
+            <div class="ext-card-header article-card-header">
+              <div class="research-card-categories">
+                <RecentPublicationBadge date={article.date} />
+                <span data-category={article.category}>{categories[article.category]}</span>
+                <span class="article-evidence-label">{evidence[article.evidence_type]}</span>
+                {article.source_access === 'private' && <span>Private report</span>}
+              </div>
+              {article.url && <ExternalLink href={article.url} variant="icon" label={`Open article: ${article.title}`} />}
             </div>
             <ResearchCardIntro thumbnail={article.thumbnail}>
               <h3 class="record-title">{article.url
-                ? <a href={article.url}>{article.title} <Icon name="external" /></a>
+                ? <a href={article.url} target="_blank" rel="noopener noreferrer" data-external-title>{article.title}</a>
                 : article.title}</h3>
               <div class="meta">
                 <span>{article.publisher}</span>

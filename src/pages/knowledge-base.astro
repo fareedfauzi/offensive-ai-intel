@@ -1,4 +1,5 @@
 ---
+import ExternalLink from '../components/ExternalLink.astro';
 import ArticleArtifacts from '../components/ArticleArtifacts.astro';
 import ArticleIocs from '../components/ArticleIocs.astro';
 import { networkIocsByArticle } from '../lib/network-iocs';
@@ -13,7 +14,6 @@ import Filters from '../components/Filters.astro';
 import EditorialCategories from '../components/EditorialCategories.astro';
 import RecentPublicationBadge from '../components/RecentPublicationBadge.astro';
 import ResearchCardIntro from '../components/ResearchCardIntro.astro';
-import Icon from '../components/Icon.astro';
 import '../styles/research-library.css';
 import { articleFilterOptions } from '../lib/article-filter-options';
 import { countryName } from '../lib/countries';
@@ -103,7 +103,7 @@ const filters = [
             <footer class="research-card-footer">
               <span>{evidence[article.evidence_type]}</span>
               {article.url
-                ? <a href={article.url} aria-label={`Read original research: ${article.title}`}>Read research <Icon name="external" /></a>
+                ? <ExternalLink href={article.url} label="Read research" variant="button" aria-label={`Read original research: ${article.title}`} />
                 : <strong>Private report</strong>}
             </footer>
           </article>

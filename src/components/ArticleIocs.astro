@@ -1,19 +1,87 @@
 ---
+import ExternalLink from './ExternalLink.astro';
 import ReportDrawer from './ReportDrawer.astro';
-import NetworkIocEntry from './NetworkIocEntry.astro';
+import CopyButton from './CopyButton.astro';
+import { iocTypes } from '../lib/schemas';
 import type { Ioc } from '../lib/network-iocs';
 import type { Intelligence } from '../lib/schemas';
+import { dateLabel, defang } from '../lib/utils';
+import { linkDestination } from '../lib/link-destination';
 
 const { article, iocs } = Astro.props as { article: Intelligence['articles'][number]; iocs: Ioc[] };
+const shortDate = (value: string) =>
+  new Date(`${value.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
-<ReportDrawer id={'ioc-' + article.id} title="IOC" icon="globe" article={article}>
-  <ul class="report-iocs">
-    {iocs.map((ioc) => (
-      <li><NetworkIocEntry ioc={ioc}><a href={ioc.reference}>Indicator source</a></NetworkIocEntry></li>
-    ))}
-  </ul>
+<ReportDrawer id={'ioc-' + article.id} title="IOC" eyebrow="Indicators of compromise" icon="globe" size="large" article={article}>
+  <section class="ioc-modal-section">
+    <div class="detail-modal-table-frame">
+      <table class="detail-modal-table ioc-modal-table">
+        <thead>
+          <tr>
+            <th scope="col">Indicator</th>
+            <th scope="col">Type</th>
+            <th scope="col">Campaign</th>
+            <th scope="col">Date</th>
+            <th scope="col">Network</th>
+            <th scope="col">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {iocs.map((ioc) => <tr>
+            <td>
+              <div class="ioc-value-row">
+                <code>{defang(ioc.indicator, ioc.type)}</code>
+                <CopyButton value={ioc.indicator} label="Copy indicator" iconOnly />
+              </div>
+              {ioc.notes && <p class="detail-modal-cell-note">{ioc.notes}</p>}
+            </td>
+            <td class="detail-modal-cell-meta">{iocTypes[ioc.type]}</td>
+            <td class="detail-modal-cell-meta">{ioc.campaign ?? ioc.actor ?? '—'}</td>
+            <td class="detail-modal-cell-meta">
+              <span class="ioc-date">
+                <span>{ioc.first_seen ? 'First seen' : 'Added'}</span>
+                <time datetime={ioc.first_seen ?? ioc.date_added}>{shortDate(ioc.first_seen ?? ioc.date_added)}</time>
+              </span>
+            </td>
+            <td class="detail-modal-cell-meta">
+              {ioc.network ? <>
+                <strong>AS{ioc.network.asn}</strong> · {ioc.network.name}
+                <p class="detail-modal-cell-note">{ioc.network.basis === 'report' ? 'Network reported by source' : `RIPEstat routing lookup · ${dateLabel(ioc.network.checked_at)}`}</p>
+              </> : '—'}
+            </td>
+            <td><ExternalLink href={ioc.reference} label={linkDestination(ioc.reference).label || 'Indicator source'} /></td>
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="detail-modal-caption ioc-modal-note">Indicators are shown defanged. Copying yields the original value for pivoting.</p>
+  </section>
 </ReportDrawer>
 <style>
-  .report-iocs { display: grid; gap: .5rem; list-style: none; padding: 0; margin: .7rem 0; }
-  .report-iocs a { font-size: .8rem; }
+  .ioc-modal-section { padding-top: 1rem; }
+  .detail-modal-table.ioc-modal-table { table-layout: fixed; min-width: 44rem; }
+  .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 24%; }
+  .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 8%; }
+  .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 13%; }
+  .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 13%; }
+  .ioc-modal-table th:nth-child(5), .ioc-modal-table td:nth-child(5) { width: 26%; }
+  .ioc-modal-table th:nth-child(6), .ioc-modal-table td:nth-child(6) { width: 16%; }
+  .ioc-date { display: grid; gap: .1rem; }
+  .ioc-date > span { color: var(--muted); font: .66rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
+  .ioc-date time { font-variant-numeric: tabular-nums; }
+  @media (max-width: 560px) {
+    .detail-modal-table.ioc-modal-table { min-width: 48rem; }
+    .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 30%; }
+    .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 8%; }
+    .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 16%; }
+    .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 14%; }
+    .ioc-modal-table th:nth-child(5), .ioc-modal-table td:nth-child(5) { width: 17%; }
+    .ioc-modal-table th:nth-child(6), .ioc-modal-table td:nth-child(6) { width: 15%; }
+  }
+  .ioc-value-row { display: flex; align-items: start; gap: .4rem; }
+  .ioc-value-row code { min-width: 0; }
+  .ioc-value-row :global(.copy-control) { display: inline-flex; flex: none; }
+  .ioc-value-row :global(.copy-control button) { width: 1.8rem; height: 1.8rem; padding: 0; display: grid; place-items: center; font-size: .7rem; }
+  .ioc-modal-table strong { color: var(--text); }
+  .ioc-modal-note { margin-top: .6rem; }
 </style>

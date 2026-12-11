@@ -1,5 +1,5 @@
 ---
-import Icon from '../components/Icon.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import CopyButton from '../components/CopyButton.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
@@ -62,10 +62,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
             <footer class="catalog-actions">
               <CopyButton value={row.query} label="Copy query" iconOnly />
               {service && (
-                <a class="button" href={service.searchUrl(row.query)} target="_blank" rel="noopener noreferrer"
-                  aria-label={`Open query in ${row.platform} in a new tab`} title={`Open in ${row.platform}`}>
-                  <Icon name="external" />
-                </a>
+                <ExternalLink href={service.searchUrl(row.query)} variant="icon" label={`Open query in ${row.platform}`} />
               )}
             </footer>
           </article>
@@ -200,8 +197,9 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     padding: 0;
     font-size: .95rem;
   }
+  .catalog-actions :global(.ext-icon) { width: 2.25rem; height: 2.25rem; }
   .catalog-actions :global([data-copy-control] .button) { color: var(--accent); }
   @media (pointer: coarse) {
-    .catalog-actions :global(.button) { width: 2.75rem; min-height: 2.75rem; }
+    .catalog-actions :global(.button), .catalog-actions :global(.ext-icon) { width: 2.75rem; min-height: 2.75rem; }
   }
 </style>

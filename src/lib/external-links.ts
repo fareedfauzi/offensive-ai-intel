@@ -7,6 +7,8 @@ function openExternalLinkInNewTab(link: HTMLAnchorElement) {
   if (!destination || !['http:', 'https:'].includes(destination.protocol)) return;
   if (destination.origin === location.origin || destination.origin === site?.origin) return;
 
+  if (!link.classList.contains('ext-link')) link.classList.add('external-text');
+  if (!link.title && !link.hasAttribute('data-external-title')) link.title = 'Opens in a new tab';
   link.target = '_blank';
   link.relList.add('noopener', 'noreferrer');
 }
@@ -20,7 +22,8 @@ updateLinks(document.body);
 
 // The detection catalog and dashboards render some links after the page loads.
 new MutationObserver((records) => {
-  for (const { addedNodes } of records) {
+  for (const { addedNodes, target, type } of records) {
+    if (type === 'attributes' && target instanceof HTMLAnchorElement) openExternalLinkInNewTab(target);
     for (const node of addedNodes) if (node instanceof Element) updateLinks(node);
   }
-}).observe(document.body, { childList: true, subtree: true });
+}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['href'] });

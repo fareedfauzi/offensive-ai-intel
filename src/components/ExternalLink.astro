@@ -1,0 +1,39 @@
+---
+import { ArrowUpRight, BookOpen, Database, FileText, Globe } from '@lucide/astro';
+import Icon from './Icon.astro';
+import { linkDestination } from '../lib/link-destination';
+
+interface Props {
+  href?: string;
+  label?: string;
+  variant?: 'inline' | 'button' | 'icon' | 'reference' | 'metadata';
+  kind?: ReturnType<typeof linkDestination>['kind'];
+  arrow?: boolean;
+  class?: string;
+  tooltip?: string;
+  'aria-label'?: string;
+  [attribute: `data-${string}`]: string | boolean;
+}
+const { href, label, variant = 'inline', kind, arrow = true, tooltip, class: className, 'aria-label': ariaLabel, ...attributes } = Astro.props;
+const destination = linkDestination(href);
+const sourceKind = kind ?? destination.kind;
+const SourceIcon = { website: Globe, documentation: BookOpen, research: FileText, data: Database, repository: Globe }[sourceKind];
+const text = label ?? destination.label;
+const lastSpace = text.lastIndexOf(' ');
+const inlineLead = lastSpace < 0 ? '' : text.slice(0, lastSpace + 1);
+const inlineEnd = lastSpace < 0 ? text : text.slice(lastSpace + 1);
+---
+<a {...attributes} class:list={['ext-link', `ext-${variant}`, className]} href={href}
+  target="_blank" rel="noopener noreferrer"
+  aria-label={variant === 'icon' || ariaLabel ? `${ariaLabel ?? text} (opens in a new tab)` : undefined}
+  title={tooltip ? `${tooltip} · Opens in a new tab` : variant === 'icon' ? `${text} · Opens in a new tab` : 'Opens in a new tab'}>
+  {variant === 'reference' || variant === 'metadata' ? <>
+    <span class="ext-source-icon" aria-hidden="true">{sourceKind === 'repository' ? <Icon name="github" /> : <SourceIcon />}</span>
+    {variant === 'reference' ? <span class="ext-reference-text">
+      <span data-ext-label>{text}</span>
+      <small data-ext-destination hidden={!destination.label}>{destination.label}</small>
+    </span> : <span class="ext-metadata-text">{text}</span>}
+    {arrow && <ArrowUpRight class="ext-arrow" aria-hidden="true" />}
+  </> : variant === 'inline' && arrow ? <>{inlineLead}<span class="ext-inline-tail">{inlineEnd}<ArrowUpRight class="ext-arrow" aria-hidden="true" /></span></>
+    : <>{variant !== 'icon' && <span>{text}</span>}{arrow && <ArrowUpRight class="ext-arrow" aria-hidden="true" />}</>}
+</a>

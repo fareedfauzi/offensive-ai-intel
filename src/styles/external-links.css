@@ -1,0 +1,44 @@
+.ext-link { --ext-ink: var(--link); color: var(--ext-ink); text-decoration: none; }
+.ext-link:is(:hover,:focus-visible) { color: var(--heading); }
+.ext-link:focus-visible { outline: 2px solid var(--ext-ink); outline-offset: 3px; }
+.ext-arrow { display: inline-block; width: 1em; height: 1em; flex: none; stroke-width: 1.8; vertical-align: -.12em; transition: transform 170ms ease, color 170ms ease; }
+.ext-link:is(:hover,:focus-visible) .ext-arrow { transform: translate(2px, -2px); }
+.ext-inline:hover, .external-text:not([data-external-title]):hover { text-decoration: underline; text-underline-offset: .17em; }
+.ext-inline-tail { display: inline-block; max-width: 100%; white-space: nowrap; }
+.ext-inline .ext-arrow { margin-inline-start: .16em; font-size: .88em; }
+.ext-button, .ext-icon, .ext-reference {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 2.1rem; padding: .3rem .6rem;
+  border: 1px solid var(--border); border-radius: .45rem; background: color-mix(in srgb, var(--panel) 90%, var(--bg));
+  transition: color 170ms ease, background-color 170ms ease, border-color 170ms ease;
+}
+:is(.ext-button,.ext-icon,.ext-reference):is(:hover,:focus-visible) {
+  border-color: color-mix(in srgb, var(--ext-ink) 55%, var(--border));
+  background: var(--wash); text-decoration: none;
+}
+.ext-button { font-size: .76rem; font-weight: 700; line-height: 1.25; }
+.ext-button .ext-arrow, .ext-icon .ext-arrow, .ext-reference .ext-arrow { width: .95rem; height: .95rem; }
+.ext-icon { width: 2.15rem; height: 2.15rem; min-height: 0; padding: 0; justify-content: center; }
+.ext-source-icon { display: inline-grid; place-items: center; flex: none; color: var(--ext-ink); }
+.ext-source-icon > svg { width: .95rem; height: .95rem; stroke-width: 1.7; }
+.ext-reference { display: flex; min-width: 0; width: 100%; border-radius: .55rem; padding: .55rem .65rem; gap: .6rem; }
+.ext-reference .ext-source-icon { background: var(--wash); border-radius: .35rem; width: 1.85rem; height: 1.85rem; }
+.ext-reference .ext-source-icon > svg { width: 1.05rem; height: 1.05rem; }
+.ext-reference-text { flex: 1; min-width: 0; display: grid; gap: .1rem; font-size: .84rem; font-weight: 650; line-height: 1.4; overflow-wrap: anywhere; }
+.ext-reference-text small { color: var(--muted); font: .72rem/1.4 var(--font-mono); }
+.ext-reference-text small[hidden] { display: none; }
+.ext-metadata { display: inline-flex; align-items: center; gap: .35rem; min-width: 0; max-width: 100%; font: .73rem/1.4 var(--font-mono); color: var(--muted); }
+.ext-metadata .ext-source-icon > svg { width: .8rem; height: .8rem; }
+.ext-metadata-text { min-width: 0; overflow-wrap: anywhere; }
+.ext-metadata:hover { color: var(--link); }
+[data-rule-sources] .ext-reference { margin-bottom: .2rem; }
+.adv-references .ext-reference { margin-block: .22rem; }
+.external-text { text-underline-offset: .17em; }
+.ext-card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .55rem; }
+.ext-card-header > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.ext-card-header > .ext-icon { flex: none; }
+@media (max-width: 540px) { .ext-button { min-height: 2.25rem; }.ext-icon { width: 2.4rem; height: 2.4rem; } }
+@media (pointer: coarse) { .ext-icon { width: 2.75rem; height: 2.75rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .ext-arrow, .ext-button, .ext-icon, .ext-reference { transition: none; }
+  .ext-link:is(:hover,:focus-visible) .ext-arrow { transform: none; }
+}

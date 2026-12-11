@@ -1,5 +1,7 @@
+import { openDetailModal } from './detail-modal';
+import { populateExternalReference } from './link-destination';
 import { behaviourCategories, behaviourEvidence } from './behaviour-types';
-import { catalogueFields, evidenceColors, matchesBehaviour, telemetryGroups, type BehaviourRecord, type CatalogueField } from './behaviour-catalog';
+import { archiveLabels, catalogueFields, evidenceColors, matchesBehaviour, partitionObservation, telemetryGroups, type BehaviourRecord, type CatalogueField } from './behaviour-catalog';
 
 
 function init(root: HTMLElement) {
@@ -12,7 +14,7 @@ function init(root: HTMLElement) {
   const size = get<HTMLSelectElement>('[name=size]');
   const selects = Object.fromEntries(catalogueFields.map((field) => [field, get<HTMLSelectElement>(`[data-filter="${field}"]`)])) as Record<CatalogueField, HTMLSelectElement>;
   const entries = get('[data-results]');
-  const dialog = get<HTMLDialogElement>('[data-drawer]');
+  const dialog = get<HTMLDialogElement>('#bc-detail');
   const resultsCount = get('[data-result-count]');
   const categoryNav = get('[data-categories]');
   const chart = (field: string) => get(`[data-chart="${field}"]`);
@@ -23,7 +25,6 @@ function init(root: HTMLElement) {
   const monthRange = reportingMonths(months.map(({ value }) => value));
   let page = 1;
   let view = preference('view') === 'list' ? 'list' : 'card';
-  let opener: HTMLElement | null = null;
   let reportingPositioned = false;
 
   for (const details of root.querySelectorAll<HTMLDetailsElement>('[data-preference]')) {
@@ -281,24 +282,33 @@ function init(root: HTMLElement) {
   }
 
   function showDetails(record: BehaviourRecord, button: HTMLButtonElement) {
-    opener = button;
-    const details = { title: record.title, summary: record.summary, observation: record.observation,
-      guidance: record.guidance, telemetryText: record.telemetryText,
-      evidence: behaviourEvidence[record.evidence], category: behaviourCategories[record.category], publication: `${record.publisher} · ${displayDate(record.date)}`,
-      articleContext: record.articleContext };
-    for (const [key, value] of Object.entries(details)) get(`[data-detail="${key}"]`).textContent = value;
-    get('[data-guidance]').hidden = !record.guidance;
-    get('[data-detail-tags]').replaceChildren(...tags(record));
+    const parts = partitionObservation(record.observation);
+    const details = { summary: parts.summary, evidenceText: parts.evidence, guidance: parts.guidance,
+      telemetryText: record.telemetryText, evidence: behaviourEvidence[record.evidence],
+      category: behaviourCategories[record.category], archive: archiveLabels[record.archive],
+      publication: `${record.publisher} · ${displayDate(record.date)}`, articleContext: record.articleContext };
+    const normalise = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const context = normalise(record.articleContext ?? '');
+    const summary = normalise(parts.summary);
+    const repeatsSummary = !context || Boolean(summary && (context.includes(summary.slice(0, 48)) || summary.includes(context.slice(0, 48))));
+    get('[data-context-section]').hidden = repeatsSummary;
+    for (const [key, value] of Object.entries(details)) {
+      if (key === 'articleContext' && repeatsSummary) continue;
+      get(`[data-detail="${key}"]`).textContent = value;
+    }
+    get('[data-detail-title]').textContent = record.title;
+    get('[data-guidance]').hidden = !parts.guidance;
+    get('[data-evidence-section]').hidden = !parts.evidence;
+    get('[data-detail-tags]').replaceChildren(...record.telemetry.map((key) => node('span', 'detail-modal-tag', telemetryGroups[key])));
     get('[data-drawer-icon]').replaceChildren(categoryIcon(record.category));
     const reference = get<HTMLAnchorElement>('[data-reference]');
     reference.href = record.internalUrl;
-    reference.textContent = record.articleTitle;
+    reference.textContent = `Read ${record.archive === 'knowledge' ? 'the knowledge base entry' : 'the article'}: ${record.articleTitle}`;
     const original = get<HTMLAnchorElement>('[data-original]');
     original.hidden = !record.originalUrl || !/^https?:\/\//i.test(record.originalUrl);
-    if (!original.hidden) original.href = record.originalUrl!;
+    if (!original.hidden) populateExternalReference(original, record.originalUrl!);
     else original.removeAttribute('href');
-    dialog.showModal();
-    get('.bc-drawer-content').scrollTop = 0;
+    openDetailModal(dialog, button);
   }
 
   form.addEventListener('submit', (event) => event.preventDefault());
@@ -310,9 +320,8 @@ function init(root: HTMLElement) {
 
   root.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const target = event.target.closest<HTMLElement>('[data-select], [data-record-id], [data-clear], [data-next], [data-previous], [data-view], [data-close]');
+    const target = event.target.closest<HTMLElement>('[data-select], [data-record-id], [data-clear], [data-next], [data-previous], [data-view]');
     if (!target) return;
-    if (target.hasAttribute('data-close')) { dialog.close(); return; }
     const id = target.dataset.recordId;
     if (id) { const record = byId.get(id); if (record) showDetails(record, target as HTMLButtonElement); return; }
     const layout = target.dataset.view;
@@ -342,7 +351,6 @@ function init(root: HTMLElement) {
     }
     resetPage();
   });
-  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
   applyURL();
   render();
 }

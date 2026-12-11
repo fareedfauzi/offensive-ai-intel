@@ -1,18 +1,30 @@
 ---
 import ReportDrawer from './ReportDrawer.astro';
-import BehaviourObservation from './BehaviourObservation.astro';
+import { behaviourCategories, behaviourEvidence } from '../lib/behaviour-types';
 import type { Intelligence } from '../lib/schemas';
 
 interface Props { article: Intelligence['articles'][number] }
 const { article } = Astro.props;
 ---
-<ReportDrawer id={`behaviours-${article.id}`} title="Behaviours" icon="crosshairs" article={article}>
-  <ul class="behaviour-drawer-list">
-    {article.behaviours?.map((behaviour) => <li><BehaviourObservation behaviour={behaviour} /></li>)}
-  </ul>
-  <p class="behaviour-note">Use these as hunting leads. Correlate with independent evidence to assess AI involvement and autonomy.</p>
+<ReportDrawer id={`behaviours-${article.id}`} title="Behaviours" icon="crosshairs" size="medium" article={article}>
+  {article.behaviours?.map((behaviour) => <section class="report-behaviour">
+    <h3 class="behaviour-title">{behaviour.title}</h3>
+    <div class="detail-modal-tags">
+      <span class="detail-modal-tag">{behaviourCategories[behaviour.category]}</span>
+      <span class="detail-modal-tag">{behaviourEvidence[behaviour.evidence]}</span>
+    </div>
+    <p>{behaviour.observation}</p>
+    <p class="behaviour-telemetry"><strong>Where to look</strong> {behaviour.telemetry}</p>
+  </section>)}
+  <section>
+    <h3 class="detail-modal-section-title">Hunting context</h3>
+    <p>Use these as hunting leads. Correlate with independent evidence to assess AI involvement and autonomy.</p>
+  </section>
 </ReportDrawer>
 <style>
-  .behaviour-drawer-list { display: grid; gap: .55rem; list-style: none; padding: 0; margin: .7rem 0; }
-  .behaviour-note { color: var(--muted); font-size: .85rem; }
+  .report-behaviour:first-child { padding-top: 1rem; }
+  .behaviour-title { margin: 0 0 .4rem; color: var(--heading); font-size: 1.02rem; }
+  .report-behaviour p { margin-top: .5rem; font-size: .89rem; overflow-wrap: anywhere; }
+  .behaviour-telemetry { color: var(--muted); font-size: .82rem !important; }
+  .behaviour-telemetry strong { color: var(--text); margin-inline-end: .25rem; }
 </style>

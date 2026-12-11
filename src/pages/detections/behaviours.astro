@@ -1,5 +1,9 @@
 ---
-import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List, ScanSearch, Shapes, X } from '@lucide/astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import DetailModal from '../../components/DetailModal.astro';
+import ModalHeader from '../../components/ModalHeader.astro';
+import Icon from '../../components/Icon.astro';
+import { BookOpen, ChevronLeft, ChevronRight, LayoutGrid, List, ScanSearch, Shapes } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DetectionViews from '../../components/DetectionViews.astro';
 import DetectionEvidenceNote from '../../components/DetectionEvidenceNote.astro';
@@ -77,19 +81,44 @@ const stats = [
         <button class="button" type="button" data-next>Next <ChevronRight aria-hidden="true" /></button>
       </div>
     </nav>
-    <dialog class="bc-drawer" data-drawer aria-labelledby="bc-drawer-title">
-      <header><span data-drawer-icon></span><h2 id="bc-drawer-title" data-detail="title"></h2><button type="button" class="button" data-close aria-label="Close behaviour details" autofocus><X aria-hidden="true" /></button></header>
-      <div class="bc-drawer-content">
-        <section><h3>Behaviour overview</h3><p data-detail="summary"></p></section>
-        <section><h3>Technical evidence</h3><p data-detail="observation"></p></section>
-        <section data-guidance><h3>Hunting guidance</h3><p data-detail="guidance"></p></section>
-        <section><h3>Relevant telemetry</h3><div class="bc-tags" data-detail-tags></div><p data-detail="telemetryText"></p></section>
-        <section><h3>Evidence classification</h3><p data-detail="evidence"></p><p class="bc-caption" data-detail="category"></p></section>
-        <section><h3>Research references</h3><a data-reference></a><p class="bc-caption" data-detail="publication"></p><p data-detail="articleContext"></p>
-          <a data-original target="_blank" rel="noopener noreferrer">Open original research <ExternalLink aria-hidden="true" /></a>
-        </section>
-      </div>
-    </dialog>
+    <DetailModal id="bc-detail" size="medium" labelledby="bc-detail-title" closeLabel="Close behaviour details">
+      <ModalHeader slot="header" titleId="bc-detail-title" eyebrow="Behaviour">
+        <span slot="icon" data-drawer-icon></span>
+        <Fragment slot="meta">
+          <span data-detail="evidence"></span>
+          <span data-detail="publication"></span>
+        </Fragment>
+      </ModalHeader>
+      <section class="detail-modal-lead"><p data-detail="summary"></p></section>
+      <section>
+        <dl class="detail-modal-facts">
+          <div><dt>Behaviour</dt><dd data-detail="category"></dd></div>
+          <div><dt>Archive</dt><dd data-detail="archive"></dd></div>
+          <div><dt>Telemetry sources</dt><dd class="detail-modal-tags" data-detail-tags></dd></div>
+        </dl>
+      </section>
+      <section data-evidence-section>
+        <h3 class="detail-modal-section-title"><Icon name="crosshairs" /> Technical evidence</h3>
+        <p data-detail="evidenceText"></p>
+      </section>
+      <section data-guidance>
+        <h3 class="detail-modal-section-title"><Icon name="binoculars" /> Hunting guidance</h3>
+        <p data-detail="guidance"></p>
+      </section>
+      <section>
+        <h3 class="detail-modal-section-title"><Icon name="chart" /> Relevant telemetry</h3>
+        <p data-detail="telemetryText"></p>
+      </section>
+      <section>
+        <h3 class="detail-modal-section-title"><Icon name="article" /> Research references</h3>
+        <a class="bc-article-link" data-reference></a>
+        <ExternalLink data-original={true} label="Open original research" variant="reference" kind="research" />
+      </section>
+      <section data-context-section>
+        <h3 class="detail-modal-section-title"><Icon name="warning" /> Context and caveats</h3>
+        <p data-detail="articleContext"></p>
+      </section>
+    </DetailModal>
     <BehaviourCategoryIcons />
     <script type="application/json" data-catalogue-json is:inline set:html={JSON.stringify(records).replace(/</g, '\\u003c')}></script>
   </div>

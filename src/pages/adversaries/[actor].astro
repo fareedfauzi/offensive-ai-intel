@@ -1,4 +1,5 @@
 ---
+import ExternalLink from '../../components/ExternalLink.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CountryFlag from '../../components/CountryFlag.astro';
 import Icon from '../../components/Icon.astro';
@@ -189,7 +190,7 @@ const leads = nonKnowledge.at(-1) ?? events.at(-1);
       <h2 id="adv-references">References</h2>
       <ol class="adv-refs">
         {actor.references.map((reference) => (
-          <li><a href={reference} target="_blank" rel="noreferrer noopener">{reference.replace(/^https?:\/\//, '')}</a></li>
+          <li><ExternalLink href={reference} variant="reference" label={reference.replace(/^https?:\/\//, '')} /></li>
         ))}
       </ol>
       {leads && <p class="adv-note">Attribution, tools and dates on this page follow the sources above.</p>}

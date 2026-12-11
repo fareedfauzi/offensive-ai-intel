@@ -50,6 +50,19 @@ export function splitObservation(observation: string) {
   };
 }
 
+/** Splits an observation into a lead sentence, supporting evidence and hunting guidance
+    so detail views can show each part once, without repeating paragraphs. */
+export function partitionObservation(observation: string) {
+  const sentences = [...segmenter.segment(observation)].map(({ segment }) => segment.trim()).filter(Boolean);
+  const [first, ...rest] = sentences;
+  const isGuidance = (sentence: string) => sentence.search(guidanceStart) === 0;
+  return {
+    summary: first ?? observation,
+    evidence: rest.filter((sentence) => !isGuidance(sentence)).join(' '),
+    guidance: rest.filter(isGuidance).join(' '),
+  };
+}
+
 export const archiveLabels = { intelligence: 'Articles', knowledge: 'Knowledge Base' } as const;
 export const catalogueFields = ['category', 'evidence', 'archive', 'telemetry', 'month'] as const;
 export type CatalogueField = typeof catalogueFields[number];

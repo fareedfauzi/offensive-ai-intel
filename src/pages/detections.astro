@@ -1,6 +1,9 @@
 ---
+import ExternalLink from '../components/ExternalLink.astro';
 import detectionReferences from '../../data/detection-references.json';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import DetailModal from '../components/DetailModal.astro';
+import ModalHeader from '../components/ModalHeader.astro';
 import Icon from '../components/Icon.astro';
 import DetectionViews from '../components/DetectionViews.astro';
 import { loadDetectionLibrary } from '../lib/detection-library-data';
@@ -74,7 +77,7 @@ for (const rule of rules) {
           const count = repositoryCounts.get(repo.id) ?? 0;
           return <section class="repo-card" id={`repo-${repo.id}`}>
             <div class="repo-identity">
-              <h3><a href={repo.url}>{repo.name} <Icon name="external" /></a></h3>
+              <h3><ExternalLink href={repo.url} label={repo.name} /></h3>
             </div>
             <p class="repo-scope"><strong>{count.toLocaleString('en')}</strong> indexed {count === 1 ? 'entry' : 'entries'}</p>
             <div class="repo-actions">
@@ -86,7 +89,7 @@ for (const rule of rules) {
         {detectionReferences.map(({ name, repo, commit, description, artifacts }) => (
           <section class="repo-card repo-card-linked" id={repo.split('/')[0]}>
             <div class="repo-identity">
-              <h3><a href={`https://github.com/${repo}`}>{name} <Icon name="external" /></a></h3>
+              <h3><ExternalLink href={`https://github.com/${repo}`} label={name} /></h3>
             </div>
             <p class="repo-scope"><strong>{artifacts.length}</strong> upstream links</p>
             <details class="repo-links">
@@ -112,13 +115,11 @@ for (const rule of rules) {
         </button>
       </article>
     </template>
-    <dialog class="hunting-dialog" data-hunting-dialog aria-labelledby="hunting-rule-title">
-      <header>
-        <button type="button" class="button hunting-close" data-hunting-close aria-label="Close rule"><Icon name="xmark" /></button>
-        <p data-rule-badge></p>
-        <h2 id="hunting-rule-title" data-rule-title>Detection rule</h2>
+    <DetailModal id="hunting-rule-dialog" class="hunting-dialog" size="large" labelledby="hunting-rule-title" closeLabel="Close rule" data-hunting-dialog>
+      <ModalHeader slot="header" titleId="hunting-rule-title" title="Detection rule" icon="shield">
+        <Fragment slot="eyebrow"><span data-rule-badge></span></Fragment>
         <p data-rule-description></p>
-      </header>
+      </ModalHeader>
       <dl class="hunting-rule-meta">
         <div><dt>Platform</dt><dd data-rule-platform></dd></div>
         <div><dt>Category</dt><dd data-rule-category></dd></div>
@@ -138,8 +139,9 @@ for (const rule of rules) {
       <section class="hunting-provenance" aria-labelledby="hunting-provenance-title">
         <h3 id="hunting-provenance-title">Original sources</h3>
         <ul data-rule-sources></ul>
+        <template id="rule-source-reference"><ExternalLink variant="reference" kind="repository" /></template>
       </section>
-    </dialog>
+    </DetailModal>
   </div>
 </BaseLayout>
 <script>

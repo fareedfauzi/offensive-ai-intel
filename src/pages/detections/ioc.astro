@@ -1,8 +1,8 @@
 ---
+import ExternalLink from '../../components/ExternalLink.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DetectionViews from '../../components/DetectionViews.astro';
 import Filters from '../../components/Filters.astro';
-import Icon from '../../components/Icon.astro';
 import { loadData } from '../../lib/data-loader';
 import { networkIocs } from '../../lib/network-iocs';
 import { iocTypes } from '../../lib/schemas';
@@ -17,9 +17,7 @@ const filters = [
 ];
 ---
 <BaseLayout accent="amber" title="IOC" description="Search published domain and IP indicators, their incident context, and available ASN details.">
-  <a slot="heading-actions" class="button ioc-text-link" href={path('detections/ioc/ioc.txt')} target="_blank" rel="noopener noreferrer">
-    Open ioc.txt <Icon name="external" />
-  </a>
+  <ExternalLink slot="heading-actions" class="ioc-text-link" href={path('detections/ioc/ioc.txt')} variant="button" label="Open ioc.txt" />
   <DetectionViews current="ioc" />
   <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
   <section class="ioc-section" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} aria-labelledby="daily-feed-title">
@@ -41,9 +39,9 @@ const filters = [
     <div class="ioc-section-footer"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
     <details class="ioc-section-note">
       <summary>Data attribution</summary>
-      <a href="https://iptoasn.com/">IPtoASN</a> ·
-      <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED">Defensive Networks ARTEX IOC Feed</a> ·
-      <a href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md">CC BY-NC 4.0</a>
+      <ExternalLink href="https://iptoasn.com/" label="IPtoASN" /> ·
+      <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED" label="Defensive Networks ARTEX IOC Feed" /> ·
+      <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md" label="CC BY-NC 4.0" />
     </details>
   </section>
   <section class="ioc-section" data-curated-ioc aria-labelledby="curated-ioc-title">
@@ -79,7 +77,7 @@ const filters = [
                   <td><code>{row.indicator}</code></td>
                   <td title={networkContext}>{network ? 'AS' + network.asn : '–'}</td>
                   <td title={networkContext}>{network?.name ?? '–'}</td>
-                  <td><a href={row.reference}>{publisher}</a></td>
+                  <td><ExternalLink href={row.reference} label={publisher} /></td>
                 </tr>
               );
             })}
@@ -109,7 +107,7 @@ const filters = [
   .ioc-curated-controls :global(.filters label) { flex: 0 1 19rem; }
   .ioc-section-footer { margin-top: .7rem; }
   .ioc-section-footer div { display: flex; gap: .4rem; }
-  .ioc-table-frame { border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
+  .ioc-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
   .ioc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
   .ioc-table th, .ioc-table td { padding: .55rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
   .ioc-table th { color: var(--heading); background: var(--wash); }
@@ -122,8 +120,11 @@ const filters = [
   .ioc-table code { color: var(--accent); }
   .ioc-table tbody tr:hover { background: var(--wash); }
   @media (max-width: 520px) {
-    .ioc-table { font-size: .78rem; }
+    .ioc-table { min-width: 34rem; font-size: .78rem; }
     .ioc-table th, .ioc-table td { padding: .45rem .35rem; }
     .ioc-table th:nth-child(2) { width: 18%; }
+    [data-curated-ioc] .ioc-table th:first-child { width: 29%; }
+    [data-curated-ioc] .ioc-table th:nth-child(2) { width: 17%; }
+    [data-curated-ioc] .ioc-table th:nth-child(3) { width: 25%; }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+import ExternalLink from '../../components/ExternalLink.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DashboardTabs from '../../components/DashboardTabs.astro';
 import InfrastructureMap from '../../components/InfrastructureMap.astro';
@@ -23,7 +24,7 @@ const cards = [
   { label: 'New hosts reported', value: summary?.newHosts, icon: 'chart' },
   { label: 'Hosting countries and territories', value: geo ? hosting.length : undefined, icon: 'globe' },
   { label: 'Hosts with C2 co-hosting', value: summary?.c2Hosts, icon: 'shield' },
-  { label: 'Associated domains', value: summary?.domains, icon: 'external' },
+  { label: 'Associated domains', value: summary?.domains, icon: 'globe' },
   { label: 'Deployment clusters', value: clusters?.length, icon: 'grid' },
   { label: 'Ranks observed (ASNs)', value: intel.asns.length || undefined, icon: 'industry' },
 ] as const;
@@ -54,7 +55,7 @@ const chartJson = JSON.stringify({
 <BaseLayout hideDescription accent="cyan" title="Infrastructure Intelligence" description="Exposure, hosting and observation trends for offensive AI frameworks." updated={summary?.publishedAt}>
   <DashboardTabs current="infrastructure" />
   <div class="infra-analytics" data-infra-dashboard>
-    <p class="dashboard-note"><strong>Source</strong> <a href="https://www.offensive.agency/api">offensive.agency</a> / <a href="https://www.onyphe.io/">ONYPHE</a></p>
+    <p class="dashboard-note"><strong>Source</strong> <ExternalLink href="https://www.offensive.agency/api" label="offensive.agency" /> / <ExternalLink href="https://www.onyphe.io/" label="ONYPHE" /></p>
     <div class="infra-kpis">
       {cards.map(({ label, value, icon }) => <div class="dashboard-panel infra-kpi"><Icon name={icon} /><strong>{value?.toLocaleString('en') ?? '—'}</strong><span>{label}</span></div>)}
     </div>

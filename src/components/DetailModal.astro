@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  size?: 'small' | 'medium' | 'large' | 'xlarge';
+  labelledby: string;
+  closeLabel: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const { id, size = 'medium', labelledby, closeLabel, class: className, ...rest } = Astro.props as Props;
+---
+<dialog id={id} class:list={['detail-modal', `detail-modal--${size}`, className]}
+  aria-labelledby={labelledby} aria-modal="true" data-detail-modal {...rest}>
+  <header class="detail-modal-header">
+    <slot name="header" />
+    <form method="dialog">
+      <button type="submit" class="detail-modal-close" aria-label={closeLabel} title={closeLabel}>
+        <Icon name="xmark" />
+      </button>
+    </form>
+  </header>
+  <div class="detail-modal-body" data-detail-modal-body>
+    <slot />
+  </div>
+</dialog>
+<script>
+  import '../lib/detail-modal';
+</script>

@@ -1,35 +1,49 @@
 ---
 import ReportDrawer from './ReportDrawer.astro';
+import CopyButton from './CopyButton.astro';
 import { artifactTypes } from '../lib/artifact-types';
 import type { Intelligence } from '../lib/schemas';
 
 interface Props { article: Intelligence['articles'][number] }
 const { article } = Astro.props;
 const dialogId = `artifacts-${article.id}`;
+const groups = artifactTypes
+  .map(([type, label]) => ({ label, artifacts: (article.artifacts ?? []).filter((artifact) => artifact.type === type) }))
+  .filter(({ artifacts }) => artifacts.length);
+const totalValues = new Set(groups.flatMap(({ artifacts }) => artifacts.flatMap(({ values }) => values))).size;
+const unique = (values: string[]) => [...new Set(values)];
 ---
-<ReportDrawer id={dialogId} title="Artifacts" icon="binoculars" article={article}>
-  {artifactTypes.map(([type, label]) => {
-    const artifacts = article.artifacts?.filter((artifact) => artifact.type === type);
-    if (!artifacts?.length) return null;
-    return <section class="artifact-group">
-      <h3>{label}</h3>
-      <ul class="artifact-values">
-        {artifacts.map(({ values, framework, context }) => <li>
-          <p><strong>{framework}</strong> · {context}</p>
-          <ul class="artifact-strings">{values.map((value) => <li><code>{value}</code></li>)}</ul>
-        </li>)}
-      </ul>
+<ReportDrawer id={dialogId} title="Artifacts" icon="binoculars" size="medium" article={article}>
+  <p class="artifact-summary">{totalValues} unique {totalValues === 1 ? 'value' : 'values'} across {groups.length} {groups.length === 1 ? 'category' : 'categories'}. Copy individual values, or copy everything in a category.</p>
+  {groups.map(({ label, artifacts }) => {
+    const all = artifacts.flatMap(({ values }) => values);
+    return <section class="detail-modal-group">
+      <div class="detail-modal-group-head">
+        <h3 class="detail-modal-section-title">{label}</h3>
+        <CopyButton value={unique(all).join('\n')} label="Copy all" />
+      </div>
+      {artifacts.map(({ values, framework, context }) => <div class="artifact-entry">
+        <p class="detail-modal-source"><strong>{framework}</strong> · {context}</p>
+        <ul class="detail-modal-values">
+          {unique(values).map((value) => <li class="detail-modal-value">
+            <code>{value}</code>
+            <CopyButton value={value} label={`Copy ${label.toLowerCase()} value`} iconOnly />
+          </li>)}
+        </ul>
+      </div>)}
     </section>;
   })}
-  <p class="artifact-note">Use these values as hunting leads. Correlate a match with other telemetry before assigning it to a framework or incident.</p>
+  <section>
+    <h3 class="detail-modal-section-title">Hunting context</h3>
+    <p>Use these values as hunting leads. Correlate a match with other telemetry before assigning it to a framework or incident.</p>
+  </section>
 </ReportDrawer>
 
 <style>
-  .artifact-group h3 { margin: 1.15rem 0 .5rem; }
-  .artifact-values { list-style: none; padding: 0; margin: 0; }
-  .artifact-values > li { border-top: 1px solid var(--border); padding: .65rem 0; }
-  .artifact-strings { list-style: none; display: grid; gap: .35rem; padding: 0; margin: .45rem 0 0; }
-  .artifact-values code { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--accent); font-family: var(--font-mono); }
-  .artifact-values p { margin: .25rem 0 0; font-size: .87rem; color: var(--muted); }
-  .artifact-note { margin: .55rem 0 .8rem; font-size: .86rem; }
+  .artifact-summary { padding-top: 1rem; color: var(--muted); font-size: .85rem; }
+  .artifact-entry + .artifact-entry { margin-top: .9rem; }
+  .detail-modal-value { align-items: center; }
+  .detail-modal-value :global(.copy-control) { display: inline-flex; }
+  .detail-modal-value :global(.copy-control button) { width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; font-size: .72rem; color: var(--muted); background: transparent; border-color: var(--border); box-shadow: none; }
+  .detail-modal-value :global(.copy-control button:hover) { color: var(--heading); border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
 </style>

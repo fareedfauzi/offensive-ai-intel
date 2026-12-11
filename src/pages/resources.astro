@@ -1,5 +1,5 @@
 ---
-import Icon from '../components/Icon.astro';
+import ExternalLink from '../components/ExternalLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Filters from '../components/Filters.astro';
 import Empty from '../components/Empty.astro';
@@ -24,7 +24,7 @@ const tools = data.tools.filter((tool) => tool.access).sort((a, b) => a.name.loc
             <h2 class="record-title">{name}</h2>
             <div class="meta"><span>{category}</span><span class="tool-access">{access}</span></div>
             {description && <p class="tool-context">{description}</p>}
-            <a class="tool-link" href={url} aria-label={`Read reporting on ${name} from ${host}`}>{host} <Icon name="external" /></a>
+            <ExternalLink class="tool-link" href={url} label={host} variant="metadata" aria-label={`Read reporting on ${name} from ${host}`} />
           </article>
         );
       })}

@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import ExternalLink from './ExternalLink.astro';
 import { directoryCategories, type Intelligence } from '../lib/schemas';
 import { path } from '../lib/utils';
 import { directoryCategoryRoute } from '../lib/routes';
@@ -24,9 +24,6 @@ const exposure = framework ? loadInfrastructureSnapshot().sources.filter(({ last
   lastGood?.summary.frameworks?.some(({ id }) => id === framework)) : [];
 const latest = exposure.flatMap(({ lastGood }) => lastGood?.summary.publishedAt ?? []).sort().at(-1);
 const others = entry.categories.filter((key) => key !== current);
-const parsed = new URL(entry.url);
-const host = parsed.hostname.replace(/^www\./, '');
-const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').filter(Boolean).slice(0, 2).join('/')}` : host;
 ---
 <article
   class="record dir-card"
@@ -34,9 +31,12 @@ const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').
   data-record={[entry.name, entry.description, entry.url, ...others.map((key) => directoryCategories[key][0])].join(' ')}
   data-fields={JSON.stringify({ category: current })}
 >
-  <h3 class="dir-name"><a href={entry.url}>{entry.name}<Icon name="external" /></a></h3>
+  <header class="ext-card-header">
+    <h3 class="dir-name"><a href={entry.url} target="_blank" rel="noopener noreferrer" data-external-title>{entry.name}</a></h3>
+    <ExternalLink href={entry.url} variant="icon" label={`Open ${entry.name}`} />
+  </header>
   <p class="dir-desc">{entry.description}</p>
-  <div class="meta dir-meta"><span>{source}</span></div>
+  <div class="dir-meta"><ExternalLink href={entry.url} variant="metadata" arrow={false} /></div>
   {exposure.length > 0 && <p class="dir-also">
     <a href={`${path('dashboard/infrastructure/')}?framework=${framework}`}>Exposure from {exposure.length} {exposure.length === 1 ? 'source' : 'sources'}</a>
     {latest && <span>· Updated {latest.slice(0, 10)}</span>}
@@ -53,9 +53,9 @@ const source = host === 'github.com' ? `github.com/${parsed.pathname.split('/').
   .dir-card { margin: 0; display: grid; gap: .35rem; align-content: start; }
   .dir-name { font-size: .95rem; line-height: 1.35; }
   .dir-name a { color: var(--heading); }
-  .dir-name :global(.ui-icon) { margin-left: .3rem; color: var(--accent); font-size: .7em; vertical-align: baseline; }
+  .dir-name { margin: .2rem 0 0; }
   .dir-desc { color: var(--muted); font-size: .82rem; line-height: 1.6; margin: 0; }
-  .dir-meta { font: .72rem/1.4 var(--font-mono); }
+  .dir-meta { min-width: 0; padding-top: .2rem; }
   .dir-also { color: var(--muted); font-size: .72rem; margin: .1rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem; align-items: baseline; }
   .dir-also a { color: var(--link); }
 </style>

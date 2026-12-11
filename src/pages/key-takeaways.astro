@@ -1,4 +1,5 @@
 ---
+import ExternalLink from '../components/ExternalLink.astro';
 import {
   Activity, ArrowRight, Binoculars, Braces, Bug, Cloud, Database, FileSearch, UsersRound,
   GitBranch, Globe, KeyRound, Layers, MemoryStick, Network, Radar, ScanLine, Server,
@@ -178,14 +179,14 @@ const evidence = [
       <div class="briefing-subsection">
         <h3>What has changed?</h3>
         <TakeawayVisual mode="investigation" />
-        <div class="source-links"><a href={report('roth', 'Florian Roth / Nextron Systems').original}>Florian Roth / Nextron Systems</a><a href={report('csa', 'Cloud Security Alliance').original}>Cloud Security Alliance on repeat targeting</a></div>
+        <div class="source-links"><ExternalLink href={report('roth', 'Florian Roth / Nextron Systems').original} label="Florian Roth / Nextron Systems" /><ExternalLink href={report('csa', 'Cloud Security Alliance').original} label="Cloud Security Alliance on repeat targeting" /></div>
         <figure class="research-highlight project-highlight">
           <div class="research-number">105</div>
           <div class="project-glyph" aria-hidden="true">{Array.from({ length: 15 }, () => <i></i>)}<span>project launches</span></div>
           <figcaption>
             <strong>Cairn attack projects launched in one retail campaign</strong>
             <p>Gambit Security counted project launches from September 10 to 15, 2026.</p>
-            <a href={retailStudy.original}>Gambit Security</a> · <time datetime={retailStudy.date}>{retailStudy.date}</time>
+            <ExternalLink href={retailStudy.original} label="Gambit Security" /> · <time datetime={retailStudy.date}>{retailStudy.date}</time>
           </figcaption>
         </figure>
       </div>
@@ -198,14 +199,14 @@ const evidence = [
           <Icon class="visual-icon" stroke-width={1.4} aria-hidden="true" />
           <h3>{title}</h3>
           <ul class="slide-list">{items.map((item) => <li>{item}</li>)}</ul>
-          <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
+          <div class="source-links">{links.map(({ href, label, title }) => (/^https?:\/\//.test(href) ? <ExternalLink href={href} label={label} tooltip={title} /> : <a href={href} title={title}>{label}</a>))}</div>
         </div>)}
       </div>
       <p class="evidence-note"><strong>Reported:</strong> Web reconnaissance, lateral movement, AWS key abuse and abuse of a backup app integration. <strong>Also review:</strong> Source and build systems, registries and container images.</p>
       <div class="briefing-subsection">
         <h3>What are we forgetting to protect?</h3>
         <TakeawayVisual mode="surfaces" />
-        <div class="source-links"><a href={report('sathye', 'Ameya Sathye').original}>Ameya Sathye’s field guide</a></div>
+        <div class="source-links"><ExternalLink href={report('sathye', 'Ameya Sathye').original} label="Ameya Sathye’s field guide" /></div>
       </div>
     </section>
 
@@ -223,7 +224,7 @@ const evidence = [
             <Icon class="visual-icon" stroke-width={1.5} aria-hidden="true" />
             <div>
               <h4>{title}</h4><p>{items}</p>
-              <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
+              <div class="source-links">{links.map(({ href, label, title }) => (/^https?:\/\//.test(href) ? <ExternalLink href={href} label={label} tooltip={title} /> : <a href={href} title={title}>{label}</a>))}</div>
             </div>
           </li>)}
         </ul>
@@ -238,7 +239,7 @@ const evidence = [
         <ul class="tracking-list">
           {tracking.map(({ topic, links }, index) => { const TrackIcon = trackingIcons[index]; return <li>
             <TrackIcon aria-hidden="true" /><strong>{topic}</strong><span class="track-pulse" aria-hidden="true"></span>
-            <div class="source-links">{links.map(({ href, label }) => <a href={href}>{label}</a>)}</div>
+            <div class="source-links">{links.map(({ href, label }) => (/^https?:\/\//.test(href) ? <ExternalLink href={href} label={label} /> : <a href={href}>{label}</a>))}</div>
           </li>})}
         </ul>
       </div>
@@ -247,8 +248,8 @@ const evidence = [
         <TakeawayVisual mode="lineage" />
         <p class="evidence-note">Compare architecture, planning, execution, memory and tool integrations. Record workflows, passive infrastructure markers and linked campaigns alongside the framework name.</p>
         <div class="source-links">
-          <a href={report('scanmalware', 'ScanMalware').original}>ScanMalware on rebrands</a>
-          <a href={report('unit42', 'Unit 42').original}>Unit 42 on framework variants</a>
+          <ExternalLink href={report('scanmalware', 'ScanMalware').original} label="ScanMalware on rebrands" />
+          <ExternalLink href={report('unit42', 'Unit 42').original} label="Unit 42 on framework variants" />
           <a href={path('infrastructure/')}>Infrastructure Hunting</a>
         </div>
         <h4 class="research-kicker">Classify infrastructure by evidence</h4>
@@ -270,7 +271,7 @@ const evidence = [
         <h3>Less to expose. Less to defend.</h3>
         <TakeawayVisual mode="minimalism" />
         <p class="evidence-note"><strong>If we built this system today, which features and access paths would we need?</strong></p>
-        <div class="source-links"><a href={report('roth', 'Defensive Minimalism').original}>Defensive Minimalism · Florian Roth / Nextron Systems</a></div>
+        <div class="source-links"><ExternalLink href={report('roth', 'Defensive Minimalism').original} label="Defensive Minimalism · Florian Roth / Nextron Systems" /></div>
       </div>
       <div class="briefing-subsection">
         <h3>A valid login does not mean a valid action.</h3>
@@ -281,17 +282,17 @@ const evidence = [
           ['Close alternate paths', 'Keep staging separate from production, deny direct origin access and give public errors minimal detail.'],
         ]} />
         <p class="evidence-note"><strong>Example.</strong> A signed-in partner can submit a payout, but the server should block or review it if the total exceeds the partner’s daily limit.</p>
-        <div class="source-links"><a href={report('csa', 'Financial API guidance').original}>Cloud Security Alliance</a><a href={report('cloudflare', 'Application protection').original}>Cloudflare</a></div>
+        <div class="source-links"><ExternalLink href={report('csa', 'Financial API guidance').original} label="Cloud Security Alliance" /><ExternalLink href={report('cloudflare', 'Application protection').original} label="Cloudflare" /></div>
       </div>
       <div class="briefing-subsection">
         <h3>Patch for risk. Update dependencies with checks.</h3>
         <TakeawayVisual mode="updates" />
-        <div class="source-links"><a href={report('cisa', 'CISA guidance').original}>CISA</a><a href={report('stepsecurity', 'Repository and pipeline risks').original}>StepSecurity</a></div>
+        <div class="source-links"><ExternalLink href={report('cisa', 'CISA guidance').original} label="CISA" /><ExternalLink href={report('stepsecurity', 'Repository and pipeline risks').original} label="StepSecurity" /></div>
       </div>
       <div class="briefing-subsection">
         <h3>Turn attacker discovery into a detection opportunity.</h3>
         <TakeawayVisual mode="deception" />
-        <div class="source-links"><a href={report('shadowserver', 'Honeypot observations').original}>Shadowserver honeypot observations</a></div>
+        <div class="source-links"><ExternalLink href={report('shadowserver', 'Honeypot observations').original} label="Shadowserver honeypot observations" /></div>
       </div>
     </section>
 
@@ -311,14 +312,14 @@ const evidence = [
         <h3>Correlate across sessions and systems</h3>
         <TakeawayVisual mode="correlation" />
         <p class="evidence-note">Use request, session and identity IDs where available. Look for linked steps over both short bursts and longer periods.</p>
-        <div class="source-links"><a href={report('elastic', 'Detection engineering').original}>Elastic Security Labs</a><a href={path('detections/')}>Detection catalog</a></div>
+        <div class="source-links"><ExternalLink href={report('elastic', 'Detection engineering').original} label="Elastic Security Labs" /><a href={path('detections/')}>Detection catalog</a></div>
         <figure class="research-highlight duration-highlight long-duration">
           <div class="research-number">&gt;50 hours</div>
           <div class="duration-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span>continued operation</span></div>
           <figcaption>
             <strong>Runtime of the longest reported Cairn operations in one campaign</strong>
             <p>Unit 42 observed individual runs from 20 minutes to more than 50 hours. Keep enough telemetry to link related events across long gaps.</p>
-            <a href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/">Unit 42</a> · <time datetime="2026-11-12">2026-11-12</time>
+            <ExternalLink href="https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/" label="Unit 42" /> · <time datetime="2026-11-12">2026-11-12</time>
           </figcaption>
         </figure>
       </div>
@@ -350,7 +351,7 @@ const evidence = [
           <figcaption>
             <strong>Requests logged in one controlled ARTEX test</strong>
             <p>{siemLogged.toLocaleString('en-US')} of {siemRequests.toLocaleString('en-US')} requests were logged during a scan of one application. Detection rules cannot detect activity that was never logged.</p>
-            <a href={siemStudy.original}>Gabriel Abdelgawad</a> · <time datetime={siemStudy.date}>{siemStudy.date}</time>
+            <ExternalLink href={siemStudy.original} label="Gabriel Abdelgawad" /> · <time datetime={siemStudy.date}>{siemStudy.date}</time>
           </figcaption>
         </figure>
       </div>
@@ -370,7 +371,7 @@ const evidence = [
         <figcaption>
           <strong>Initial targeting to privileged access in multiple Storm-0940 intrusions</strong>
           <p>Microsoft observed this window in ARTEX-driven intrusions. Use your own exercises to measure detection-to-containment time.</p>
-          <a href={stormStudy.original}>Microsoft Threat Intelligence</a> · <time datetime={stormStudy.date}>{stormStudy.date}</time>
+          <ExternalLink href={stormStudy.original} label="Microsoft Threat Intelligence" /> · <time datetime={stormStudy.date}>{stormStudy.date}</time>
         </figcaption>
       </figure>
       <IncidentResponsePlaybook
@@ -391,14 +392,14 @@ const evidence = [
           <dl>{items.map(([group, ...examples]) => <div>
             <dt>{group}</dt><dd>{examples.map((example) => <code>{example}</code>)}</dd>
           </div>)}</dl>
-          <div class="source-links">{links.map(({ href, label, title }) => <a href={href} title={title}>{label}</a>)}</div>
+          <div class="source-links">{links.map(({ href, label, title }) => (/^https?:\/\//.test(href) ? <ExternalLink href={href} label={label} tooltip={title} /> : <a href={href} title={title}>{label}</a>))}</div>
         </div>)}
       </div>
       <p class="evidence-note"><strong>Seen in the Wild.</strong> Hunt.io documented a recovered <code>CLAUDE.md</code> and persistent session IDs from the operators’ infrastructure. <code>AGENTS.md</code> and <code>MEMORY.md</code> are product examples. <a href={report('hunt', 'Hunt.io report').href}>Hunt.io report</a></p>
       <div class="briefing-subsection">
         <h3>Reconstruct the decisions, actions and outcomes</h3>
         <TakeawayVisual mode="forensics" />
-        <div class="source-links"><a href={report('elastic', 'Telemetry and agent behavior').original}>Elastic Security Labs</a><a href={report('hunt', 'Recovered execution evidence').original}>Hunt.io</a></div>
+        <div class="source-links"><ExternalLink href={report('elastic', 'Telemetry and agent behavior').original} label="Elastic Security Labs" /><ExternalLink href={report('hunt', 'Recovered execution evidence').original} label="Hunt.io" /></div>
       </div>
       <p id="methodology" class="evidence-note">Automated behavior and individual artifacts are investigative leads. Corroborate them with independent telemetry or recovered execution records. Assess autonomy by who chose, approved and executed each stage.</p>
     </section>

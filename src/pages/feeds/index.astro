@@ -1,4 +1,7 @@
 ---
+import ExternalLink from '../../components/ExternalLink.astro';
+import DetailModal from '../../components/DetailModal.astro';
+import ModalHeader from '../../components/ModalHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import Empty from '../../components/Empty.astro';
@@ -72,7 +75,7 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
           <header class="provider-head">
             <span class="catalog-icon"><Icon name={meta.categories.includes('infrastructure') ? 'binoculars' : 'shield'} /></span>
             <div>
-              <h3><a href={provider.url}>{provider.name}</a></h3>
+              <h3><a href={provider.url} target="_blank" rel="noopener noreferrer" data-external-title>{provider.name}</a></h3>
               <p class="catalog-category">{meta.categories.map((item) => feedCategories[item]).join(' · ')}</p>
             </div>
             <small class="provider-health" data-feed-health={state.checkedAt} data-source-day={summary?.publishedAt?.slice(0, 10)} data-status={state.status}>{state.status === 'error' && summary ? 'Stale snapshot' : health[state.status]}</small>
@@ -89,18 +92,70 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
             {summary?.indicatorTypes?.map(({ type }) => <span>{type}</span>)}
           </div>
           <footer class="provider-actions">
-            <a class="provider-open" href={provider.url}>Open original source <Icon name="external" /></a>
-            <details>
-              <summary>Source details</summary>
-              <div class="provider-detail">
-                <p>{classifications[provider.classification]} · {provider.lineage}</p>
-                {summary?.publishedAt && <p>Source update <time datetime={summary.publishedAt} title={summary.publishedAt}>{day(summary.publishedAt)}</time></p>}
-                {state.error && <p>{state.error}</p>}
-                <p>{provider.context}</p>
-                {meta.reference && <a href={meta.reference[1]}>{meta.reference[0]} <Icon name="external" /></a>}
-              </div>
-            </details>
+            <button type="button" class="provider-detail-open" data-modal-open={`source-${state.id}`} aria-haspopup="dialog">
+              <Icon name="binoculars" /> Source details
+            </button>
+            <ExternalLink href={provider.url} variant="button" class="provider-open"
+              label={provider.url.includes('github.com/') && !provider.url.includes('/blob/') ? 'View repository' : provider.url.endsWith('.txt') || provider.url.endsWith('.csv') ? 'View feed' : 'Open source'}
+              aria-label={`Open ${provider.name} source`} />
           </footer>
+          <DetailModal id={`source-${state.id}`} size="medium" labelledby={`source-${state.id}-title`}
+            closeLabel={`Close ${provider.name} source details`}>
+            <ModalHeader slot="header" titleId={`source-${state.id}-title`} title={provider.name}
+              eyebrow="Intelligence source" icon={meta.categories.includes('infrastructure') ? 'binoculars' : 'shield'}>
+              <Fragment slot="meta">
+                <span>{meta.categories.map((item) => feedCategories[item]).join(' · ')}</span>
+                <span>{classifications[provider.classification]}</span>
+                <span>{state.status === 'error' && summary ? 'Stale snapshot' : health[state.status]}</span>
+              </Fragment>
+            </ModalHeader>
+            <section class="detail-modal-lead source-modal-section">
+              <p>{meta.description}</p>
+            </section>
+            <section class="source-modal-section">
+              <h3 class="detail-modal-section-title"><Icon name="grid" /> Category and availability</h3>
+              <dl class="detail-modal-facts source-fact-grid">
+                <div><dt>Categories</dt><dd>{meta.categories.map((item) => feedCategories[item]).join(', ')}</dd></div>
+                <div><dt>Collection status</dt><dd>{health[state.status]}</dd></div>
+                <div><dt>Formats</dt><dd>{meta.formats.join(', ')}</dd></div>
+                {!!summary?.indicatorTypes?.length && <div><dt>Indicator types</dt><dd>{summary.indicatorTypes.map(({ type }) => type).join(', ')}</dd></div>}
+              </dl>
+            </section>
+            <section class="source-modal-section">
+              <h3 class="detail-modal-section-title"><Icon name="chart" /> Intelligence statistics</h3>
+              {metrics.some(([, value]) => value !== undefined)
+                ? <dl class="detail-modal-facts source-stat-grid">
+                    {metrics.filter(([, value]) => value !== undefined).map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
+                  </dl>
+                : <p class="provider-source-note">{state.status === 'source_only' ? 'Coverage figures are only available from the provider.' : 'Coverage data is unavailable for this source.'}</p>}
+              {frameworks.length > 0 && <div class="source-frameworks">
+                <p class="detail-modal-caption">Frameworks observed</p>
+                <div class="detail-modal-tags">{frameworks.map((framework) => <span class="detail-modal-tag">{framework}</span>)}</div>
+              </div>}
+              <p class="detail-modal-caption source-caption">Figures come from the cached snapshot of this source, not from a live query.</p>
+            </section>
+            <section class="source-modal-section">
+              <h3 class="detail-modal-section-title"><Icon name="binoculars" /> Observation scope</h3>
+              <p>{provider.context}</p>
+            </section>
+            <section class="source-modal-section">
+              <h3 class="detail-modal-section-title"><Icon name="check" /> Update information</h3>
+              <dl class="detail-modal-facts source-fact-grid">
+                {summary?.publishedAt && <div><dt>Source update</dt><dd><time datetime={summary.publishedAt}>{day(summary.publishedAt)}</time></dd></div>}
+                {state.checkedAt && <div><dt>Collection check</dt><dd><time datetime={state.checkedAt}>{day(state.checkedAt)}</time> UTC</dd></div>}
+                <div><dt>Availability</dt><dd>{health[state.status]}</dd></div>
+              </dl>
+              {state.error && <p class="source-error">{state.error}</p>}
+            </section>
+            <section class="source-modal-section">
+              <h3 class="detail-modal-section-title"><Icon name="link" /> Attribution and licensing</h3>
+              <p class="detail-modal-caption">{provider.lineage} · {classifications[provider.classification]}</p>
+              <div class="detail-modal-references">
+                <ExternalLink href={provider.url} label={provider.name} variant="reference" />
+                {meta.reference && <ExternalLink href={meta.reference[1]} label={meta.reference[0]} variant="reference" />}
+              </div>
+            </section>
+          </DetailModal>
         </article>;
       })}
     </div>

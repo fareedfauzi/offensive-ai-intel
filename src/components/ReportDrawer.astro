@@ -1,56 +1,47 @@
 ---
+import DetailModal from './DetailModal.astro';
+import ModalHeader from './ModalHeader.astro';
+import ExternalLink from './ExternalLink.astro';
 import Icon from './Icon.astro';
-import type { Intelligence } from '../lib/schemas';
+import { evidence, type Intelligence } from '../lib/schemas';
+import { dateLabel } from '../lib/utils';
 
 interface Props {
   id: string;
   title: string;
   icon: 'binoculars' | 'crosshairs' | 'globe';
-  article: Pick<Intelligence['articles'][number], 'title' | 'url'>;
+  size?: 'small' | 'medium' | 'large';
+  eyebrow?: string;
+  article: Intelligence['articles'][number];
 }
-const { id, title, icon, article } = Astro.props;
+const { id, title, icon, size = 'medium', eyebrow = title, article } = Astro.props;
+const titleId = `${id}-title`;
+const archive = article.section === 'knowledge' ? 'Knowledge Base' : 'Article';
 ---
-<button type="button" class="button report-drawer-open" data-report-dialog={id}
-  aria-haspopup="dialog" aria-controls={id}>
+<button type="button" class="button report-drawer-open" data-modal-open={id}
+  aria-haspopup="dialog">
   <Icon name={icon} /> {title}
 </button>
-<dialog id={id} class="report-drawer" aria-labelledby={id + '-title'}>
-  <div class="report-drawer-header">
-    <div>
-      <h2 id={id + '-title'}>{title}</h2>
-      <p>{article.title}</p>
-    </div>
-    <form method="dialog">
-      <button type="submit" class="button" aria-label={`Close ${title.toLowerCase()}`}><Icon name="xmark" /></button>
-    </form>
-  </div>
+<DetailModal id={id} size={size} labelledby={titleId} closeLabel={`Close ${title.toLowerCase()}`}>
+  <ModalHeader slot="header" icon={icon} eyebrow={eyebrow} title={article.title} titleId={titleId}>
+    <Fragment slot="meta">
+      <span>{article.publisher}</span>
+      <span><time datetime={article.date}>{dateLabel(article.date)}</time></span>
+      <span>{evidence[article.evidence_type]}</span>
+      <span>{archive}</span>
+    </Fragment>
+  </ModalHeader>
   <slot />
-  {article.url
-    ? <a href={article.url}>Read the original report <Icon name="external" /></a>
-    : <p class="private-source-note">Private report · source link withheld</p>}
-</dialog>
-<script>
-  document.addEventListener('click', (event) => {
-    const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('[data-report-dialog]');
-    if (!button) return;
-    const dialog = document.getElementById(button.dataset.reportDialog ?? '');
-    if (dialog instanceof HTMLDialogElement && !dialog.open) dialog.showModal();
-  });
-</script>
+  <section class="detail-modal-references">
+    <h3 class="detail-modal-section-title">Original research</h3>
+    {article.url
+      ? <ExternalLink href={article.url} label={article.title} variant="reference" kind="research" />
+      : <p class="private-source-note">Private report · source link withheld</p>}
+  </section>
+</DetailModal>
 <style>
   :global(.report-drawer-actions) { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .3rem; }
   .report-drawer-open { display: inline-flex; align-items: center; gap: .4rem; font-size: .82rem; font-weight: 700; }
   .report-drawer-open :global(svg) { color: var(--link); }
-  .report-drawer {
-    position: fixed; inset: 0 0 0 auto; margin: 0;
-    width: min(100%, 32rem); max-width: none; height: 100dvh; max-height: none;
-    padding: clamp(1rem, 4vw, 1.6rem); overflow-y: auto;
-    border: 0; border-inline-start: 1px solid var(--border);
-    background: var(--panel); color: var(--text);
-  }
-  .report-drawer::backdrop { background: #080c1988; }
-  .report-drawer-header { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
-  .report-drawer-header h2 { margin: 0 0 .3rem; font-size: 1.65rem; }
-  .report-drawer-header p { color: var(--muted); }
   .private-source-note { color: var(--muted); font-size: .85rem; font-weight: 700; }
 </style>

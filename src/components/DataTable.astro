@@ -1,5 +1,5 @@
 ---
-import Icon from './Icon.astro';
+import ExternalLink from './ExternalLink.astro';
 import CopyButton from './CopyButton.astro';
 import { iocTypes, type Intelligence } from '../lib/schemas';
 import { actorRoute } from '../lib/routes';
@@ -32,7 +32,7 @@ const tools = new Map(data.tools.map((tool) => [tool.id, tool]));
               <div>Added <time datetime={row.date_added}>{dateLabel(row.date_added)}</time></div>
             </td>
             <td>
-              <a href={row.reference}>Source <Icon name="external" /></a>
+              <ExternalLink href={row.reference} label="Source" />
               {row.article && <div><a href={articleLink(`#${row.article}`)}>Related article</a></div>}
             </td>
           </tr>

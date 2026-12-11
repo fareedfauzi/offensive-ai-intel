@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  titleId: string;
+  title?: string;
+  eyebrow?: string;
+  icon?: 'binoculars' | 'crosshairs' | 'globe' | 'article' | 'book' | 'shield' | 'actor' | 'chart' | 'industry' | 'chip' | 'link' | 'grid' | 'list' | 'warning';
+}
+
+const { titleId, title, eyebrow, icon } = Astro.props as Props;
+const hasIconSlot = Astro.slots.has('icon');
+const hasEyebrowSlot = Astro.slots.has('eyebrow');
+---
+<div class="detail-modal-head">
+  {(icon || hasIconSlot) && (
+    <span class="detail-modal-icon" data-detail-icon>
+      {hasIconSlot ? <slot name="icon" /> : <Icon name={icon!} />}
+    </span>
+  )}
+  <div class="detail-modal-heading">
+    {(eyebrow || hasEyebrowSlot) && (hasEyebrowSlot
+      ? <div class="detail-modal-eyebrow" data-detail-eyebrow><slot name="eyebrow" /></div>
+      : <p class="detail-modal-eyebrow" data-detail-eyebrow>{eyebrow}</p>)}
+    <h2 class="detail-modal-title" id={titleId} data-detail-title>{title}</h2>
+    {Astro.slots.has('meta') && <div class="detail-modal-meta" data-detail-meta><slot name="meta" /></div>}
+    {Astro.slots.has('default') && <div class="detail-modal-description"><slot /></div>}
+  </div>
+</div>

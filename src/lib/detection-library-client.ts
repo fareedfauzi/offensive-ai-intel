@@ -1,5 +1,8 @@
 import type { DetectionRepository, DetectionRule, DetectionSummary } from './detection-library-data';
 
+import { openDetailModal } from './detail-modal';
+import { populateExternalReference } from './link-destination';
+
 const root = document.querySelector<HTMLElement>('[data-detection-library]')!;
 const element = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
 const base = root.dataset.base!;
@@ -45,7 +48,7 @@ function updateUrl(values: Record<string, string | number>) {
 }
 
 function setRuleText(key: string, value: string) {
-  element(`[data-rule-${key}]`).textContent = value;
+  element(key === 'title' ? '[data-detail-title]' : `[data-rule-${key}]`).textContent = value;
 }
 
 function filter(refresh = true) {
@@ -123,11 +126,9 @@ function showSources(entry: DetectionRule) {
   for (const source of entry.sources) {
     const repo = repositoryById.get(source.repository)!;
     const item = document.createElement('li');
-    const link = document.createElement('a');
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = source.path + new URL(source.url).hash;
+    const template = element<HTMLTemplateElement>('#rule-source-reference');
+    const link = template.content.firstElementChild!.cloneNode(true) as HTMLAnchorElement;
+    populateExternalReference(link, source.url, source.path + new URL(source.url).hash);
     const credit = document.createElement('span');
     const license = document.createElement('a');
     license.href = repo.licenseUrl;
@@ -138,7 +139,7 @@ function showSources(entry: DetectionRule) {
   }
 }
 
-async function openRule(summary: DetectionSummary) {
+async function openRule(summary: DetectionSummary, opener?: HTMLElement | null) {
   openId = summary.id;
   updateUrl({ rule: summary.id });
   clearRule();
@@ -149,7 +150,7 @@ async function openRule(summary: DetectionSummary) {
   setRuleText('category', summary.category);
   setRuleText('telemetry', '—');
   setRuleText('status', 'Loading source rule…');
-  if (!dialog.open) dialog.showModal();
+  openDetailModal(dialog, opener);
   let chunk = chunks.get(summary.chunk);
   if (!chunk) {
     chunk = readJson<DetectionRule[]>(String(summary.chunk)).catch((error) => {
@@ -182,10 +183,8 @@ async function openRule(summary: DetectionSummary) {
 grid.addEventListener('click', (event) => {
   const target = (event.target as HTMLElement).closest<HTMLElement>('[data-hunting-open]');
   const summary = ruleSummaryById.get(target?.dataset.huntingOpen ?? '');
-  if (summary) void openRule(summary);
+  if (summary) void openRule(summary, target);
 });
-element<HTMLButtonElement>('[data-hunting-close]').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => {
   openId = '';
   clearRule();
