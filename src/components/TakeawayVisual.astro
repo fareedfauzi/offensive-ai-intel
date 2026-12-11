@@ -1,6 +1,6 @@
 ---
 import {
-  Activity, Bot, Box, Braces, Check, CheckCircle2, ChevronRight, CircleAlert, Cloud,
+  Activity, ArrowRight, Bot, Box, Braces, Check, CheckCircle2, ChevronRight, CircleAlert, Cloud,
   Code2, Database, Eye, File, FileKey, FileSearch, Fingerprint, GitBranch, Globe2,
   KeyRound, LockKeyhole, Network, PackageCheck, Radar, RefreshCcw, Search, Server,
   Shield, ShieldAlert, ShieldCheck, Split, Target, Terminal, UserRound, UsersRound,
@@ -41,13 +41,33 @@ const classifications = [
   [ShieldAlert, 'Malicious', 'Corroborated harmful activity', 'bad'],
 ] as const;
 const huntPatterns = [
-  { title: 'Adaptive execution', icon: RefreshCcw, steps: ['Failed action', 'Changed action', 'Successful action'], type: 'loop' },
-  { title: 'Credential abuse', icon: KeyRound, steps: ['Secret access', 'Authentication', 'Resource access'], type: 'boundary' },
-  { title: 'Dynamic execution', icon: Code2, steps: ['Script created', 'Process executed', 'Network activity'], type: 'stack' },
-  { title: 'Recursive discovery', icon: Split, steps: ['Discovery', 'New resources', 'Further discovery'], type: 'branch' },
-  { title: 'Cross-environment pivot', icon: Cloud, steps: ['Web app', 'Identity', 'Cloud infrastructure'], type: 'pivot' },
-  { title: 'Automated collection', icon: Database, steps: ['Many resources', 'Sensitive access', 'Collection'], type: 'funnel' },
+  { title: 'Adaptive execution', icon: RefreshCcw, steps: ['Failed action', 'Changed action', 'Successful action'] },
+  { title: 'Credential abuse', icon: KeyRound, steps: ['Secret access', 'Authentication', 'Resource access'] },
+  { title: 'Dynamic execution', icon: Code2, steps: ['Script created', 'Process executed', 'Network activity'] },
+  { title: 'Recursive discovery', icon: Split, steps: ['Discovery', 'New resources', 'Further discovery'] },
+  { title: 'Cross-environment pivot', icon: Cloud, steps: ['Web app', 'Identity', 'Cloud infrastructure'] },
+  { title: 'Automated collection', icon: Database, steps: ['Many resources', 'Sensitive access', 'Collection'] },
 ];
+const attackPaths = [
+  { icon: Globe2, before: 'Accessible services', after: 'Required services', retained: true },
+  { icon: ShieldCheck, before: 'Broad permissions', after: 'Limited permissions', retained: true },
+  { icon: Braces, before: 'Extra features', after: 'Unused features disabled', retained: false },
+  { icon: KeyRound, before: 'Standing credentials', after: 'Standing credentials revoked', retained: false },
+  { icon: Network, before: 'Extra integrations', after: 'Unused integrations removed', retained: false },
+];
+const correlationLanes = [
+  { icon: Globe2, name: 'Application', event: 'Exploit attempt', minute: 1, background: [4, 8.5] },
+  { icon: KeyRound, name: 'Identity', event: 'Unusual login', minute: 3, background: [1.5, 7.5] },
+  { icon: Terminal, name: 'Endpoint', event: 'Script execution', minute: 5, background: [2, 9] },
+  { icon: Cloud, name: 'Cloud', event: 'API access', minute: 7, background: [3.5, 9.5] },
+  { icon: Network, name: 'Internal Network', event: 'Internal discovery', minute: 9, background: [2.5, 6] },
+];
+const timelineTicks = [0, 2, 4, 5, 6, 8, 10];
+const timelineTickClass = (minute: number) => minute === 5 ? 'compact-tick' : minute === 0 || minute === 10 ? undefined : 'wide-tick';
+const correlationTime = (minute: number) => `09:${String(minute).padStart(2, '0')}`;
+const correlationPath = correlationLanes.map(({ minute }, index) =>
+  `${index === 0 ? 'M' : 'L'}${minute * 10} ${(index + .5) * 20}`,
+).join(' ');
 const evidence = [
   ['Objective', 'Assigned task', 'Operator instructions'], ['Decision', 'Agent state', 'Facts · memory'],
   ['Execution', 'Tool calls', 'Commands · scripts'], ['Result', 'Tool output', 'Errors · successes'],
@@ -144,9 +164,28 @@ const evidence = [
 </figure>}
 
 {mode === 'minimalism' && <figure class="takeaway-visual minimalism" aria-labelledby="minimalism-caption">
-  <div class="architecture before"><header><CircleAlert /><strong>Before</strong><span>Unnecessary exposure</span></header><div class="arch-scene"><Globe2 /><span class="paths dense"></span><Server /><div class="satellites">{[Braces, KeyRound, Network, FileKey, Cloud].map((Icon) => <Icon />)}</div></div><p>Extra services · broad permissions · standing credentials · unused integrations</p></div>
-  <div class="reduction"><ChevronRight /><span>Reduce attackable surface</span></div>
-  <div class="architecture after"><header><ShieldCheck /><strong>After</strong><span>Required access only</span></header><div class="arch-scene"><LockKeyhole /><span class="paths sparse"></span><Server /><div class="satellites">{[KeyRound, Network].map((Icon) => <Icon />)}</div></div><p>Restricted access · short-lived credentials · minimal permissions · fewer paths</p></div>
+  {[false, true].map((controlled) => (<>
+    <div class:list={['architecture', controlled ? 'after' : 'before']}>
+      <header>
+        {controlled ? <ShieldCheck /> : <CircleAlert />}
+        <strong>{controlled ? 'After' : 'Before'}</strong>
+        <span>{controlled ? 'Required access only' : 'Unnecessary exposure'}</span>
+      </header>
+      <div class="access-map">
+        <ul role="list">
+          {attackPaths.map(({ icon: Icon, before, after, retained }) => (
+            <li class:list={['access-path', { disconnected: controlled && !retained }]}>
+              <Icon /><span>{controlled ? after : before}</span>
+              {controlled && !retained && <X aria-hidden="true" class="disconnection" />}
+            </li>
+          ))}
+        </ul>
+        <div class="access-target"><Server /><strong>Sensitive system</strong></div>
+      </div>
+      <p>{controlled ? 'Restricted access · short-lived credentials · minimal permissions · fewer paths' : 'Extra services · broad permissions · standing credentials · unused integrations'}</p>
+    </div>
+    {!controlled && <div class="reduction"><ChevronRight /><span>Reduce attackable surface</span></div>}
+  </>))}
   <div class="reduction-wheel">{reductions.map(([Icon, title, text]) => <article><Icon /><div><strong>{title}</strong><span>{text}</span></div></article>)}</div>
   <figcaption id="minimalism-caption">Reduce what can be reached, used and trusted before an attacker tests it.</figcaption>
 </figure>}
@@ -170,17 +209,53 @@ const evidence = [
   <figcaption id="deception-caption">A monitored decoy creates another detection opportunity; it does not guarantee detection before genuine resources are reached.</figcaption>
 </figure>}
 
-{mode === 'hunting' && <div class="takeaway-visual hunting" aria-label="Behavioral hunting hypotheses">
-  <p class="visual-eyebrow">Hunting hypotheses — not proof of AI activity</p>
-  <div class="hunt-patterns">{huntPatterns.map(({ title, icon: Icon, steps, type }) => <article data-shape={type}><header><Icon /><strong>{title}</strong></header><div class="pattern-steps">{steps.map((step) => <span>{step}</span>)}</div></article>)}</div>
+{mode === 'hunting' && <div class="takeaway-visual hunting" aria-labelledby="hunting-patterns-title">
+  <h3 id="hunting-patterns-title">Behavioral hunting patterns</h3>
+  <p class="hunting-intro">Look for sequences of suspicious activity and check how the events relate to each other.</p>
+  <div class="hunt-patterns">
+    {huntPatterns.map(({ title, icon: Icon, steps }) => (
+      <article>
+        <header><Icon /><strong>{title}</strong></header>
+        <ol class="pattern-steps">
+          {steps.map((step, index) => <li>{index > 0 && <ArrowRight aria-hidden="true" />}<span>{step}</span></li>)}
+        </ol>
+      </article>
+    ))}
+  </div>
+  <p class="hunting-disclaimer"><CircleAlert aria-hidden="true" /> <span>These patterns are hunting hypotheses, not proof of AI activity. Similar behavior may occur in human-operated attacks and conventional automation.</span></p>
 </div>}
 
 {mode === 'correlation' && <figure class="takeaway-visual correlation" aria-labelledby="correlation-caption">
-  <div class="timeline-axis"><span>Short burst</span><span>Longer activity window</span></div>
+  <p class="timeline-scenario"><strong>Illustrative hunting scenario</strong> · No observed incident</p>
+  <div class="timeline-axis">
+    <span>Time (HH:MM)</span>
+    <div class="timeline-plot-axis">{timelineTicks.map((minute) => <span class={timelineTickClass(minute)} style={`--x:${minute * 10}%`}>{correlationTime(minute)}</span>)}</div>
+  </div>
   <div class="timeline-sources">
-    <svg class="timeline-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M42 10 L49 30 L56 50 L63 70 L70 90" /></svg>
-    {[[Globe2,'Application'],[KeyRound,'Identity'],[Terminal,'Endpoint'],[Cloud,'Cloud'],[Network,'Internal network']].map(([Icon,label], row) => <div><strong><Icon />{label}</strong><div class="timeline-events"><span class="event" style={`--x:${8 + row * 11}%`}></span><span class="event linked" style={`--x:${42 + row * 7}%`}></span>{row % 2 === 0 && <span class="event" style={`--x:${82 - row * 3}%`}></span>}</div></div>)}</div>
-  <div class="correlation-keys"><span>Session ID</span><span>Identity ID</span><span>Request ID</span><span>Shared resource</span><span>Time relationship</span></div>
+    <svg class="timeline-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d={correlationPath} /></svg>
+    {correlationLanes.map(({ icon: Icon, name, minute, event, background }, index) => (
+      <div class="timeline-row">
+        <div class="timeline-lane">
+          <strong><Icon />{name}</strong>
+          <span><b aria-hidden="true">{index + 1}</b> {event} <time datetime={correlationTime(minute)}>{correlationTime(minute)}</time></span>
+        </div>
+        <div class="timeline-events" aria-hidden="true">
+          {timelineTicks.map((tick) => <i class:list={['timeline-guide', timelineTickClass(tick)]} style={`--x:${tick * 10}%`}></i>)}
+          {background.map((offset) => <i class="event" style={`--x:${offset * 10}%`}></i>)}
+          <b class="event linked" style={`--x:${minute * 10}%`}>{index + 1}</b>
+        </div>
+      </div>
+    ))}
+  </div>
+  <ul class="timeline-legend" aria-label="Timeline legend">
+    <li><i class="legend-linked"></i> Correlated suspicious event</li>
+    <li><i class="legend-background"></i> Other activity</li>
+    <li><i class="legend-relationship"></i> Suspected relationship</li>
+  </ul>
+  <div class="correlation-evidence">
+    <h4>Correlation evidence</h4>
+    <ul class="correlation-keys"><li>Session ID</li><li>Identity ID</li><li>Request ID</li><li>Shared Resource</li><li>Time Relationship</li></ul>
+  </div>
   <figcaption id="correlation-caption">Identifiers and shared resources connect related events across systems and time.</figcaption>
 </figure>}
 
@@ -278,13 +353,27 @@ const evidence = [
   .architecture { padding: .9rem; background: var(--panel); border-top: 3px solid #c77846; }.architecture.after { border-color: var(--accent); }
   .architecture header { display: grid; grid-template-columns: auto 1fr; gap: .15rem .45rem; }.architecture header span { grid-column: 2; font-size: .78rem; }
   .architecture.before header :global(svg) { color: #c77846; }
-  .arch-scene { position: relative; height: 7.5rem; display: flex; justify-content: space-around; align-items: center; }
-  .arch-scene > :global(svg) { width: 2rem; height: 2rem; }.arch-scene > :global(svg:nth-of-type(2)) { width: 3rem; height: 3rem; color: var(--heading); }
-  .paths { position: absolute; left: 25%; right: 25%; border-top: 2px solid #c77846; }.paths.sparse { border-color: var(--accent); }
-  .satellites { position: absolute; inset: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: space-between; pointer-events: none; }
-  .satellites :global(svg) { width: 1.4rem; height: 1.4rem; margin: .3rem; color: #c77846; }.after .satellites :global(svg) { color: var(--accent); }
+  .architecture { --path-color: #c77846; }
+  .architecture.after { --path-color: var(--accent); }
+  .access-map { --branch-width: 1.15rem; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: repeat(5, var(--access-row, 2.55rem)); gap: .32rem calc(var(--branch-width) * 2); margin-block: .85rem; }
+  .access-map ul { display: contents; }
+  .access-path { position: relative; display: flex; grid-column: 1; align-items: center; gap: .38rem; padding: .32rem .45rem; background: var(--wash); border-inline-start: 2px solid var(--path-color); }
+  .access-path span { color: var(--text); font-size: .76rem; line-height: 1.25; }
+  .access-path > :global(svg) { inline-size: 1rem; block-size: 1rem; color: var(--path-color); }
+  .access-path::after { content: ''; position: absolute; inset-inline-start: 100%; top: 50%; width: var(--branch-width); border-top: 1px solid var(--path-color); }
+  .access-path::before { content: ''; position: absolute; inset-inline-start: calc(100% + var(--branch-width)); inset-block: calc(-.32rem - 1px) 0; border-inline-start: 1px solid var(--path-color); }
+  .access-path:first-child::before { top: 50%; }
+  .before .access-path:last-child::before, .after .access-path:nth-child(2)::before { bottom: 50%; }
+  .access-path.disconnected { border-color: var(--border); background: var(--bg); }
+  .access-path.disconnected span, .access-path.disconnected > :global(svg) { color: var(--muted); }
+  .access-path.disconnected::before, .access-path.disconnected::after { display: none; }
+  .access-path .disconnection { margin-inline-start: auto; width: .8rem; height: .8rem; }
+  .access-target { position: relative; grid-area: 1 / 2 / 6; align-self: center; display: grid; justify-items: center; gap: .35rem; padding: .65rem .28rem; text-align: center; background: var(--bg); border: 1px solid var(--path-color); font-size: .79rem; line-height: 1.3; }
+  .after .access-target { grid-row-end: 3; }
+  .access-target > :global(svg) { color: var(--path-color); }
+  .access-target::before { content: ''; position: absolute; inset-inline-end: 100%; top: calc(50% - .5px); width: var(--branch-width); border-top: 1px solid var(--path-color); }
   .architecture p { font-size: .8rem; line-height: 1.45; }
-  .reduction { display: grid; align-content: center; place-items: center; gap: .2rem; text-align: center; }.reduction span { max-width: 6rem; font-size: .72rem; }
+  .reduction { display: grid; align-content: center; place-items: center; gap: .2rem; text-align: center; }.reduction span { max-width: 4.25rem; font-size: .72rem; }
   .reduction-wheel { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; margin-top: .4rem; }
   .reduction-wheel article { display: flex; gap: .5rem; padding: .65rem; background: var(--wash); }
   .reduction-wheel article div { display: grid; }.reduction-wheel span { font-size: .76rem; line-height: 1.35; }
@@ -316,28 +405,49 @@ const evidence = [
   .decoys :global(svg) { width: 1rem; height: 1rem; }
   .alert-path { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; padding: .65rem; background: var(--wash); font-size: .82rem; }
   .deception figcaption { grid-column: 1 / -1; }
-  .visual-eyebrow { margin-bottom: .65rem !important; font-size: .76rem; font-weight: 750; text-transform: uppercase; letter-spacing: .07em; color: var(--accent) !important; }
-  .hunt-patterns { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
-  .hunt-patterns article { padding: .8rem; background: var(--panel); min-height: 0; }
-  .hunt-patterns header { display: flex; align-items: center; gap: .4rem; }
-  .pattern-steps { display: flex; align-items: stretch; gap: .3rem; margin-top: .7rem; }
-  .pattern-steps span { position: relative; flex: 1 1 0; min-width: 0; display: grid; align-content: center; padding: .4rem; overflow-wrap: anywhere; background: var(--wash); font-size: .75rem; text-align: center; }
-  .pattern-steps span + span::before { content: ''; position: absolute; right: 100%; top: 50%; width: .3rem; border-top: 1px solid var(--accent); }
-  [data-shape='loop'] .pattern-steps { border-bottom: 1px dashed var(--accent); padding-bottom: .6rem; border-radius: 0 0 45% 45%; }
-  [data-shape='boundary'] .pattern-steps span:nth-child(2) { border-inline: 2px solid var(--accent); }
-  [data-shape='stack'] .pattern-steps { padding-bottom: .7rem; }[data-shape='stack'] .pattern-steps span:nth-child(2) { transform: translateY(.35rem); }[data-shape='stack'] .pattern-steps span:nth-child(3) { transform: translateY(.7rem); }
-  [data-shape='branch'] .pattern-steps { padding-bottom: .5rem; }
-  [data-shape='branch'] .pattern-steps span:nth-child(n+2) { transform: translateY(.5rem); }
-  [data-shape='funnel'] .pattern-steps span { flex-basis: 35%; }[data-shape='funnel'] .pattern-steps span:nth-child(2) { flex-basis: 25%; }[data-shape='funnel'] .pattern-steps span:nth-child(3) { flex-basis: 15%; }
-  .timeline-axis { display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); padding-bottom: .35rem; font-size: .75rem; }
-  .timeline-sources { --label-width: 10rem; position: relative; margin-top: .5rem; }.timeline-sources > div { position: relative; display: grid; grid-template-columns: var(--label-width) minmax(0, 1fr); align-items: center; min-height: 2.5rem; border-bottom: 1px dashed var(--border); }
-  .timeline-sources strong { display: flex; align-items: center; gap: .35rem; font-size: .78rem; }.timeline-sources :global(svg) { width: 1rem; height: 1rem; }
-  .timeline-sources .timeline-link { position: absolute; inset: 0 .55rem 0 calc(var(--label-width) + .55rem); width: calc(100% - var(--label-width) - 1.1rem); height: 100%; }
-  .timeline-link path { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
-  .timeline-events { position: relative; height: 100%; margin-inline: .55rem; }
-  .event { position: absolute; top: 50%; left: var(--x); transform: translate(-50%, -50%); width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
-  .event.linked { outline: 1px dashed var(--accent); outline-offset: 4px; }
-  .correlation-keys { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .7rem; }.correlation-keys span { padding: .25rem .4rem; background: var(--wash); color: var(--text); font-size: .74rem; }
+  .hunting h3 { margin: 0 0 .35rem; color: var(--heading); font-size: 1.25rem; }
+  .hunting .hunting-intro { margin-bottom: .8rem; font-size: .9rem; }
+  .hunt-patterns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .hunt-patterns article { display: flex; flex-direction: column; gap: .65rem; padding: .8rem; background: var(--panel); border: 1px solid var(--border); border-radius: .55rem; }
+  .hunt-patterns header { display: flex; align-items: center; gap: .45rem; }
+  .pattern-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; list-style: none; margin: auto 0 0; padding: 0; }
+  .pattern-steps li { position: relative; min-width: 0; }
+  .pattern-steps span { display: grid; place-content: center; min-height: 3.4rem; height: 100%; padding: .3rem; background: var(--wash); color: var(--text); font-size: .78rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+  .pattern-steps :global(svg) { position: absolute; top: 50%; right: 100%; transform: translateY(-50%); inline-size: .9rem; block-size: .9rem; }
+  .hunting .hunting-disclaimer { display: flex; align-items: flex-start; gap: .45rem; margin-top: .8rem; font-size: .82rem; }
+  .hunting-disclaimer :global(svg) { width: 1rem; height: 1rem; margin-top: .12rem; }
+  .correlation { --label-width: 14rem; --plot-inset: .85rem; padding: clamp(.7rem, 2vw, 1.15rem); border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); }
+  .timeline-scenario { font-size: .83rem; }
+  .timeline-axis, .timeline-row { display: grid; grid-template-columns: var(--label-width) minmax(0, 1fr); }
+  .timeline-axis { margin-top: .8rem; padding-block: .4rem; font: .72rem var(--font-mono); border-bottom: 1px solid var(--border); }
+  .timeline-plot-axis { position: relative; margin-inline: var(--plot-inset); }
+  .timeline-plot-axis > span { position: absolute; left: var(--x); transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .correlation .compact-tick { display: none; }
+  .timeline-sources { position: relative; }
+  .timeline-row { height: 3.6rem; align-items: center; box-shadow: inset 0 -1px var(--border); }
+  .timeline-lane { display: grid; gap: .2rem; padding-inline-end: .45rem; }
+  .timeline-lane strong, .timeline-lane > span { display: flex; align-items: center; gap: .35rem; font-size: .78rem; line-height: 1.25; }
+  .timeline-lane > span { flex-wrap: wrap; }
+  .timeline-lane strong :global(svg) { width: .9rem; height: .9rem; }
+  .timeline-lane b, .event.linked { display: grid; place-items: center; background: var(--accent); color: var(--bg); font: 750 .66rem var(--font-mono); border-radius: 50%; }
+  .timeline-lane b { width: .95rem; height: .95rem; }
+  .timeline-lane time { font: .68rem var(--font-mono); }
+  .timeline-sources .timeline-link { position: absolute; z-index: 1; inset: 0 var(--plot-inset) 0 calc(var(--label-width) + var(--plot-inset)); width: calc(100% - var(--label-width) - 2 * var(--plot-inset)); height: 100%; }
+  .timeline-link path { fill: none; stroke: var(--accent); stroke-opacity: .78; stroke-width: 2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; }
+  .timeline-events { position: relative; height: 100%; margin-inline: var(--plot-inset); }
+  .timeline-guide { position: absolute; left: var(--x); height: 100%; border-inline-start: 1px solid var(--border); opacity: .65; }
+  .event { position: absolute; top: 50%; left: var(--x); transform: translate(-50%, -50%); width: .42rem; height: .42rem; border-radius: 50%; background: var(--muted); }
+  .event.linked { z-index: 2; width: 1.1rem; height: 1.1rem; }
+  .timeline-legend, .correlation-keys { display: flex; flex-wrap: wrap; gap: .4rem .85rem; padding: 0; margin: .72rem 0 0; list-style: none; font-size: .76rem; color: var(--muted); }
+  .timeline-legend li { display: flex; align-items: center; gap: .35rem; }
+  .timeline-legend i { width: .5rem; height: .5rem; border-radius: 50%; }
+  .timeline-legend .legend-linked { background: var(--accent); }
+  .timeline-legend .legend-background { background: var(--muted); }
+  .timeline-legend .legend-relationship { width: 1rem; height: 0; border-radius: 0; border-top: 2px dashed var(--accent); }
+  .correlation-evidence { margin-top: .8rem; padding-top: .65rem; border-top: 1px solid var(--border); }
+  .correlation-evidence h4 { font-size: .83rem; }
+  .correlation-keys { gap: .3rem; margin-top: .35rem; }
+  .correlation-keys li { padding: .25rem .4rem; background: var(--wash); color: var(--text); }
   .telemetry-coverage { display: grid; grid-template-columns: minmax(0, 1fr) 12rem minmax(0, 1fr); grid-template-rows: repeat(3, 1fr) auto auto; gap: .55rem 3rem; align-items: stretch; min-height: 0; }
   .telemetry-hub { z-index: 2; grid-column: 2; grid-row: 1 / 4; place-self: center; display: grid; place-items: center; align-content: center; gap: .35rem; width: 11rem; height: 11rem; border: 1px solid var(--accent); border-radius: 50%; background: var(--bg); text-align: center; box-shadow: 0 0 0 1.5rem color-mix(in srgb, var(--accent) 4%, transparent); }.telemetry-hub span { font-size: .74rem; }
   .telemetry-sources { display: contents; }.telemetry-sources article { position: relative; display: grid; grid-template-columns: auto 1fr; align-content: center; gap: .1rem .45rem; min-height: 4.5rem; padding: .65rem .75rem; background: color-mix(in srgb, var(--accent) 5%, var(--panel)); border-inline-start: 2px solid var(--accent); }
@@ -348,15 +458,22 @@ const evidence = [
   .forensic-stages { display: flex; gap: .35rem; align-items: stretch; }.forensic-stages article { position: relative; flex: 1; display: grid; align-content: start; gap: .4rem; min-width: 0; padding: .7rem; background: var(--panel); border-top: 2px solid var(--accent); }.forensic-stages article > :global(svg:last-child) { position: absolute; left: 100%; top: 50%; transform: translate(-40%, -50%); z-index: 2; }
   .stage-owner :global(svg) { width: 1.1rem; height: 1.1rem; }.evidence-chip { display: flex; gap: .3rem; padding: .4rem; background: var(--wash); }.evidence-chip :global(svg) { width: .9rem; height: .9rem; }.evidence-chip span { font-size: .74rem; }.evidence-chip small { display: block; margin-top: .1rem; font-size: .67rem; }
   .feedback { display: flex; justify-content: center; align-items: center; gap: .35rem; width: 64%; margin: .5rem 0 0 auto; padding: .35rem; border-bottom: 1px dashed var(--accent); color: var(--muted); font-size: .76rem; }
+  @media (max-width: 1000px) { .access-map { --access-row: 3.15rem; } }
   @media (max-width: 760px) {
     .autonomy-track { grid-template-columns: 1fr; }.stage-arrow { transform: rotate(90deg); margin: auto; }.autonomy article { min-height: 0; }
     .investigation { grid-template-columns: 1fr; }.investigation figcaption { grid-column: auto; }
     .orbit { display: block; }.orbit .hub-connectors, .telemetry-coverage .hub-connectors { display: none; }.orbit-center { margin: 0 auto .8rem; width: fit-content; height: auto; border-radius: .55rem; padding: .6rem 1rem; box-shadow: none; }.orbit-nodes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }.orbit-nodes article { grid-column: auto !important; grid-row: auto !important; min-height: 0; }.orbit figcaption { margin-top: .7rem; }
     .classification-grid, .reduction-wheel { grid-template-columns: 1fr 1fr; }
-    .minimalism { grid-template-columns: 1fr; }.reduction > :global(svg) { transform: rotate(90deg); }.reduction-wheel, .minimalism figcaption { grid-column: auto; }
+    .minimalism { grid-template-columns: 1fr; }.reduction span { max-width: none; }.reduction > :global(svg) { transform: rotate(90deg); }.reduction-wheel, .minimalism figcaption { grid-column: auto; }
     .decision-flow { flex-direction: column; }.decision-flow > :global(svg) { margin: auto; transform: rotate(90deg); }.outcomes { width: min(100%, 32rem); margin-inline: auto; }
     .telemetry-coverage { display: block; }.telemetry-hub { width: auto; height: auto; border-radius: 0; padding: .8rem; box-shadow: none; }.telemetry-sources { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .6rem; }.telemetry-sources article { grid-column: auto !important; grid-row: auto !important; }.telemetry-sources article::after { display: none; }.telemetry-legend, .telemetry-coverage figcaption { margin-top: .7rem; }
     .forensic-stages { display: grid; grid-template-columns: 1fr 1fr; }.forensic-stages article > :global(svg:last-child) { display: none; }
+  }
+  @media (max-width: 360px) {
+    .hunt-patterns article { padding-inline: .55rem; }
+    .pattern-steps { gap: .7rem; }
+    .pattern-steps span { padding-inline: .18rem; font-size: .72rem; }
+    .pattern-steps :global(svg) { inline-size: .7rem; }
   }
   @media (max-width: 520px) {
     .orbit-nodes, .lineage-branches, .classification-grid, .reduction-wheel, .update-workflows, .hunt-patterns, .telemetry-sources, .forensic-stages { grid-template-columns: 1fr; }
@@ -371,6 +488,10 @@ const evidence = [
     .forensic-stages article > :global(svg:last-child) { display: block; left: 50%; top: 100%; transform: translate(-50%, -.2rem) rotate(90deg); }
     .feedback { width: fit-content; max-width: 100%; text-align: center; }
     .deception { grid-template-columns: 1fr; }.intruder::after { display: none; }.alert-path, .deception figcaption, .update-workflows figcaption { grid-column: auto; }
-    .timeline-sources { --label-width: 7rem; }
+    .correlation { --label-width: 8rem; --plot-inset: 1rem; }
+    .timeline-row { height: 4rem; }
+    .correlation .wide-tick { display: none; }
+    .correlation .compact-tick { display: block; }
+    .timeline-lane > span { font-size: .72rem; }
   }
 </style>

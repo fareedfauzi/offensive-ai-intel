@@ -538,6 +538,10 @@ const evidence = [
   .layer-label h3 { margin: 0; }
   .defense-layers ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .6rem; }
   .flow-layout { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 1.6rem clamp(1.5rem, 4vw, 3.3rem); }
+  @media (max-width: 960px) {
+    .visual-flow-layout { grid-template-columns: minmax(0, 1fr); }
+    .visual-flow-layout .other-patterns { border-inline-start: 0; padding-inline-start: 0; }
+  }
   .flow-label { color: var(--slide-accent); font-weight: 700; margin-bottom: .85rem; }
   .sequence + .sequence { margin-top: 1rem; }
   .sequence ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
