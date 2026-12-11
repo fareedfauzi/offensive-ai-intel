@@ -2,15 +2,12 @@
 import ExternalLink from './ExternalLink.astro';
 import ReportDrawer from './ReportDrawer.astro';
 import CopyButton from './CopyButton.astro';
-import { iocTypes } from '../lib/schemas';
 import type { Ioc } from '../lib/network-iocs';
 import type { Intelligence } from '../lib/schemas';
 import { dateLabel, defang } from '../lib/utils';
 import { linkDestination } from '../lib/link-destination';
 
 const { article, iocs } = Astro.props as { article: Intelligence['articles'][number]; iocs: Ioc[] };
-const shortDate = (value: string) =>
-  new Date(`${value.slice(0, 10)}T00:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 <ReportDrawer id={'ioc-' + article.id} title="IOC" eyebrow="Indicators of compromise" icon="globe" size="large" article={article}>
   <section class="ioc-modal-section">
@@ -19,9 +16,7 @@ const shortDate = (value: string) =>
         <thead>
           <tr>
             <th scope="col">Indicator</th>
-            <th scope="col">Type</th>
             <th scope="col">Campaign</th>
-            <th scope="col">Date</th>
             <th scope="col">Network</th>
             <th scope="col">Source</th>
           </tr>
@@ -35,14 +30,7 @@ const shortDate = (value: string) =>
               </div>
               {ioc.notes && <p class="detail-modal-cell-note">{ioc.notes}</p>}
             </td>
-            <td class="detail-modal-cell-meta">{iocTypes[ioc.type]}</td>
             <td class="detail-modal-cell-meta">{ioc.campaign ?? ioc.actor ?? '—'}</td>
-            <td class="detail-modal-cell-meta">
-              <span class="ioc-date">
-                <span>{ioc.first_seen ? 'First seen' : 'Added'}</span>
-                <time datetime={ioc.first_seen ?? ioc.date_added}>{shortDate(ioc.first_seen ?? ioc.date_added)}</time>
-              </span>
-            </td>
             <td class="detail-modal-cell-meta">
               {ioc.network ? <>
                 <strong>AS{ioc.network.asn}</strong> · {ioc.network.name}
@@ -59,24 +47,17 @@ const shortDate = (value: string) =>
 </ReportDrawer>
 <style>
   .ioc-modal-section { padding-top: 1rem; }
-  .detail-modal-table.ioc-modal-table { table-layout: fixed; min-width: 44rem; }
-  .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 24%; }
-  .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 8%; }
-  .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 13%; }
-  .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 13%; }
-  .ioc-modal-table th:nth-child(5), .ioc-modal-table td:nth-child(5) { width: 26%; }
-  .ioc-modal-table th:nth-child(6), .ioc-modal-table td:nth-child(6) { width: 16%; }
-  .ioc-date { display: grid; gap: .1rem; }
-  .ioc-date > span { color: var(--muted); font: .66rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .05em; }
-  .ioc-date time { font-variant-numeric: tabular-nums; }
+  .detail-modal-table.ioc-modal-table { table-layout: fixed; min-width: 40rem; }
+  .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 30%; }
+  .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 16%; }
+  .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 34%; }
+  .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 20%; }
   @media (max-width: 560px) {
-    .detail-modal-table.ioc-modal-table { min-width: 48rem; }
-    .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 30%; }
-    .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 8%; }
-    .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 16%; }
-    .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 14%; }
-    .ioc-modal-table th:nth-child(5), .ioc-modal-table td:nth-child(5) { width: 17%; }
-    .ioc-modal-table th:nth-child(6), .ioc-modal-table td:nth-child(6) { width: 15%; }
+    .detail-modal-table.ioc-modal-table { min-width: 34rem; }
+    .ioc-modal-table th:nth-child(1), .ioc-modal-table td:nth-child(1) { width: 34%; }
+    .ioc-modal-table th:nth-child(2), .ioc-modal-table td:nth-child(2) { width: 17%; }
+    .ioc-modal-table th:nth-child(3), .ioc-modal-table td:nth-child(3) { width: 31%; }
+    .ioc-modal-table th:nth-child(4), .ioc-modal-table td:nth-child(4) { width: 18%; }
   }
   .ioc-value-row { display: flex; align-items: start; gap: .4rem; }
   .ioc-value-row code { min-width: 0; }
