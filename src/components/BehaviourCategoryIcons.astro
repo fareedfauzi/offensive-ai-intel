@@ -1,0 +1,6 @@
+---
+import { Fingerprint, Network, RefreshCw, Repeat, ScanSearch, Terminal, Timer } from '@lucide/astro';
+
+const icons = { cadence: Timer, adaptation: RefreshCw, discovery: ScanSearch, identity: Fingerprint, execution: Terminal, pivot: Network, persistence: Repeat };
+---
+{Object.entries(icons).map(([key, Symbol]) => <template data-category-icon={key}><Symbol aria-hidden="true" /></template>)}

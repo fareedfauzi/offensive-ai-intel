@@ -1,51 +1,99 @@
 ---
+import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, LayoutGrid, List, ScanSearch, Shapes, X } from '@lucide/astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import DetectionViews from '../../components/DetectionViews.astro';
-import Filters from '../../components/Filters.astro';
 import DetectionEvidenceNote from '../../components/DetectionEvidenceNote.astro';
-import BehaviourObservation from '../../components/BehaviourObservation.astro';
+import FilterFields from '../../components/FilterFields.astro';
+import BehaviourAnalytics from '../../components/BehaviourAnalytics.astro';
+import BehaviourCategoryIcons from '../../components/BehaviourCategoryIcons.astro';
 import { behaviourCategories, behaviourEvidence } from '../../lib/behaviour-types';
+import { archiveLabels, fieldLabels, normalizeTelemetry, splitObservation, telemetryGroups, type BehaviourRecord } from '../../lib/behaviour-catalog';
 import { loadData } from '../../lib/data-loader';
 import { articlesRoute, knowledgeRoute } from '../../lib/routes';
 import { dateLabel, path } from '../../lib/utils';
+import '../../styles/behaviour-catalogue.css';
 
-const records = [...loadData().articles].sort((a, b) => b.date.localeCompare(a.date)).flatMap((article) =>
-  (article.behaviours ?? []).map((behaviour) => ({ article, behaviour })),
+const records: BehaviourRecord[] = loadData().articles.flatMap((article) =>
+  (article.behaviours ?? []).map((behaviour, index) => {
+    const archive = article.section ?? 'intelligence';
+    return {
+      id: `${article.id}-${index + 1}`, title: behaviour.title, observation: behaviour.observation,
+      ...splitObservation(behaviour.observation), telemetryText: behaviour.telemetry,
+      telemetry: normalizeTelemetry(behaviour.telemetry), category: behaviour.category, evidence: behaviour.evidence,
+      articleId: article.id, articleTitle: article.title, articleContext: article.description,
+      publisher: article.publisher, date: article.date, month: article.date.slice(0, 7), archive,
+      internalUrl: path(archive === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + article.id,
+      originalUrl: article.source_access === 'public' ? article.url : undefined,
+    };
+  }),
 );
-const filters = [
-  { key: 'category', label: 'Behaviour', options: Object.entries(behaviourCategories) },
-  { key: 'evidence', label: 'Evidence', options: Object.entries(behaviourEvidence) },
-  { key: 'archive', label: 'Archive', options: [['intelligence', 'Articles'], ['knowledge', 'Knowledge Base']] as [string, string][] },
-];
+const months = [...new Set(records.map(({ month }) => month).filter(Boolean))].sort().reverse();
+const options = {
+  category: Object.entries(behaviourCategories), evidence: Object.entries(behaviourEvidence), archive: Object.entries(archiveLabels),
+  telemetry: Object.entries(telemetryGroups), month: months.map((month): [string, string] => [month, dateLabel(month + '-01', true)]),
+};
+const filters = (keys: (keyof typeof options)[]) => keys.map((key) => ({ key, label: fieldLabels[key], options: options[key] }));
+const stats = [
+  [ScanSearch, records.length, 'Behaviour records'],
+  [Shapes, new Set(records.map(({ category }) => category)).size, 'Behaviour categories'],
+  [BookOpen, new Set(records.map(({ articleId }) => articleId)).size, 'Research references'],
+] as const;
 ---
 <BaseLayout accent="amber" title="Behaviours" description="Search documented attack behaviours and hunting hypotheses from Articles and the Knowledge Base.">
   <DetectionViews current="behaviours" />
   <DetectionEvidenceNote title="Hunting context">Correlate these leads with other telemetry before assessing AI involvement or autonomy.</DetectionEvidenceNote>
-  <div data-list data-query-filters data-result-label="behaviour">
-    <Filters label="Search behaviours" filters={filters} />
-    {!records.length && <p>No behaviours have been published yet.</p>}
-    <p data-no-results hidden>No behaviours match these filters.</p>
-    <ul class="behaviour-catalog">
-      {records.map(({ article, behaviour }) => {
-        const archive = article.section ?? 'intelligence';
-        return (
-          <li data-record={[article.title, article.publisher, behaviour.title, behaviour.observation, behaviour.telemetry,
-            behaviourCategories[behaviour.category], behaviourEvidence[behaviour.evidence]].join(' ')}
-            data-fields={JSON.stringify({ category: behaviour.category, evidence: behaviour.evidence, archive })}>
-            <BehaviourObservation behaviour={behaviour}>
-              <p class="behaviour-source">
-                <a href={path(archive === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + article.id}>{article.title}</a>
-                <small>{article.publisher} · {dateLabel(article.date)}</small>
-              </p>
-            </BehaviourObservation>
-          </li>
-        );
-      })}
-    </ul>
+  <div class="bc-catalogue" data-catalogue>
+    <dl class="bc-stats" aria-label="Catalogue totals">
+      {stats.map(([Icon, count, label]) => <div><Icon aria-hidden="true" /><dt>{label}</dt><dd>{count.toLocaleString('en')}</dd></div>)}
+    </dl>
+    <BehaviourAnalytics />
+    <nav class="bc-categories" aria-label="Browse by behaviour category" data-categories></nav>
+    <form class="bc-filters" data-filters role="search" aria-label="Search and filter behaviours">
+      <div class="bc-primary">
+        <label class="bc-search"><span>Search behaviours</span><input name="q" type="search" placeholder="Title, observation or telemetry" /></label>
+        <label><span>Sort by</span><select name="sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Behaviour title</option><option value="category">Behaviour category</option><option value="publisher">Publisher</option></select></label>
+        <div class="bc-view" role="group" aria-label="Result layout">
+          <button class="button" type="button" data-view="card" aria-pressed="true" title="Card view"><LayoutGrid aria-hidden="true" /><span>Cards</span></button>
+          <button class="button" type="button" data-view="list" aria-pressed="false" title="List view"><List aria-hidden="true" /><span>List</span></button>
+        </div>
+      </div>
+      <details class="bc-advanced"><summary>Filters <span data-filter-number></span></summary>
+        <div class="bc-fields"><FilterFields filters={filters(['category', 'evidence', 'archive', 'telemetry', 'month'])} /></div>
+      </details>
+    </form>
+    <div class="bc-results-toolbar">
+      <p class="bc-result-count" data-result-count role="status"></p>
+      <div class="bc-active" data-active aria-label="Active filters"></div>
+      <button class="button" data-clear hidden type="button">Clear all</button>
+    </div>
+    <p class="bc-empty" data-empty hidden>No behaviours match these filters.</p>
+    <noscript><p>Enable JavaScript to search and browse the behaviour catalogue.</p></noscript>
+    <ul class="bc-results" data-results aria-label="Behaviour results"></ul>
+    <nav class="bc-pagination" aria-label="Pagination" data-pagination hidden>
+      <label><span>Per page</span><select name="size"><option>25</option><option>50</option><option>100</option></select></label>
+      <div>
+        <button class="button" type="button" data-previous><ChevronLeft aria-hidden="true" /> Previous</button>
+        <span data-page-status></span>
+        <button class="button" type="button" data-next>Next <ChevronRight aria-hidden="true" /></button>
+      </div>
+    </nav>
+    <dialog class="bc-drawer" data-drawer aria-labelledby="bc-drawer-title">
+      <header><span data-drawer-icon></span><h2 id="bc-drawer-title" data-detail="title"></h2><button type="button" class="button" data-close aria-label="Close behaviour details" autofocus><X aria-hidden="true" /></button></header>
+      <div class="bc-drawer-content">
+        <section><h3>Behaviour overview</h3><p data-detail="summary"></p></section>
+        <section><h3>Technical evidence</h3><p data-detail="observation"></p></section>
+        <section data-guidance><h3>Hunting guidance</h3><p data-detail="guidance"></p></section>
+        <section><h3>Relevant telemetry</h3><div class="bc-tags" data-detail-tags></div><p data-detail="telemetryText"></p></section>
+        <section><h3>Evidence classification</h3><p data-detail="evidence"></p><p class="bc-caption" data-detail="category"></p></section>
+        <section><h3>Research references</h3><a data-reference></a><p class="bc-caption" data-detail="publication"></p><p data-detail="articleContext"></p>
+          <a data-original target="_blank" rel="noopener noreferrer">Open original research <ExternalLink aria-hidden="true" /></a>
+        </section>
+      </div>
+    </dialog>
+    <BehaviourCategoryIcons />
+    <script type="application/json" data-catalogue-json is:inline set:html={JSON.stringify(records).replace(/</g, '\\u003c')}></script>
   </div>
 </BaseLayout>
-<style>
-  .behaviour-catalog { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 27rem), 1fr)); gap: .65rem; padding: 0; list-style: none; }
-  .behaviour-source { margin: .55rem 0 0; font-size: .82rem; }
-  .behaviour-source small { display: block; color: var(--muted); }
-</style>
+<script>
+  import '../../lib/behaviour-catalogue-client';
+</script>

@@ -1,0 +1,27 @@
+---
+import { ChartNoAxesColumn, ChevronDown } from '@lucide/astro';
+---
+<details class="bc-analytics" data-preference="analytics">
+  <summary><ChartNoAxesColumn aria-hidden="true" /><span>Behaviour Analytics</span><ChevronDown class="bc-chevron" aria-hidden="true" /></summary>
+  <p class="bc-caption">Charts count catalogue records. Each chart keeps its own filter dimension visible for comparison.</p>
+  <div class="bc-charts">
+    <section aria-labelledby="bc-category-title">
+      <h2 id="bc-category-title">Behaviour distribution</h2>
+      <div data-chart="category"></div>
+    </section>
+    <section aria-labelledby="bc-evidence-title">
+      <h2 id="bc-evidence-title">Evidence distribution</h2>
+      <div class="bc-evidence" data-chart="evidence"></div>
+    </section>
+  </div>
+  <details class="bc-secondary" data-preference="telemetry">
+    <summary>Telemetry coverage <ChevronDown class="bc-chevron" aria-hidden="true" /></summary>
+    <p class="bc-caption">Catalogue recommendations by category. A record can appear in several columns. Counts represent associated telemetry, with no measurement of detection effectiveness.</p>
+    <div class="bc-chart-scroll" tabindex="0" role="region" aria-label="Scrollable telemetry heatmap" data-chart="telemetry"></div>
+  </details>
+  <details class="bc-secondary" data-preference="reporting">
+    <summary>Behaviour reporting over time <ChevronDown class="bc-chevron" aria-hidden="true" /></summary>
+    <p class="bc-caption">Behaviour records by source publication month. This measures reporting volume.</p>
+    <div class="bc-chart-scroll" tabindex="0" role="region" aria-label="Scrollable publication timeline" data-chart="month"></div>
+  </details>
+</details>
