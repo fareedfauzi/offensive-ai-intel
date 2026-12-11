@@ -34,7 +34,8 @@ for (const rule of rules) {
         <div class="hunting-search">
           <label>
             <span class="sr-only">Search rules and queries</span>
-            <input type="search" name="q" placeholder="Search rules, frameworks, or techniques" />
+            <input type="search" name="q" placeholder="Search rules, frameworks, or rule content"
+              aria-describedby="hunting-search-hint" />
           </label>
           <button type="submit" class="button hunting-primary">Search</button>
         </div>
@@ -55,7 +56,9 @@ for (const rule of rules) {
           </select></label>
         </div>
       </form>
+      <p class="hunting-search-hint" id="hunting-search-hint">Searches titles, techniques and the detection logic inside every rule.</p>
       <p class="hunting-count"><span data-hunting-count role="status">{rules.length.toLocaleString()} entries</span>
+        <span class="hunting-scan" data-hunting-scan></span>
         <a class="hunting-insight" href={path('dashboard/detections/')}>View Detection Intelligence <Icon name="chart" /></a></p>
       <div class="hunting-grid" data-hunting-grid></div>
       <p class="empty" data-hunting-empty hidden>No rules match these filters.</p>
