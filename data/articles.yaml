@@ -8867,3 +8867,57 @@
   ai_tools: ['Claude', 'Claude Code', 'Claude Haiku', 'Claude Sonnet', 'Claude Opus', 'PentAGI', 'LiteLLM', 'OpenClaw']
   tools: ['pentagi']
   affected_countries: []
+- id: esentire-12-10-nemesiis-exploitation
+  title: "IIS It Over Yet? Tracking NemesIIS Exploitation and Post-Compromise Activity"
+  date: 2026-12-10
+  publisher: eSentire Threat Response Unit
+  url: https://www.esentire.com/blog/iis-it-over-yet-tracking-nemesiis-exploitation-and-post-compromise-activity
+  thumbnail: https://esentire-dot-com-assets.s3.amazonaws.com/assetsV4/External/SEO/IIS-It-Over-Yet-NemesIIS-TRU-Blog-Meta.png
+  description: "eSentire's Threat Response Unit logged hundreds of successful exploits and about 190 investigations across manufacturing, government, healthcare and software customers within a day of Searchlight Cyber disclosing NemesIIS, a pre-authentication remote code execution flaw in Microsoft IIS and ASP.NET Framework tracked as CVE-2026-142748, on December 8, 2026. One ARTEX panel at 179.43.140[.]215 tried 27 servers at 15 customers in roughly four hours and dropped the same backdoor kit at two of them: a FleetAgent V8 binary side-loaded through a malicious WINMM.dll next to a genuine zoom.exe, kept alive by a scheduled task that runs it every five minutes. A separate intrusion ran 211 commands in 21 minutes, impersonated an account, planted a backdated ASP.NET shell, decrypted connection strings and worked eight SQL rounds every 35 seconds. Other hosts picked up Cobalt Strike, an XMRig miner and the EtherSnake backdoor, which reads its C2 from an Ethereum smart contract. Machine-paced command spacing and mid-session adaptation to the target are what led TRU to suspect agentic frameworks even where no self-labels appeared."
+  category: agentic
+  evidence_type: reported
+  sectors: ['Manufacturing', 'Government', 'Healthcare', 'Software']
+  behaviours:
+    - category: "discovery"
+      evidence: "incident"
+      title: "Reconnaissance starts through the IIS worker within two minutes"
+      observation: "Once NemesIIS gave code execution, the IIS worker process w3wp.exe began spawning command shells on production web servers. The first commands wrote whoami and hostname output to a temporary file, often closing with markers such as NEMESIIS-END, __NEMESIIS_DONE__ or SHELL_WRITTEN so the operator could tell a completed run from a truncated one. In limited cases the session went further into the directory: search for cpassword values in SYSVOL Group Policy Preferences XML, enumeration of Domain Admins and Enterprise Admins, and appcmd list vdir to map every web directory a shell could be written into."
+      telemetry: "w3wp.exe spawning cmd.exe or powershell.exe, temporary files in %TEMP% or C:\\Windows\\Temp carrying the operation markers, and findstr sweeps of the SYSVOL share for cpassword"
+    - category: "execution"
+      evidence: "incident"
+      title: "One ARTEX panel delivered the same side-loaded kit to many customers"
+      observation: "The ARTEX panel at 179.43.140[.]215 (AS 51852 Private Layer) tried to exploit 27 servers at 15 customers in about four hours, and at two of them it succeeded and dropped an identical payload set. The panel served a self-signed certificate with the common name artex-panel issued on December 2, and its stager output carried ARTEX-P5 status markers. Both victims received the same winsvc.exe hash, a Go-based RAT tracked as fleetagentv8 or FleetAgent V8, side-loaded through a malicious WINMM.dll sitting beside a genuine zoom.exe in C:\\Windows\\Temp, with command and control at 179.43.175[.]22 reached through a nip.io name. Persistence was a scheduled task named WinWatchdog running winsvc.exe every five minutes."
+      telemetry: "Exploit requests from hosting ASNs whose TLS certificate common name names an agentic framework, new executables written beside copies of signed consumer software, side-loading DLL pairs in Temp, and schtasks creation running a binary from ProgramData on a five-minute cycle"
+    - category: "identity"
+      evidence: "incident"
+      title: "Credential, machineKey and cloud-token theft ran as one scripted playbook"
+      observation: "TRU traced three intrusions to an identical ordered command set aimed at pulling privileges, stored credentials, configuration secrets and cloud tokens off a single box, run from the IIS worker with a median gap of 3 to 7 seconds between commands and 16 to 30 commands finishing in 3 to 6 minutes. Variants requested tokens from the Google Cloud metadata server and Azure managed identities, and one read a vulnerability scanner agent's own keys. ASP.NET machineKey theft was common: one source, 172.86.85[.]103 (AS14956 RouterHosting), sent a fingerprinting request followed by four GET requests that each read one piece of key material into the HTTP response, visible in the IIS log. At a software provider, when reads of web.config were blocked, the session found the application's install folder and swept its own *.config files instead. Stolen machineKeys keep VIEWSTATE attacks available after the server is patched, so TRU tells victims to rotate them during remediation."
+      telemetry: "findstr sweeps for connectionString, password and machineKey across web roots and machine.config, requests to 169.254.169.254 metadata endpoints from a web worker, and GET requests to a site that return key material in the body"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Web shells are written over live pages and backdated"
+      observation: "Shells arrived in several forms. An AntSword eval shell landed at C:\\inetpub\\wwwroot\\ant.aspx through an encoded PowerShell WriteAllBytes call, a one-line JScript page that evaluates whatever JavaScript arrives in the ant request header. A WolF shell, published in a public GitHub repository, was staged into remote.aspx, shell.aspx and App_Data\\shell.aspx through the same worker process at a software customer. In the longest session the operator uploaded a 51,450-character XOR-encoded ASPX shell that takes its key from the User-Agent and reports itself as F-WebShell|ASPX, then copied it over a site's default.aspx and reset the file timestamps to 2022 so it blended with old content."
+      telemetry: "New or modified .aspx and .config files in the web root, file timestamps older than the site's deployment, IIS requests carrying an ant header, and PowerShell writing bytes into inetpub paths"
+    - category: "cadence"
+      evidence: "incident"
+      title: "A 21-minute session walked from host profile to database rows"
+      observation: "In the intrusion TRU treats as a suspected agentic framework, the whole post-compromise sequence fit between 13:22 and 13:43 on December 10, 2026 and issued 211 distinct commands through w3wp.exe. It profiled the host, then noticed systeminfo reported a non-English system and 59 seconds later queried the administrators group under that language's name. A token-impersonation tool was uploaded in base64 chunks, rebuilt, hash-checked and running under an impersonated account within two minutes. A backdated web shell followed, then connection strings were decrypted and eight SQL rounds ran about 35 seconds apart, moving from version and user to tables with people-style names, row samples, and finally the identity provider's own database copy, where client secrets were read truncated to twelve characters."
+      telemetry: "Command sequences with sub-10-second spacing from a web worker, base64 chunk append followed by WriteAllBytes and Get-FileHash on the same path, and repeated SQL sessions against the same database at regular short intervals"
+    - category: "execution"
+      evidence: "incident"
+      title: "Cobalt Strike and a Monero miner follow the web shells"
+      observation: "Delivery of Cobalt Strike came from 103.96.1[.]40 (AS152475 BGPNET) through an obfuscated PowerShell stager that uses format strings and backticks with a decoder looping over each byte, adding 3 and reversing the array. The first stage disables AMSI and fetches the second, which resolves GetModuleHandleA and GetProcAddress, copies the decoded beacon into a PAGE_EXECUTE_READWRITE region and jumps to its first byte; the beacon uses the single-byte XOR key 0x2E typical of version 4.x and beacons to 38.33.137[.]165. Elsewhere a one-line PowerShell download pulled b.bat, which installed XMRig with a configuration pointing at the SupportXMR pool under an operator-controlled wallet, fetching the miner and its JSON from two separate hosting IPs."
+      telemetry: "Encoded PowerShell launched by w3wp.exe, AMSI provider tampering, PAGE_EXECUTE_READWRITE allocations from a freshly spawned process, and coin-mining traffic to a public pool such as SupportXMR"
+    - category: "persistence"
+      evidence: "incident"
+      title: "EtherSnake reads its command and control from an Ethereum contract"
+      observation: "One intrusion ended with a Python backdoor that hides its C2 in an Ethereum smart contract, 0xe2204a0869ace9db931fb79730ae9fa867a67de8, in the EtherHiding pattern Tuxxin described for EtherSnake. It persists as a scheduled task named to look like a Microsoft Edge component, identifies itself to the server with the X-Bot-Type header set to python, and the operator set a C2 through the contract's setString method, then rotated it a few hours later with both servers pointing at plexmex1bcd[.]tech, registered the same day. A Nim-based backdoor was also downloaded from 132.243.175[.]158 (AS200019 Alexhost) at another customer."
+      telemetry: "Scheduled tasks whose names reference Edge but whose image is not in an Edge install path, outbound HTTPS with an X-Bot-Type: python header, and recurring DNS lookups of newly registered domains in short-lived batches"
+    - category: "adaptation"
+      evidence: "incident"
+      title: "The same exploit wave covered three different payload families"
+      observation: "NemesIIS exploitation did not converge on a single toolkit. Within the same 36 hours TRU handled ARTEX-delivered FleetAgent V8 with side-loading, hand-driven web shells and SQL collection, Cobalt Strike through a stager with a custom decoder, XMRig mining, and the EtherSnake backdoor, each arriving from different hosting and VPN ranges. TRU assesses confirmed ARTEX use in several cases but believes actual agentic adoption is higher than it can measure, because the GTHost ranges behind the mass exploitation have been tied to ARTEX publicly and other sources look scripted without carrying framework markers. Compressed command pacing and fast adaptation to each host, such as switching to the local-language administrators group or the application's own config folder, are what separate suspected automation from ordinary opportunistic scanning."
+      telemetry: "Multiple payload families on hosts hit by the same exploit wave, exploit sources clustering in hosting and VPN ASNs, and command sets that change to fit the target environment within seconds"
+  ai_tools: ['ARTEX']
+  tools: ['artex']
+  affected_countries: []
