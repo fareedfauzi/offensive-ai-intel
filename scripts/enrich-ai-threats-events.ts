@@ -12,14 +12,6 @@ type Event = {
   actor?: string;
 };
 
-type Behaviour = {
-  category: 'cadence' | 'adaptation' | 'discovery' | 'identity' | 'execution' | 'pivot' | 'persistence';
-  evidence: 'incident' | 'lab' | 'research';
-  title: string;
-  observation: string;
-  telemetry: string;
-};
-
 type Artifact = {
   type: 'file-path' | 'file-naming-pattern' | 'command-output-marker' | 'account-resource-name';
   values: string[];
@@ -37,7 +29,6 @@ type Article = {
   threat_actors?: string[];
   ai_tools?: string[];
   affected_countries?: string[];
-  behaviours?: Behaviour[];
   artifacts?: Artifact[];
   [key: string]: unknown;
 };
@@ -127,18 +118,6 @@ const countryOverrides: Record<string, string[]> = {
   evt_004: ['US', 'IE', 'JO'], evt_005: ['PK'], evt_003: [], evt_010: ['US', 'CA'],
 };
 
-const behaviourRules: Array<{
-  category: Behaviour['category']; pattern: RegExp; title: string; telemetry: string;
-}> = [
-  { category: 'identity', pattern: /credential|password|token|API key|secret|OAuth|SSO|service principal|account takeover/i, title: 'Credential and identity material involved in the activity', telemetry: 'Identity-provider audit logs; secret-store access; token and credential usage; cloud audit logs' },
-  { category: 'persistence', pattern: /persist|backdoor|scheduled task|LaunchAgent|LaunchDaemon|cron|authorized_keys|startup/i, title: 'Persistence or repeat-access mechanism reported', telemetry: 'Endpoint file and process events; scheduled-task, service, startup, and account-change logs' },
-  { category: 'pivot', pattern: /lateral|cross-tenant|downstream|pivot|follow-on|internal network|multiple tenants|cloud environment/i, title: 'Activity expanded across systems or trust boundaries', telemetry: 'Identity and cloud audit trails; network flows; application access logs; cross-tenant activity' },
-  { category: 'discovery', pattern: /recon|scan|enumerat|discover|search(?:ing|ed)? (?:GitHub|for)|victim ranking|profil|asset/i, title: 'Automated discovery or target selection reported', telemetry: 'Application and API audit logs; network telemetry; repository search and cloud discovery events' },
-  { category: 'adaptation', pattern: /agent|autonomous|iterat|retry|corrected|generated|AI-assisted|AI-powered|model-driven/i, title: 'AI-assisted adaptation or task generation reported', telemetry: 'AI service audit logs; agent transcripts; tool-call records; endpoint and application execution telemetry' },
-  { category: 'execution', pattern: /malware|ransomware|RCE|remote code execution|command|payload|exploit|package|plugin|extension|script/i, title: 'Tool or payload execution formed part of the activity', telemetry: 'Endpoint process and file events; application logs; package-manager, extension, and network telemetry' },
-  { category: 'cadence', pattern: /\bminutes?\b|\bhours?\b|machine speed|rapid|high[- ]volume|industrial scale/i, title: 'Compressed or automated operational cadence reported', telemetry: 'High-resolution identity, API, application, endpoint, and network event timelines' },
-];
-
 function normalizeUrl(value: string) {
   const url = new URL(value); url.hash = ''; return url.href.replace(/\/$/, '');
 }
@@ -185,26 +164,6 @@ function extractCountries(event: Event) {
   return unique(affected);
 }
 
-function sourceSentence(event: Event, pattern: RegExp) {
-  const sentence = event.summary.split(/(?<=[.!?])\s+/).find((part) => pattern.test(part)) ?? event.summary.split(/(?<=[.!?])\s+/)[0];
-  return sentence.trim();
-}
-
-function extractBehaviours(event: Event): Behaviour[] {
-  const text = [event.category, event.title, event.summary, ...(event.tags ?? [])].join(' ');
-  const evidence: Behaviour['evidence'] = /controlled|demonstration|proof of concept|lab environment|not observed in the wild/i.test(text)
-    ? 'lab' : /in the wild|incident|compromis|attack|campaign|malware|ransomware/i.test(text) ? 'incident' : 'research';
-  const matches = behaviourRules.filter((rule) => rule.pattern.test(text)).slice(0, 3);
-  if (!matches.length) matches.push(behaviourRules[4]);
-  return matches.map((rule) => ({
-    category: rule.category,
-    evidence,
-    title: rule.title,
-    observation: sourceSentence(event, rule.pattern),
-    telemetry: rule.telemetry,
-  }));
-}
-
 function extractArtifacts(event: Event, framework: string): Artifact[] {
   const text = [event.summary, ...(event.tags ?? [])].join(' ');
   const extension = '(?:msixbundle|cshtml|json|yaml|toml|mjs|mdc|bat|bin|dll|dmg|exe|jar|jsp|key|msi|pkg|ps1|pth|tgz|yml|zip|war|md|py|sh|js)';
@@ -244,7 +203,7 @@ for (const event of feed.events) {
 }
 
 let enriched = 0;
-const counts = { industries: 0, tools: 0, countries: 0, behaviours: 0, artifacts: 0, actors: 0 };
+const counts = { industries: 0, tools: 0, countries: 0, artifacts: 0, actors: 0 };
 const blocks = raw.split(/(?=^- id: )/m).map((block) => {
   if (!block.startsWith('- id: aithreats-')) return block;
   const parsed = parseYaml(block) as Article[];
@@ -256,7 +215,6 @@ const blocks = raw.split(/(?=^- id: )/m).map((block) => {
   delete article.industries;
   delete article.ai_tools;
   delete article.threat_actors;
-  delete article.behaviours;
   delete article.artifacts;
   article.affected_countries = [];
 
@@ -264,9 +222,6 @@ const blocks = raw.split(/(?=^- id: )/m).map((block) => {
   const tools = unique(events.flatMap(extractTools));
   const affectedCountries = unique(events.flatMap(extractCountries));
   const actors = unique(events.flatMap(extractThreatActors));
-  const behaviours = events.flatMap(extractBehaviours).filter((value, index, all) =>
-    all.findIndex((candidate) => candidate.category === value.category && candidate.observation === value.observation) === index,
-  ).slice(0, 4);
   const framework = tools[0] ?? actors[0] ?? 'AI-related activity';
   const artifacts = events.flatMap((event) => extractArtifacts(event, framework));
 
@@ -274,7 +229,6 @@ const blocks = raw.split(/(?=^- id: )/m).map((block) => {
   if (tools.length) { article.ai_tools = tools; counts.tools++; }
   if (affectedCountries.length) { article.affected_countries = affectedCountries; counts.countries++; }
   if (actors.length) { article.threat_actors = actors; counts.actors++; }
-  if (behaviours.length) { article.behaviours = behaviours; counts.behaviours++; }
   if (artifacts.length) { article.artifacts = artifacts; counts.artifacts++; }
   enriched++;
   return stringifyYaml([article], { lineWidth: 0 });
