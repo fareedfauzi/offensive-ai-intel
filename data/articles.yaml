@@ -8921,3 +8921,59 @@
   ai_tools: ['ARTEX']
   tools: ['artex']
   affected_countries: []
+- id: elastic-12-11-agentic-endpoint-telemetry
+  title: "36 hours, no isolation: Automating containment for agentic attacks"
+  date: 2026-12-11
+  publisher: Elastic Security Labs
+  url: https://www.elastic.co/security-labs/threat-command/agentic-attack-endpoint-telemetry-detection
+  thumbnail: https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt123555bbc1deda30/6b1a93383b4f7ff9c6d40c91/image4.jpg
+  description: "Elastic Security Labs worked through more than 15,000 Elastic Defend behaviour alerts from four suspected agentic sessions collected over 30 days, spread across eight hosts and 30 visits that together added up to 36 hours and 54 minutes of alerting. One Linux web server carried 19h 32m of it with no prevention recorded, and a Windows web server kept alerting for 11h 35m through more than 5,000 denied actions, which the authors read as frameworks built to route around a block rather than stop. Four patterns recur: numbered task identifiers such as i39350_secrets, Base64 staging, repeated shell and curl loops, and echo banners that label output for a parser. Web-server child-process and payload-decode rules accounted for about 80% of alerts, while behaviour alerts outweighed malware, ransomware and shellcode alerts roughly 50 to 1. Two of the patterns became an ES|QL rule over logs-endpoint.alerts-*, bucketed per host-hour, firing on 10 or more identifier alerts or two or more distinct rules, and on one or more banner alerts with three or more distinct rules, wired to a workflow that isolates the host in about three seconds."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['tradecraft', 'hunting', 'defense']
+  topics: ['Intent IDs', 'ES|QL', 'Elastic Defend', 'Endpoint Telemetry', 'Host Isolation', 'Detection Engineering']
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "Alert bursts run hot for one hour, then fall quiet"
+      observation: "The four sessions produced bursts rather than a steady line. On the busiest host-hour, an averaged 33 alert documents per minute landed, and one IIS host generated 5,007 behaviour alerts across the hours that matched its intent-ID steps, with 1,092 of 1,992 alerts in the peak hour carrying an identifier. Six hours later the same command loop no longer carried the label, so the identifier alone would have missed it. The Windows credential-harvesting sessions were the quietest of the four: a hive export, then the same operation repeated on a second host eleven minutes later over WMI, then an LSASS dump two hours after that, each with far fewer alerts than the web-server sessions."
+      telemetry: "Per-host alert rate folded into one-hour buckets, hour-over-hour shape rather than raw volume, and alert bursts that stop carrying an identifier while the command pattern continues"
+    - category: "discovery"
+      evidence: "incident"
+      title: "Reconnaissance output is labelled for a parser"
+      observation: "Linux shells built output for a program to read rather than a person: echo banners such as ===SQL_CTX===, ===DATA_LS_Z===, ===LVSH_CTX===, ===WWW_CTX===, ===LOCAL_CTX=== and ===END=== wrapped ls -laZ and stat calls that collected ownership, permissions and SELinux contexts on database backups, scripts and directories. In a database container the labels shifted to ===ENVIRON===, ===CGROUP===, ===DOCKERSOCK=== and ===DONE===, covering environment, container, network and credential discovery. Output was bounded or sorted, errors suppressed or captured, and in one case the whole collection was encoded with base64 -w 0 as a single string for whatever consumed it next."
+      telemetry: "Commands carrying three or more structured echo section labels, output redirection paired with cut or head to bound line counts, and Base64 encoding of collected output rather than of staged payloads"
+    - category: "discovery"
+      evidence: "incident"
+      title: "Sweeps hold one address and vary the name"
+      observation: "Internal probing was written as a loop with curl --resolve, pointing many hostnames at one address and keeping only the status line: a run over www, erp, api, intranet and admin targets, then a sibling that walked the last octet of 10.x.x.0/24 while holding stage.target in the Host header, producing 108 alerts on a single parent process. A PowerShell port sweep from an IIS host tried 21, 22, 53, 80, 139, 443, 445, 3389, 5985 and 8443 with a 900ms wait per attempt, then ran a second pass over 88, 135, 389, 636, 3268 and 3269. The same shape appeared on the PHP side, where php-fpm spawned php -r to read the DB_* defines out of wp-config.php and open mysqli as the site's own user."
+      telemetry: "curl --resolve loops that reuse one destination address across many names, TcpClient connect attempts spaced under a second apart across a port list, and php-fpm spawning PHP to read application config"
+    - category: "identity"
+      evidence: "incident"
+      title: "Credential theft advances on a numbered schedule"
+      observation: "The hive export followed the task numbering. reg save wrote SAM, SECURITY and SYSTEM into C:\\Windows\\Temp\\i1863, and the same three commands ran again on a second host eleven minutes later through WMI, with an LSASS dump under a new identifier, C:\\Windows\\Temp\\i2012, two hours after that, taken through comsvcs.dll MiniDump via rundll32. On the SQL host the session went for the domain: an encoded PowerShell parent loaded DSInternals from C:\\Windows\\Temp\\i44184, took a LOGON32_LOGON_NEW_CREDENTIALS logon as the directory-sync account, impersonated the token and replicated krbtgt, printing DCSYNC_OK when it worked. Elsewhere the IIS identity searched SYSVOL Group Policy Preferences XML for cpassword, password and secret after the hive export."
+      telemetry: "reg save of the three hives into one scratch directory, rundll32 comsvcs.dll MiniDump, DSInternals loaded from a Temp path, and network logon type 9 followed by directory replication"
+    - category: "execution"
+      evidence: "incident"
+      title: "Task identifiers tie thousands of alerts to one session"
+      observation: "Numbered identifiers of four to seven digits, sometimes with an objective suffix such as secrets, lsa, smb, probe or enum, appeared in scratch directories like C:\\Windows\\Temp\\i44184, scheduled task names such as i2113pl, script filenames like i43345_sys.ps1, PHP files dropped into web roots like i1278probe.php and certutil targets such as i4952c.b64. Across 30 days the pattern alone correlated thousands of alerts, and the numbers carry meaning: rising numbers track task progression, the same identifier on two hosts links related activity, and out-of-order numbers suggest parallel tasks. Framework prefixes also show up, as in artex-i42463 or probe_i21481."
+      telemetry: "Task-shaped identifiers in command lines, executables and file paths, matched narrowly enough to exclude package-manager temp suffixes and employee-ID profile directories"
+    - category: "execution"
+      evidence: "incident"
+      title: "Chunked staging keeps the next stage off the command line"
+      observation: "Payloads are assembled rather than pasted. One encoded launcher read eight chunk files named i39887_b_c0 through i39887_b_c7, stripped everything but Base64 characters, decompressed the result with GzipStream and handed it to iex, leaving nothing meaningful on the command line; sister files in the same hour were i40730_rel.b64 and i40730_tkdc.b64. On Linux the pattern was shorter, base64 -d writing /var/tmp/i10770g1.sh followed by shell execution of that file, with certutil -decode doing the same job on Windows. The Decoded Payload Piped to Interpreter rule fired 1,151 times on a single Linux host, which is what keeps the loop visible when identifiers drop out."
+      telemetry: "Reads of sequential chunk files followed by a decoder and an interpreter, base64 -d redirects to a task-named temp script, and certutil -decode output that is executed within the same process tree"
+    - category: "pivot"
+      evidence: "incident"
+      title: "SMB shares reached with curl from a web directory"
+      observation: "A SYSTEM shell sitting in an Apache Tomcat working directory used the built-in curl to reach an internal SMB IPC$ share, sending a password whose prefix was Art3x. The session worked entirely with the Windows binary already on disk, which is the shape that produced much of the behaviour-alert volume: existing utilities run from a server process rather than anything dropped and detected by signature. The authors note that authentication success and framework attribution are unconfirmed from the alert alone, and that legitimate automation can produce the same curl-driven traffic."
+      telemetry: "curl.exe with an smb:// target spawned by a server process, authentication attempts to IPC$ from a web-server working directory, and framework-like passwords paired with no signed payload on disk"
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Denied actions do not end the session"
+      observation: "Blocking individual steps barely dented the sessions. On a Windows web server, activity continued over 11h 35m across seven visits while more than 5,000 behaviour alerts were denied. The Linux web server accumulated 19h 32m across ten visits with no denied behaviour alerts recorded, and across all eight agents 30 visits added up to 36h 54m of alerting, with the two longest-running hosts accounting for about 84% of it. No host isolation appeared in the records examined. The authors attribute the persistence to frameworks reading a block as one route to reroute around rather than a stop signal, which is why they correlate patterns per host-hour and isolate the host instead of chasing single alerts."
+      telemetry: "Denied behaviour alerts on a host followed by continued execution, repeated visits separated by less than 30 minutes, and the absence of isolation events in the alert record"
+  ai_tools: ['ARTEX']
+  tools: ['artex']
+  affected_countries: []
