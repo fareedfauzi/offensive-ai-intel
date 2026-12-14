@@ -8977,3 +8977,43 @@
   ai_tools: ['ARTEX']
   tools: ['artex']
   affected_countries: []
+- id: microsoft-dart-12-14-containment-recovery-agentic-intrusions
+  title: "Containment and Recovery Operation Guidance in the Fight Against Agentic Intrusions"
+  date: 2026-12-14
+  publisher: Microsoft Defender Experts
+  url: https://techcommunity.microsoft.com/blog/microsoft-defender-experts/containment-and-recovery-operation-guidance-in-the-fight-against-agentic-intrusi/4582026
+  description: "Microsoft's Detection and Response Team noticed incident response engagements turning up open-source agentic frameworks ARTEX, AntiFox, Hexstrike and CAIRN, mixed with custom harnesses and add-on modules, and time from first targeting to privileged access under three hours in several instances, including a China state-aligned actor that ran a framework against hundreds of organisations. Because not every organisation has an incident response retainer, DART published the containment and recovery sequence it runs for the app plane, the cloud identity plane and the Microsoft 365 estate. The app-plane sequence holds the app registration deactivated and user sign-in disabled for 90 minutes so existing service principal tokens expire, rotates client secrets inside that window, then re-enables and watches for failed attempts. The identity sequence lists nine conditional access policies to stand up ahead of time, including blocks on device code flow and Microsoft Graph utilities, and three more that shut a tenant down for APT-scale eviction: critical-staff communication exception, block all users, block all workload identities. The recovery half covers revoking sessions, resetting administrator passwords under affirmative control, shutting Entra Connect and AD FS, working through Bastion, Arc, Intune, Key Vault, Storage and IaaS assignments, moving Tier 0 resources into their own resource group with immutable backups, and closing Anyone links and Teams external access in Microsoft 365."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['defense', 'frameworks', 'hunting']
+  topics: ['Containment', 'Recovery', 'Service Principals', 'Conditional Access', 'Entra ID', 'Azure', 'Incident Response']
+  behaviours:
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Privileged access lands in under three hours"
+      observation: "In recent incident response work DART saw multiple actors using the open-source agentic frameworks ARTEX, AntiFox, Hexstrike and CAIRN alongside human-led tradecraft, custom harnesses and additive modules, and it found multiple instances where the time from initial targeting to privileged access was less than three hours. In one campaign a China state-aligned actor ran an agentic framework against hundreds of organisations. The authors describe frameworks as able to operate continuously while pursuing several pathways at once, which is what turns an unpatched host, an overprivileged account and an exposed credential into separate live routes at the same time."
+      telemetry: "Elapsed time between first external contact and the first privileged role assignment, token issuance or domain admin event, and several distinct attack paths progressing concurrently from one source"
+    - category: "identity"
+      evidence: "incident"
+      title: "Third-party service principals are the target"
+      observation: "In every engagement DART serviced, the actors went after third-party applications, either supplied by external vendors or built in-house, rather than Microsoft's first-party apps where Continuous Access Evaluation is in place. A service principal is an identity in its own right: the rights hang off the API permissions granted to the app registration, which are often broader than the function needs, and the same principal can also hold RBAC roles across the tenant such as Owner or Key Vault Administrator. App Governance risk findings that name overprivileged, tightly privileged or unused apps point at exactly the identities the guidance says to deactivate first."
+      telemetry: "App registrations with application-level API permissions or tenant-root RBAC roles, owners added to app registrations and service principals, and apps unused for 30 days or rated high risk in App Governance"
+    - category: "persistence"
+      evidence: "incident"
+      title: "A bearer token outlives the app that issued it"
+      observation: "An access token issued to a service principal carries every claim granted through the app registration and stays usable for 60 minutes by default with no further authentication or authorisation checks. DART notes it continues to work after the app registration is deactivated and after the client secret is rotated, and that there is no way to revoke it, so containment only holds if the registration stays deactivated and sign-in stays disabled for 90 minutes while secrets are rotated inside that window. Continuous Access Evaluation shortens the window to as little as 15 minutes where it applies, but the authors add that a REST API call can omit the cp1 claim to bypass it, which is why a re-compromise after reactivation sends them back to the client secret repository."
+      telemetry: "Service principal sign-ins and Graph calls from addresses not seen before containment, continued token use after app registration changes, and workloads without workload identity conditional access coverage"
+    - category: "pivot"
+      evidence: "incident"
+      title: "Bastion, Arc and Intune carry access into the estate"
+      observation: "DART says it has observed actors compromising or standing up Azure Bastions to provide command and control, and manipulating Azure Arc to move laterally and control on-premises resources. Intune is called out because access there allows malware distribution across the organisation, removal of management endpoints, and enrolment of new devices for command and control, so the recovery checklist asks for changes to antivirus policies, device configuration policies and platform or compliance scripts. The same review covers Key Vault role membership, Storage account access keys and access-control assignments on management groups, subscriptions and resource groups."
+      telemetry: "New or unrecognised Bastion hosts, Arc-connected machines that are offline, misconfigured or unknown, and Intune enrolments plus policy or script edits made during the incident window"
+    - category: "identity"
+      evidence: "incident"
+      title: "Graph and device code flow are the doors being closed"
+      observation: "The containment baseline includes conditional access blocks over paths the authors describe as heavily used during these intrusions: Microsoft Graph utilities, matched by app ID because the app names change, and device code flows, excluding only identities such as Teams meeting rooms that depend on it. High-risk user sign-ins are blocked outright rather than challenged, legacy authentication is disabled, and the APT tier adds blanket blocks on all users and on all workload identities, with a Teams and Exchange exception for critical staff and exemptions for administrators and break glass accounts so the responder does not lock themselves out."
+      telemetry: "Device code flow grants succeeding in the sign-in log, authentication to Graph utility application IDs, legacy authentication attempts, and high-risk sign-ins that were challenged rather than blocked"
+  ai_tools: ['ARTEX', 'AntiFox', 'HexStrike', 'Cairn']
+  tools: ['artex', 'antifox', 'hexstrike-ai', 'cairn']
+  affected_countries: []
