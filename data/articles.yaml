@@ -9017,3 +9017,71 @@
   ai_tools: ['ARTEX', 'AntiFox', 'HexStrike', 'Cairn']
   tools: ['artex', 'antifox', 'hexstrike-ai', 'cairn']
   affected_countries: []
+- id: abhisecurity-12-14-harness-leaves-receipts
+  title: "The Harness Leaves Receipts: Hunting ARTEX Infrastructure in the Wild"
+  date: 2026-12-14
+  publisher: Abhishek Narasimhan
+  url: https://abhisecurity.com/writing/the-harness-leaves-receipts/
+  thumbnail: https://abhisecurity.com/writing/the-harness-leaves-receipts/figures/fig01_pivot_chain.png
+  description: "A passive hunt of the ARTEX family as ordinary adversary infrastructure. Starting from the Chinese console title suffix, a scan index count on 12 December returned 4,989 banners splitting into 2,558 ARTEX and 2,232 AntiFox, and de-duplicating 4,500 pulled banners plus a 90-day URL scan search gave 3,215 console hosts across 271 ASNs, with the largest network holding 29% and the top five 58%. Port 8787 was open on 54% of 2,974 hosts, 443 next. Pivoting on the ARTEX favicon found 3,350 banners, 1,029 of them with no Chinese title at all (400 Korean, 356 English, a Russian title, and a Bob Research Labs rebrand), while JARM matched default TLS stacks seen on hundreds of thousands of banners and had to be demoted to context. Listing directories were tied back to the harness through a title on the same IP or through product-named files, ending at 26 verified hosts (15 title-linked, 11 file-linked) out of 676 candidates, with a logged reason for each of the 650 dropped. Across those hosts the author counts 437 intent folders numbered i26 to i2188561, mirrored listings with identical entries on two pairs of hosts, callback collectors named with the same counter, and old tooling: chisel on 11, nuclei on 10, a second harness on 7. The post closes with KQL detection sketches for SimpleHTTP staging pulls, per-lineage and per-host-baseline command bursts, and denied-call bursts across cloud services, all flagged as untested starting thresholds."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['hunting', 'tradecraft', 'defense']
+  topics: ['Shodan', 'Favicon Hashing', 'JARM', 'Intent IDs', 'Staging Servers', 'Infrastructure Hunting', 'KQL']
+  artifacts:
+    - type: file-path
+      framework: ARTEX
+      context: "Operator files seen in verified staging listings."
+      values: [".artex_adminpass", ".artex_dbpass", ".artex_token", ".artex_basic_user", ".artex_basic_pass", ".artex-current-ip", "ARTEX_SETUP.md", "artex.service", "artex_allow_ip.sh", ".artx_i33668.key", "artx59536_cb.py", "oob60956_collect.py"]
+    - type: file-naming-pattern
+      framework: ARTEX
+      context: "Harness counter stamped on folders and work files."
+      values: ["i<id>_<name>", "artex_i<id>/", "i<id>/"]
+    - type: file-naming-pattern
+      framework: Pojun
+      context: "Recovery folder seen next to 124 intent folders."
+      values: ["pojun-proxy-recovery-<date>-<hash>/"]
+    - type: file-naming-pattern
+      framework: Cairn
+      context: "Zero-padded three-digit intent folders that reset per project, used to exclude two hosts."
+      values: ["i001/", "i009/", "i013/"]
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Consoles share one title suffix across every brand"
+      observation: "Most ARTEX family consoles serve a page title ending in the Chinese phrase for autonomous penetration testing console, with the brand in front. On 12 December that suffix returned 4,989 banners splitting into 2,558 ARTEX, 2,232 AntiFox and a long tail of rebrands such as artex-mx, ARTEX-Pro, ARTEX-MoYa, BoomInner, TQSecVS and NEXUS, and the count facet gave the distribution without spending query credits. Deduplicated, 4,500 pulled banners became 2,974 unique IPs across 251 ASNs, and the union with a 90-day URL scan search and five later lookups came to 3,215 console hosts across 271 ASNs. Port 8787 is the default, open on 54% of hosts, with 443 as the usual move; the hosting is concentrated, with one network holding 29% and the top five 58%, led by the US (1,026), Hong Kong (597) and China (382)."
+      telemetry: "Console page titles ending in the shared Chinese suffix, brand prefix variants on the same suffix, and the 8787 or 443 port pairing on the same host"
+    - category: "discovery"
+      evidence: "research"
+      title: "One favicon covers a third of hosts the title misses"
+      observation: "Faceting the title query by favicon hash gave one dominant ARTEX value, -1898746557, on 2,321 titled banners, and two of its own for AntiFox, 483915970 and -1356779733, plus a shared AntiFox body hash. Flipping the pivot to the ARTEX favicon without the title matched 3,350 banners, and 1,029 of those carried no Chinese title: 400 Korean titles, 356 English variants of autonomous penetration testing console, 58 plain Console, one Russian title, and 121 banners for a Bob Research Labs brand that the author treats as a likely rebrand rather than a confirmed fork. A title-only hunt misses those 1,029 banners, close to a third of everything with the icon. Favicon hashes were also the only useful fingerprint in a hunt that tried certificates and JARM: none of the 144 staging-host certificates or 103 staging favicons appeared on a console."
+      telemetry: "Favicon hash pivots run without a title filter, and the title facet on the resulting banners, to catch localised, renamed and rebranded consoles"
+    - category: "discovery"
+      evidence: "research"
+      title: "TLS fingerprints connect nothing at this scale"
+      observation: "JARM looked promising until the base rate was checked. The JARM most common on console banners sat on 883 of them but also on 171,894 banners across the whole index, and two others the author tested appear on 989,697 and 2,053,058 banners, so they are default TLS stacks that connect nothing on their own and were kept as context only. Certificates were better in kind but thin in yield: the issuer facet is dominated by public CA intermediates on about 1,030 banners, which is automated issuance, while the one interesting value was a self-signed certificate whose subject and issuer were the same random-looking domain, reused across 37 console banners and pointing at a single operator or deployment script that a title search flattens."
+      telemetry: "JARM frequency compared against the whole index before use as a pivot, and self-signed certificates whose subject equals issuer reused across several hosts"
+    - category: "execution"
+      evidence: "research"
+      title: "Intent numbers are stamped on folders and work files"
+      observation: "The harness counter shows on disk. One host with no console at all held 845 entries, with intent folders from i26 up through i29793 and work files carrying the number as a prefix: i28609_masscan.gnmap, i28609_ranges.txt, i29552_kube.txt and i29552_pods/, i29933_langbot_probe.jsonl, i30154_masscan.log. Across seven verified hosts the author counted 437 intent folders spanning i26 to i2188561, never zero padded, which matches a database sequence shared with facts, findings and hints that climbs with gaps and never resets. Two dropped hosts had 111 and 269 folders all in zero-padded three-digit form, which matches Cairn's per-project counter that resets, so the format itself separates the two families."
+      telemetry: "Non-zero-padded intent folders and intent-prefixed work files in directory listings, and the numeric spread across captures as a pacing hint"
+    - category: "persistence"
+      evidence: "research"
+      title: "Operators keep the file server on the console box"
+      observation: "Twenty-six hosts were verified, 15 through a console title on the same IP and 11 through product-named files alone, out of 676 listing candidates with a recorded reason for each of the 650 dropped. On the 15 title-linked hosts the console sits on 8787 (nine), 443 (four), 80 and 10443, with the Python SimpleHTTP file server on an alternate port beside it: 8899 on three, 8080 on two, 8000 on two, 81 and 88 on a pair. Nineteen of the 26 carry product-named files, mostly credential dotfiles, service units, source and release archives; the same tooling sits around them, chisel on 11, nuclei on 10, a second harness on 7, rockyou on 6, nmap or masscan output on 4, sliver on 3, and agent folders on 13. Two pairs of hosts served identical 27-entry and 24-entry listings, which no title search can see because each host alone looks like one more console."
+      telemetry: "Python SimpleHTTP server banners on non-standard ports, listings holding credential dotfiles or service units for the same product, and identical listing content hash across hosts"
+    - category: "execution"
+      evidence: "research"
+      title: "Callback collectors are written and started at once"
+      observation: "The four kept files from a single answered port included two small callback collectors, artx59536_cb.py and oob60956_collect.py. The first is a standard library HTTP server that answers ok to every GET and POST and appends the time, method, path and client address to a log; the second also records user agent and referer. Their numbers sit just above the highest intent folder on the same host, i58823, so they read as later intents from the same sequence. HTTP headers show the pace: the first script was last modified at 23:57:31 UTC on 11 December, its output file two seconds later, and that log was still being written 22 minutes after; the second appeared at 05:06:42 UTC. Before deletion, the author saw the callback log hold command output posted from a remote Linux machine, including account database lines with a root password hash."
+      telemetry: "Small Python HTTP handler scripts named with the harness counter, a log file created within seconds of the script, and processes listening on high ports with a file named in the same run"
+    - category: "cadence"
+      evidence: "incident"
+      title: "Victim logs show command bursts measured in seconds"
+      observation: "Published incident reporting cited alongside the hunt shows what the same activity looks like on the target: more than 270 commands in under an hour in one incident, 82 of them inside a single ten-minute window, and in another set of intrusions execution sequences of 2 to 25 seconds including 27 events in 23 seconds. Agents also check their own work with commands that only print, such as powershell -NoProfile -Command Write-Output OK and cmd /c echo ==EC2==, and iterate on webshells with incrementing names such as cl1217.jsp, f1219a.jsp and z1219.jsp alongside zz-prefixed files. Entry is still through leaked credentials, default or missing authentication and weak APIs."
+      telemetry: "Commands per host and lineage in short windows, print-only verification commands such as echo OK, and families of webshell names incrementing within minutes"
+  ai_tools: ['ARTEX', 'AntiFox', 'Cairn', 'Pojun', 'CyberStrikeAI']
+  tools: ['artex', 'antifox', 'cairn', 'cyberstrikeai']
+  affected_countries: []
