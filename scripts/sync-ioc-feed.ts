@@ -1,12 +1,14 @@
 import { isIP } from 'node:net';
-import { rename, unlink, writeFile } from 'node:fs/promises';
+import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
+import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
 const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
+const serviceCacheFile = new URL('../data/external-intelligence/service-cache.json', import.meta.url);
 const maxBytes = 5 * 1024 * 1024;
 const asnMaxBytes = 20 * 1024 * 1024;
 const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
@@ -179,9 +181,44 @@ async function enrichAsns(indicators: [string, Set<string>][]) {
   return records;
 }
 
+async function loadServiceCache(): Promise<ServiceCache> {
+  try {
+    return JSON.parse(await readFile(serviceCacheFile, 'utf8')) as ServiceCache;
+  } catch {
+    return {};
+  }
+}
+
+// Shodan, FOFA, ZoomEye and Censys are optional: with no key set, nothing is queried.
+// Each run looks up at most IOC_ENRICH_LIMIT new IPs per service so the daily feed stays inside the free quotas.
+async function addServices(indicators: { indicator: string; sources: string[] }[]) {
+  const cache = await loadServiceCache();
+  // An unset or empty variable (GitHub passes '' for unset vars) falls back to the default instead of disabling lookups.
+  const configuredLimit = Math.floor(Number(process.env.IOC_ENRICH_LIMIT));
+  const limitPerService = configuredLimit > 0 ? configuredLimit : 100;
+  const results = await enrichServices(
+    indicators.map(({ indicator, sources }) => ({ indicator, sourceCount: sources.length })),
+    { env: process.env, fetcher: (url: string, init?: RequestInit) => fetch(url, init), cache, now: new Date(), limitPerService, log: (message: string) => console.log(`services: ${message}`) },
+  );
+  // Drop entries past the TTL so the cache cannot grow without bound.
+  const cutoff = Date.now() - cacheTtlMs;
+  for (const [ip, entry] of Object.entries(cache) as [string, { checkedAt: string }][]) if (Date.parse(entry.checkedAt) < cutoff) delete cache[ip];
+  const cacheTemporary = new URL(`./service-cache.${process.pid}.tmp`, serviceCacheFile);
+  try {
+    await writeFile(cacheTemporary, `${JSON.stringify(cache)}\n`, { flag: 'wx' });
+    await rename(cacheTemporary, serviceCacheFile);
+  } finally {
+    await unlink(cacheTemporary).catch(() => undefined);
+  }
+  const withServices = Object.keys(results).length;
+  console.log(`services enrichment: ${withServices.toLocaleString('en-US')} IPs with results`);
+  return indicators.map((record) => (results[record.indicator] ? { ...record, services: results[record.indicator] } : record));
+}
+
 async function main() {
   const collected = await collectIocFeed();
-  const indicators = await enrichAsns(collected);
+  const enriched = await enrichAsns(collected);
+  const indicators = await addServices(enriched);
   const temporary = new URL(`./ioc.${process.pid}.tmp`, output);
   const catalogTemporary = new URL(`./ioc-feed.${process.pid}.tmp`, catalogOutput);
   try {
