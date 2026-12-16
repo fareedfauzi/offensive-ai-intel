@@ -54,13 +54,21 @@ jobs:
           CENSYS_ORG_ID: ${{ secrets.CENSYS_ORG_ID }}
           IOC_ENRICH_LIMIT: ${{ vars.IOC_ENRICH_LIMIT }}
         run: npm run sync:iocs
+      - name: Hunt ARTEX family infrastructure
+        env:
+          SHODAN_API_KEY: ${{ secrets.SHODAN_API_KEY }}
+          FOFA_API_KEY: ${{ secrets.FOFA_API_KEY }}
+          ZOOMEYE_API_KEY: ${{ secrets.ZOOMEYE_API_KEY }}
+          CENSYS_API_TOKEN: ${{ secrets.CENSYS_API_TOKEN }}
+          CENSYS_ORG_ID: ${{ secrets.CENSYS_ORG_ID }}
+        run: npm run hunt:artex
       - name: Verify static output before committing
         run: npm run build
       - name: Save validated feed data
         id: snapshot
         if: "!inputs.dry_run"
         run: |
-          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/service-cache.json
+          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/service-cache.json data/external-intelligence/artex-hunt.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
             git push origin HEAD:main

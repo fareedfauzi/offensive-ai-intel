@@ -1,0 +1,67 @@
+// Search adapters for the ARTEX-family hunt. Each returns distinct host IPs with a port
+// and what the engine saw for the match. A hit is exposed software, not attribution.
+import type { Fetcher } from './services';
+import { ProviderError } from './services';
+
+export type HuntHit = { ip: string; port?: number; org?: string; country?: string };
+
+const b64 = (value: string) => Buffer.from(value).toString('base64');
+
+async function getJson(fetcher: Fetcher, service: 'shodan' | 'fofa' | 'zoomeye' | 'censys', url: string, init?: RequestInit) {
+  const response = await fetcher(url, init);
+  if (!response.ok) throw new ProviderError(service, response.status);
+  return response.json() as Promise<any>;
+}
+
+function unique(hits: HuntHit[]) {
+  const seen = new Map<string, HuntHit>();
+  for (const hit of hits) if (!seen.has(`${hit.ip}:${hit.port ?? ''}`)) seen.set(`${hit.ip}:${hit.port ?? ''}`, hit);
+  return [...seen.values()];
+}
+
+// Shodan: GET /shodan/host/search, first page only (100 results per page).
+export async function queryShodanSearch(query: string, key: string, fetcher: Fetcher): Promise<HuntHit[]> {
+  const url = `https://api.shodan.io/shodan/host/search?query=${encodeURIComponent(query)}&key=${encodeURIComponent(key)}`;
+  const body = await getJson(fetcher, 'shodan', url);
+  return unique((body.matches ?? []).map((match: any) => ({
+    ip: match.ip_str, port: match.port, org: match.org || undefined, country: match.location?.country_code || undefined,
+  })).filter((hit: HuntHit) => hit.ip));
+}
+
+// FOFA: GET /api/v1/search/all with a base64 query. Fields come back as arrays in the order requested.
+export async function queryFofaSearch(query: string, key: string, fetcher: Fetcher): Promise<HuntHit[]> {
+  const url = `https://fofa.info/api/v1/search/all?key=${encodeURIComponent(key)}&qbase64=${encodeURIComponent(b64(query))}&fields=ip,port,org,country&size=100`;
+  const body = await getJson(fetcher, 'fofa', url);
+  if (body.error) return [];
+  const rows: unknown[][] = Array.isArray(body.results) ? body.results : [];
+  return unique(rows.map((row) => ({
+    ip: String(row[0] ?? ''), port: Number(row[1]) || undefined, org: String(row[2] ?? '') || undefined, country: String(row[3] ?? '') || undefined,
+  })).filter((hit) => hit.ip));
+}
+
+// ZoomEye: POST /v2/search with a base64 query.
+export async function queryZoomEyeSearch(query: string, key: string, fetcher: Fetcher): Promise<HuntHit[]> {
+  const body = await getJson(fetcher, 'zoomeye', 'https://api.zoomeye.ai/v2/search', {
+    method: 'POST',
+    headers: { 'API-KEY': key, 'content-type': 'application/json' },
+    body: JSON.stringify({ qbase64: b64(query), fields: 'ip,port,organization.name,country.code', pagesize: 100 }),
+  });
+  const rows: any[] = Array.isArray(body.data) ? body.data : [];
+  return unique(rows.map((row) => ({
+    ip: row.ip, port: Number(row.port) || undefined, org: row['organization.name'] || undefined, country: row['country.code'] || undefined,
+  })).filter((hit) => hit.ip));
+}
+
+// Censys Platform: POST /v3/global/search/query with a CenQL query. Matches come back as matched_services.
+export async function queryCensysSearch(query: string, token: string, fetcher: Fetcher, orgId?: string): Promise<HuntHit[]> {
+  const url = `https://api.platform.censys.io/v3/global/search/query${orgId ? `?organization_id=${encodeURIComponent(orgId)}` : ''}`;
+  const body = await getJson(fetcher, 'censys', url, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({ query, page_size: 100 }),
+  });
+  const services: any[] = Array.isArray(body.result?.matched_services) ? body.result.matched_services : [];
+  return unique(services.map((match) => ({
+    ip: match.host_ip ?? match.ip, port: match.port, org: match.autonomous_system?.name || undefined, country: match.location?.country_code || undefined,
+  })).filter((hit) => hit.ip));
+}
