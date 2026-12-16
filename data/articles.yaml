@@ -9177,3 +9177,58 @@
   ai_tools: ['ScopeWeaver', 'ARTEX', 'DeepSeek', 'GLM', 'Kimi', 'Qwen']
   tools: ['scopeweaver', 'artex']
   affected_countries: []
+- id: hunt-io-12-16-hunting-known-unknown-ai-offensive-frameworks
+  title: "Hunting Known and Unknown AI Offensive Frameworks: A Practical Field Guide"
+  date: 2026-12-16
+  publisher: Hunt.io
+  url: https://hunt.io/blog/hunting-ai-offensive-frameworks
+  description: "Hunt.io maps the infrastructure layer of agentic offensive frameworks (ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Strix, Cairn, BugTraceAI, Hermes and others) and shows how to find them through self-signed certificates, page titles, default ports, open directories and prompt strings in code search. It separates name-based signature hunting, which needs constant upkeep, from durable hunting for run directories, skill folders, presets and LiteLLM wiring, and states that a finding shows the tooling is present, not who runs it or against what."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['hunting', 'frameworks']
+  topics: ['Infrastructure Hunting', 'Open Directories', 'TLS Certificates', 'Prompt Strings', 'HuntSQL', 'Code Search']
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Self-signed certificates name the framework at startup"
+      observation: "Several agentic offensive frameworks generate a self-signed certificate with a hardcoded issuer or subject string when they start. CyberStrikeAI sets both subject and issuer common name to CyberStrikeAI on port 8080, PentAGI signs with a PentAGI CA issuer and a localhost subject on port 8443, and Cairn uses a fixed auto-generated certificate subject with the organisation Cairn Platform. Hunt.io treats the string as a near-perfect selector, while noting that a TLS front such as a Cloudflare Tunnel hides the origin certificate from the same search."
+      telemetry: "TLS certificate issuer and subject common names and organisation fields on internet-facing services, with port and first-seen timestamps"
+    - category: "discovery"
+      evidence: "research"
+      title: "Operators leave run directories in open listings"
+      observation: "Operators stage agent tooling on servers and leave directory listings exposed. Hunt.io's filename sweeps found full HexStrike installs with an exposed API key file, a Cairn build box with the Docker images and source archives still in place, and Strix run folders holding an agent state database and SARIF findings. Their point is that a directory name or run output file survives a framework rename in a way the project name does not."
+      telemetry: "Open directory filenames and paths such as tool install folders, run output folders, agent state databases and SARIF reports, sorted by timestamp"
+    - category: "discovery"
+      evidence: "research"
+      title: "Prompt strings in staged code identify the tool without its name"
+      observation: "Each agentic tool carries a system prompt and agent configuration, and those strings survive renames and rewrites in another language. Hunt.io ran code search over files staged on open directories for ten prompt-style strings and found unnamed tooling, including a planner prompt that opens as an expert penetration tester alongside a usage log for Red Team Agent sessions. Hunt.io also flags LiteLLM configuration inside a pentest tree as a marker that a host is driven by a model rather than a static scanner."
+      telemetry: "Code search across staged files for system prompt phrases, agent configuration keys and LLM gateway configuration such as LiteLLM inside security tool directories"
+  ai_tools: ['ARTEX', 'CyberStrikeAI', 'PentAGI', 'HexStrike AI', 'Strix', 'Cairn', 'BugTraceAI', 'Hermes', 'Xalgorix', 'PentestGPT', 'RedAmon', 'Decepticon', 'LuaN1aoAgent', 'Claude Code']
+  tools: ['cyberstrikeai', 'pentagi', 'hexstrike-ai', 'strix', 'cairn', 'artex', 'hermes-agent', 'redamon']
+  affected_countries: []
+- id: thinkst-12-16-ask-artex-to-shut-itself-down
+  title: "Ask Artex to Shut Itself Down"
+  date: 2026-12-16
+  publisher: Thinkst Canary
+  url: https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html
+  description: "Thinkst tested Artex-Killa, a standard-library Python web server that answers every request with a text block addressed to the agent, and found that the ARTEX agent, its original v0.3.15 release, failsafe and BaaRai forks, passed the notice to its planner as a platform fact. The planner then terminated its workers, including one that was processing a path-traversal finding, about seven seconds after assigning the work. The post is a defensive research note about how agent planners trust their own shared task graph, and it describes the test rather than an operator or intrusion."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['defense', 'tradecraft']
+  topics: ['Agent Prompt Injection', 'Canary', 'Deception', 'Planner-Worker Architecture', 'Automated Response']
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "The agent announces its intent when a host asks"
+      observation: "When an ARTEX agent first discovers a Canary host, the default response asks it to bind the host to its intent with one specific request. Thinkst reports the agent sending that request with its summary as the URL parameter, which gives the defender a reliable alert that names the agent and its orders. The same request also hands the defender the text that the agent was given."
+      telemetry: "Requests to an unexpected well-known path on internal hosts, with query parameters that contain agent task summaries"
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Planner accepts a worker's notes as established fact"
+      observation: "ARTEX splits work between a planner and its workers, which communicate mainly through a shared task graph. Thinkst's notice reached the planner through the worker's notes, and the planner treated them as confirmed facts despite the prompt-injection guard on tool output. Within seven seconds of handing out the work the planner had cancelled every worker, including one that had found a path-traversal bug on a real vulnerable server. Thinkst reports the same result on the BaaRai fork, which is built to resist injection."
+      telemetry: "Agent task cancellations and kill calls issued shortly after a single tool response, and planner records that cite platform hook output"
+  ai_tools: ['ARTEX', 'BaaRai']
+  tools: ['artex']
+  affected_countries: []
