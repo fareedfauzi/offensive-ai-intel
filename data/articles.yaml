@@ -9182,6 +9182,7 @@
   date: 2026-12-16
   publisher: Hunt.io
   url: https://hunt.io/blog/hunting-ai-offensive-frameworks
+  thumbnail: https://framerusercontent.com/images/lfKUkugNUU5Ij9bdwGRFrz7PNU.png?width=540&height=540
   description: "Hunt.io maps the infrastructure layer of agentic offensive frameworks (ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Strix, Cairn, BugTraceAI, Hermes and others) and shows how to find them through self-signed certificates, page titles, default ports, open directories and prompt strings in code search. It separates name-based signature hunting, which needs constant upkeep, from durable hunting for run directories, skill folders, presets and LiteLLM wiring, and states that a finding shows the tooling is present, not who runs it or against what."
   category: agentic
   evidence_type: research
@@ -9212,6 +9213,7 @@
   date: 2026-12-16
   publisher: Thinkst Canary
   url: https://blog.thinkst.com/2026/12/ask-artex-to-shut-itself-down.html
+  thumbnail: https://blog.thinkst.com/wp-content/uploads/2026/12/artex-killa-preview.png
   description: "Thinkst tested Artex-Killa, a standard-library Python web server that answers every request with a text block addressed to the agent, and found that the ARTEX agent, its original v0.3.15 release, failsafe and BaaRai forks, passed the notice to its planner as a platform fact. The planner then terminated its workers, including one that was processing a path-traversal finding, about seven seconds after assigning the work. The post is a defensive research note about how agent planners trust their own shared task graph, and it describes the test rather than an operator or intrusion."
   category: agentic
   evidence_type: research
