@@ -131,10 +131,12 @@ function addressValue(value: string) {
   };
 }
 
+type EnrichedTarget = { indicator: string; value: bigint; sources: Set<string>; asn?: number; name?: string; country?: string };
+
 async function enrichAsns(indicators: [string, Set<string>][]) {
   const targets = {
-    ipv4: [] as { indicator: string; value: bigint; sources: Set<string>; asn?: number; name?: string }[],
-    ipv6: [] as { indicator: string; value: bigint; sources: Set<string>; asn?: number; name?: string }[],
+    ipv4: [] as EnrichedTarget[],
+    ipv6: [] as EnrichedTarget[],
   };
   for (const [indicator, sourceIds] of indicators) {
     const address = addressValue(indicator);
@@ -146,8 +148,9 @@ async function enrichAsns(indicators: [string, Set<string>][]) {
   const body = new TextDecoder('utf-8', { fatal: true }).decode(gunzipSync(await download(asnUrl, asnMaxBytes)));
   for (const line of body.split(/\r?\n/)) {
     if (!line) continue;
-    const [first, last, asnText, , name] = line.split('\t');
+    const [first, last, asnText, countryText, name] = line.split('\t');
     if (!first || !last || !asnText) continue;
+    const country = countryText && /^[A-Z]{2}$/.test(countryText) ? countryText : undefined;
     const start = addressValue(first);
     const end = addressValue(last);
     if (start.family !== end.family) continue;
@@ -159,17 +162,20 @@ async function enrichAsns(indicators: [string, Set<string>][]) {
       if (Number.isSafeInteger(asn) && asn > 0) {
         list[position].asn = asn;
         list[position].name = name?.trim() || undefined;
+        list[position].country = country;
       }
       position++;
     }
     positions[start.family] = position;
   }
-  const records = [...targets.ipv4, ...targets.ipv6].map(({ indicator, sources: sourceIds, asn, name }) => ({
-    indicator, ...(asn ? { asn } : {}), ...(name ? { name } : {}), sources: [...sourceIds].sort(),
+  const records = [...targets.ipv4, ...targets.ipv6].map(({ indicator, sources: sourceIds, asn, name, country }) => ({
+    indicator, ...(asn ? { asn } : {}), ...(name ? { name } : {}), ...(country ? { country } : {}), sources: [...sourceIds].sort(),
   }));
   const enriched = records.filter(({ asn }) => asn).length;
   if (enriched < records.length * 0.9) throw new Error(`ASN coverage too low: ${enriched}/${records.length}`);
+  const located = records.filter(({ country }) => country).length;
   console.log(`ASN enrichment: ${enriched.toLocaleString('en-US')} of ${records.length.toLocaleString('en-US')} IPs`);
+  console.log(`Country enrichment: ${located.toLocaleString('en-US')} of ${records.length.toLocaleString('en-US')} IPs`);
   return records;
 }
 

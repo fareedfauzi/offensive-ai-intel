@@ -30,16 +30,16 @@ const filters = [
       <label><span>Source</span><select data-feed-source><option value="">All sources</option></select></label>
     </div>
     <div class="ioc-table-frame">
-      <table class="ioc-table">
+      <table class="ioc-table ioc-table-feed">
         <caption class="sr-only">Daily aggregated IP indicators</caption>
-        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Source</th></tr></thead>
+        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Country</th><th scope="col">Source</th></tr></thead>
         <tbody data-feed-body></tbody>
       </table>
     </div>
     <div class="ioc-section-footer"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
     <details class="ioc-section-note">
       <summary>Data attribution</summary>
-      <ExternalLink href="https://iptoasn.com/" label="IPtoASN" /> ·
+      <ExternalLink href="https://iptoasn.com/" label="IPtoASN" /> (ASN and country per announced range; the country is the allocation's registered country, not a precise location) ·
       <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED" label="Defensive Networks ARTEX IOC Feed" /> ·
       <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md" label="CC BY-NC 4.0" />
     </details>
@@ -107,6 +107,10 @@ const filters = [
   .ioc-curated-controls :global(.filters label) { flex: 0 1 19rem; }
   .ioc-section-footer { margin-top: .7rem; }
   .ioc-section-footer div { display: flex; gap: .4rem; }
+  .ioc-table-feed th:first-child { width: 26%; }
+  .ioc-table-feed th:nth-child(2) { width: 12%; }
+  .ioc-table-feed th:nth-child(3) { width: 26%; }
+  .ioc-table-feed th:nth-child(4) { width: 14%; }
   .ioc-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
   .ioc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
   .ioc-table th, .ioc-table td { padding: .55rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
@@ -123,6 +127,11 @@ const filters = [
     .ioc-table { min-width: 34rem; font-size: .78rem; }
     .ioc-table th, .ioc-table td { padding: .45rem .35rem; }
     .ioc-table th:nth-child(2) { width: 18%; }
+    .ioc-table-feed { min-width: 42rem; }
+    .ioc-table-feed th:first-child { width: 24%; }
+    .ioc-table-feed th:nth-child(2) { width: 14%; }
+    .ioc-table-feed th:nth-child(3) { width: 26%; }
+    .ioc-table-feed th:nth-child(4) { width: 16%; }
     [data-curated-ioc] .ioc-table th:first-child { width: 29%; }
     [data-curated-ioc] .ioc-table th:nth-child(2) { width: 17%; }
     [data-curated-ioc] .ioc-table th:nth-child(3) { width: 25%; }

@@ -1,7 +1,8 @@
 type Source = { id: string; name: string; url: string };
-type Indicator = { indicator: string; asn?: number; name?: string; sources: string[] };
+type Indicator = { indicator: string; asn?: number; name?: string; country?: string; sources: string[] };
 type Feed = { updatedAt: string; sources: Source[]; indicators: Indicator[] };
 
+const countryNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
 const root = document.querySelector<HTMLElement>('[data-daily-ioc-feed]');
 if (root) void start(root);
 
@@ -30,7 +31,7 @@ async function start(root: HTMLElement) {
       const query = search.value.trim().toLowerCase();
       const source = sourceFilter.value;
       const matches = feed.indicators.filter((record) => {
-        const searchable = `${record.indicator} ${record.asn ?? ''} ${record.name ?? ''}`.toLowerCase();
+        const searchable = `${record.indicator} ${record.asn ?? ''} ${record.name ?? ''} ${record.country ?? ''} ${record.country ? countryNames.of(record.country) ?? '' : ''}`.toLowerCase();
         return (!query || searchable.includes(query)) && (!source || record.sources.includes(source));
       });
       const pages = Math.max(1, Math.ceil(matches.length / pageSize));
@@ -45,6 +46,9 @@ async function start(root: HTMLElement) {
         asn.textContent = record.asn ? `AS${record.asn}` : '–';
         const name = document.createElement('td');
         name.textContent = record.name ?? '–';
+        const country = document.createElement('td');
+        const countryLabel = record.country ? countryNames.of(record.country) ?? record.country : undefined;
+        country.textContent = countryLabel ? `${countryLabel} (${record.country})` : '–';
         const sourceCell = document.createElement('td');
         record.sources.forEach((id, index) => {
           const item = sources.get(id);
@@ -55,7 +59,7 @@ async function start(root: HTMLElement) {
           link.textContent = item.name;
           sourceCell.append(link);
         });
-        row.append(indicator, asn, name, sourceCell);
+        row.append(indicator, asn, name, country, sourceCell);
         return row;
       }));
       status.textContent = `${matches.length.toLocaleString('en-US')} IPs · page ${page + 1} of ${pages}`;
