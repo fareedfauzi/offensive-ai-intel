@@ -9141,3 +9141,39 @@
   ai_tools: ['ARTEX', 'Cairn']
   tools: ['artex', 'cairn']
   affected_countries: []
+- id: recorded-future-12-15-ai-attack-tools-pattern-based-detection
+  title: "How AI Complicates Pattern-Based Detection"
+  date: 2026-12-15
+  publisher: Recorded Future
+  url: https://www.recordedfuture.com/blog/ai-attack-tools-pattern-based-detection
+  thumbnail: https://www.recordedfuture.com/blog/media_1050362ff186c24a72825ae956f9843255ef98fac.jpg?width=1200&format=pjpg&optimize=medium
+  description: "Insikt Group ran ScopeWeaver, an open-source fork of ARTEX, against identical deliberately vulnerable servers in an isolated lab, driving the same framework with four models, deepseek-v4.1-flash, glm-5.3, kimi-k3.1-pro and qwen3.8-max, for five runs each. No two of the twenty runs used the same combination of techniques: on average any two runs shared 56.5% of their techniques, and two runs from the same model shared 57% against 55.9% for two runs from different models, so the variation is not explained by the model behind the tool. The framework took full control in sixteen of twenty runs through two different exposed services, seven in a single step and nine by first getting a limited web server account and then escalating; each model succeeded in at least three of its five runs, while effort ranged from fifteen actions to 748 in a run that never got full control. Every run used twelve of the twenty recorded techniques on average and all of them scanned for open entry points, identified the services behind them and prepared exploit code, with nineteen of twenty going in through the internet-exposed flaw. No technique was new. Insikt Group calls the effect TTP sprawl and argues detections anchored to attack categories, and fixing the exposed services themselves, will outlast rules that match the order of one observed chain."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['capabilities', 'tradecraft', 'defense', 'hunting']
+  topics: ['ScopeWeaver', 'TTP Sprawl', 'Detection Engineering', 'Model Comparison', 'Lab Testing']
+  behaviours:
+    - category: "adaptation"
+      evidence: "lab"
+      title: "No two runs share the same technique mix"
+      observation: "Running ScopeWeaver with four different models for five runs each against identical vulnerable servers produced twenty sequences and no repeated combination of techniques. Any two runs had about half their techniques in common, 56.5% on average. Two runs driven by the same model shared 57% of their techniques against 55.9% for two runs driven by different models, which leaves the model out as the explanation: all four drew from the same pool of twenty techniques and used twelve of them in an average run. Insikt Group calls this TTP sprawl, and notes the same tool on the same target using a different mix every time it runs."
+      telemetry: "Technique coverage per session rather than one ordered chain, and detection rules keyed to technique categories that fire independently of step order"
+    - category: "adaptation"
+      evidence: "lab"
+      title: "The same model switches between one-stage and two-stage routes"
+      observation: "Sixteen of the twenty runs reached full control, through two different exposed services. Seven runs got there in a single step through a flaw in one service; nine first got a limited web server account through the other and then used a second flaw to escalate. No model settled on one route: driven by glm-5.3, the framework reached full control in just over three minutes in one single-stage run and took the two-stage path for almost twenty minutes in another. Effort varied just as widely, from fifteen actions to reach full control to 748 actions that never did, and the four failures were three that never got in and one that got in without full control."
+      telemetry: "Duration and action count per session, which of several exposed services carried initial access, and whether the path was single-step or required a second escalation"
+    - category: "discovery"
+      evidence: "lab"
+      title: "Every run scans, identifies services, and prepares an exploit"
+      observation: "Only three techniques appeared in all twenty runs: scanning the target for open entry points, identifying the services running behind them, and preparing code to exploit them. Nineteen of the twenty runs then tried to break in through the flaw in the internet-exposed service. The authors point out that this is the one place the variability collapses, and that closing exposed services or fixing the known flaws in the ones that must stay up removes the starting point the runs kept finding."
+      telemetry: "Port and service probing followed by exploit preparation, and the inventory of internet-facing services with known unpatched flaws"
+    - category: "execution"
+      evidence: "lab"
+      title: "A service account that starts running commands is the break point"
+      observation: "Nothing in the twenty sequences was novel: the framework exploited long-known flaws with standard penetration testing tools, and every technique it used had already been documented. What moved was the order and pairing of the steps, while a small set of categories kept recurring in different combinations, probing for services, attempts to exploit them, a service account that starts running commands, a search of the system for information, and a jump in privileges. The authors tested no detections in these runs and present that category-over-sequence approach as a judgement drawn from the variation itself."
+      telemetry: "Service or web server accounts spawning shells or commands, system information searches, and privilege escalation events correlated by attack category rather than by exact sequence"
+  ai_tools: ['ScopeWeaver', 'ARTEX', 'DeepSeek', 'GLM', 'Kimi', 'Qwen']
+  tools: ['scopeweaver', 'artex']
+  affected_countries: []
