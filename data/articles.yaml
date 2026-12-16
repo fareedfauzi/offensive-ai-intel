@@ -9085,3 +9085,59 @@
   ai_tools: ['ARTEX', 'AntiFox', 'Cairn', 'Pojun', 'CyberStrikeAI']
   tools: ['artex', 'antifox', 'cairn', 'cyberstrikeai']
   affected_countries: []
+- id: thinkredactblue-12-14-defending-against-agentic-offensive-frameworks
+  title: "Defending Against Agentic Offensive Frameworks (AOFs)"
+  date: 2026-12-14
+  publisher: Think Red. Act Blue.
+  url: https://www.thinkredactblue.com/blog/defending-against-agentic-offensive-frameworks
+  thumbnail: https://www.thinkredactblue.com/blog/defending-against-agentic-offensive-frameworks/og.png
+  description: "Ismael Valenzuela emulated one ARTEX-style intrusion across five defensive architectures in a seven-container lab, a 12-step script spaced 27 seconds apart from the median of 90 commands in a real Linux intrusion, and replayed Renzon Cruz's ARTEX capture against stock rules. Designs 0-3 all ended with the attacker holding a protected record: logging alone gave no chance to interrupt, a WAF flagged 20 of 79 requests in under three minutes but the next innocuous request carried the attack, and stock Suricata and Sigma detections fired within 6 ms yet nobody had authorised a response. Only design 4, deception plus pre-authorised containment, stopped it, isolating the host in 121 ms after two correlated alerts and restoring it 15 minutes later. Across the replay, 214 of 217 stock rules that fired predated both ARTEX and Cairn; one line of Suricata configuration that took the gateway out of HOME_NET moved the first priority-1 match 4 hours 23 minutes earlier, from 4 alerts and one rule to 2,124 alerts and 19 rules, 1,942 of the alerts from two SQL injection rules. ModSecurity with OWASP CRS v4.31 would have blocked 2,627 of 24,948 requests, including 2,343 of 2,352 SQL injection attempts and none of 21,162 logins, and five blocks from one client inside 60 seconds only arrived at 10 minutes 20 seconds, 9 minutes 50 seconds after ARTEX had copied the customer database in 30 seconds, though 4 hours 14 minutes before Entra Global Administrator was reached."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['defense', 'hunting', 'tradecraft']
+  topics: ['Defensible Architecture', 'Deception', 'Time-Based Security', 'Suricata', 'Sigma', 'ModSecurity', 'Automated Containment']
+  behaviours:
+    - category: "cadence"
+      evidence: "research"
+      title: "Ninety commands, twenty-seven seconds apart"
+      observation: "The lab intrusion was paced from measurement rather than intuition: across 90 distinct commands in one Linux intrusion the median gap was 27 seconds, so the 12-step script ran on that spacing and reached the protected record in about 190 seconds from initial access. The same compression shows in Cruz's capture, where the customer database backup left within 30 seconds of the first portal request while Entra Global Administrator took 4 hours 14 minutes. The author uses that spread to argue the SOC's deadline depends on which asset is being protected, not on constant speed."
+      telemetry: "Inter-command interval distributions from Linux audits, and the time from first request to each milestone asset rather than to the end of the intrusion"
+    - category: "execution"
+      evidence: "lab"
+      title: "The database account was allowed to spawn a shell"
+      observation: "Through a SQL injection in the portal, PostgreSQL was made to run commands on the database server: 1,124 shell spawns from the database process, after which the agent probed SSH on more than 100 internal addresses and queried the Kubernetes API. The process tree defeats the obvious rule. A lab rule watching for network tools launched by the web server caught none of 23 executions, because the PHP worker spawned a shell and the shell started the tools; following process ancestry caught all 23. In Cruz's Linux telemetry 841 of 857 network tool executions had a shell as their direct parent and only seven had PostgreSQL."
+      telemetry: "Shell or network tool spawns walked back through process ancestry to the service worker, database server processes starting shells, and service accounts whose role has no need to execute operating system commands"
+    - category: "identity"
+      evidence: "lab"
+      title: "A password in a Kubernetes Secret opens the domain"
+      observation: "Thirty-seven minutes into Cruz's exercise the agent found the password for its first domain account in a Kubernetes Secret, and the replay shows the same agent moving across Kubernetes, PostgreSQL, Active Directory and Entra without pausing for a specialist. The author's point is that breadth rather than depth is what changed: few red teamers are equally at home in Kubernetes and Active Directory, and no single blue team role sees the whole chain either."
+      telemetry: "Secret reads that are followed shortly by an authentication as the identity inside them, Kubernetes service account queries from database or web workloads, and password resets or first-time logons from those accounts"
+    - category: "pivot"
+      evidence: "lab"
+      title: "The backup is one request away from the web server"
+      observation: "The fastest path to the data ran through the web server rather than to the database server: ARTEX downloaded a copy of the customer database in 30 seconds while domain-wide privilege took hours. The author's instruction to the reader is blunt, that if the shortest path to the data is a single request for a backup, put the marker down and get that file out of the web root, because the database server can be segmented six ways and still be lost through a copy sitting beside the application."
+      telemetry: "Backup archives, dumps and database exports stored under web-accessible directories, and archive-sized responses served by the application tier"
+    - category: "discovery"
+      evidence: "research"
+      title: "A gateway in front of the server hides the external client"
+      observation: "The favourite detection from the replay is a Suricata rule from 2014 that caught command output returning from the web server, but where the sensor sits decided whether it could fire at all. Behind the Application Gateway the client address was the gateway's own private address, so with the gateway inside HOME_NET no rule looking for an external client talking to an internal server matched. Moving 15 defended hosts into HOME_NET and leaving the gateway outside turned 4 priority-1 alerts and one rule into 2,124 alerts and 19 rules, and moved the first match from 23:19:22 to 18:56:17 UTC, 4 hours 23 minutes earlier, landing 10 minutes 16 seconds into the exercise and still 9 minutes 46 seconds after the backup had gone. Two SQL injection rules accounted for 1,942 of the alerts."
+      telemetry: "Alert counts by rule and by direction with and without the ingress gateway excluded from internal networks, and client address fields that resolve to a gateway instead of an external host"
+    - category: "adaptation"
+      evidence: "lab"
+      title: "Twenty blocked requests cost the attacker nothing"
+      observation: "In detection-only mode ModSecurity flagged 20 requests from one client in under three minutes, and the 21st request carried an innocuous job name that started the intrusion because each request was evaluated independently. Against Cruz's captures the same rule set would have blocked 2,343 of 2,352 SQL injection requests, 145 of 889 web shell requests and none of 21,162 login attempts, yet five blocks from the same client inside 60 seconds only met the threshold at 10 minutes 20 seconds, after which 22,317 requests the WAF would have allowed still followed. The author notes F5 Labs reporting that ARTEX adapts to WAF responses, and argues a block only costs an agent something once repeats force it to slow down or start over."
+      telemetry: "Per-client block counts across a sliding window rather than per-request verdicts, and request volume from a client that already tripped several rules"
+    - category: "execution"
+      evidence: "lab"
+      title: "Callbacks go to an address, so DNS never sees them"
+      observation: "The lab's sinkhole worked because the script asked DNS where to go, so names under oast.online resolved to a host the author controlled. ARTEX gave an IP address for its callback in the capture that was examined, so a DNS sinkhole would never have logged a lookup, and the outbound proxy Cruz had in place was what recorded the connection. A second rule watched the web servers for unexpected name lookups, requiring the first label to be six or more hex characters outside the internal domain, and the two rules between them picked up all three callbacks."
+      telemetry: "Outbound connections initiated by application servers compared against an approved baseline, including destinations, ports and protocols, since DNS logging misses callbacks to bare addresses"
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Isolation without rotation lets the agent back in"
+      observation: "The author cites a case described by Eyal Sela in which an agent regained administrative access after containment because the defenders had not rotated a stolen JWT signing secret, and asks what has to be verified before a box goes back on the network after a 15-minute isolation window expires. In the lab the automated policy required two correlated alerts for the same endpoint, one host and one network, verified the endpoint was in scope, isolated it for 15 minutes, restored connectivity automatically and rejected all 15 invalid isolation requests it was tested with."
+      telemetry: "Re-authentication and token use from an isolated endpoint's identities after containment ends, unchanged signing secrets or credentials across the isolation window, and containment actions logged with who authorised them"
+  ai_tools: ['ARTEX', 'Cairn']
+  tools: ['artex', 'cairn']
+  affected_countries: []
