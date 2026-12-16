@@ -2,14 +2,25 @@ type Source = { id: string; name: string; url: string };
 type Indicator = { indicator: string; asn?: number; name?: string; country?: string; sources: string[] };
 type Feed = { updatedAt: string; sources: Source[]; indicators: Indicator[] };
 
+const NO_COUNTRY = '__none__';
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+const countryLabel = (code: string) => countryNames.of(code) ?? code;
 const root = document.querySelector<HTMLElement>('[data-daily-ioc-feed]');
 if (root) void start(root);
+
+// Spreadsheet apps execute cells that start with these characters.
+function csvCell(value: string | number | undefined) {
+  const text = value === undefined ? '' : String(value);
+  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+}
 
 async function start(root: HTMLElement) {
   const body = root.querySelector<HTMLTableSectionElement>('[data-feed-body]')!;
   const search = root.querySelector<HTMLInputElement>('[data-feed-search]')!;
   const sourceFilter = root.querySelector<HTMLSelectElement>('[data-feed-source]')!;
+  const countryFilter = root.querySelector<HTMLSelectElement>('[data-feed-country]')!;
+  const exportButton = root.querySelector<HTMLButtonElement>('[data-feed-export]')!;
   const status = root.querySelector<HTMLElement>('[data-feed-status]')!;
   const updated = root.querySelector<HTMLTimeElement>('[data-feed-updated]')!;
   const previous = root.querySelector<HTMLButtonElement>('[data-feed-previous]')!;
@@ -24,16 +35,59 @@ async function start(root: HTMLElement) {
     const feed = await response.json() as Feed;
     const sources = new Map(feed.sources.map((source) => [source.id, source]));
     for (const source of feed.sources) sourceFilter.add(new Option(source.name, source.id));
+
+    const codes = [...new Set(feed.indicators.map(({ country }) => country).filter((code): code is string => Boolean(code)))]
+      .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), 'en'));
+    for (const code of codes) countryFilter.add(new Option(`${countryLabel(code)} (${code})`, code));
+    countryFilter.add(new Option('No country', NO_COUNTRY));
+
     updated.dateTime = feed.updatedAt;
     updated.textContent = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(feed.updatedAt)) + ' UTC';
 
-    function render() {
+    // Filters are shared by the table, the status line and the export, so the export is always what is on screen.
+    function matching() {
       const query = search.value.trim().toLowerCase();
       const source = sourceFilter.value;
-      const matches = feed.indicators.filter((record) => {
-        const searchable = `${record.indicator} ${record.asn ?? ''} ${record.name ?? ''} ${record.country ?? ''} ${record.country ? countryNames.of(record.country) ?? '' : ''}`.toLowerCase();
-        return (!query || searchable.includes(query)) && (!source || record.sources.includes(source));
+      const country = countryFilter.value;
+      return feed.indicators.filter((record) => {
+        const label = record.country ? countryLabel(record.country) : '';
+        const searchable = `${record.indicator} ${record.asn ?? ''} ${record.name ?? ''} ${record.country ?? ''} ${label}`.toLowerCase();
+        const countryMatches = !country || (country === NO_COUNTRY ? !record.country : record.country === country);
+        return (!query || searchable.includes(query)) && (!source || record.sources.includes(source)) && countryMatches;
       });
+    }
+
+    function exportCsv() {
+      const rows = matching();
+      if (!rows.length) return;
+      const header = ['indicator', 'asn', 'as_name', 'country_code', 'country', 'sources'];
+      const lines = [header.join(','), ...rows.map((record) => [
+        record.indicator,
+        record.asn ? `AS${record.asn}` : '',
+        record.name ?? '',
+        record.country ?? '',
+        record.country ? countryLabel(record.country) : '',
+        record.sources.map((id) => sources.get(id)?.name ?? id).join('; '),
+      ].map(csvCell).join(','))];
+      const parts = [
+        sourceFilter.value && (sources.get(sourceFilter.value)?.id ?? 'source'),
+        countryFilter.value && (countryFilter.value === NO_COUNTRY ? 'no-country' : countryFilter.value),
+        search.value.trim() && 'search',
+      ].filter(Boolean);
+      const date = new Date().toISOString().slice(0, 10);
+      const filename = `ioc-feed${parts.length ? `-${parts.join('-')}` : '-all'}-${date}.csv`;
+      const url = URL.createObjectURL(new Blob([`\uFEFF${lines.join('\r\n')}\r\n`], { type: 'text/csv;charset=utf-8' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename.replace(/[^A-Za-z0-9._-]+/g, '-');
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    }
+
+    function render() {
+      const matches = matching();
       const pages = Math.max(1, Math.ceil(matches.length / pageSize));
       page = Math.min(page, pages - 1);
       body.replaceChildren(...matches.slice(page * pageSize, (page + 1) * pageSize).map((record) => {
@@ -47,8 +101,7 @@ async function start(root: HTMLElement) {
         const name = document.createElement('td');
         name.textContent = record.name ?? '–';
         const country = document.createElement('td');
-        const countryLabel = record.country ? countryNames.of(record.country) ?? record.country : undefined;
-        country.textContent = countryLabel ? `${countryLabel} (${record.country})` : '–';
+        country.textContent = record.country ? `${countryLabel(record.country)} (${record.country})` : '–';
         const sourceCell = document.createElement('td');
         record.sources.forEach((id, index) => {
           const item = sources.get(id);
@@ -63,12 +116,17 @@ async function start(root: HTMLElement) {
         return row;
       }));
       status.textContent = `${matches.length.toLocaleString('en-US')} IPs · page ${page + 1} of ${pages}`;
+      exportButton.textContent = `Export CSV (${matches.length.toLocaleString('en-US')})`;
+      exportButton.disabled = matches.length === 0;
       previous.disabled = page === 0;
       next.disabled = page >= pages - 1;
     }
 
-    search.addEventListener('input', () => { page = 0; render(); });
-    sourceFilter.addEventListener('change', () => { page = 0; render(); });
+    const resetPage = () => { page = 0; render(); };
+    search.addEventListener('input', resetPage);
+    sourceFilter.addEventListener('change', resetPage);
+    countryFilter.addEventListener('change', resetPage);
+    exportButton.addEventListener('click', exportCsv);
     previous.addEventListener('click', () => { page--; render(); });
     next.addEventListener('click', () => { page++; render(); });
     render();
@@ -76,5 +134,6 @@ async function start(root: HTMLElement) {
     status.textContent = 'The daily IOC feed could not be loaded.';
     previous.hidden = true;
     next.hidden = true;
+    exportButton.hidden = true;
   }
 }

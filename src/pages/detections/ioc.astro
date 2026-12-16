@@ -28,6 +28,8 @@ const filters = [
     <div class="ioc-controls">
       <label><span>Search IP, ASN, or ASN name</span><input type="search" data-feed-search placeholder="Search daily feed" /></label>
       <label><span>Source</span><select data-feed-source><option value="">All sources</option></select></label>
+      <label><span>Country</span><select data-feed-country><option value="">All countries</option></select></label>
+      <div class="ioc-export"><button class="button" type="button" data-feed-export title="Downloads every IP matching the current search and filters as CSV">Export CSV</button></div>
     </div>
     <div class="ioc-table-frame">
       <table class="ioc-table ioc-table-feed">
@@ -101,6 +103,7 @@ const filters = [
   .ioc-section-heading p, .ioc-section-footer p { margin: .2rem 0 0; color: var(--muted); font-size: .8rem; }
   .ioc-section-note { margin: .55rem 0 0; color: var(--muted); font-size: .75rem; }
   .ioc-controls { justify-content: start; margin: .8rem 0; }
+  .ioc-export { display: flex; align-items: end; min-height: 2.1rem; }
   .ioc-controls label { display: grid; gap: .25rem; min-width: min(100%, 19rem); color: var(--heading); font-size: .76rem; font-weight: 700; }
   .ioc-curated-controls { margin: .8rem 0; }
   .ioc-curated-controls :global(.filters) { padding: 0; border: 0; border-radius: 0; background: transparent; gap: .6rem 1rem; }
