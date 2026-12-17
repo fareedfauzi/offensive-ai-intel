@@ -9234,3 +9234,31 @@
   ai_tools: ['ARTEX', 'BaaRai']
   tools: ['artex']
   affected_countries: []
+- id: sans-12-14-what-artex-abused-identity-misconfigurations-agent-speed
+  title: "What ARTEX Abused: Identity Misconfigurations at Agent Speed"
+  date: 2026-12-14
+  publisher: SANS Institute
+  url: https://www.sans.org/blog/what-artex-abused-identity-misconfigurations-agent-speed
+  thumbnail: https://images.contentstack.io/v3/assets/bltabe50a4554f8e97f/blt4aef87f842c23a7f/6a0b10e49cf1ee4e4784f406/SEC536_1514x792.png?width=1200&quality=75&format=webp
+  description: "Maxim Deweerdt (SANS) reviews the public ARTEX reporting from Microsoft, Todyl, Obsidian, Wiz, Datadog, S-RM, Google, CrowdStrike and the FBI and finds no new identity technique. The agents used leaked client secrets, vendor and MSP multi-tenant apps, password spraying, Kerberoasting and DCSync, and the change was speed: multiple Storm-0940 cases reached privileged cloud access in under three hours. The post gives identity checks for app secrets, third-party app registrations, trust relationships and on-premises AD, plus KQL and Microsoft Graph PowerShell queries and containment guidance for workload identities."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['defense', 'hunting', 'tradecraft']
+  topics: ['Identity Security', 'Entra ID', 'Service Principals', 'Multi-tenant Apps', 'Tenant Spray', 'Active Directory', 'KQL']
+  behaviours:
+    - category: "identity"
+      evidence: "research"
+      title: "Agents reuse leaked app secrets to sign in as service principals"
+      observation: "Microsoft describes an operator running GitHub searches for organisation names combined with secret, cloud and AI key keywords. From late October the agent signed in as service principals on dozens of applications across several tenants, and in one case moved from a GitHub search to reading an Azure Key Vault in about five minutes. Client secrets sign in without MFA and outside user Conditional Access, so the secret is often the only control on the path."
+      telemetry: "Service principal sign-ins with AADSTS7000215 or AADSTS7000222 followed by a success for the same application, and one IP address signing in as several service principals"
+    - category: "identity"
+      evidence: "research"
+      title: "Vendor app credential tested against tenants that never installed it"
+      observation: "Storm-0940 used credentials for ConnectWise Cloud Backup's multi-tenant apps against more than 2,250 tenants with no interactive user sign-in, adding credentials to applications and changing privileged roles in some. Obsidian calls this tenant spray. Failed attempts against tenants without the app return AADSTS7000229 with an all-zeros service principal ID, and that error alone shows the credential is valid elsewhere."
+      telemetry: "Service principal sign-ins from hosting providers or scripting user agents, AADSTS7000229 errors with an all-zeros service principal ID, and application credential additions followed by role changes"
+    - category: "identity"
+      evidence: "research"
+      title: "Password spraying meets lockouts while app credentials succeed"
+      observation: "Between 10 and 14 October Microsoft saw a Storm-0940 spray send about 2,900 failed sign-ins per minute against 327 accounts, with almost all of it locked out and no successful authentication observed. Todyl saw password grant sign-ins through the Azure CLI client from hosting addresses, all of which failed. In the Entra ID cases the access that worked came through app credentials rather than user passwords."
+      telemetry: "Sign-in bursts against many accounts with lockout results, and password grant (ROPC) sign-ins through the Azure CLI client from hosting providers"
