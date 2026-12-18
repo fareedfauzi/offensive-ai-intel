@@ -20,6 +20,9 @@
   --provider-urlscan: #8fd66a;
   --provider-etugen: #ff7fb8;
   --provider-fofa: #6fb7ff;
+  --provider-netlas: #7fd6c4;
+  --provider-leakix: #c79bff;
+  --provider-zoomeye: #9fb4ff;
 }
 :root[data-theme="light"] {
   --provider-offensive-agency: #6847b9;
@@ -33,6 +36,9 @@
   --provider-urlscan: #3b7d22;
   --provider-etugen: #b02a6b;
   --provider-fofa: #1f5fa8;
+  --provider-netlas: #17735f;
+  --provider-leakix: #6b3fb8;
+  --provider-zoomeye: #3556c4;
 }
 main:has(.catalog-section) .page-heading { padding: 1.25rem 1.5rem; margin-bottom: 1.15rem; }
 main:has(.catalog-section) .page-heading h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
@@ -80,6 +86,9 @@ main:has(.catalog-section) .page-heading p { margin-top: .4rem; max-width: 75ch;
 #hunt-urlscan { --ink: var(--provider-urlscan); }
 #hunt-etugen { --ink: var(--provider-etugen); }
 #hunt-fofa { --ink: var(--provider-fofa); }
+#hunt-netlas { --ink: var(--provider-netlas); }
+#hunt-leakix { --ink: var(--provider-leakix); }
+#hunt-zoomeye { --ink: var(--provider-zoomeye); }
 .provider-head { display: flex; gap: .65rem; align-items: flex-start; }
 .provider-head > div { flex: 1; min-width: 0; }
 .provider-head .catalog-icon { inline-size: 2.45rem; block-size: 2.45rem; }
