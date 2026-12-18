@@ -1,7 +1,6 @@
 ---
 import ExternalLink from '../../components/ExternalLink.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import DetectionViews from '../../components/DetectionViews.astro';
 import Filters from '../../components/Filters.astro';
 import { loadData } from '../../lib/data-loader';
 import { networkIocs } from '../../lib/network-iocs';
@@ -26,7 +25,6 @@ const filters = [
 ---
 <BaseLayout accent="amber" title="IOC" description="Search published domain and IP indicators, their incident context, and available ASN details.">
   <ExternalLink slot="heading-actions" class="ioc-text-link" href={path('detections/ioc/ioc.txt')} variant="button" label="Open ioc.txt" />
-  <DetectionViews current="ioc" />
   <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
   <section class="ioc-section ioc-geo" aria-labelledby="ioc-geo-title">
     <div class="ioc-section-heading">
