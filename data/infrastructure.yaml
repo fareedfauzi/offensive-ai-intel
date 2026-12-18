@@ -765,6 +765,73 @@
   signal: Etugen threat index malware tag
   query: artex
   notes: Etugen's own index, matched by malware name. Not an engine search; capped at 5,000 results per run.
+- id: ai-pentagi-etugen-malware
+  name: Etugen threat index, PentAGI tool tag
+  family: Agentic offensive framework
+  tool: pentagi
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: pentagi
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+- id: ai-cyberstrikeai-etugen-malware
+  name: Etugen threat index, CyberStrikeAI tool tag
+  family: Agentic offensive framework
+  tool: cyberstrikeai
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: cyberstrikeai
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+- id: ai-redamon-etugen-malware
+  name: Etugen threat index, RedAmon tool tag
+  family: Agentic offensive framework
+  tool: redamon
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: redamon
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+- id: ai-strix-etugen-malware
+  name: Etugen threat index, Strix tool tag
+  family: Agentic offensive framework
+  tool: strix
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: strix
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+- id: ai-cairn-etugen-malware
+  name: Etugen threat index, Cairn tool tag
+  family: Agentic offensive framework
+  tool: cairn
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: cairn
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+- id: ai-antifox-etugen-malware
+  name: Etugen threat index, AntiFox tool tag
+  family: AntiFox
+  tool: antifox
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index tool tag
+  query: antifox
+  notes: Etugen's own index, matched by tool tag. Not an engine search; capped at 5,000 results per run.
+# TODO: Etugen tool tags exist for Xalgorix (19), Decepticon (2) and AutoCVE (5), but data/tools.yaml has no entry for them yet. Add the tool, then add the Etugen row.
 # TODO (Agentic offensive framework family): no hunt signatures yet.
 # BugTraceAI, AIDA, ARTEX-CC, Daybreak, ObsidianStrike, VulnClaw
 # Add platform queries here once a signature is verified (title, favicon, or page marker).

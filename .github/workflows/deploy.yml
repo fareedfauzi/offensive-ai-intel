@@ -73,6 +73,10 @@ jobs:
           git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/service-cache.json data/external-intelligence/artex-hunt.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
+            # The feed files are committed above. Any other tracked change left by earlier steps (for example
+            # build output) is not part of the feed, and git refuses to rebase with it present, so discard it.
+            git status --short --untracked-files=no
+            git checkout -- .
             # main can move while this job runs (a manual push or another run). Rebase onto it and retry;
             # on a conflict, keep this run's regenerated feed files, which are rebuilt from the same inputs.
             for attempt in 1 2 3; do
