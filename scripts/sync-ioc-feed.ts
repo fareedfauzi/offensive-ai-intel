@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
 import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
-import { pacedFetcher } from './enrichment/services';
+import { pacedFetcher, serviceEnv } from './enrichment/services';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
 const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
@@ -216,6 +216,14 @@ async function addServices(indicators: { indicator: string; sources: string[] }[
   return indicators.map((record) => (results[record.indicator] ? { ...record, services: results[record.indicator] } : record));
 }
 
+// Per-IP lookup providers shown as filter values. Names are displayed in the UI; keys stay in the environment.
+const enrichmentSources = [
+  { id: 'shodan', name: 'Shodan API', url: 'https://www.shodan.io/' },
+  { id: 'fofa', name: 'FOFA API', url: 'https://en.fofa.info/' },
+  { id: 'zoomeye', name: 'ZoomEye API', url: 'https://www.zoomeye.ai/' },
+  { id: 'censys', name: 'Censys API', url: 'https://search.censys.io/' },
+].filter(({ id }) => id in serviceEnv);
+
 async function main() {
   const collected = await collectIocFeed();
   const enriched = await enrichAsns(collected);
@@ -230,6 +238,7 @@ async function main() {
         updatedAt: new Date().toISOString(),
         asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
         sources: sources.map(({ id, name, url }) => ({ id, name, url })),
+        enrichment: enrichmentSources,
         indicators,
       })}\n`, { flag: 'wx' }),
     ]);
