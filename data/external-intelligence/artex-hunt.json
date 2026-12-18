@@ -1,6 +1,736 @@
 {
-  "checkedAt": "2026-12-17T17:14:07.557Z",
+  "checkedAt": "2026-12-18T09:56:41.335Z",
   "queries": 14,
-  "engines": [],
-  "hits": []
+  "engines": [
+    {
+      "id": "ai-artex-fofa-title",
+      "platform": "FOFA",
+      "hits": 0
+    },
+    {
+      "id": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "hits": 100
+    },
+    {
+      "id": "athar-artex-artex-favicon-nov26-fofa",
+      "platform": "FOFA",
+      "hits": 0
+    },
+    {
+      "id": "athar-artex-artex-nov26-fofa",
+      "platform": "FOFA",
+      "hits": 0
+    },
+    {
+      "id": "athar-artex-llm-console-nov26-fofa",
+      "platform": "FOFA",
+      "hits": 0
+    },
+    {
+      "id": "athar-artex-nov26-fofa",
+      "platform": "FOFA",
+      "hits": 0
+    }
+  ],
+  "hits": [
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "212.100.171.64",
+      "port": 8787,
+      "org": "Doprax ApS"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "148.113.168.150",
+      "port": 8787,
+      "org": "OVH SAS"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "148.113.168.79",
+      "port": 8787,
+      "org": "OVH SAS"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "148.113.168.149",
+      "port": 8787,
+      "org": "OVH SAS"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "148.113.168.147",
+      "port": 8787,
+      "org": "OVH SAS"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.203.136",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.157.58",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.115.236",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.101.79",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.241.103",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.16.242",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.170.153",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.26.79",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.171.229",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.72.216.88",
+      "port": 8787,
+      "org": "JD.COM"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "92.118.251.24",
+      "port": 80,
+      "org": "AVATEL TELECOM, SA"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "204.168.167.195",
+      "port": 80
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "75.119.137.232",
+      "port": 9400
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "117.55.235.249",
+      "port": 8080,
+      "org": "UberGlobal UBRCBRCCA"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "93.152.213.26",
+      "port": 8787,
+      "org": "DEDIK SERVICES LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "43.133.201.229",
+      "port": 80,
+      "org": "6 COLLYER QUAY"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "43.134.66.218",
+      "port": 80,
+      "org": "6 COLLYER QUAY"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.79.185.96",
+      "port": 80,
+      "org": "CHAOSHEN Limited"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "36.255.97.38",
+      "port": 8787,
+      "org": "Cyber Security PH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "134.185.85.251",
+      "port": 443,
+      "org": "Oracle Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "185.19.40.169",
+      "port": 8787,
+      "org": "1337 Services GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.217.252.25",
+      "port": 443,
+      "org": "YouStable"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "216.128.174.106",
+      "port": 8787,
+      "org": "The Constant Company, LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.13.17",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.46.35",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.13.20",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.13.22",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.46.32",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.46.42",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.13.27",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.46.44",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.46.47",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.39.13.26",
+      "port": 8787,
+      "org": "Pitkevics Kristans"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "130.12.171.248",
+      "port": 9443,
+      "org": "Solid Lithuania"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "36.141.94.230",
+      "port": 8000,
+      "org": "China Mobile"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "112.126.79.198",
+      "port": 8787,
+      "org": "Alibaba Cloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "153.79.251.234",
+      "port": 443,
+      "org": "Namecheap, Inc."
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "36.134.39.109",
+      "port": 8787,
+      "org": "China Mobile"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "13.216.158.146",
+      "port": 80,
+      "org": "Amazon Data Services Northern Virginia"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "166.88.77.15",
+      "port": 80,
+      "org": "Ace Data Centers II, L.L.C."
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "166.88.7.67",
+      "port": 80,
+      "org": "Evoxt.com"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "60.204.250.5",
+      "port": 8787,
+      "org": "Huawei"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.236.63.120",
+      "port": 9443,
+      "org": "Shenzhen Yunshang Wuyou Network Technology Co., Ltd"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "202.61.75.70",
+      "port": 80,
+      "org": "Evoxt.com"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "202.61.84.142",
+      "port": 80,
+      "org": "ABCDE GROUP COMPANY LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "202.95.19.144",
+      "port": 80,
+      "org": "RACKIP CONSULTANCY PTE. LTD."
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "172.232.109.42",
+      "port": 8787,
+      "org": "Linode"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "172.235.202.16",
+      "port": 8787,
+      "org": "Linode"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "172.239.96.65",
+      "port": 8787,
+      "org": "Linode"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "217.216.114.107",
+      "port": 8787,
+      "org": "Packethub S.A."
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.25.58.159",
+      "port": 8787,
+      "org": "Ransom IT VPS Hosting"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.20.192.94",
+      "port": 8787,
+      "org": "HONG KONG KOWLOON TELECOMMUNICATIONS CO.,LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.27.108.195",
+      "port": 8787,
+      "org": "Hong Kong San Ai Net Int'l Limited"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.27.110.217",
+      "port": 8787,
+      "org": "Hong Kong San Ai Net Int'l Limited"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "103.20.192.93",
+      "port": 8787,
+      "org": "HONG KONG KOWLOON TELECOMMUNICATIONS CO.,LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "217.216.79.106",
+      "port": 8787,
+      "org": "Contabo GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "217.216.59.194",
+      "port": 8787,
+      "org": "Contabo GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "217.217.251.251",
+      "port": 8787,
+      "org": "Contabo GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "85.239.144.129",
+      "port": 8787,
+      "org": "DEDIK SERVICES LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "85.239.149.77",
+      "port": 8787,
+      "org": "DEDIK SERVICES LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "96.62.77.77",
+      "port": 8787,
+      "org": "Company 655e5fc8eNNWHV3A"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "96.62.218.179",
+      "port": 8787,
+      "org": "DEDIK SERVICES LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "64.118.135.105",
+      "port": 8787,
+      "org": "Eons Data Communications Limited"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "64.112.40.123",
+      "port": 8787,
+      "org": "CloudCone, LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "185.233.164.164",
+      "port": 80,
+      "org": "Company 64d3456fxEDO4GEz"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "23.131.220.20",
+      "port": 8787,
+      "org": "Squirrel Networks LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "23.131.220.21",
+      "port": 8787,
+      "org": "Squirrel Networks LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "23.131.220.22",
+      "port": 8787,
+      "org": "Squirrel Networks LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "5.78.222.56",
+      "port": 443,
+      "org": "Hetzner Online GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "156.245.146.169",
+      "port": 8787,
+      "org": "HONG KONG LIGHTLAYER TECHNOLOGY CO., LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "156.250.96.34",
+      "port": 8787,
+      "org": "Cloud Innovation Ltd"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "181.215.45.199",
+      "port": 8787,
+      "org": "Company 64d3454dSJPqnUev"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "166.108.206.187",
+      "port": 9443,
+      "org": "Huawei-Cloud-SG"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "161.118.245.90",
+      "port": 8787,
+      "org": "Oracle Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "161.118.229.77",
+      "port": 8787,
+      "org": "Oracle Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "161.118.144.190",
+      "port": 8787,
+      "org": "Oracle Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "161.114.112.166",
+      "port": 8787,
+      "org": "YUNYOO LTD"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "86.48.2.33",
+      "port": 8787,
+      "org": "Contabo GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "104.208.118.0",
+      "port": 443,
+      "org": "Microsoft Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "104.208.118.96",
+      "port": 443,
+      "org": "Microsoft Corporation"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "154.201.83.114",
+      "port": 8787,
+      "org": "Cloud Innovation Ltd"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "154.201.82.74",
+      "port": 8787,
+      "org": "Cloud Innovation Ltd"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "154.201.83.108",
+      "port": 8787,
+      "org": "Cloud Innovation Ltd"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "167.179.85.134",
+      "port": 8787,
+      "org": "TYO_VULTR_CUST"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.197.239",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.178.211",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.199.141",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.222.150",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.135.52",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "77.216.196.167",
+      "port": 8787,
+      "org": "Tele2 Sverige AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "169.58.181.81",
+      "port": 8443,
+      "org": "Contabo GmbH"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "135.126.197.214",
+      "port": 8787,
+      "org": "Interserver, Inc"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "39.109.108.167",
+      "port": 443,
+      "org": "TENGSHENG TECH LIMITED"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "35.220.204.57",
+      "port": 443,
+      "org": "Google LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "47.236.227.16",
+      "port": 9527,
+      "org": "Alibaba Cloud"
+    }
+  ]
 }
