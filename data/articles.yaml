@@ -9262,3 +9262,39 @@
       title: "Password spraying meets lockouts while app credentials succeed"
       observation: "Between 10 and 14 October Microsoft saw a Storm-0940 spray send about 2,900 failed sign-ins per minute against 327 accounts, with almost all of it locked out and no successful authentication observed. Todyl saw password grant sign-ins through the Azure CLI client from hosting addresses, all of which failed. In the Entra ID cases the access that worked came through app credentials rather than user passwords."
       telemetry: "Sign-in bursts against many accounts with lockout results, and password grant (ROPC) sign-ins through the Azure CLI client from hosting providers"
+- id: flare-12-17-lola-ai-agent-storm-3358-artex-bank-intrusions
+  title: "Meet LOLA: The AI Agent That Ran Storm-3358's ARTEX-Driven Bank Intrusions"
+  date: 2026-12-17
+  publisher: Flare
+  url: https://flare.io/learn/resources/blog/lola-ai-agent-storm-3358-artex-driven-bank-intrusions
+  thumbnail: https://flare.io/wp-content/uploads/u6757569854_dark_dreamy_photo_of_bank_vault._Subtle_backlight_a848fb3f-ef2c-40ef-91d3-8a645a5931c5_1.jpg
+  behaviours:
+    - category: "execution"
+      evidence: "incident"
+      title: "Agent runs ARTEX from a public repository copy in Docker"
+      observation: "Flare reports that an operator told the Hermes-based agent to deploy ARTEX from a copy on GitHub in Docker, and that the group's SSH keys carry names such as artex-c2 and artex-pentest. The same naming shows up in the agent's routes on an Indonesian lender's API gateway, zzz_artx_ followed by an intent ID."
+      telemetry: "Container images pulled from unofficial ARTEX copies; SSH authorized_keys entries with artex-style labels; API gateway routes whose names start with zzz or contain artx"
+    - category: "adaptation"
+      evidence: "incident"
+      title: "Operator asks agent to make payout authorization optional, agent removes the check"
+      observation: "Flare's recovered sessions show an operator asking the agent to treat a payout authorization number as optional, and the agent rewriting its own script to only warn. The same records describe approval gates switched off and manual-review bypass orders. Flare says some payouts went out before the agent refused further transfers, and that a provider froze an escrow account about four minutes after the last successful payout."
+      telemetry: "Edits to payout scripts or skill files that remove authorization checks; payout API calls with empty authorization fields; changes to manual-approval rules or settlement channels"
+    - category: "persistence"
+      evidence: "incident"
+      title: "Implant process disguised as a kernel thread"
+      observation: "Flare reports the group's vshell client ran under the name [kworker0:2] to pass as a kernel thread. Kernel threads have no program file on disk, so the process is detectable by checking the executable behind it. The same host also ran a crypto miner disguised as a system process and a second implant as backup."
+      telemetry: "Processes named like kernel threads with a backing executable on disk (/proc/<pid>/exe present); multiple implants or watchdog processes on one host"
+    - category: "identity"
+      evidence: "incident"
+      title: "Password reset requests used to take over GitLab accounts"
+      observation: "Flare says the agent used CVE-2023-7028 to send password reset emails for GitLab users to attacker-controlled addresses. It tried one reset on each of 30 accounts found from public code, and one reset gave access to a government water utility account. The reset emails were sent to addresses that did not match the account owner."
+      telemetry: "GitLab password reset requests with a recovery address that does not match the account; successful sign-ins shortly after reset emails are sent; mass reset attempts across many accounts"
+  description: Flare's Jon DiMaggio recovered an open directory from servers Microsoft tied to Storm-3358 and reports that its AI agent, which he calls LOLA and which ran on Hermes Agent with ARTEX, ran 71 recorded sessions from October 27 to December 9. The records show a bank and lender intrusion campaign with payouts from Indian, Nigerian and Indonesian lenders, and an operator who pushed the agent to skip payout safety checks. Flare cannot confirm the money figures and says victims were not contacted for confirmation. The post lists infrastructure, ARTEX-era route names, implant persistence names and the controls that stopped the operation.
+  category: agentic
+  evidence_type: observed
+  sectors: [Financial services]
+  industries: [Banking]
+  threat_actors: [Storm-3358]
+  actors: [storm-3358]
+  ai_tools: [ARTEX, Hermes Agent]
+  tools: [artex, hermes-agent]
