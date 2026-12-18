@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, type HuntHit } from './hunt-engines';
-import type { Fetcher } from './services';
+import { pacedFetcher, type Fetcher } from './services';
 
 export type HuntQuery = { id: string; platform: string; query: string; notes?: string };
 
@@ -54,7 +54,7 @@ export async function runArtexHunt(queries: HuntQuery[], env: Record<string, str
 export async function main() {
   const yaml = await readFile(new URL('../../data/infrastructure.yaml', import.meta.url), 'utf8');
   const queries = artexQueries(yaml);
-  const results = await runArtexHunt(queries, process.env, (url, init) => fetch(url, init), (m) => console.log(`artex-hunt: ${m}`));
+  const results = await runArtexHunt(queries, process.env, pacedFetcher((url, init) => fetch(url, init)), (m) => console.log(`artex-hunt: ${m}`));
   const hosts = new Set(results.flatMap((result) => result.hits.map((hit) => `${result.platform}:${hit.ip}`)));
   await writeFile(new URL('../../data/external-intelligence/artex-hunt.json', import.meta.url), `${JSON.stringify({
     checkedAt: new Date().toISOString(),

@@ -5,6 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
 import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
+import { pacedFetcher } from './enrichment/services';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
 const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
@@ -198,7 +199,7 @@ async function addServices(indicators: { indicator: string; sources: string[] }[
   const limitPerService = configuredLimit > 0 ? configuredLimit : 100;
   const results = await enrichServices(
     indicators.map(({ indicator, sources }) => ({ indicator, sourceCount: sources.length })),
-    { env: process.env, fetcher: (url: string, init?: RequestInit) => fetch(url, init), cache, now: new Date(), limitPerService, log: (message: string) => console.log(`services: ${message}`) },
+    { env: process.env, fetcher: pacedFetcher((url: string, init?: RequestInit) => fetch(url, init)), cache, now: new Date(), limitPerService, log: (message: string) => console.log(`services: ${message}`) },
   );
   // Drop entries past the TTL so the cache cannot grow without bound.
   const cutoff = Date.now() - cacheTtlMs;

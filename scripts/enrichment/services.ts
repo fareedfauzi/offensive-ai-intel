@@ -78,3 +78,29 @@ export const queries: Record<ServiceId, (ip: string, key: string, fetcher: Fetch
   zoomeye: queryZoomEye,
   censys: queryCensys,
 };
+
+// Spaces requests per host and retries once after HTTP 429, honouring Retry-After (capped).
+// Shodan, FOFA and ZoomEye rate-limit bursts, so the wrapper is shared by the IOC sync and the ARTEX hunt.
+export function pacedFetcher(base: Fetcher, options: { minIntervalMs?: number; maxWaitMs?: number; sleep?: (ms: number) => Promise<void> } = {}): Fetcher {
+  const minInterval = options.minIntervalMs ?? 1100;
+  const maxWait = options.maxWaitMs ?? 10_000;
+  const sleep = options.sleep ?? ((ms: number) => new Promise((resolve) => setTimeout(resolve, ms)));
+  const nextSlot = new Map<string, number>();
+  const waitTurn = async (host: string) => {
+    const now = Date.now();
+    const slot = Math.max(now, nextSlot.get(host) ?? now);
+    nextSlot.set(host, slot + minInterval);
+    if (slot > now) await sleep(slot - now);
+  };
+  return async (url, init) => {
+    const host = new URL(url).host;
+    await waitTurn(host);
+    const response = await base(url, init);
+    if (response.status !== 429) return response;
+    const retryAfter = Number(response.headers.get('retry-after'));
+    const waitMs = Math.min(maxWait, Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : minInterval * 2);
+    await sleep(waitMs);
+    await waitTurn(host);
+    return base(url, init);
+  };
+}

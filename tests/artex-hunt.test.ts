@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { artexQueries, runArtexHunt } from '../scripts/enrichment/artex-hunt';
 import { queryFofaSearch, queryShodanSearch, queryUrlscanSearch, queryZoomEyeSearch } from '../scripts/enrichment/hunt-engines';
+import { pacedFetcher } from '../scripts/enrichment/services';
 import type { Fetcher } from '../scripts/enrichment/services';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -66,4 +67,25 @@ test('engines without keys are skipped, and one failing engine does not stop the
   assert.ok(logs.some((l) => l.startsWith('Shodan: stopped') && l.includes('HTTP 429')));
   const text = logs.join('\n');
   assert.equal(text.includes('SHODAN-SECRET') || text.includes('FOFA-SECRET'), false);
+});
+
+test('paced fetcher spaces calls per host and retries once after 429', async () => {
+  const waits: number[] = [];
+  const calls: number[] = [];
+  let attempt = 0;
+  const base = (async (url: string) => {
+    calls.push(attempt);
+    attempt++;
+    if (url.includes('shodan') && attempt === 1) return new Response('', { status: 429, headers: { 'retry-after': '2' } });
+    return json({ ok: true });
+  }) as Fetcher;
+  const paced = pacedFetcher(base, { minIntervalMs: 1000, maxWaitMs: 5000, sleep: async (ms) => { waits.push(ms); } });
+  await paced('https://api.shodan.io/a');
+  await paced('https://api.shodan.io/b');
+  await paced('https://fofa.info/c');
+  assert.equal(attempt, 4);
+  assert.ok(waits.some((ms) => ms > 900 && ms <= 1000), 'second Shodan call waits about one interval');
+  assert.ok(waits.includes(2000), 'Retry-After is honoured after the 429');
+  const res = await paced('https://api.shodan.io/d');
+  assert.equal(res.status, 200);
 });
