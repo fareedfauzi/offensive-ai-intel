@@ -13,6 +13,16 @@ const serviceCacheFile = new URL('../data/external-intelligence/service-cache.js
 const maxBytes = 5 * 1024 * 1024;
 const asnMaxBytes = 20 * 1024 * 1024;
 const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
+const huntFile = new URL('../data/external-intelligence/artex-hunt.json', import.meta.url);
+
+// ARTEX family hunt hosts, one feed source per engine. The hunt runs after this sync, so these come from the last committed hunt.
+const huntSources = [
+  { id: 'artex-hunt-shodan', name: 'Shodan API (ARTEX hunt)', platform: 'Shodan', url: 'https://www.shodan.io/' },
+  { id: 'artex-hunt-fofa', name: 'FOFA API (ARTEX hunt)', platform: 'FOFA', url: 'https://en.fofa.info/' },
+  { id: 'artex-hunt-zoomeye', name: 'ZoomEye API (ARTEX hunt)', platform: 'ZoomEye', url: 'https://www.zoomeye.ai/' },
+  { id: 'artex-hunt-censys', name: 'Censys API (ARTEX hunt)', platform: 'Censys', url: 'https://search.censys.io/' },
+  { id: 'artex-hunt-urlscan', name: 'urlscan API (ARTEX hunt)', platform: 'urlscan', url: 'https://urlscan.io/' },
+] as const;
 
 const sources = [
   { id: 'offensive-agency', name: 'offensive.agency', format: 'plain', url: 'https://www.offensive.agency/api/v1/feeds/ips.txt' },
@@ -104,6 +114,25 @@ function compareIPs(left: string, right: string) {
   return 0;
 }
 
+// Missing or unreadable hunt output only skips these sources; the feed still builds.
+export async function readHuntHosts(file: URL = huntFile) {
+  const byEngine = new Map<string, Set<string>>();
+  let hits: { platform?: string; ip?: string }[];
+  try {
+    hits = (JSON.parse(await readFile(file, 'utf8')) as { hits?: { platform?: string; ip?: string }[] }).hits ?? [];
+  } catch (error) {
+    console.log(`artex-hunt hosts skipped: ${(error as Error).message}`);
+    return byEngine;
+  }
+  for (const source of huntSources) byEngine.set(source.id, new Set());
+  for (const hit of hits) {
+    const source = huntSources.find(({ platform }) => platform === hit.platform);
+    const ip = typeof hit.ip === 'string' ? normalizeIP(hit.ip) : undefined;
+    if (source && ip) byEngine.get(source.id)!.add(ip);
+  }
+  return byEngine;
+}
+
 export async function collectIocFeed() {
   const results = await Promise.all(sources.map(async (source) => {
     const body = await downloadText('feedUrl' in source ? source.feedUrl : source.url);
@@ -116,12 +145,16 @@ export async function collectIocFeed() {
     return { source, values: unique };
   }));
   const combined = new Map<string, Set<string>>();
-  for (const { source, values } of results) {
-    for (const indicator of values) {
-      const attributed = combined.get(indicator) ?? new Set<string>();
-      attributed.add(source.id);
-      combined.set(indicator, attributed);
-    }
+  const attribute = (indicator: string, sourceId: string) => {
+    const attributed = combined.get(indicator) ?? new Set<string>();
+    attributed.add(sourceId);
+    combined.set(indicator, attributed);
+  };
+  for (const { source, values } of results) for (const indicator of values) attribute(indicator, source.id);
+  const hunt = await readHuntHosts();
+  for (const [sourceId, hosts] of hunt) {
+    console.log(`${sourceId}: ${hosts.size.toLocaleString('en-US')} IPs`);
+    for (const indicator of hosts) attribute(indicator, sourceId);
   }
   return [...combined].sort(([left], [right]) => compareIPs(left, right));
 }
@@ -237,7 +270,7 @@ async function main() {
         version: 1,
         updatedAt: new Date().toISOString(),
         asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
-        sources: sources.map(({ id, name, url }) => ({ id, name, url })),
+        sources: [...sources, ...huntSources].map(({ id, name, url }) => ({ id, name, url })),
         enrichment: enrichmentSources,
         indicators,
       })}\n`, { flag: 'wx' }),
