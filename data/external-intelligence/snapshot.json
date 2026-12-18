@@ -1359,25 +1359,25 @@
       "attemptedAt": "2026-12-18T17:17:05.361Z",
       "checkedAt": "2026-12-18T17:17:05.361Z",
       "httpStatus": 200,
-      "etag": "W/\"b497fb2782a8b7f0c29bf7d85461bb14c382e5d84a712163b7dce2666a460536\"",
+      "etag": "W/\"ebf62a0937327f0bf25e79ba5480895dd342b406ec8217b516e9e103252e7ae3\"",
       "lastGood": {
-        "collectedAt": "2026-12-18T17:17:05.361Z",
+        "collectedAt": "2026-12-18T17:46:15.449Z",
         "summary": {
-          "indicators": 5592,
-          "records": 5592,
+          "indicators": 5675,
+          "records": 5675,
           "invalid": 0,
           "indicatorTypes": [
             {
               "type": "CIDR",
-              "count": 21
+              "count": 27
             },
             {
               "type": "Domain",
-              "count": 1182
+              "count": 1191
             },
             {
               "type": "IPv4",
-              "count": 4352
+              "count": 4418
             },
             {
               "type": "IPv6",
@@ -1393,7 +1393,7 @@
             },
             {
               "type": "URL",
-              "count": 15
+              "count": 17
             }
           ]
         }
@@ -1401,7 +1401,7 @@
       "history": [
         {
           "date": "2026-12-18",
-          "indicators": 5592
+          "indicators": 5675
         }
       ]
     }
