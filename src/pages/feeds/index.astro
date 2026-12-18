@@ -9,6 +9,7 @@ import Filters from '../../components/Filters.astro';
 import { feedCatalog, feedCategories } from '../../lib/feed-catalog';
 import { classifications, sources } from '../../lib/infrastructure-feeds';
 import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
+import { huntSourceRows, huntStatusLabel } from '../../lib/hunt-sources';
 import { options } from '../../lib/utils';
 import { path } from '../../lib/utils';
 import '../../styles/feeds.css';
@@ -54,6 +55,24 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
       <dd><strong>{number(value)}</strong><small>{from}</small></dd>
     </div>)}
   </dl>
+  <section class="catalog-section hunt-apis" aria-labelledby="hunt-apis-title">
+    <h2 id="hunt-apis-title">Hunt API sources</h2>
+    <p class="hunt-apis-note">Search APIs queried by the daily ARTEX hunt. Counts are unique hosts from the last run; a source with no run shows as awaiting collection.</p>
+    <div class="hunt-table-frame">
+      <table class="hunt-table">
+        <caption class="sr-only">Hunt API sources and last-run counts</caption>
+        <thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Queries</th><th scope="col">Hits</th><th scope="col">Unique IPs</th><th scope="col">Countries</th></tr></thead>
+        <tbody>
+          {huntSourceRows().map((row) => <tr data-hunt-platform={row.platform}>
+            <th scope="row"><a href={row.url} target="_blank" rel="noopener noreferrer">{row.name}</a></th>
+            <td><span class={`hunt-status hunt-status-${row.status}`}>{huntStatusLabel[row.status]}</span></td>
+            <td>{number(row.queries)}</td><td>{number(row.hits)}</td><td>{number(row.ips)}</td><td>{number(row.countries)}</td>
+          </tr>)}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="catalog-section" data-list data-query-filters data-result-label="feed" aria-labelledby="feed-catalog-title">
     <h2 id="feed-catalog-title">Feed catalog</h2>
     <Filters label="Search feeds" filters={[
@@ -167,6 +186,18 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
     <p>Coverage figures come from daily cached snapshots. See source details for each provider’s observation scope, attribution, and licensing. Cross-source comparisons live in <a href={path('dashboard/feeds/')}>Feed Intelligence</a>.</p>
   </section>
 </BaseLayout>
+<style>
+  .hunt-apis { margin-block: 1.2rem; }
+  .hunt-apis-note { color: var(--muted); font-size: .85rem; }
+  .hunt-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: .6rem; }
+  .hunt-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+  .hunt-table th, .hunt-table td { padding: .5rem .75rem; text-align: left; border-top: 1px solid var(--border); white-space: nowrap; }
+  .hunt-table thead th { border-top: 0; color: var(--heading); background: var(--wash); }
+  .hunt-table td { font-variant-numeric: tabular-nums; }
+  .hunt-status { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); }
+  .hunt-status-collected { color: var(--accent); }
+  .hunt-status-no_matches, .hunt-status-awaiting { color: var(--muted); }
+</style>
 <script>
   import '../../lib/feed-catalog-client';
 </script>

@@ -5,6 +5,7 @@ import Icon from '../../components/Icon.astro';
 import { feedIntel } from '../../lib/intelligence-data';
 import { loadInfrastructureSnapshot } from '../../lib/infrastructure-snapshot';
 import { path } from '../../lib/utils';
+import { huntSourceRows, huntStatusLabel } from '../../lib/hunt-sources';
 
 const snapshot = loadInfrastructureSnapshot();
 const intel = feedIntel(snapshot);
@@ -120,6 +121,21 @@ const chartJson = JSON.stringify({
         </details>
       </section>
     </div>
+
+    <section class="dashboard-panel">
+      <h2>Hunt API sources</h2>
+      <p class="dashboard-note">Unique hosts from the daily ARTEX hunt. A source with no run in the last hunt shows as awaiting collection.</p>
+      <div class="feed-matrix-wrap">
+        <table class="feed-table">
+          <thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Queries</th><th scope="col">Hits</th><th scope="col">Unique IPs</th><th scope="col">Countries</th></tr></thead>
+          <tbody>{huntSourceRows().map((row) => <tr data-hunt-platform={row.platform}>
+            <th scope="row"><a href={row.url} target="_blank" rel="noopener noreferrer">{row.name}</a></th>
+            <td>{huntStatusLabel[row.status]}</td>
+            <td>{number(row.queries)}</td><td>{number(row.hits)}</td><td>{number(row.ips)}</td><td>{number(row.countries)}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+    </section>
 
     <section class="dashboard-panel">
       <h2>Collection health</h2>

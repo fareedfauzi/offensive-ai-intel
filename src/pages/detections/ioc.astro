@@ -7,10 +7,18 @@ import { loadData } from '../../lib/data-loader';
 import { networkIocs } from '../../lib/network-iocs';
 import { iocTypes } from '../../lib/schemas';
 import { dateLabel, options, path } from '../../lib/utils';
+import { countryName } from '../../lib/countries';
+import InfrastructureMap from '../../components/InfrastructureMap.astro';
+import feed from '../../../data/external-intelligence/ioc-feed.json';
 
 const data = loadData();
 const reports = new Map(data.articles.map((article) => [article.id, article]));
 const rows = networkIocs(data.iocs).sort((a, b) => a.type.localeCompare(b.type) || a.indicator.localeCompare(b.indicator));
+// Unique IPs per registered country across the daily feed (all sources), for the map and ranking.
+const feedCountries = new Map<string, number>();
+for (const { country } of feed.indicators) if (country) feedCountries.set(country, (feedCountries.get(country) ?? 0) + 1);
+const geoRanking = [...feedCountries].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
+const geoIps = [...feedCountries.values()].reduce((sum, count) => sum + count, 0);
 const filters = [
   { key: 'type', label: 'Indicator type', options: [...new Set(rows.map(({ type }) => type))].map((type): [string, string] => [type, iocTypes[type]]) },
   { key: 'campaign', label: 'Campaign', options: options(rows.map(({ campaign }) => campaign ?? '').filter(Boolean)) },
@@ -20,6 +28,19 @@ const filters = [
   <ExternalLink slot="heading-actions" class="ioc-text-link" href={path('detections/ioc/ioc.txt')} variant="button" label="Open ioc.txt" />
   <DetectionViews current="ioc" />
   <p class="ioc-note">These indicators describe historical activity. Routing lookups reflect the stated lookup date. Confirm relevance in your telemetry before blocking.</p>
+  <section class="ioc-section ioc-geo" aria-labelledby="ioc-geo-title">
+    <div class="ioc-section-heading">
+      <div><h2 id="ioc-geo-title">Global IOC exposure</h2><p>Unique IPs by registered country, daily aggregated feed, all sources.</p></div>
+      <p>{geoIps.toLocaleString('en')} IPs with a country code</p>
+    </div>
+    {feedCountries.size ? <div class="ioc-geo-layout">
+      <div><InfrastructureMap counts={feedCountries} /></div>
+      <div class="ioc-geo-rank">
+        <h3>Top countries</h3>
+        <ol data-ioc-country-ranking>{geoRanking.map(([code, count]) => <li><span>{countryName(code)}</span><strong>{count.toLocaleString('en')}</strong></li>)}</ol>
+      </div>
+    </div> : <p class="ioc-note">No country data in the daily feed yet.</p>}
+  </section>
   <section class="ioc-section" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} aria-labelledby="daily-feed-title">
     <div class="ioc-section-heading">
       <h2 id="daily-feed-title">Daily aggregated IP feed</h2>
@@ -110,10 +131,11 @@ const filters = [
   .ioc-curated-controls :global(.filters label) { flex: 0 1 19rem; }
   .ioc-section-footer { margin-top: .7rem; }
   .ioc-section-footer div { display: flex; gap: .4rem; }
-  .ioc-table-feed th:first-child { width: 26%; }
-  .ioc-table-feed th:nth-child(2) { width: 12%; }
-  .ioc-table-feed th:nth-child(3) { width: 26%; }
-  .ioc-table-feed th:nth-child(4) { width: 14%; }
+  .ioc-geo-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem, 23%); gap: .4rem 1rem; align-items: start; }
+  .ioc-geo-rank h3 { font-size: .9rem; margin: .2rem 0 .3rem; }
+  .ioc-geo-rank ol { padding-inline-start: 1.35rem; margin: 0; }
+  .ioc-geo-rank li { margin-block: .36rem; }
+  .ioc-geo-rank li strong { float: inline-end; color: var(--heading); }
   .ioc-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: .6rem; background: var(--panel); }
   .ioc-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
   .ioc-table th, .ioc-table td { padding: .55rem .75rem; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
@@ -126,15 +148,23 @@ const filters = [
   .ioc-table td:nth-child(2) { font-variant-numeric: tabular-nums; }
   .ioc-table code { color: var(--accent); }
   .ioc-table tbody tr:hover { background: var(--wash); }
+  /* Declared after the base widths so these win; columns total 100%. */
+  .ioc-table-feed th:nth-child(1) { width: 18%; }
+  .ioc-table-feed th:nth-child(2) { width: 12%; }
+  .ioc-table-feed th:nth-child(3) { width: 28%; }
+  .ioc-table-feed th:nth-child(4) { width: 14%; }
+  .ioc-table-feed th:nth-child(5) { width: 28%; }
   @media (max-width: 520px) {
     .ioc-table { min-width: 34rem; font-size: .78rem; }
     .ioc-table th, .ioc-table td { padding: .45rem .35rem; }
     .ioc-table th:nth-child(2) { width: 18%; }
     .ioc-table-feed { min-width: 42rem; }
-    .ioc-table-feed th:first-child { width: 24%; }
-    .ioc-table-feed th:nth-child(2) { width: 14%; }
-    .ioc-table-feed th:nth-child(3) { width: 26%; }
-    .ioc-table-feed th:nth-child(4) { width: 16%; }
+    .ioc-table-feed th:nth-child(1) { width: 22%; }
+    .ioc-table-feed th:nth-child(2) { width: 12%; }
+    .ioc-table-feed th:nth-child(3) { width: 24%; }
+    .ioc-table-feed th:nth-child(4) { width: 14%; }
+    .ioc-table-feed th:nth-child(5) { width: 28%; }
+    .ioc-geo-layout { grid-template-columns: minmax(0,1fr); }
     [data-curated-ioc] .ioc-table th:first-child { width: 29%; }
     [data-curated-ioc] .ioc-table th:nth-child(2) { width: 17%; }
     [data-curated-ioc] .ioc-table th:nth-child(3) { width: 25%; }
