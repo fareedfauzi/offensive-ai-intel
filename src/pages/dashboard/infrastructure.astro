@@ -59,7 +59,7 @@ const chartJson = JSON.stringify({
     <div class="infra-kpis">
       {cards.map(({ label, value, icon }) => <div class="dashboard-panel infra-kpi"><Icon name={icon} /><strong>{value?.toLocaleString('en') ?? '—'}</strong><span>{label}</span></div>)}
     </div>
-    <form data-infra-filters class="infra-filters" hidden>
+    <form data-infra-filters class="infra-filters" hidden aria-label="Infrastructure filters">
       <label>Framework <select name="framework"><option value="">All frameworks</option>{choices.map((id) => <option value={id}>{names[id] ?? id}</option>)}</select></label>
       {geo && <label>Map date <select name="mapDate">{[...geo.days].reverse().map((day) => <option value={day}>{day}</option>)}</select></label>}
       {locations.length > 0 && <label>Hosting country <select name="country"><option value="">All locations</option>{locations.map((code) => <option value={code}>{countryName(code)}</option>)}</select></label>}
@@ -177,8 +177,8 @@ const chartJson = JSON.stringify({
   .infra-analytics :is(p,li,label,summary) { font-size: .85rem; }
   .infra-analytics p { margin: .35rem 0; }
   .infra-analytics summary { cursor: pointer; margin-top: .55rem; }
-  .infra-kpis { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 10rem),1fr)); gap: .6rem; }
-  .infra-kpi { display: grid; gap: .25rem; align-content: start; }
+  .infra-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; }
+  .infra-kpi { display: grid; gap: .25rem; align-content: start; border-radius: .85rem; padding: .9rem 1rem; background: var(--panel); }
   .infra-kpi :global(.ui-icon) { color: var(--accent); }
   .infra-kpi strong { color: var(--heading); font: 680 1.55rem var(--font-mono); }
   .infra-kpi span { color: var(--muted); font-size: .8rem; }
@@ -203,4 +203,14 @@ const chartJson = JSON.stringify({
   @media(max-width: 1020px) { .infra-wide { grid-column: span 1; } }
   @media(min-width: 1021px) { .infra-wide { grid-column: span 2; } }
   @media(max-width: 680px) { .infra-map-layout { grid-template-columns: minmax(0,1fr); } }
+  /* Matches the IOC page's section cards: rounded panel, heading row, labelled controls. */
+  .infra-analytics .dashboard-panel { border-radius: .85rem; padding: 1rem; background: var(--panel); }
+  .infra-analytics .dashboard-panel > h2 { margin: 0; font-size: 1.2rem; color: var(--heading); }
+  .infra-analytics .dashboard-panel > h2 + * { margin-top: .35rem; }
+  .infra-filters { padding: 1rem; border: 1px solid var(--border); border-radius: .85rem; background: var(--panel); }
+  .infra-filters label { color: var(--heading); font-size: .76rem; font-weight: 700; }
+  .infra-filters label select, .infra-filters label input { font-weight: 400; }
+  .infra-table-wash th { color: var(--heading); background: var(--wash); }
+  @media(max-width: 900px) { .infra-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media(max-width: 370px) { .infra-kpi strong { font-size: 1.3rem; } }
 </style>
