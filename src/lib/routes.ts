@@ -12,6 +12,9 @@ export function directoryCategoryRoute(category: string) {
 }
 
 export const navigation = [
-  ['Dashboard', ''], ['Articles', articlesRoute], ['KB', knowledgeRoute], ['Infra hunt', 'infrastructure/'],
-  ['Feeds', 'feeds/'], ['Directory', directoryRoute], ['Adversaries', adversariesRoute], ['TH & DE', 'detections/'], ['Key Takeaways', 'key-takeaways/'],
+  ['Dashboard', '', 'chart'], ['Articles', articlesRoute, 'article'], ['KB', knowledgeRoute, 'book'], ['Infra hunt', 'infrastructure/', 'binoculars'],
+  ['Feeds', 'feeds/', 'link'], ['Directory', directoryRoute, 'grid'], ['Adversaries', adversariesRoute, 'actor'], ['TH & DE', 'detections/', 'shield'],
+  // Absolute URL: the IOC feed is served from the public GitHub Pages address, not this site's base path.
+  ['IOC', 'https://fareedfauzi.github.io/offensive-ai-intel/detections/ioc/', 'globe'],
+  ['TLDR', 'key-takeaways/', 'book'],
 ] as const;

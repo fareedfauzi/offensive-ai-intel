@@ -7,7 +7,8 @@ import { path } from '../lib/utils';
 export const GET: APIRoute = ({ site }) => {
   const routes = [
     'dashboard/infrastructure/', 'dashboard/feeds/', 'dashboard/detections/',
-    ...navigation.map(([, route]) => route),
+    // External links (the IOC feed on GitHub Pages) belong to another site, so they stay out of this sitemap.
+    ...navigation.map(([, route]) => route).filter((route) => !/^https?:\/\//.test(route)),
     ...Object.keys(directoryCategories).map(directoryCategoryRoute),
     ...loadData()['threat-actors'].map(({ id }) => actorRoute(id)),
   ];

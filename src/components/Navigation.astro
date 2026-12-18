@@ -2,15 +2,17 @@
 import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 import { navigation } from '../lib/routes';
-const icons = ['chart', 'article', 'book', 'binoculars', 'link', 'grid', 'actor', 'shield', 'book'] as const;
 const currentPath = Astro.url.pathname;
+const isAbsolute = (route: string) => /^https?:\/\//.test(route);
 const isCurrent = (route: string) => {
+  if (isAbsolute(route)) return new URL(route).pathname === currentPath;
   const target = path(route);
   return route === '' ? currentPath === target || currentPath.startsWith(path('dashboard/')) : currentPath.startsWith(target);
 };
+const hrefOf = (route: string) => (isAbsolute(route) ? route : path(route));
 ---
 <nav aria-label="Primary">
-  {navigation.map(([label, route], index) => (
-    <a href={path(route)} aria-current={isCurrent(route) ? 'page' : undefined}><Icon name={icons[index]} /> {label}</a>
+  {navigation.map(([label, route, icon]) => (
+    <a href={hrefOf(route)} aria-current={isCurrent(route) ? 'page' : undefined}><Icon name={icon} /> {label}</a>
   ))}
 </nav>
