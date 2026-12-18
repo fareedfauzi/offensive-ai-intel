@@ -15,6 +15,11 @@
   --provider-artex-and-friends: #7895ed;
   --provider-wiz: #edb172;
   --provider-defensive-networks: #ce94ba;
+  --provider-shodan: #f2875e;
+  --provider-censys: #e9c74a;
+  --provider-urlscan: #8fd66a;
+  --provider-etugen: #ff7fb8;
+  --provider-fofa: #6fb7ff;
 }
 :root[data-theme="light"] {
   --provider-offensive-agency: #6847b9;
@@ -23,6 +28,11 @@
   --provider-artex-and-friends: #3e59b6;
   --provider-wiz: #946025;
   --provider-defensive-networks: #92456f;
+  --provider-shodan: #b8481f;
+  --provider-censys: #856a00;
+  --provider-urlscan: #3b7d22;
+  --provider-etugen: #b02a6b;
+  --provider-fofa: #1f5fa8;
 }
 main:has(.catalog-section) .page-heading { padding: 1.25rem 1.5rem; margin-bottom: 1.15rem; }
 main:has(.catalog-section) .page-heading h1 { font-size: clamp(2rem, 4vw, 2.75rem); }
@@ -65,6 +75,11 @@ main:has(.catalog-section) .page-heading p { margin-top: .4rem; max-width: 75ch;
 #artex-and-friends { --ink: var(--provider-artex-and-friends); }
 #wiz { --ink: var(--provider-wiz); }
 #defensive-networks { --ink: var(--provider-defensive-networks); }
+#hunt-shodan { --ink: var(--provider-shodan); }
+#hunt-censys { --ink: var(--provider-censys); }
+#hunt-urlscan { --ink: var(--provider-urlscan); }
+#hunt-etugen { --ink: var(--provider-etugen); }
+#hunt-fofa { --ink: var(--provider-fofa); }
 .provider-head { display: flex; gap: .65rem; align-items: flex-start; }
 .provider-head > div { flex: 1; min-width: 0; }
 .provider-head .catalog-icon { inline-size: 2.45rem; block-size: 2.45rem; }
@@ -133,5 +148,5 @@ main:has(.catalog-section) .page-heading p { margin-top: .4rem; max-width: 75ch;
 @media (prefers-reduced-motion: reduce) { .catalog-card { transition: none; } }
 
 .hunt-status { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; }
-.hunt-status-collected { color: var(--accent); }
+.hunt-status-collected { color: var(--ink, var(--accent)); border-color: color-mix(in srgb,var(--ink, var(--accent)) 55%,var(--border)); }
 .hunt-status-no_matches, .hunt-status-awaiting { color: var(--muted); }

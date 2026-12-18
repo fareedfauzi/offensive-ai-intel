@@ -82,7 +82,7 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
         <p class="provider-description">Search API queried by the daily hunt over every query in the infrastructure catalogue. Hits are exposed software, not attribution.</p>
         <div class="provider-coverage">
           <dl class="catalog-counts">
-            {counts.map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
+            {counts.map(([label, value], i) => <div class={i === 1 ? 'provider-primary' : undefined}><dt>{label}</dt><dd>{number(value)}</dd></div>)}
           </dl>
         </div>
         <div class="provider-formats" aria-label="Formats"><span>API</span></div>
