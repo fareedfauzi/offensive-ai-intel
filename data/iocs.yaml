@@ -229,15 +229,6 @@
     name: PONYNET - FranTech Solutions
     basis: routing
     checked_at: 2026-12-10
-- id: ioc-etugen-io
-  indicator: etugen.io
-  type: domain
-  article: aithreats-evt-292
-  campaign: Operation Snowball
-  notes: Exposed autonomous-intrusion workspace domain published by Malbear Labs for Operation Snowball.
-  supporting_articles: []
-  reference: https://malbearlabs.com/posts/operation-snowball-inside-an-autonomous-ai-intrusion-campaign
-  date_added: 2026-12-10
 - id: ioc-142-4-98-145
   indicator: 142.4.98.145
   type: ipv4

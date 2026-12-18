@@ -53,7 +53,7 @@ const verifiedSources: Record<string, { note: string; campaign?: string; indicat
   },
   'aithreats-evt-292': {
     note: 'Exposed autonomous-intrusion workspace domain published by Malbear Labs for Operation Snowball.',
-    campaign: 'Operation Snowball', indicators: ['etugen.io'],
+    campaign: 'Operation Snowball', indicators: [],
   },
   'ahnlab-asec-10-15-95875': {
     note: 'ARTEX infrastructure published by AhnLab ASEC.',
