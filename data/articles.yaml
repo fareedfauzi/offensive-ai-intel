@@ -9298,3 +9298,26 @@
   actors: [storm-3358]
   ai_tools: [ARTEX, Hermes Agent]
   tools: [artex, hermes-agent]
+- id: elastic-12-17-agentic-telemetry-keep-detections-current
+  title: "Agentic telemetry is evolving; are your security detections keeping up?"
+  date: 2026-12-17
+  publisher: Elastic Security Labs
+  url: https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections
+  behaviours:
+    - category: "execution"
+      evidence: "research"
+      title: "Coding-agent shell reaches credential stores through Elastic attribution"
+      observation: "Elastic suggests scoping a basic shell-spawn rule with process.ai_agent.is_descendant instead of matching parent process names. The scoped rule adds a file event on credential paths under the same agent lineage, so an agent-backed shell that touches cloud or SSH credentials is escalated. Presence of the attribution field is the precondition, so check it is populated before relying on the rule."
+      telemetry: "Elastic Defend process start events with process.ai_agent.name and is_descendant; file events for .aws/credentials, .ssh/id_* and browser login stores"
+    - category: "identity"
+      evidence: "research"
+      title: "Privileged secret reads scoped to AWS service callers and coding-agent clients"
+      observation: "Elastic narrows a broad GetSecretValue rule to calls where aws.cloudtrail.user_identity.invoked_by names AWS MCP Server or Bedrock AgentCore, or where user_agent.original shows a coding-agent SDK. Calls an AgentCore agent makes with its own execution role are scored by the role's session-issuer ARN instead, because invoked_by does not cover them."
+      telemetry: "CloudTrail events from secretsmanager.amazonaws.com with event.action GetSecretValue; invoked_by and user_agent.original fields; session-issuer ARN for AgentCore execution roles"
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['tradecraft', 'hunting', 'defense']
+  topics: ['Telemetry Coverage', 'Agent Attribution', 'ES|QL', 'Elastic Defend', 'CloudTrail', 'Detection Engineering']
+  thumbnail: https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt9463712f188a2c54/6b241068536267ca4fb7c313/image2.png
+  description: Elastic Security Labs argues that AI security detections only work as well as the telemetry under them, and that agent, MCP, guardrail and prompt fields keep changing across endpoint, cloud, identity and SaaS planes. It proposes sorting each new field into one of nine capability classes (attribution, identity, intent, entities, content, policy, inventory, usage, delegation) before writing a rule. The post shows two detections upgraded with Elastic Defend process.ai_agent fields and CloudTrail invoked_by / user_agent scoping, gives eight ES|QL hunts to baseline coding agents, AWS, Entra, Bedrock, AgentCore and Vertex AI streams, and suggests a weekly keep-up pass to find mapped-but-empty fields and dark streams. It is guidance on detection coverage, not a report of observed attacks.
