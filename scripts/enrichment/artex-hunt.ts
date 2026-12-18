@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
-import { queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, type HuntHit } from './hunt-engines';
+import { queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, type HuntHit } from './hunt-engines';
 import type { Fetcher } from './services';
 
 export type HuntQuery = { id: string; platform: string; query: string; notes?: string };
@@ -15,6 +15,7 @@ const engines: Record<string, { env: string[]; run: (query: string, env: Record<
   FOFA: { env: ['FOFA_API_KEY'], run: (q, env, f) => queryFofaSearch(q, env.FOFA_API_KEY!.trim(), f) },
   ZoomEye: { env: ['ZOOMEYE_API_KEY'], run: (q, env, f) => queryZoomEyeSearch(q, env.ZOOMEYE_API_KEY!.trim(), f) },
   Censys: { env: ['CENSYS_API_TOKEN'], run: (q, env, f) => queryCensysSearch(q, env.CENSYS_API_TOKEN!.trim(), f, env.CENSYS_ORG_ID?.trim()) },
+  urlscan: { env: ['URLSCAN_API_KEY'], run: (q, env, f) => queryUrlscanSearch(q, env.URLSCAN_API_KEY!.trim(), f) },
 };
 
 export function artexQueries(yamlText: string): HuntQuery[] {

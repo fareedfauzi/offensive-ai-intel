@@ -7,7 +7,7 @@ export type HuntHit = { ip: string; port?: number; org?: string; country?: strin
 
 const b64 = (value: string) => Buffer.from(value).toString('base64');
 
-async function getJson(fetcher: Fetcher, service: 'shodan' | 'fofa' | 'zoomeye' | 'censys', url: string, init?: RequestInit) {
+async function getJson(fetcher: Fetcher, service: 'shodan' | 'fofa' | 'zoomeye' | 'censys' | 'urlscan', url: string, init?: RequestInit) {
   const response = await fetcher(url, init);
   if (!response.ok) throw new ProviderError(service, response.status);
   return response.json() as Promise<any>;
@@ -64,4 +64,23 @@ export async function queryCensysSearch(query: string, token: string, fetcher: F
   return unique(services.map((match) => ({
     ip: match.host_ip ?? match.ip, port: match.port, org: match.autonomous_system?.name || undefined, country: match.location?.country_code || undefined,
   })).filter((hit) => hit.ip));
+}
+
+// urlscan: GET /api/v1/search/ with the API-Key header. Historical scans, so each hit is a past capture.
+// The port is read from the scanned page URL; the default is 443 for https and 80 for http.
+export async function queryUrlscanSearch(query: string, key: string, fetcher: Fetcher): Promise<HuntHit[]> {
+  const url = `https://urlscan.io/api/v1/search/?q=${encodeURIComponent(query)}&size=100`;
+  const body = await getJson(fetcher, 'urlscan', url, { headers: { 'API-Key': key, accept: 'application/json' } });
+  const results: any[] = Array.isArray(body.results) ? body.results : [];
+  return unique(results.map((row) => {
+    const page = row.page ?? {};
+    let port: number | undefined;
+    try {
+      const parsed = new URL(String(page.url ?? ''));
+      port = Number(parsed.port) || (parsed.protocol === 'https:' ? 443 : 80);
+    } catch {
+      port = undefined;
+    }
+    return { ip: String(page.ip ?? ''), port, org: page.asnname || undefined, country: page.country || undefined };
+  }).filter((hit) => hit.ip));
 }

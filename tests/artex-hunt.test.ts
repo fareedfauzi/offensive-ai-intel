@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { artexQueries, runArtexHunt } from '../scripts/enrichment/artex-hunt';
-import { queryFofaSearch, queryShodanSearch, queryZoomEyeSearch } from '../scripts/enrichment/hunt-engines';
+import { queryFofaSearch, queryShodanSearch, queryUrlscanSearch, queryZoomEyeSearch } from '../scripts/enrichment/hunt-engines';
 import type { Fetcher } from '../scripts/enrichment/services';
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
@@ -27,6 +27,25 @@ test('engine adapters map each response to distinct IP and port hits', async () 
 
   const zoom = await queryZoomEyeSearch('title="ARTEX"', 'K3', (async () => json({ data: [{ ip: '192.0.2.9', port: 3000, 'organization.name': 'Org C', 'country.code': 'DE' }] })) as Fetcher);
   assert.deepEqual(zoom, [{ ip: '192.0.2.9', port: 3000, org: 'Org C', country: 'DE' }]);
+});
+
+test('urlscan adapter reads the page IP and port from each historical scan', async () => {
+  const seen: { url: string; headers: any }[] = [];
+  const hits = await queryUrlscanSearch('page.title:"ARTEX"', 'US-KEY', (async (url: string, init?: RequestInit) => {
+    seen.push({ url, headers: init?.headers });
+    return json({ results: [
+      { page: { url: 'https://203.0.113.8:8443/login', ip: '203.0.113.8', asnname: 'Org D', country: 'SG' } },
+      { page: { url: 'http://203.0.113.8:8443/other', ip: '203.0.113.8', asnname: 'Org D', country: 'SG' } },
+      { page: { url: 'http://198.51.100.20/', ip: '198.51.100.20' } },
+      { page: { url: 'https://no-ip.example/' } },
+    ] });
+  }) as Fetcher);
+  assert.deepEqual(hits, [
+    { ip: '203.0.113.8', port: 8443, org: 'Org D', country: 'SG' },
+    { ip: '198.51.100.20', port: 80, org: undefined, country: undefined },
+  ]);
+  assert.ok(seen[0].url.startsWith('https://urlscan.io/api/v1/search/?q='));
+  assert.equal((seen[0].headers as Record<string, string>)['API-Key'], 'US-KEY');
 });
 
 test('engines without keys are skipped, and one failing engine does not stop the others', async () => {
