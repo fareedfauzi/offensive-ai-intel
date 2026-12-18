@@ -28,7 +28,7 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     permissions:
       contents: write
     outputs:
@@ -73,7 +73,17 @@ jobs:
           git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/service-cache.json data/external-intelligence/artex-hunt.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
-            git push origin HEAD:main
+            # main can move while this job runs (a manual push or another run). Rebase onto it and retry;
+            # on a conflict, keep this run's regenerated feed files, which are rebuilt from the same inputs.
+            for attempt in 1 2 3; do
+              git fetch --quiet origin main
+              if git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' rebase -X theirs origin/main && git push origin HEAD:main; then
+                break
+              fi
+              git rebase --abort 2>/dev/null || true
+              if [ "$attempt" = 3 ]; then echo "Could not push feed update after 3 attempts"; exit 1; fi
+              sleep $((attempt * 15))
+            done
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 

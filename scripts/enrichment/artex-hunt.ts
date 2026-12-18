@@ -27,29 +27,36 @@ export function artexQueries(yamlText: string): HuntQuery[] {
 }
 
 export async function runArtexHunt(queries: HuntQuery[], env: Record<string, string | undefined>, fetcher: Fetcher, log: (m: string) => void) {
-  const results: { id: string; platform: string; hits: HuntHit[] }[] = [];
-  const disabled = new Set<string>();
-  for (const item of queries) {
-    const engine = engines[item.platform];
-    if (!engine) {
-      log(`${item.id}: unknown platform ${item.platform}, skipped`);
-      continue;
+  // Engines are separate hosts, so each platform runs its own queries in order while the platforms run in parallel.
+  // Queries for one platform stay sequential, so that platform's pacing and stop-on-error still apply.
+  const byPlatform = new Map<string, { index: number; item: HuntQuery }[]>();
+  queries.forEach((item, index) => byPlatform.set(item.platform, [...(byPlatform.get(item.platform) ?? []), { index, item }]));
+  const settled = await Promise.all([...byPlatform.values()].map(async (group) => {
+    const out: { index: number; result: { id: string; platform: string; hits: HuntHit[] } }[] = [];
+    let disabled = false;
+    for (const { index, item } of group) {
+      const engine = engines[item.platform];
+      if (!engine) {
+        log(`${item.id}: unknown platform ${item.platform}, skipped`);
+        continue;
+      }
+      if (!engine.env.every((name) => env[name]?.trim())) {
+        if (!disabled) log(`${item.platform}: skipped (${engine.env.join(', ')} not set)`);
+        disabled = true;
+        continue;
+      }
+      if (disabled) continue;
+      try {
+        out.push({ index, result: { id: item.id, platform: item.platform, hits: await engine.run(item.query, env, fetcher) } });
+      } catch (error) {
+        // Stop this engine for the run. The error carries only the HTTP status, never the key or the query URL.
+        disabled = true;
+        log(`${item.platform}: stopped (${(error as { status?: number }).status ? `HTTP ${(error as { status?: number }).status}` : 'network error'})`);
+      }
     }
-    if (!engine.env.every((name) => env[name]?.trim())) {
-      if (!disabled.has(item.platform)) log(`${item.platform}: skipped (${engine.env.join(', ')} not set)`);
-      disabled.add(item.platform);
-      continue;
-    }
-    if (disabled.has(item.platform)) continue;
-    try {
-      results.push({ id: item.id, platform: item.platform, hits: await engine.run(item.query, env, fetcher) });
-    } catch (error) {
-      // Stop this engine for the run. The error carries only the HTTP status, never the key or the query URL.
-      disabled.add(item.platform);
-      log(`${item.platform}: stopped (${(error as { status?: number }).status ? `HTTP ${(error as { status?: number }).status}` : 'network error'})`);
-    }
-  }
-  return results;
+    return out;
+  }));
+  return settled.flat().sort((a, b) => a.index - b.index).map(({ result }) => result);
 }
 
 export async function main() {
