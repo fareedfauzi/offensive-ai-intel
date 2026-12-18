@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-18T20:27:45.108Z",
+  "checkedAt": "2026-12-18T21:00:44.042Z",
   "queries": 77,
   "engines": [
     {
@@ -382,6 +382,70 @@
     {
       "queryId": "ai-artex-shodan-title",
       "platform": "Shodan",
+      "ip": "57.129.198.80",
+      "port": 8787,
+      "org": "OVH Ltd",
+      "country": "FR"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "64.90.1.153",
+      "port": 8083,
+      "org": "NetLab Global - AP",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "47.94.132.198",
+      "port": 80,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "216.75.75.152",
+      "port": 8787,
+      "org": "Internet Utilities NA LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "38.76.215.87",
+      "port": 80,
+      "org": "Cogent Communications, LLC",
+      "country": "IN"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "154.26.238.32",
+      "port": 8787,
+      "org": "KURUN CLOUD INC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "31.76.245.222",
+      "port": 8787,
+      "org": "VPSPay Networks LTD",
+      "country": "GB"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "94.103.173.210",
+      "port": 8787,
+      "org": "ROETH und BECK GbR",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
       "ip": "156.225.16.117",
       "port": 8880,
       "org": "cognetcloud INC",
@@ -394,6 +458,14 @@
       "port": 443,
       "org": "Aliyun Computing Co., LTD",
       "country": "CN"
+    },
+    {
+      "queryId": "ai-artex-shodan-title",
+      "platform": "Shodan",
+      "ip": "186.241.123.39",
+      "port": 2083,
+      "org": "Uscloud Inc",
+      "country": "BR"
     },
     {
       "queryId": "ai-artex-shodan-title",
@@ -474,14 +546,6 @@
       "port": 8790,
       "org": "OVH SAS",
       "country": "FR"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "216.75.75.152",
-      "port": 8787,
-      "org": "Internet Utilities NA LLC",
-      "country": "US"
     },
     {
       "queryId": "ai-artex-shodan-title",
@@ -1115,68 +1179,76 @@
       "country": "HK"
     },
     {
-      "queryId": "ai-artex-shodan-title",
+      "queryId": "ai-artex-shodan-template",
       "platform": "Shodan",
-      "ip": "191.217.210.57",
-      "port": 8787,
-      "org": "Kyonix Networks Limited",
-      "country": "BR"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "43.251.117.44",
-      "port": 8787,
-      "org": "Dragon Network Int'l Co. Ltd",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "36.213.11.37",
-      "port": 8787,
-      "org": "China Mobile Communications Group Co., Ltd.",
-      "country": "CN"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "185.202.103.13",
-      "port": 8787,
-      "org": "IP Transit",
-      "country": "KR"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "167.86.122.219",
-      "port": 8787,
-      "org": "Contabo GmbH",
-      "country": "DE"
-    },
-    {
-      "queryId": "ai-artex-shodan-title",
-      "platform": "Shodan",
-      "ip": "206.187.222.94",
-      "port": 8787,
-      "org": "Skyvoro Inc",
+      "ip": "64.90.1.153",
+      "port": 8083,
+      "org": "NetLab Global - AP",
       "country": "US"
     },
     {
-      "queryId": "ai-artex-shodan-title",
+      "queryId": "ai-artex-shodan-template",
       "platform": "Shodan",
-      "ip": "45.153.130.34",
-      "port": 8787,
-      "org": "XNNET LIMITED",
-      "country": "HK"
+      "ip": "47.94.132.198",
+      "port": 80,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
     },
     {
-      "queryId": "ai-artex-shodan-title",
+      "queryId": "ai-artex-shodan-template",
       "platform": "Shodan",
-      "ip": "192.186.63.44",
+      "ip": "216.75.75.152",
       "port": 8787,
-      "org": "FEDERAL ONLINE GROUP LLC",
-      "country": "HK"
+      "org": "Internet Utilities NA LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "43.110.69.229",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "SG"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "38.76.215.87",
+      "port": 80,
+      "org": "Cogent Communications, LLC",
+      "country": "IN"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "154.26.238.32",
+      "port": 8787,
+      "org": "KURUN CLOUD INC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "64.177.117.143",
+      "port": 8787,
+      "org": "The Constant Company, LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "94.103.173.210",
+      "port": 8787,
+      "org": "ROETH und BECK GbR",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-shodan-template",
+      "platform": "Shodan",
+      "ip": "43.110.154.179",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "SG"
     },
     {
       "queryId": "ai-artex-shodan-template",
@@ -1305,14 +1377,6 @@
       "port": 8790,
       "org": "OVH SAS",
       "country": "FR"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "216.75.75.152",
-      "port": 8787,
-      "org": "Internet Utilities NA LLC",
-      "country": "US"
     },
     {
       "queryId": "ai-artex-shodan-template",
@@ -1914,68 +1978,12 @@
       "country": "CN"
     },
     {
-      "queryId": "ai-artex-shodan-template",
+      "queryId": "ai-artex-shodan-favicon",
       "platform": "Shodan",
-      "ip": "216.118.239.106",
-      "port": 443,
-      "org": "Netsec Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "129.158.247.167",
+      "ip": "157.173.29.205",
       "port": 8787,
-      "org": "Oracle Corporation",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "27.102.132.70",
-      "port": 8787,
-      "org": "DAOU TECHNOLOGY",
-      "country": "KR"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "104.206.194.59",
-      "port": 8787,
-      "org": "Eonix Corporation",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "101.96.235.184",
-      "port": 8787,
-      "org": "Beijing Volcano Engine Technology Co., Ltd.",
-      "country": "CN"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "187.53.82.147",
-      "port": 8787,
-      "org": "CTCSCI TECH LIMITED",
-      "country": "BR"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "149.41.194.183",
-      "port": 8787,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "CN"
-    },
-    {
-      "queryId": "ai-artex-shodan-template",
-      "platform": "Shodan",
-      "ip": "149.88.79.97",
-      "port": 8787,
-      "org": "Cogent Communications, LLC",
-      "country": "HK"
+      "org": "Evolusfibre AT",
+      "country": "GB"
     },
     {
       "queryId": "ai-artex-shodan-favicon",
@@ -2272,14 +2280,6 @@
       "port": 8787,
       "org": "Namecheap, Inc.",
       "country": "US"
-    },
-    {
-      "queryId": "ai-artex-shodan-favicon",
-      "platform": "Shodan",
-      "ip": "157.173.29.205",
-      "port": 8787,
-      "org": "Evolusfibre AT",
-      "country": "GB"
     },
     {
       "queryId": "ai-artex-shodan-favicon",
@@ -3548,6 +3548,30 @@
     {
       "queryId": "ai-artex-urlscan-title",
       "platform": "urlscan",
+      "ip": "2a02:26f0:4700:4b4::356e",
+      "port": 443,
+      "org": "AKAMAI-ASN1 Akamai International B.V., NL",
+      "country": "CZ"
+    },
+    {
+      "queryId": "ai-artex-urlscan-title",
+      "platform": "urlscan",
+      "ip": "2a02:26f0:4700:483::356e",
+      "port": 443,
+      "org": "AKAMAI-ASN1 Akamai International B.V., NL",
+      "country": "CZ"
+    },
+    {
+      "queryId": "ai-artex-urlscan-title",
+      "platform": "urlscan",
+      "ip": "2a02:26f0:b700:88e::356e",
+      "port": 443,
+      "org": "AKAMAI-ASN1 Akamai International B.V., NL",
+      "country": "DE"
+    },
+    {
+      "queryId": "ai-artex-urlscan-title",
+      "platform": "urlscan",
       "ip": "2a02:26f0:4700:4af::356e",
       "port": 443,
       "org": "AKAMAI-ASN1 Akamai International B.V., NL",
@@ -4265,27 +4289,43 @@
       "country": "US"
     },
     {
-      "queryId": "ai-artex-urlscan-title",
-      "platform": "urlscan",
-      "ip": "104.207.73.249",
-      "port": 8787,
-      "org": "NAMECHEAP-NET - Namecheap, Inc., US",
-      "country": "US"
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "178.79.137.31",
+      "port": 8195,
+      "org": "Linode, LLC",
+      "country": "GB"
     },
     {
-      "queryId": "ai-artex-urlscan-title",
-      "platform": "urlscan",
-      "ip": "104.194.11.61",
-      "port": 8787,
-      "org": "RELIABLESITE - ReliableSite.Net LLC, US",
-      "country": "US"
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "47.119.22.92",
+      "port": 12341,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
     },
     {
-      "queryId": "ai-artex-urlscan-title",
-      "platform": "urlscan",
-      "ip": "109.238.87.164",
-      "port": 8787,
-      "org": "SERVER-MANIA - B2 Net Solutions Inc., US",
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "8.213.215.166",
+      "port": 44308,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "TH"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "47.115.151.25",
+      "port": 8578,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "45.79.22.72",
+      "port": 12562,
+      "org": "Linode",
       "country": "US"
     },
     {
@@ -4295,6 +4335,22 @@
       "port": 8091,
       "org": "Linode, LLC",
       "country": "DE"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "103.115.57.196",
+      "port": 2083,
+      "org": "Rainbow Network Limited",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "27.124.45.177",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
+      "country": "HK"
     },
     {
       "queryId": "ai-cyberstrike-shodan-title",
@@ -4310,6 +4366,22 @@
       "ip": "103.112.175.37",
       "port": 2083,
       "org": "Rainbow Network Limited",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "27.124.45.169",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-title",
+      "platform": "Shodan",
+      "ip": "27.124.45.155",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
       "country": "HK"
     },
     {
@@ -5014,78 +5086,6 @@
       "ip": "172.234.246.4",
       "port": 9398,
       "org": "Linode",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "204.194.50.61",
-      "port": 8080,
-      "org": "Decision Focus Incorporated",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "34.21.198.14",
-      "port": 8080,
-      "org": "Google LLC",
-      "country": "SG"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "134.122.155.166",
-      "port": 8080,
-      "org": "CTG Server Ltd.",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "121.140.205.5",
-      "port": 8080,
-      "org": "Korea Telecom",
-      "country": "KR"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "103.233.255.206",
-      "port": 8080,
-      "org": "Cache Tele Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "141.11.92.113",
-      "port": 8080,
-      "org": "Company 6881ec82yFpRs9GA",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "35.195.44.204",
-      "port": 8080,
-      "org": "Google LLC",
-      "country": "BE"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "176.65.132.148",
-      "port": 8080,
-      "org": "TechTies Inc.",
-      "country": "DE"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-title",
-      "platform": "Shodan",
-      "ip": "154.19.231.121",
-      "port": 8080,
-      "org": "KURUN CLOUD INC",
       "country": "US"
     },
     {
@@ -5891,9 +5891,41 @@
     {
       "queryId": "ai-cyberstrike-shodan-favicon",
       "platform": "Shodan",
+      "ip": "103.115.57.196",
+      "port": 2083,
+      "org": "Rainbow Network Limited",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-favicon",
+      "platform": "Shodan",
+      "ip": "27.124.45.177",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-favicon",
+      "platform": "Shodan",
       "ip": "103.112.175.37",
       "port": 2083,
       "org": "Rainbow Network Limited",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-favicon",
+      "platform": "Shodan",
+      "ip": "27.124.45.169",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-cyberstrike-shodan-favicon",
+      "platform": "Shodan",
+      "ip": "27.124.45.155",
+      "port": 2083,
+      "org": "CTG Server Ltd.",
       "country": "HK"
     },
     {
@@ -6379,14 +6411,6 @@
     {
       "queryId": "ai-cyberstrike-shodan-favicon",
       "platform": "Shodan",
-      "ip": "27.124.45.155",
-      "port": 2083,
-      "org": "CTG Server Ltd.",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-favicon",
-      "platform": "Shodan",
       "ip": "52.128.244.210",
       "port": 18081,
       "org": "Netsec Limited",
@@ -6663,30 +6687,6 @@
       "port": 443,
       "org": "PEG TECH INC",
       "country": "HK"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-favicon",
-      "platform": "Shodan",
-      "ip": "103.112.175.55",
-      "port": 8444,
-      "org": "Rainbow Network Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-favicon",
-      "platform": "Shodan",
-      "ip": "203.160.52.116",
-      "port": 8444,
-      "org": "sleep Limited",
-      "country": "CN"
-    },
-    {
-      "queryId": "ai-cyberstrike-shodan-favicon",
-      "platform": "Shodan",
-      "ip": "14.36.38.214",
-      "port": 8080,
-      "org": "Korea Telecom",
-      "country": "KR"
     },
     {
       "queryId": "ai-cyberstrike-fofa-cert",
@@ -11795,6 +11795,14 @@
     {
       "queryId": "ai-scopeweaver-shodan-title",
       "platform": "Shodan",
+      "ip": "157.173.29.205",
+      "port": 8787,
+      "org": "Evolusfibre AT",
+      "country": "GB"
+    },
+    {
+      "queryId": "ai-scopeweaver-shodan-title",
+      "platform": "Shodan",
       "ip": "207.254.31.62",
       "port": 8787,
       "org": "MacStadium, Inc.",
@@ -11951,14 +11959,6 @@
       "port": 8787,
       "org": "Namecheap, Inc.",
       "country": "US"
-    },
-    {
-      "queryId": "ai-scopeweaver-shodan-title",
-      "platform": "Shodan",
-      "ip": "157.173.29.205",
-      "port": 8787,
-      "org": "Evolusfibre AT",
-      "country": "GB"
     },
     {
       "queryId": "ai-scopeweaver-shodan-title",
@@ -12179,6 +12179,22 @@
     {
       "queryId": "ai-scopeweaver-shodan-body",
       "platform": "Shodan",
+      "ip": "157.173.29.205",
+      "port": 8787,
+      "org": "Evolusfibre AT",
+      "country": "GB"
+    },
+    {
+      "queryId": "ai-scopeweaver-shodan-body",
+      "platform": "Shodan",
+      "ip": "213.111.150.229",
+      "port": 8787,
+      "org": "Virtual Systems LLC",
+      "country": "UA"
+    },
+    {
+      "queryId": "ai-scopeweaver-shodan-body",
+      "platform": "Shodan",
       "ip": "207.254.31.62",
       "port": 8787,
       "org": "MacStadium, Inc.",
@@ -12387,14 +12403,6 @@
     {
       "queryId": "ai-scopeweaver-shodan-body",
       "platform": "Shodan",
-      "ip": "157.173.29.205",
-      "port": 8787,
-      "org": "Evolusfibre AT",
-      "country": "GB"
-    },
-    {
-      "queryId": "ai-scopeweaver-shodan-body",
-      "platform": "Shodan",
       "ip": "80.94.92.129",
       "port": 8787,
       "org": "TECHOFF SRV LIMITED",
@@ -12583,14 +12591,6 @@
       "port": 8787,
       "org": "remarks: Geofeed: https://api.geofeed.space/5efe61b5-767b-44f1-9a21-23059bb32948/geofeed.csv",
       "country": "NG"
-    },
-    {
-      "queryId": "ai-scopeweaver-shodan-body",
-      "platform": "Shodan",
-      "ip": "213.111.150.229",
-      "port": 8787,
-      "org": "Virtual Systems LLC",
-      "country": "UA"
     },
     {
       "queryId": "ai-scopeweaver-shodan-body",
@@ -16225,6 +16225,41 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "137.184.148.159",
+      "port": 8787,
+      "org": "DigitalOcean, LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "137.184.108.132",
+      "port": 8787,
+      "org": "DigitalOcean, LLC"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "141.147.173.230",
+      "port": 8787,
+      "org": "Oracle Svenska AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "141.147.179.91",
+      "port": 8787,
+      "org": "Oracle Svenska AB"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "50.6.198.141",
+      "port": 8787,
+      "org": "Newfold Digital, Inc."
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "38.190.224.57",
       "port": 9001,
       "org": "Cogent Communications, LLC"
@@ -16358,13 +16393,6 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.253",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
       "ip": "194.34.254.209",
       "port": 9999,
       "org": "NVHCloud"
@@ -16373,6 +16401,13 @@
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
       "ip": "194.34.254.181",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.253",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16414,28 +16449,7 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.221",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
       "ip": "194.34.254.211",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.254",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.72",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16456,6 +16470,20 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "194.34.254.72",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.221",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "194.34.254.235",
       "port": 9999,
       "org": "NVHCloud"
@@ -16463,14 +16491,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.246",
+      "ip": "194.34.254.234",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.234",
+      "ip": "194.34.254.246",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16491,6 +16519,13 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "194.34.254.241",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "194.34.254.111",
       "port": 9999,
       "org": "NVHCloud"
@@ -16498,7 +16533,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.241",
+      "ip": "194.34.254.254",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.183",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16519,13 +16561,6 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.183",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
       "ip": "194.34.254.250",
       "port": 9999,
       "org": "NVHCloud"
@@ -16533,14 +16568,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.193",
+      "ip": "194.34.254.118",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.118",
+      "ip": "194.34.254.193",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16575,14 +16610,7 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.187",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.214",
+      "ip": "194.34.254.205",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16603,21 +16631,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.222",
+      "ip": "194.34.254.187",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.77",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.205",
+      "ip": "194.34.254.214",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16645,21 +16666,21 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "194.34.254.222",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.77",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "194.34.254.31",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.231",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.196",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16680,6 +16701,13 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "194.34.254.243",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "194.34.254.74",
       "port": 9999,
       "org": "NVHCloud"
@@ -16687,7 +16715,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.243",
+      "ip": "194.34.254.231",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.196",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16715,6 +16750,13 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
+      "ip": "194.34.254.65",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
       "ip": "194.34.254.167",
       "port": 9999,
       "org": "NVHCloud"
@@ -16723,6 +16765,13 @@
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
       "ip": "194.34.254.98",
+      "port": 9999,
+      "org": "NVHCloud"
+    },
+    {
+      "queryId": "ai-artex-zoomeye-title",
+      "platform": "ZoomEye",
+      "ip": "194.34.254.184",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16750,28 +16799,7 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.92",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.95",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.157",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.65",
+      "ip": "194.34.254.158",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16813,13 +16841,6 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.158",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
       "ip": "194.34.254.165",
       "port": 9999,
       "org": "NVHCloud"
@@ -16827,14 +16848,14 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.120",
+      "ip": "194.34.254.173",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.86",
+      "ip": "194.34.254.120",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16855,21 +16876,21 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.223",
+      "ip": "194.34.254.92",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.194",
+      "ip": "194.34.254.95",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.204",
+      "ip": "194.34.254.157",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -16883,42 +16904,21 @@
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.252",
+      "ip": "194.34.254.91",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.88",
+      "ip": "194.34.254.169",
       "port": 9999,
       "org": "NVHCloud"
     },
     {
       "queryId": "ai-artex-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "194.34.254.184",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.170",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.80",
-      "port": 9999,
-      "org": "NVHCloud"
-    },
-    {
-      "queryId": "ai-artex-zoomeye-title",
-      "platform": "ZoomEye",
-      "ip": "194.34.254.224",
+      "ip": "194.34.254.233",
       "port": 9999,
       "org": "NVHCloud"
     },
@@ -18544,13 +18544,13 @@
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "102.220.160.65",
+      "ip": "102.220.160.53",
       "port": 8787
     },
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "102.220.160.53",
+      "ip": "102.220.160.65",
       "port": 8787
     },
     {
@@ -18605,14 +18605,14 @@
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "161.97.101.63",
+      "ip": "161.97.182.245",
       "port": 8787,
       "org": "Contabo GmbH"
     },
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "161.97.182.245",
+      "ip": "161.97.101.63",
       "port": 8787,
       "org": "Contabo GmbH"
     },
@@ -18759,14 +18759,14 @@
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "5.231.221.10",
+      "ip": "5.231.221.80",
       "port": 8787,
       "org": "Christopher Sakel is trading as Prepaid-Host"
     },
     {
       "queryId": "ai-scopeweaver-zoomeye-title",
       "platform": "ZoomEye",
-      "ip": "5.231.221.80",
+      "ip": "5.231.221.10",
       "port": 8787,
       "org": "Christopher Sakel is trading as Prepaid-Host"
     },
@@ -20988,6 +20988,22 @@
     {
       "queryId": "athar-artex-antifox-favicon-nov26-shodan",
       "platform": "Shodan",
+      "ip": "8.213.215.48",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "TH"
+    },
+    {
+      "queryId": "athar-artex-antifox-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "43.110.69.229",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "SG"
+    },
+    {
+      "queryId": "athar-artex-antifox-favicon-nov26-shodan",
+      "platform": "Shodan",
       "ip": "43.110.154.179",
       "port": 443,
       "org": "Alibaba Cloud (Singapore) Private Limited",
@@ -21352,14 +21368,6 @@
       "port": 443,
       "org": "Alibaba Cloud (Singapore) Private Limited",
       "country": "DE"
-    },
-    {
-      "queryId": "athar-artex-antifox-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "43.110.69.229",
-      "port": 443,
-      "org": "Alibaba Cloud (Singapore) Private Limited",
-      "country": "SG"
     },
     {
       "queryId": "athar-artex-antifox-favicon-nov26-shodan",
@@ -21776,14 +21784,6 @@
       "port": 443,
       "org": "Alibaba Cloud (Singapore) Private Limited",
       "country": "SG"
-    },
-    {
-      "queryId": "athar-artex-antifox-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "8.208.76.239",
-      "port": 443,
-      "org": "Aliyun Computing Co.LTD",
-      "country": "GB"
     },
     {
       "queryId": "athar-artex-antifox-nov26-fofa",
@@ -23340,9 +23340,65 @@
     {
       "queryId": "athar-artex-artex-favicon-nov26-shodan",
       "platform": "Shodan",
+      "ip": "157.173.29.205",
+      "port": 8787,
+      "org": "Evolusfibre AT",
+      "country": "GB"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "85.189.41.175",
+      "port": 8787,
+      "org": "LucidaCloud Limited",
+      "country": "GB"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "64.90.1.153",
+      "port": 8083,
+      "org": "NetLab Global - AP",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "47.94.132.198",
+      "port": 80,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
       "ip": "216.75.75.152",
       "port": 8787,
       "org": "Internet Utilities NA LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "38.76.215.87",
+      "port": 80,
+      "org": "Cogent Communications, LLC",
+      "country": "IN"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "154.26.238.32",
+      "port": 8787,
+      "org": "KURUN CLOUD INC",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-artex-favicon-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "94.103.173.210",
+      "port": 8787,
+      "org": "ROETH und BECK GbR",
       "country": "US"
     },
     {
@@ -24079,62 +24135,6 @@
       "port": 8787,
       "org": "Hubei Feixun Network Co., Ltd",
       "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "156.225.16.161",
-      "port": 8787,
-      "org": "cognetcloud INC",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "8.137.125.119",
-      "port": 8787,
-      "org": "Aliyun Computing Co.LTD",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "23.225.199.99",
-      "port": 8787,
-      "org": "CloudRadium L.L.C",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "38.76.164.31",
-      "port": 8787,
-      "org": "Cogent Communications, LLC",
-      "country": "VE"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "45.123.188.167",
-      "port": 8787,
-      "org": "Millennial Host Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "34.185.209.228",
-      "port": 8787,
-      "org": "Google LLC",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-artex-favicon-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "99.234.60.69",
-      "port": 8787,
-      "org": "Rogers Communications Canada Inc.",
-      "country": "CA"
     },
     {
       "queryId": "athar-artex-artex-nov26-fofa",
@@ -25699,9 +25699,153 @@
     {
       "queryId": "athar-artex-nov26-shodan",
       "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 5594,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 55475,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 8164,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "64.90.1.153",
+      "port": 8083,
+      "org": "NetLab Global - AP",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "8.213.215.48",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "TH"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "117.55.235.249",
+      "port": 8787,
+      "org": "UberGlobal UBRCBRCCA",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 3158,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "47.94.132.198",
+      "port": 80,
+      "org": "Aliyun Computing Co., LTD",
+      "country": "CN"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 3110,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 12195,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
       "ip": "216.75.75.152",
       "port": 8787,
       "org": "Internet Utilities NA LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "43.110.69.229",
+      "port": 443,
+      "org": "Alibaba Cloud (Singapore) Private Limited",
+      "country": "SG"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 9044,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "38.76.215.87",
+      "port": 80,
+      "org": "Cogent Communications, LLC",
+      "country": "IN"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "154.26.238.32",
+      "port": 8787,
+      "org": "KURUN CLOUD INC",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 9073,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "64.177.117.143",
+      "port": 8787,
+      "org": "The Constant Company, LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "52.147.5.25",
+      "port": 7434,
+      "org": "Microsoft Corporation",
+      "country": "AU"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "94.103.173.210",
+      "port": 8787,
+      "org": "ROETH und BECK GbR",
       "country": "US"
     },
     {
@@ -25743,6 +25887,14 @@
       "port": 443,
       "org": "Aliyun Computing Co., LTD",
       "country": "CN"
+    },
+    {
+      "queryId": "athar-artex-nov26-shodan",
+      "platform": "Shodan",
+      "ip": "186.241.123.39",
+      "port": 2083,
+      "org": "Uscloud Inc",
+      "country": "BR"
     },
     {
       "queryId": "athar-artex-nov26-shodan",
@@ -26291,14 +26443,6 @@
     {
       "queryId": "athar-artex-nov26-shodan",
       "platform": "Shodan",
-      "ip": "117.55.235.249",
-      "port": 8787,
-      "org": "UberGlobal UBRCBRCCA",
-      "country": "AU"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
       "ip": "129.159.44.38",
       "port": 8787,
       "org": "Oracle Corporation",
@@ -26350,150 +26494,6 @@
       "ip": "155.103.157.194",
       "port": 8787,
       "org": "VH Global Limited"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "182.16.41.202",
-      "port": 8787,
-      "org": "Netsec Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "221.14.156.18",
-      "port": 8787,
-      "org": "China Unicom Henan Province Network",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "216.158.67.90",
-      "port": 8787,
-      "org": "WebNX, Inc.",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "35.220.204.57",
-      "port": 443,
-      "org": "Google LLC",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "43.251.117.44",
-      "port": 8787,
-      "org": "Dragon Network Int'l Co. Ltd",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "23.225.199.100",
-      "port": 8787,
-      "org": "CloudRadium L.L.C",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "36.213.11.37",
-      "port": 8787,
-      "org": "China Mobile Communications Group Co., Ltd.",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "206.187.222.94",
-      "port": 8787,
-      "org": "Skyvoro Inc",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "45.153.130.34",
-      "port": 8787,
-      "org": "XNNET LIMITED",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "192.186.63.44",
-      "port": 8787,
-      "org": "FEDERAL ONLINE GROUP LLC",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "158.179.180.253",
-      "port": 8787,
-      "org": "Oracle Svenska AB",
-      "country": "JP"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "8.136.23.101",
-      "port": 8787,
-      "org": "Aliyun Computing Co.LTD",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "192.140.181.134",
-      "port": 8787,
-      "org": "Hubei Feixun Network Co., Ltd",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "47.253.46.171",
-      "port": 8787,
-      "org": "Alibaba Cloud LLC",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "156.225.16.161",
-      "port": 8787,
-      "org": "cognetcloud INC",
-      "country": "HK"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "8.137.125.119",
-      "port": 8787,
-      "org": "Aliyun Computing Co.LTD",
-      "country": "CN"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "23.225.199.99",
-      "port": 8787,
-      "org": "CloudRadium L.L.C",
-      "country": "US"
-    },
-    {
-      "queryId": "athar-artex-nov26-shodan",
-      "platform": "Shodan",
-      "ip": "38.76.164.31",
-      "port": 8787,
-      "org": "Cogent Communications, LLC",
-      "country": "VE"
     },
     {
       "queryId": "athar-artex-nov26-fofa",
@@ -41060,7 +41060,7 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "216.118.239.106",
+      "ip": "216.118.239.107",
       "port": 443,
       "org": "Netsec Limited",
       "country": "HK"
@@ -41068,7 +41068,7 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "216.118.239.107",
+      "ip": "216.118.239.106",
       "port": 443,
       "org": "Netsec Limited",
       "country": "HK"
@@ -44204,18 +44204,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "13.140.220.108",
-      "port": 22,
-      "org": "Contabo GmbH",
-      "country": "DE"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "83.229.126.244",
       "port": 22,
       "org": "LUCIDACLOUD LIMITED",
       "country": "HK"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "13.140.220.108",
+      "port": 22,
+      "org": "Contabo GmbH",
+      "country": "DE"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57556,6 +57556,14 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
+      "ip": "154.84.19.185",
+      "port": 22,
+      "org": "Cloudflare London, LLC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
       "ip": "68.164.16.191",
       "port": 22,
       "org": "Servury",
@@ -57568,14 +57576,6 @@
       "port": 22,
       "org": "Servury",
       "country": "NL"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
-      "ip": "154.84.19.185",
-      "port": 22,
-      "org": "Cloudflare London, LLC",
-      "country": "US"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57628,14 +57628,6 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "66.42.98.87",
-      "port": 22,
-      "org": "The Constant Company, LLC",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "154.23.174.241",
       "port": 80,
       "org": "FASTNET DATA INC",
@@ -57655,6 +57647,14 @@
       "ip": "154.23.174.239",
       "port": 80,
       "org": "FASTNET DATA INC",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "66.42.98.87",
+      "port": 22,
+      "org": "The Constant Company, LLC",
       "country": "US"
     },
     {
@@ -57692,18 +57692,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "64.176.228.109",
-      "port": 21,
-      "org": "The Constant Company, LLC",
-      "country": "KR"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "154.9.245.16",
       "port": 22,
       "org": "NetLab Global",
       "country": "US"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "64.176.228.109",
+      "port": 21,
+      "org": "The Constant Company, LLC",
+      "country": "KR"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57720,6 +57720,14 @@
       "port": 22,
       "org": "NetLab Global",
       "country": "JP"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "152.175.76.16",
+      "port": 22,
+      "org": "Sakura Link Limited",
+      "country": "SG"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57744,14 +57752,6 @@
       "port": 22,
       "org": "NetLab Global",
       "country": "US"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
-      "ip": "152.175.76.16",
-      "port": 22,
-      "org": "Sakura Link Limited",
-      "country": "SG"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57796,6 +57796,14 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
+      "ip": "151.243.236.226",
+      "port": 8787,
+      "org": "OVH SAS",
+      "country": "CA"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
       "ip": "62.133.61.106",
       "port": 22,
       "org": "Global Connectivity Solutions Llp",
@@ -57808,14 +57816,6 @@
       "port": 21,
       "org": "Artur Vovk",
       "country": "DE"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
-      "ip": "151.243.236.226",
-      "port": 8787,
-      "org": "OVH SAS",
-      "country": "CA"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57900,18 +57900,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "51.15.26.143",
-      "port": 22,
-      "org": "Scaleway SAS",
-      "country": "NL"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "146.19.69.62",
       "port": 22,
       "org": "1337 Services GmbH",
       "country": "PL"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "51.15.26.143",
+      "port": 22,
+      "org": "Scaleway SAS",
+      "country": "NL"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -57940,18 +57940,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "47.253.250.232",
-      "port": 22,
-      "org": "Alibaba (US) Technology Co., Ltd.",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "143.246.203.18",
       "port": 8787,
       "org": "Alexhost S.r.l.",
       "country": "MD"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "47.253.250.232",
+      "port": 22,
+      "org": "Alibaba (US) Technology Co., Ltd.",
+      "country": "US"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -58116,18 +58116,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "45.136.15.190",
-      "port": 3306,
-      "org": "LUCIDACLOUD LIMITED",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "137.184.23.228",
       "port": 22,
       "org": "DigitalOcean, LLC",
       "country": "US"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "45.136.15.190",
+      "port": 3306,
+      "org": "LUCIDACLOUD LIMITED",
+      "country": "HK"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -58164,18 +58164,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "45.76.148.214",
-      "port": 22,
-      "org": "The Constant Company, LLC",
-      "country": "SG"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "134.209.4.148",
       "port": 22,
       "org": "DigitalOcean, LLC",
       "country": "US"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "45.76.148.214",
+      "port": 22,
+      "org": "The Constant Company, LLC",
+      "country": "SG"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -58492,18 +58492,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "39.109.51.107",
-      "port": 22,
-      "org": "Jiang Songyang",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "110.172.29.158",
       "port": 22,
       "org": "VIET DIGITAL TECHNOLOGY LIABILITY COMPANY",
       "country": "VN"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "39.109.51.107",
+      "port": 22,
+      "org": "Jiang Songyang",
+      "country": "HK"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -58676,14 +58676,6 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "34.40.6.195",
-      "port": 22,
-      "org": "Google LLC",
-      "country": "DE"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "103.196.23.59",
       "port": 22,
       "org": "Liberally Network LLC",
@@ -58692,10 +58684,10 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "34.135.214.122",
+      "ip": "34.40.6.195",
       "port": 22,
       "org": "Google LLC",
-      "country": "US"
+      "country": "DE"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -58704,6 +58696,14 @@
       "port": 22,
       "org": "G-Core Labs S.A.",
       "country": "IN"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "34.135.214.122",
+      "port": 22,
+      "org": "Google LLC",
+      "country": "US"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -63372,18 +63372,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "45.138.12.185",
-      "port": 22,
-      "org": "Tc Datacenter Limited",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "172.236.2.150",
       "port": 22,
       "org": "Akamai Connected Cloud",
       "country": "GB"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "45.138.12.185",
+      "port": 22,
+      "org": "Tc Datacenter Limited",
+      "country": "HK"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -67619,18 +67619,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "163.172.105.13",
-      "port": 80,
-      "org": "Scaleway SAS",
-      "country": "FR"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "137.220.130.30",
       "port": 22,
       "org": "BGP Network Limited",
       "country": "JP"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "163.172.105.13",
+      "port": 80,
+      "org": "Scaleway SAS",
+      "country": "FR"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -67747,14 +67747,6 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "47.243.28.128",
-      "port": 22,
-      "org": "Alibaba (US) Technology Co., Ltd.",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "103.48.132.5",
       "port": 21,
       "org": "Yancy Limited",
@@ -67763,10 +67755,10 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "54.251.15.212",
-      "port": 8787,
-      "org": "Amazon.com, Inc.",
-      "country": "SG"
+      "ip": "47.243.28.128",
+      "port": 22,
+      "org": "Alibaba (US) Technology Co., Ltd.",
+      "country": "HK"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -67774,6 +67766,14 @@
       "ip": "84.247.157.161",
       "port": 22,
       "org": "Contabo Asia Private Limited",
+      "country": "SG"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "54.251.15.212",
+      "port": 8787,
+      "org": "Amazon.com, Inc.",
       "country": "SG"
     },
     {
@@ -67827,18 +67827,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "78.153.155.134",
-      "port": 22,
-      "org": "Global Connectivity Solutions Llp",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "82.158.202.127",
       "port": 22,
       "org": "Virtual Systems LLC",
       "country": "PL"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "78.153.155.134",
+      "port": 22,
+      "org": "Global Connectivity Solutions Llp",
+      "country": "US"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -68059,18 +68059,18 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
-      "ip": "62.50.145.69",
-      "port": 22,
-      "org": "RedSwitches",
-      "country": "NL"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
       "ip": "91.224.92.17",
       "port": 22,
       "org": "UAB Host Baltic",
       "country": "LT"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
+      "ip": "62.50.145.69",
+      "port": 22,
+      "org": "RedSwitches",
+      "country": "NL"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -70987,6 +70987,14 @@
     {
       "queryId": "ai-artex-etugen-malware",
       "platform": "Etugen",
+      "ip": "83.229.126.195",
+      "port": 22,
+      "org": "LUCIDACLOUD LIMITED",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-artex-etugen-malware",
+      "platform": "Etugen",
       "ip": "82.29.131.223",
       "port": 22,
       "org": "Hosteons Pte. Ltd.",
@@ -70999,14 +71007,6 @@
       "port": 22,
       "org": "Hetzner Online GmbH",
       "country": "FI"
-    },
-    {
-      "queryId": "ai-artex-etugen-malware",
-      "platform": "Etugen",
-      "ip": "83.229.126.195",
-      "port": 22,
-      "org": "LUCIDACLOUD LIMITED",
-      "country": "HK"
     },
     {
       "queryId": "ai-artex-etugen-malware",
@@ -73403,7 +73403,7 @@
     {
       "queryId": "ai-pentagi-etugen-malware",
       "platform": "Etugen",
-      "ip": "103.212.98.140",
+      "ip": "103.212.98.138",
       "port": 443,
       "org": "Netsec Limited",
       "country": "HK"
@@ -73419,7 +73419,7 @@
     {
       "queryId": "ai-pentagi-etugen-malware",
       "platform": "Etugen",
-      "ip": "103.212.98.138",
+      "ip": "103.212.98.140",
       "port": 443,
       "org": "Netsec Limited",
       "country": "HK"
@@ -78915,16 +78915,16 @@
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "103.118.247.15",
-      "port": 18082,
+      "ip": "103.118.244.122",
+      "port": 22,
       "org": "Cloudie Limited",
       "country": "HK"
     },
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "103.118.244.122",
-      "port": 22,
+      "ip": "103.118.247.15",
+      "port": 18082,
       "org": "Cloudie Limited",
       "country": "HK"
     },
@@ -79851,7 +79851,7 @@
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "221.128.252.237",
+      "ip": "221.128.252.244",
       "port": 22,
       "org": "Taiwan Network Information Center",
       "country": "CN"
@@ -79859,7 +79859,7 @@
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "221.128.252.244",
+      "ip": "221.128.252.237",
       "port": 22,
       "org": "Taiwan Network Information Center",
       "country": "CN"
@@ -81571,7 +81571,7 @@
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "202.79.175.47",
+      "ip": "202.79.175.54",
       "port": 22,
       "org": "CTG Server Limited",
       "country": "KR"
@@ -81579,7 +81579,7 @@
     {
       "queryId": "ai-cyberstrikeai-etugen-malware",
       "platform": "Etugen",
-      "ip": "202.79.175.54",
+      "ip": "202.79.175.47",
       "port": 22,
       "org": "CTG Server Limited",
       "country": "KR"
@@ -92987,8 +92987,8 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "162.62.119.57",
-      "port": 22,
+      "ip": "162.62.217.194",
+      "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
     },
@@ -93003,15 +93003,15 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "162.62.217.194",
-      "port": 80,
+      "ip": "162.62.119.57",
+      "port": 22,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
     },
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "162.62.117.155",
+      "ip": "162.62.231.155",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93027,7 +93027,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "162.62.126.215",
+      "ip": "162.62.117.155",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93035,7 +93035,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "162.62.231.155",
+      "ip": "162.62.126.215",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93051,16 +93051,16 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "192.238.239.97",
-      "port": 22,
+      "ip": "192.238.246.168",
+      "port": 2658,
       "org": "Antbox Networks Limited",
       "country": "US"
     },
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "192.238.246.168",
-      "port": 2658,
+      "ip": "192.238.239.97",
+      "port": 22,
       "org": "Antbox Networks Limited",
       "country": "US"
     },
@@ -93083,7 +93083,15 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "161.120.221.38",
+      "ip": "161.120.221.162",
+      "port": 443,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "DE"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "161.120.223.18",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93099,15 +93107,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "161.120.221.162",
-      "port": 443,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "DE"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
-      "ip": "161.120.223.18",
+      "ip": "161.120.221.38",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93139,7 +93139,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "161.120.217.136",
+      "ip": "161.120.216.208",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93147,7 +93147,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "161.120.216.208",
+      "ip": "161.120.217.136",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "DE"
@@ -93171,7 +93171,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "154.23.165.16",
+      "ip": "154.23.165.17",
       "port": 22,
       "org": "FASTNET DATA INC",
       "country": "US"
@@ -93179,7 +93179,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "154.23.165.17",
+      "ip": "154.23.165.16",
       "port": 22,
       "org": "FASTNET DATA INC",
       "country": "US"
@@ -93203,7 +93203,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "150.109.145.176",
+      "ip": "150.109.102.84",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "HK"
@@ -93212,6 +93212,14 @@
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
       "ip": "150.109.126.12",
+      "port": 80,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "HK"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "150.109.145.176",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "HK"
@@ -93243,14 +93251,6 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "150.109.102.84",
-      "port": 80,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "HK"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
       "ip": "150.109.167.227",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
@@ -93259,7 +93259,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "149.41.203.171",
+      "ip": "149.41.199.12",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "ID"
@@ -93267,7 +93267,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "149.41.199.12",
+      "ip": "149.41.203.171",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "ID"
@@ -93307,30 +93307,6 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "142.86.119.209",
-      "port": 22,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
-      "ip": "142.86.99.44",
-      "port": 80,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
-      "ip": "142.86.110.35",
-      "port": 443,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
       "ip": "142.86.118.70",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
@@ -93339,7 +93315,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "142.86.98.245",
+      "ip": "142.86.6.165",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "US"
@@ -93347,7 +93323,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "142.86.98.6",
+      "ip": "142.86.93.21",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "US"
@@ -93363,7 +93339,39 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "142.86.93.21",
+      "ip": "142.86.98.6",
+      "port": 443,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "142.86.98.245",
+      "port": 443,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "142.86.99.44",
+      "port": 80,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "142.86.108.119",
+      "port": 443,
+      "org": "Tencent Building, Kejizhongyi Avenue",
+      "country": "US"
+    },
+    {
+      "queryId": "ai-antifox-etugen-malware",
+      "platform": "Etugen",
+      "ip": "142.86.110.35",
       "port": 443,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "US"
@@ -93387,16 +93395,8 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "142.86.6.165",
-      "port": 443,
-      "org": "Tencent Building, Kejizhongyi Avenue",
-      "country": "US"
-    },
-    {
-      "queryId": "ai-antifox-etugen-malware",
-      "platform": "Etugen",
-      "ip": "142.86.108.119",
-      "port": 443,
+      "ip": "142.86.119.209",
+      "port": 22,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "US"
     },
@@ -94155,7 +94155,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "119.28.86.190",
+      "ip": "119.28.20.115",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "HK"
@@ -94163,7 +94163,7 @@
     {
       "queryId": "ai-antifox-etugen-malware",
       "platform": "Etugen",
-      "ip": "119.28.20.115",
+      "ip": "119.28.86.190",
       "port": 80,
       "org": "Tencent Building, Kejizhongyi Avenue",
       "country": "HK"
