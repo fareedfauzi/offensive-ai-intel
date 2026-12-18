@@ -1,0 +1,7 @@
+indicator,type,tier,category,ports,last_seen,slash24,announced_prefix,asn,as_name,source,notes
+1.12.231.91,ipv4,block,artex-infrastructure,,2026-11-25,1.12.231.0/24,,,,CrowdStrike Falcon Intelligence,confidence Medium; updated 2026-11-25
+1.12.251.7,ipv4,block,artex-console,80,2026-12-07,1.12.251.0/24,,,,Shodan 2026-12-07,realm 'ARTEX' Console (Tencent Cloud; China)
+1.14.96.177,ipv4,block,artex-console,8787,2026-12-01,1.14.96.0/24,1.14.64.0/18,45090,TENCENT-NET-AP - Shenzhen Tencent Computer Systems Company Limited,Shodan 2026-12-01,X-Artex-Auth (Tencent cloud computing (Beijing))
+1.14.104.208,ipv4,block,artex-c2,,2026-12-01,1.14.104.0/24,,,,CrowdStrike Falcon Intelligence,confidence Medium; also CobaltStrike; kill chain C2; updated 2026-12-01
+1.14.193.53,ipv4,block,artex-c2,,2026-11-26,1.14.193.0/24,,,,CrowdStrike Falcon Intelligence,"confidence Medium; also Bottles, VShell; kill chain C2; updated 2026-11-26"
+1.12.231.91,ipv4,block,artex-infrastructure,,2026-11-25,,,,,src,

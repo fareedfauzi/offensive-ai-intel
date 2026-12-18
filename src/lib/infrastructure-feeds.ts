@@ -68,9 +68,10 @@ export const sources: Record<SourceId, Source> = {
   'defensive-networks': {
     name: 'Defensive Networks ARTEX IOC Feed',
     url: 'https://github.com/Defensive-Networks/ARTEX_IOC_FEED/',
+    endpoint: 'https://raw.githubusercontent.com/Defensive-Networks/ARTEX_IOC_FEED/refs/heads/main/data/iocs.csv',
     lineage: 'Defensive Networks and upstream sources documented by the feed',
     classification: 'monitoring',
-    context: 'Source only. CC BY-NC 4.0 applies to the data. Upstream tiers include block, block_ranges, monitor and compromised. Compromised refers to reported victim infrastructure.',
+    context: 'Counts cover every indicator row in the feed across all tiers (block, block_ranges, monitor and compromised). Compromised refers to reported victim infrastructure. CC BY-NC 4.0 applies to the data.',
   },
 };
 

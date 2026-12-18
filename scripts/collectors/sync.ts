@@ -85,7 +85,7 @@ export function recordHistory(history: SourceState['history'], summary: Summary,
 async function syncSource(state: SourceState, now: string, fetcher: typeof fetch, retryDelay: number): Promise<SourceState> {
   const { id } = state;
   const endpoint = sources[id].endpoint;
-  if (id === 'defensive-networks' || !endpoint) return state;
+  if (!endpoint) return state;
 
   const today = now.slice(0, 10);
   const onSameDay = (previous?: string) => previous?.slice(0, 10) === today ? previous : now;

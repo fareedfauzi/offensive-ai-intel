@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { emptySnapshot, publicSummary, snapshotSchema, sources } from '../src/lib/infrastructure-feeds';
-import { parseSource, parseThreatBook, parseWiz } from '../scripts/collectors/parse';
+import { parseDefensiveNetworks, parseSource, parseThreatBook, parseWiz } from '../scripts/collectors/parse';
 import { fetchBounded, syncSources } from '../scripts/collectors/sync';
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/infrastructure/${name}`, import.meta.url), 'utf8');
@@ -11,6 +11,7 @@ const tomorrow = '2026-12-06T11:17:00.000Z';
 const agency = sources['offensive-agency'].endpoint!;
 const wiz = sources.wiz.endpoint!;
 const friends = sources['artex-and-friends'].endpoint!;
+const defensive = sources['defensive-networks'].endpoint!;
 
 test('ThreatBook validates public IPs and ports, preserving distinct endpoints in counts', () => {
   const parsed = parseThreatBook(fixture('threatbook.txt'), 'artex');
@@ -32,6 +33,15 @@ test('Wiz CSV accepts commas and multiline quotes, refangs and deduplicates inte
   assert.throws(() => parseWiz('Type,Value,Description\nURL,ftp://example.com,invalid scheme'));
   assert.throws(() => parseWiz('Type,Value,Description\nCIDR,203.0.113.1/33,invalid range'));
   assert.throws(() => parseWiz('Type,Value,Description\nDomain,example.com,"truncated'));
+});
+
+test('Defensive Networks CSV counts unique indicators by type across all tiers', () => {
+  const parsed = parseDefensiveNetworks(fixture('defensive-networks.csv'));
+  assert.equal(parsed.indicators, 5);
+  assert.equal(parsed.records, 6);
+  assert.equal(parsed.invalid, 0);
+  assert.deepEqual(parsed.indicatorTypes, [{ type: 'IPv4', count: 5 }]);
+  assert.throws(() => parseDefensiveNetworks('indicator,tier\n1.2.3.4,block'));
 });
 
 test('aggregate API schemas reject missing data and partial source updates', () => {
@@ -70,12 +80,14 @@ test('sync retries transient errors, keeps the last good data and deduplicates u
     if (url === agency) return new Response(fixture('agency.json'), { headers: { ETag: '"v1"' } });
     if (url === wiz) return new Response(fixture('wiz.csv'));
     if (url === friends) return new Response(fixture('friends.json'));
+    if (url === defensive) return new Response(fixture('defensive-networks.csv'));
     assert.match(String(url), /^https:\/\/threatbook.io\//);
     return new Response(fixture('threatbook.txt'));
   }, 0);
   assert.equal(retries, 2);
   assert(first.sources.slice(0, 5).every(({ status }) => status === 'ok'));
-  assert.equal(first.sources.at(-1)?.status, 'source_only');
+  assert.equal(first.sources.at(-1)?.status, 'ok');
+  assert.equal(first.sources.at(-1)?.lastGood?.summary.indicators, 5);
 
   const second = await syncSources(first, tomorrow, async (url, opts) => {
     if (url === agency) {
@@ -120,11 +132,12 @@ test('export contains separate attributed aggregates and excludes cache headers 
   assert.equal(result.sources[1].classification, 'monitoring');
   assert.equal(result.sources[1].lastGood?.summary.endpoints, 3);
   assert.equal(result.sources[2].lastGood?.summary.endpoints, 3);
-  assert.equal(result.sources.length, 5);
-  assert(!result.sources.some(({ id }) => id === 'defensive-networks'));
+  assert.equal(result.sources.length, 6);
+  assert.equal(result.sources[5].id, 'defensive-networks');
+  assert.equal(result.sources[5].lastGood?.summary.indicators, undefined);
   assert.doesNotMatch(JSON.stringify(result), /"etag"|203\.0\.113|8\.8\.8\.8|quoted text/);
-  const restricted = snapshot.sources[5];
+  const restricted = snapshot.sources[0];
   assert.throws(() => snapshotSchema.parse({
-    ...snapshot, sources: [...snapshot.sources.slice(0, 5), { ...restricted, lastGood: snapshot.sources[0].lastGood }],
+    ...snapshot, sources: [{ ...restricted, lastGood: undefined }, ...snapshot.sources.slice(1)].map((row, i) => i === 0 ? { ...row, status: 'source_only' } : row),
   }));
 });

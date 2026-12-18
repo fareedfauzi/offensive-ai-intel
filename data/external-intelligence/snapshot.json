@@ -6,7 +6,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-18T09:55:50.667Z",
       "checkedAt": "2026-12-18T09:55:50.667Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"be8e7fc458cad5947568\"",
       "lastGood": {
         "collectedAt": "2026-12-18T16:54:52.839Z",
@@ -1355,8 +1355,55 @@
     },
     {
       "id": "defensive-networks",
-      "status": "source_only",
-      "history": []
+      "status": "ok",
+      "attemptedAt": "2026-12-18T17:17:05.361Z",
+      "checkedAt": "2026-12-18T17:17:05.361Z",
+      "httpStatus": 200,
+      "etag": "W/\"b497fb2782a8b7f0c29bf7d85461bb14c382e5d84a712163b7dce2666a460536\"",
+      "lastGood": {
+        "collectedAt": "2026-12-18T17:17:05.361Z",
+        "summary": {
+          "indicators": 5592,
+          "records": 5592,
+          "invalid": 0,
+          "indicatorTypes": [
+            {
+              "type": "CIDR",
+              "count": 21
+            },
+            {
+              "type": "Domain",
+              "count": 1182
+            },
+            {
+              "type": "IPv4",
+              "count": 4352
+            },
+            {
+              "type": "IPv6",
+              "count": 8
+            },
+            {
+              "type": "MD5",
+              "count": 2
+            },
+            {
+              "type": "SHA-256",
+              "count": 12
+            },
+            {
+              "type": "URL",
+              "count": 15
+            }
+          ]
+        }
+      },
+      "history": [
+        {
+          "date": "2026-12-18",
+          "indicators": 5592
+        }
+      ]
     }
   ],
   "detections": {

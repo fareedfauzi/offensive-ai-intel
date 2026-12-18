@@ -138,10 +138,35 @@ const friendsSchema = z.object({
   })),
 });
 
-export function parseSource(id: Exclude<SourceId, 'defensive-networks'>, body: string): Summary {
+export function parseDefensiveNetworks(body: string): Summary {
+  const [header, ...rows]: string[][] = parse(body, { bom: true, skip_empty_lines: true, max_record_size: 65536 });
+  const indicator = header?.indexOf('indicator') ?? -1;
+  const type = header?.indexOf('type') ?? -1;
+  if (indicator < 0 || type < 0 || rows.length === 0) throw new Error('invalid_payload');
+
+  const groups = new Map<NonNullable<Summary['indicatorTypes']>[number]['type'], Set<string>>();
+  let invalid = 0;
+  for (const row of rows) {
+    const indicatorValue = normalizeIndicator(row[type] ?? '', row[indicator] ?? '');
+    if (!indicatorValue) {
+      invalid++;
+      continue;
+    }
+    const [kind, value] = indicatorValue;
+    if (!groups.has(kind)) groups.set(kind, new Set());
+    groups.get(kind)!.add(value);
+  }
+  if (!groups.size || invalid > rows.length / 2) throw new Error('invalid_payload');
+  const indicatorTypes = Array.from(groups, ([kind, values]) => ({ type: kind, count: values.size }))
+    .sort((a, b) => a.type.localeCompare(b.type));
+  return { indicators: indicatorTypes.reduce((sum, group) => sum + group.count, 0), records: rows.length, invalid, indicatorTypes };
+}
+
+export function parseSource(id: SourceId, body: string): Summary {
   if (id === 'threatbook-artex') return summarySchema.parse(parseThreatBook(body, 'artex'));
   if (id === 'threatbook-cyberstrikeai') return summarySchema.parse(parseThreatBook(body, 'cyberstrikeai'));
   if (id === 'wiz') return summarySchema.parse(parseWiz(body));
+  if (id === 'defensive-networks') return summarySchema.parse(parseDefensiveNetworks(body));
 
   if (id === 'offensive-agency') {
     const { data, meta } = agencySchema.parse(JSON.parse(body));
