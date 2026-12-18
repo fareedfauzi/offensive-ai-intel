@@ -67,7 +67,7 @@
   notes: The page title comes from a past scan. Check the capture date.
 - id: ai-cyberstrike-shodan-title
   name: Console title
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: Shodan
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -78,7 +78,7 @@
   notes: A renamed CyberStrikeAI console may retain its certificate or icon.
 - id: ai-cyberstrike-shodan-cert
   name: Default certificate issuer
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: Shodan
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -89,7 +89,7 @@
   notes: The default self-signed issuer can persist after a console is renamed.
 - id: ai-cyberstrike-shodan-favicon
   name: Console favicon MMH3
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: Shodan
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -100,7 +100,7 @@
   notes: Other builds and rebrands may display a different icon.
 - id: ai-cyberstrike-fofa-cert
   name: Certificate issuer
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: FOFA
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -111,7 +111,7 @@
   notes: Check the issuer against the service and certificate subject.
 - id: ai-cyberstrike-netlas-cert
   name: Certificate subject
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: Netlas
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -122,7 +122,7 @@
   notes: A certificate subject can remain stable when the page title changes.
 - id: ai-cyberstrike-urlscan-title
   name: Historical page title
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: urlscan
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -133,7 +133,7 @@
   notes: Use the capture date to establish when this title was observed.
 - id: ai-pentagi-shodan-cert
   name: Default TLS CA
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -144,7 +144,7 @@
   notes: The generated CA is a default. Deployments with custom TLS may lack it.
 - id: ai-pentagi-shodan-title
   name: Console title
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -155,7 +155,7 @@
   notes: Compare the title with PentAGI certificate or icon evidence.
 - id: ai-pentagi-shodan-favicon
   name: Console favicon MMH3
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -166,7 +166,7 @@
   notes: Corroborate the icon with another PentAGI artifact.
 - id: ai-pentagi-fofa-cert
   name: Default TLS CA
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: FOFA
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -177,7 +177,7 @@
   notes: A deployment with its own certificate can be absent from results.
 - id: ai-strix-shodan-title
   name: Optional results viewer title
-  family: Strix
+  family: Agentic offensive framework
   tool: strix
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -188,7 +188,7 @@
   notes: This title belongs to the optional Strix results viewer.
 - id: ai-strix-shodan-favicon
   name: Viewer favicon MMH3
-  family: Strix
+  family: Agentic offensive framework
   tool: strix
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -199,7 +199,7 @@
   notes: Some Cybermes builds share this icon. Check the viewer title.
 - id: ai-strix-fofa-title
   name: Optional results viewer title
-  family: Strix
+  family: Agentic offensive framework
   tool: strix
   platform: FOFA
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -250,7 +250,7 @@
   notes: Compare the login title with other evidence of an Agent Zero deployment.
 - id: ai-redamon-shodan-title
   name: Console title
-  family: RedAmon
+  family: Agentic offensive framework
   tool: redamon
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -261,7 +261,7 @@
   notes: Use the page description or console icon to corroborate the title.
 - id: ai-redamon-shodan-body
   name: Dashboard description
-  family: RedAmon
+  family: Agentic offensive framework
   tool: redamon
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -272,7 +272,7 @@
   notes: This phrase is drawn from the RedAmon dashboard description.
 - id: ai-redamon-shodan-favicon
   name: Console favicon MMH3
-  family: RedAmon
+  family: Agentic offensive framework
   tool: redamon
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -283,7 +283,7 @@
   notes: Verify the icon against the RedAmon title or dashboard text.
 - id: ai-cairn-shodan-body
   name: Distinct UI class
-  family: Cairn
+  family: Agentic offensive framework
   tool: cairn
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -294,7 +294,7 @@
   notes: The UI class is more specific than the Cairn page title.
 - id: ai-cairn-shodan-favicon
   name: Console favicon MMH3
-  family: Cairn
+  family: Agentic offensive framework
   tool: cairn
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -325,7 +325,7 @@
   notes: Compare the title with the console theme before assigning the match.
 - id: ai-decepticon-shodan-body
   name: Platform page phrase
-  family: Decepticon
+  family: Agentic offensive framework
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
   last_verified: 2026-12-05
@@ -335,7 +335,7 @@
   notes: Other projects can reuse the page phrase. Check the console title too.
 - id: ai-decepticon-shodan-title
   name: Console title
-  family: Decepticon
+  family: Agentic offensive framework
   platform: Shodan
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
   last_verified: 2026-12-05
@@ -356,7 +356,7 @@
   notes: Compare the title with ARTEX-family assets before assigning a variant.
 - id: ai-cyberstrike-zoomeye-title
   name: Console title
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: ZoomEye
   reference: https://securelist.com/tr/cyberstrikeai-attacks/121715/
@@ -367,7 +367,7 @@
   notes: Certificate evidence can help assess consoles with changed branding.
 - id: ai-pentagi-zoomeye-title
   name: Console title
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: ZoomEye
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -378,7 +378,7 @@
   notes: The default CA can corroborate the console title when available.
 - id: ai-strix-zoomeye-viewer
   name: Optional results viewer title
-  family: Strix
+  family: Agentic offensive framework
   tool: strix
   platform: ZoomEye
   reference: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
@@ -400,7 +400,7 @@
   notes: Assess the title alongside overlapping ARTEX-family interface markers.
 - id: ai-cyberstrike-shodan-panel
   name: Title and icon asset
-  family: CyberStrike
+  family: Agentic offensive framework
   platform: Shodan
   last_verified: 2026-12-05
   scope: exposed software
@@ -409,7 +409,7 @@
   notes: The title and icon asset refer to CyberStrike, a separate project from CyberStrikeAI.
 - id: ai-cyberstrike-fofa-panel
   name: Title and icon asset
-  family: CyberStrike
+  family: Agentic offensive framework
   platform: FOFA
   last_verified: 2026-12-05
   scope: exposed software
@@ -566,7 +566,7 @@
   scope: exposed software
 - id: athar-autocve-favicon-nov26-fofa
   name: Console favicon
-  family: AutoCVE
+  family: Agentic offensive framework
   platform: FOFA
   signal: Console favicon
   query: icon_hash="1166126950"
@@ -578,7 +578,7 @@
   scope: exposed software
 - id: athar-autocve-nov26-fofa
   name: Exact console title
-  family: AutoCVE
+  family: Agentic offensive framework
   platform: FOFA
   signal: Exact console title
   query: title=="AutoCVE"
@@ -590,7 +590,7 @@
   scope: exposed software
 - id: athar-cairn-cert-nov26-urlscan
   name: Certificate issuer in scan history
-  family: Cairn
+  family: Agentic offensive framework
   tool: cairn
   platform: urlscan
   signal: Certificate issuer in scan history
@@ -603,7 +603,7 @@
   scope: exposed software
 - id: athar-cairn-cert-org-nov26-shodan
   name: Certificate organization
-  family: Cairn
+  family: Agentic offensive framework
   tool: cairn
   platform: Shodan
   signal: Certificate organization
@@ -616,7 +616,7 @@
   scope: exposed software
 - id: athar-cyber-harness-nov26-shodan
   name: Workbench title and theme
-  family: cyber-harness
+  family: Agentic offensive framework
   platform: Shodan
   signal: Workbench title and theme
   query: http.title:"Cyber" http.html:"cyber-theme"
@@ -628,7 +628,7 @@
   scope: exposed software
 - id: athar-cyberstrikeai-favicon-nov26-fofa
   name: Console favicon
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: FOFA
   signal: Console favicon
@@ -641,7 +641,7 @@
   scope: exposed software
 - id: athar-cyberstrikeai-nov26-fofa
   name: Exact console title
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: FOFA
   signal: Exact console title
@@ -654,7 +654,7 @@
   scope: exposed software
 - id: athar-cyberstrikeai-wordmark-nov26-fofa
   name: Console wordmark markup
-  family: CyberStrikeAI
+  family: Agentic offensive framework
   tool: cyberstrikeai
   platform: FOFA
   signal: Console wordmark markup
@@ -691,7 +691,7 @@
   scope: exposed software
 - id: athar-pentagi-cert-nov26-urlscan
   name: Default CA in scan history
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: urlscan
   signal: Default CA in scan history
@@ -704,7 +704,7 @@
   scope: exposed software
 - id: athar-pentagi-favicon-nov26-fofa
   name: Console favicon
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: FOFA
   signal: Console favicon
@@ -717,7 +717,7 @@
   scope: exposed software
 - id: athar-pentagi-favicon-sha256-nov26-urlscan
   name: Favicon SHA-256 in scan history
-  family: PentAGI
+  family: Agentic offensive framework
   tool: pentagi
   platform: urlscan
   signal: Favicon SHA-256 in scan history
@@ -730,7 +730,7 @@
   scope: exposed software
 - id: athar-redamon-favicon-nov26-fofa
   name: Console favicon
-  family: RedAmon
+  family: Agentic offensive framework
   tool: redamon
   platform: FOFA
   signal: Console favicon
@@ -743,7 +743,7 @@
   scope: exposed software
 - id: athar-redamon-nov26-fofa
   name: Exact console title
-  family: RedAmon
+  family: Agentic offensive framework
   tool: redamon
   platform: FOFA
   signal: Exact console title
@@ -754,3 +754,17 @@
   license_url: https://github.com/Athar-HQ/Athar/blob/b90861f2787b817b4bf0306160cc51d668fbfd5f/LICENSE.Detection.Rules.md
   last_verified: 2026-12-05
   scope: exposed software
+- id: ai-artex-etugen-malware
+  name: Etugen threat index, ARTEX malware tag
+  family: ARTEX family
+  tool: artex
+  platform: Etugen
+  reference: https://app.etugen.io/
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: Etugen threat index malware tag
+  query: artex
+  notes: Etugen's own index, matched by malware name. Not an engine search; capped at 5,000 results per run.
+# TODO (Agentic offensive framework family): no hunt signatures yet.
+# BugTraceAI, AIDA, ARTEX-CC, Daybreak, ObsidianStrike, VulnClaw
+# Add platform queries here once a signature is verified (title, favicon, or page marker).

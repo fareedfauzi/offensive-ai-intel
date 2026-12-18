@@ -62,6 +62,7 @@ jobs:
           CENSYS_API_TOKEN: ${{ secrets.CENSYS_API_TOKEN }}
           CENSYS_ORG_ID: ${{ secrets.CENSYS_ORG_ID }}
           URLSCAN_API_KEY: ${{ secrets.URLSCAN_API_KEY }}
+          ETUGEN_API_KEY: ${{ secrets.ETUGEN_API_KEY }}
         run: npm run hunt:artex
       - name: Verify static output before committing
         run: npm run build

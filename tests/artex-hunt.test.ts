@@ -11,9 +11,9 @@ const yaml = readFileSync(new URL('../data/infrastructure.yaml', import.meta.url
 
 test('the ARTEX family queries are read from the infrastructure catalogue', () => {
   const queries = artexQueries(yaml);
-  assert.equal(queries.length, 14);
+  assert.equal(queries.length, 15 + 38);
   assert.ok(queries.every((q) => q.platform && q.query && !/\n/.test(q.query)));
-  assert.deepEqual([...new Set(queries.map((q) => q.platform))].sort(), ['Censys', 'FOFA', 'Shodan', 'ZoomEye', 'urlscan']);
+  assert.deepEqual([...new Set(queries.map((q) => q.platform))].sort(), ['Censys', 'Etugen', 'FOFA', 'Netlas', 'Shodan', 'ZoomEye', 'urlscan']);
 });
 
 test('engine adapters map each response to distinct IP and port hits', async () => {
@@ -88,4 +88,23 @@ test('paced fetcher spaces calls per host and retries once after 429', async () 
   assert.ok(waits.includes(2000), 'Retry-After is honoured after the 429');
   const res = await paced('https://api.shodan.io/d');
   assert.equal(res.status, 200);
+});
+
+test('Etugen adapter unwraps IPv4-mapped addresses and pages until the total is reached', async () => {
+  const { queryEtugenSearch } = await import('../scripts/enrichment/hunt-engines');
+  const calls: string[] = [];
+  const item = (ip: string, port: number) => ({ ip: `::ffff:${ip}`, asnName: 'Org E', countryCode: 'TH', openPorts: [port] });
+  const pages = [
+    { items: Array.from({ length: 1000 }, (_, i) => item(`198.51.100.${i % 250}`, 443)), total: 1001 },
+    { items: [item('192.0.2.44', 8443), item('192.0.2.44', 8443)], total: 1001 },
+  ];
+  const hits = await queryEtugenSearch('artex', 'E-KEY', (async (url: string, init?: RequestInit) => {
+    calls.push(url);
+    assert.equal((init?.headers as Record<string, string>).Authorization, 'Bearer E-KEY');
+    return json(pages[calls.length - 1]);
+  }) as Fetcher);
+  assert.equal(calls.length, 2);
+  assert.match(calls[1], /offset=1000/);
+  assert.ok(hits.every((hit) => /^\d+\.\d+\.\d+\.\d+$/.test(hit.ip)));
+  assert.deepEqual(hits.find((hit) => hit.ip === '192.0.2.44'), { ip: '192.0.2.44', port: 8443, org: 'Org E', country: 'TH' });
 });

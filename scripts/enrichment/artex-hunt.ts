@@ -4,7 +4,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
-import { queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, type HuntHit } from './hunt-engines';
+import { queryEtugenSearch, queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, type HuntHit } from './hunt-engines';
 import { pacedFetcher, type Fetcher } from './services';
 
 export type HuntQuery = { id: string; platform: string; query: string; notes?: string };
@@ -16,12 +16,16 @@ const engines: Record<string, { env: string[]; run: (query: string, env: Record<
   ZoomEye: { env: ['ZOOMEYE_API_KEY'], run: (q, env, f) => queryZoomEyeSearch(q, env.ZOOMEYE_API_KEY!.trim(), f) },
   Censys: { env: ['CENSYS_API_TOKEN'], run: (q, env, f) => queryCensysSearch(q, env.CENSYS_API_TOKEN!.trim(), f, env.CENSYS_ORG_ID?.trim()) },
   urlscan: { env: ['URLSCAN_API_KEY'], run: (q, env, f) => queryUrlscanSearch(q, env.URLSCAN_API_KEY!.trim(), f) },
+  Etugen: { env: ['ETUGEN_API_KEY'], run: (q, env, f) => queryEtugenSearch(q, env.ETUGEN_API_KEY!.trim(), f) },
 };
+
+// Families searched by the daily hunt. Matches are exposed software, not attribution.
+export const huntFamilies = new Set(['ARTEX family', 'Agentic offensive framework']);
 
 export function artexQueries(yamlText: string): HuntQuery[] {
   const rows = parse(yamlText) as { id: string; family?: string; platform: string; query: string; notes?: string }[];
   return rows
-    .filter((row) => row.family === 'ARTEX family')
+    .filter((row) => huntFamilies.has(row.family ?? ''))
     .map(({ id, platform, query, notes }) => ({ id, platform, query: query.replace(/\s+/g, ' ').trim(), notes }));
 }
 

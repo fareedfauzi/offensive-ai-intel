@@ -22,6 +22,7 @@ const huntSources = [
   { id: 'artex-hunt-zoomeye', name: 'ZoomEye API (ARTEX hunt)', platform: 'ZoomEye', url: 'https://www.zoomeye.ai/' },
   { id: 'artex-hunt-censys', name: 'Censys API (ARTEX hunt)', platform: 'Censys', url: 'https://search.censys.io/' },
   { id: 'artex-hunt-urlscan', name: 'urlscan API (ARTEX hunt)', platform: 'urlscan', url: 'https://urlscan.io/' },
+  { id: 'artex-hunt-etugen', name: 'Etugen API (ARTEX hunt)', platform: 'Etugen', url: 'https://app.etugen.io/' },
 ] as const;
 
 const sources = [
