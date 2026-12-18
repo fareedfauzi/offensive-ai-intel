@@ -9321,3 +9321,31 @@
   topics: ['Telemetry Coverage', 'Agent Attribution', 'ES|QL', 'Elastic Defend', 'CloudTrail', 'Detection Engineering']
   thumbnail: https://static-www.elastic.co/v3/assets/bltefdd0b53724fa2ce/blt9463712f188a2c54/6b241068536267ca4fb7c313/image2.png
   description: Elastic Security Labs argues that AI security detections only work as well as the telemetry under them, and that agent, MCP, guardrail and prompt fields keep changing across endpoint, cloud, identity and SaaS planes. It proposes sorting each new field into one of nine capability classes (attribution, identity, intent, entities, content, policy, inventory, usage, delegation) before writing a rule. The post shows two detections upgraded with Elastic Defend process.ai_agent fields and CloudTrail invoked_by / user_agent scoping, gives eight ES|QL hunts to baseline coding agents, AWS, Entra, Bedrock, AgentCore and Vertex AI streams, and suggests a weekly keep-up pass to find mapped-but-empty fields and dark streams. It is guidance on detection coverage, not a report of observed attacks.
+- id: abhisecurity-12-17-beyond-artex-exposed-ai-offensive-frameworks
+  title: "Beyond ARTEX: which AI offensive frameworks are actually exposed on the internet"
+  date: 2026-12-17
+  publisher: Abhishek Narasimhan
+  url: https://abhisecurity.com/writing/beyond-artex-exposed-ai-offensive-frameworks/
+  thumbnail: https://abhisecurity.com/writing/beyond-artex-exposed-ai-offensive-frameworks/images/aof_footprint_comparison.png
+  behaviours:
+    - category: "discovery"
+      evidence: "research"
+      title: "Scanning tempo no human operator keeps"
+      observation: "The author says the strongest receiving-end signal is speed and breadth from one source. A harness touches many distinct paths within minutes, switches payload classes such as traversal, injection and auth endpoints, and changes tools mid-session. A human operator pauses to read responses, and a harness does not."
+      telemetry: "Web server and reverse proxy logs grouped by source: distinct paths per minute, payload-class changes and tool switches within one session"
+    - category: "discovery"
+      evidence: "research"
+      title: "Default scanner fingerprints left in requests"
+      observation: "The frameworks wrap common open-source tools, and operators rarely change their defaults. The author notes that some underlying scanners spoof browser User-Agents, so a missing scanner User-Agent does not rule out a harness. A default scanner signature in the logs is a high-confidence lead."
+      telemetry: "User-Agent strings and request patterns matching default scanner signatures in WAF and web server logs"
+    - category: "execution"
+      evidence: "research"
+      title: "Scanning turns into exploitation within minutes"
+      observation: "The author describes the kill chain compression as the same source moving from scanning to payloads aimed at the technology it just fingerprinted, in the same session or within minutes. A gap of minutes between a version string and a matching exploit is the tempo a harness gives an operator."
+      telemetry: "Source sessions where version or banner discovery is followed by exploit-style payloads for that product within minutes, across WAF and application logs"
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['hunting', 'tradecraft', 'defense']
+  topics: ['Shodan', 'FOFA', 'Censys', 'Favicon Hashing', 'Exposure Mapping', 'Infrastructure Hunting', 'Detection Engineering']
+  description: "A passive exposure study of ten AI offensive frameworks (AOF) that appear in threat reporting and on GitHub. The author read each repo's source for default ports, HTML titles, favicon hashes and certificate fields, then counted matches in Shodan, and checked FOFA page-one samples against Censys and the code. Only four of the ten have a meaningful internet footprint, since the rest ship no web console: CyberStrikeAI, PentAGI, Cairn and Strix. Title counts overstate the picture because a few provider ASNs and odd ports produce most hits, so the author pairs titles with a second artefact. Validation of FOFA samples confirmed most CyberStrikeAI and Cairn hosts. The post also notes one host running four harnesses that a threat-intelligence feed lists as C2. The author keeps the host list private (TLP:AMBER). The receiving-end hunts are technique-based (tempo, default fingerprints, recon-to-exploit timing) so they outlast any single tool name. This is a measurement and detection-engineering study, not a report of observed intrusions."
