@@ -131,3 +131,7 @@ main:has(.catalog-section) .page-heading p { margin-top: .4rem; max-width: 75ch;
   main:has(.catalog-section) .page-heading { padding: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .catalog-card { transition: none; } }
+
+.hunt-status { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); white-space: nowrap; }
+.hunt-status-collected { color: var(--accent); }
+.hunt-status-no_matches, .hunt-status-awaiting { color: var(--muted); }

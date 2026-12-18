@@ -34,6 +34,11 @@ const kpis = [
   ['Historical hosts', agency?.historicalHosts, 'offensive.agency', 'chart'],
   ['Reported threat indicators', wiz?.indicators, 'Wiz Research', 'crosshairs'],
 ] as const;
+const huntCards = huntSourceRows().map((row) => ({
+  id: `hunt-${row.platform.toLowerCase()}`,
+  name: row.name, url: row.url, status: row.status, checkedAt: row.checkedAt,
+  counts: [['Queries', row.queries], ['Hits', row.hits], ['Unique IPs', row.ips], ['Countries', row.countries]] as const,
+}));
 const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Awaiting collection', source_only: 'Source only' };
 ---
 <BaseLayout title="Intelligence Feeds" accent="cyan" description="Discover intelligence feeds tracking offensive AI infrastructure, adversarial activity and threat indicators.">
@@ -55,24 +60,6 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
       <dd><strong>{number(value)}</strong><small>{from}</small></dd>
     </div>)}
   </dl>
-  <section class="catalog-section hunt-apis" aria-labelledby="hunt-apis-title">
-    <h2 id="hunt-apis-title">Hunt API sources</h2>
-    <p class="hunt-apis-note">Search APIs queried by the daily hunt over every query in the infrastructure catalogue. Counts come from the last run; an API with no run shows as awaiting collection.</p>
-    <div class="hunt-table-frame">
-      <table class="hunt-table">
-        <caption class="sr-only">Hunt API sources and last-run counts</caption>
-        <thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Queries</th><th scope="col">Hits</th><th scope="col">Unique IPs</th><th scope="col">Countries</th></tr></thead>
-        <tbody>
-          {huntSourceRows().map((row) => <tr data-hunt-platform={row.platform}>
-            <th scope="row"><a href={row.url} target="_blank" rel="noopener noreferrer">{row.name}</a></th>
-            <td><span class={`hunt-status hunt-status-${row.status}`}>{huntStatusLabel[row.status]}</span></td>
-            <td>{number(row.queries)}</td><td>{number(row.hits)}</td><td>{number(row.ips)}</td><td>{number(row.countries)}</td>
-          </tr>)}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <section class="catalog-section" data-list data-query-filters data-result-label="feed" aria-labelledby="feed-catalog-title">
     <h2 id="feed-catalog-title">Feed catalog</h2>
     <Filters label="Search feeds" filters={[
@@ -81,6 +68,28 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
       { key: 'format', label: 'Format', options: options(feeds.flatMap(({ meta }) => meta.formats)) },
     ]} />
     <div class="catalog-grid">
+      {huntCards.map(({ id, name, url, status, checkedAt, counts }) => <article class="catalog-card" id={id}
+        data-record={[name, 'Search API queried by the daily hunt over the infrastructure catalogue'].join(' ')}
+        data-fields={JSON.stringify({ category: ['infrastructure'], framework: [], format: ['API'] })}>
+        <header class="provider-head">
+          <span class="catalog-icon"><Icon name="binoculars" /></span>
+          <div>
+            <h3><a href={url} target="_blank" rel="noopener noreferrer" data-external-title>{name}</a></h3>
+            <p class="catalog-category">{feedCategories.infrastructure}</p>
+          </div>
+          <small class="provider-health" data-feed-health={checkedAt} data-status={status}><span class={`hunt-status hunt-status-${status}`}>{huntStatusLabel[status]}</span></small>
+        </header>
+        <p class="provider-description">Search API queried by the daily hunt over every query in the infrastructure catalogue. Hits are exposed software, not attribution.</p>
+        <div class="provider-coverage">
+          <dl class="catalog-counts">
+            {counts.map(([label, value]) => <div><dt>{label}</dt><dd>{number(value)}</dd></div>)}
+          </dl>
+        </div>
+        <div class="provider-formats" aria-label="Formats"><span>API</span></div>
+        <footer class="provider-actions">
+          <ExternalLink href={url} variant="button" class="provider-open" label="Open source" aria-label={`Open ${name}`} />
+        </footer>
+      </article>)}
       {feeds.map(({ state, meta, summary, provider, frameworks }) => {
         const metrics = [
           ['Recent hosts', summary?.activeHosts], ['Historical hosts', summary?.historicalHosts],
@@ -187,16 +196,6 @@ const health = { ok: 'Available', error: 'Collection failed', not_collected: 'Aw
   </section>
 </BaseLayout>
 <style>
-  .hunt-apis { margin-block: 1.2rem; }
-  .hunt-apis-note { color: var(--muted); font-size: .85rem; }
-  .hunt-table-frame { overflow-x: auto; border: 1px solid var(--border); border-radius: .6rem; }
-  .hunt-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
-  .hunt-table th, .hunt-table td { padding: .5rem .75rem; text-align: left; border-top: 1px solid var(--border); white-space: nowrap; }
-  .hunt-table thead th { border-top: 0; color: var(--heading); background: var(--wash); }
-  .hunt-table td { font-variant-numeric: tabular-nums; }
-  .hunt-status { padding: .15rem .5rem; border-radius: 999px; font-size: .75rem; font-weight: 700; border: 1px solid var(--border); }
-  .hunt-status-collected { color: var(--accent); }
-  .hunt-status-no_matches, .hunt-status-awaiting { color: var(--muted); }
 </style>
 <script>
   import '../../lib/feed-catalog-client';
