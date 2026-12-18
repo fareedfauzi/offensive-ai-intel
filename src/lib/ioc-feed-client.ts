@@ -1,9 +1,9 @@
 type Source = { id: string; name: string; url: string };
 type Indicator = { indicator: string; asn?: number; name?: string; country?: string; sources: string[]; services?: Record<string, { ports: number[]; org?: string }> };
-type Feed = { updatedAt: string; sources: Source[]; enrichment?: Source[]; indicators: Indicator[] };
+type Feed = { updatedAt: string; sources: Source[]; indicators: Indicator[] };
 
-// Filter values for enrichment providers are prefixed so they can never collide with a feed id.
-const SERVICE_PREFIX = 'service:';
+// Each search API is one source: it can supply a record as a hunt hit, as a per-IP lookup, or both.
+const recordSourceIds = (record: Indicator) => [...new Set([...record.sources, ...Object.keys(record.services ?? {})])];
 
 const NO_COUNTRY = '__none__';
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
@@ -37,15 +37,7 @@ async function start(root: HTMLElement) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const feed = await response.json() as Feed;
     const sources = new Map(feed.sources.map((source) => [source.id, source]));
-    const serviceNames = new Map((feed.enrichment ?? []).map((service) => [service.id, service.name]));
     for (const source of feed.sources) sourceFilter.add(new Option(source.name, source.id));
-    const enrichment = feed.enrichment ?? [];
-    if (enrichment.length) {
-      const group = document.createElement('optgroup');
-      group.label = 'Enrichment';
-      for (const service of enrichment) group.append(new Option(service.name, `${SERVICE_PREFIX}${service.id}`));
-      sourceFilter.append(group);
-    }
 
     const codes = [...new Set(feed.indicators.map(({ country }) => country).filter((code): code is string => Boolean(code)))]
       .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b), 'en'));
@@ -64,9 +56,7 @@ async function start(root: HTMLElement) {
         const label = record.country ? countryLabel(record.country) : '';
         const searchable = `${record.indicator} ${record.asn ?? ''} ${record.name ?? ''} ${record.country ?? ''} ${label}`.toLowerCase();
         const countryMatches = !country || (country === NO_COUNTRY ? !record.country : record.country === country);
-        const sourceMatches = !source || (source.startsWith(SERVICE_PREFIX)
-          ? Boolean(record.services?.[source.slice(SERVICE_PREFIX.length)])
-          : record.sources.includes(source));
+        const sourceMatches = !source || recordSourceIds(record).includes(source);
         return (!query || searchable.includes(query)) && sourceMatches && countryMatches;
       });
     }
@@ -81,10 +71,10 @@ async function start(root: HTMLElement) {
         record.name ?? '',
         record.country ?? '',
         record.country ? countryLabel(record.country) : '',
-        [...record.sources.map((id) => sources.get(id)?.name ?? id), ...Object.keys(record.services ?? {}).map((id) => serviceNames.get(id) ?? id)].join('; '),
+        recordSourceIds(record).map((id) => sources.get(id)?.name ?? id).join('; '),
       ].map(csvCell).join(','))];
       const parts = [
-        sourceFilter.value && (sourceFilter.value.startsWith(SERVICE_PREFIX) ? sourceFilter.value.slice(SERVICE_PREFIX.length) : (sources.get(sourceFilter.value)?.id ?? 'source')),
+        sourceFilter.value && (sources.get(sourceFilter.value)?.id ?? 'source'),
         countryFilter.value && (countryFilter.value === NO_COUNTRY ? 'no-country' : countryFilter.value),
         search.value.trim() && 'search',
       ].filter(Boolean);
@@ -117,24 +107,15 @@ async function start(root: HTMLElement) {
         const country = document.createElement('td');
         country.textContent = record.country ? `${countryLabel(record.country)} (${record.country})` : '–';
         const sourceCell = document.createElement('td');
-        record.sources.forEach((id, index) => {
+        recordSourceIds(record).forEach((id) => {
           const item = sources.get(id);
           if (!item) return;
-          if (index) sourceCell.append(document.createTextNode(', '));
-          const link = document.createElement('a');
-          link.href = item.url;
-          link.textContent = item.name;
-          sourceCell.append(link);
-        });
-        for (const id of Object.keys(record.services ?? {})) {
-          const item = (feed.enrichment ?? []).find((service) => service.id === id);
-          if (!item) continue;
           if (sourceCell.childNodes.length) sourceCell.append(document.createTextNode(', '));
           const link = document.createElement('a');
           link.href = item.url;
           link.textContent = item.name;
           sourceCell.append(link);
-        }
+        });
         row.append(indicator, asn, name, country, sourceCell);
         return row;
       }));

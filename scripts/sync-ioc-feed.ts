@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
 import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
-import { pacedFetcher, serviceEnv } from './enrichment/services';
+import { pacedFetcher } from './enrichment/services';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
 const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
@@ -17,12 +17,13 @@ const huntFile = new URL('../data/external-intelligence/artex-hunt.json', import
 
 // ARTEX family hunt hosts, one feed source per engine. The hunt runs after this sync, so these come from the last committed hunt.
 const huntSources = [
-  { id: 'artex-hunt-shodan', name: 'Shodan API (ARTEX hunt)', platform: 'Shodan', url: 'https://www.shodan.io/' },
-  { id: 'artex-hunt-fofa', name: 'FOFA API (ARTEX hunt)', platform: 'FOFA', url: 'https://en.fofa.info/' },
-  { id: 'artex-hunt-zoomeye', name: 'ZoomEye API (ARTEX hunt)', platform: 'ZoomEye', url: 'https://www.zoomeye.ai/' },
-  { id: 'artex-hunt-censys', name: 'Censys API (ARTEX hunt)', platform: 'Censys', url: 'https://search.censys.io/' },
-  { id: 'artex-hunt-urlscan', name: 'urlscan API (ARTEX hunt)', platform: 'urlscan', url: 'https://urlscan.io/' },
-  { id: 'artex-hunt-etugen', name: 'Etugen API (ARTEX hunt)', platform: 'Etugen', url: 'https://app.etugen.io/' },
+  // One entry per search API. The same id is used for hunt hits (platform) and for per-IP enrichment (service).
+  { id: 'shodan', name: 'Shodan API', platform: 'Shodan', url: 'https://www.shodan.io/' },
+  { id: 'fofa', name: 'FOFA API', platform: 'FOFA', url: 'https://en.fofa.info/' },
+  { id: 'zoomeye', name: 'ZoomEye API', platform: 'ZoomEye', url: 'https://www.zoomeye.ai/' },
+  { id: 'censys', name: 'Censys API', platform: 'Censys', url: 'https://search.censys.io/' },
+  { id: 'urlscan', name: 'urlscan API', platform: 'urlscan', url: 'https://urlscan.io/' },
+  { id: 'etugen', name: 'Etugen API', platform: 'Etugen', url: 'https://app.etugen.io/' },
 ] as const;
 
 const sources = [
@@ -250,14 +251,6 @@ async function addServices(indicators: { indicator: string; sources: string[] }[
   return indicators.map((record) => (results[record.indicator] ? { ...record, services: results[record.indicator] } : record));
 }
 
-// Per-IP lookup providers shown as filter values. Names are displayed in the UI; keys stay in the environment.
-const enrichmentSources = [
-  { id: 'shodan', name: 'Shodan API', url: 'https://www.shodan.io/' },
-  { id: 'fofa', name: 'FOFA API', url: 'https://en.fofa.info/' },
-  { id: 'zoomeye', name: 'ZoomEye API', url: 'https://www.zoomeye.ai/' },
-  { id: 'censys', name: 'Censys API', url: 'https://search.censys.io/' },
-].filter(({ id }) => id in serviceEnv);
-
 async function main() {
   const collected = await collectIocFeed();
   const enriched = await enrichAsns(collected);
@@ -272,7 +265,6 @@ async function main() {
         updatedAt: new Date().toISOString(),
         asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
         sources: [...sources, ...huntSources].map(({ id, name, url }) => ({ id, name, url })),
-        enrichment: enrichmentSources,
         indicators,
       })}\n`, { flag: 'wx' }),
     ]);

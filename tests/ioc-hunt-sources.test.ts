@@ -22,10 +22,10 @@ test('ARTEX hunt hosts are attributed per engine and invalid addresses are dropp
     ],
   }));
   const byEngine = await readHuntHosts(pathToFileURL(file));
-  assert.deepEqual([...byEngine.get('artex-hunt-shodan')!], ['125.77.158.64', '9.9.9.9']);
-  assert.deepEqual([...byEngine.get('artex-hunt-zoomeye')!], ['8.8.8.8']);
-  assert.deepEqual([...byEngine.get('artex-hunt-urlscan')!], ['1.1.1.1']);
-  assert.deepEqual([...byEngine.get('artex-hunt-fofa')!], []);
+  assert.deepEqual([...byEngine.get('shodan')!], ['125.77.158.64', '9.9.9.9']);
+  assert.deepEqual([...byEngine.get('zoomeye')!], ['8.8.8.8']);
+  assert.deepEqual([...byEngine.get('urlscan')!], ['1.1.1.1']);
+  assert.deepEqual([...byEngine.get('fofa')!], []);
   assert.equal([...byEngine.values()].flatMap((hosts) => [...hosts]).includes('4.4.4.4'), false);
 });
 

@@ -1,4 +1,4 @@
-// Daily ARTEX-family discovery. Runs the ARTEX family queries from data/infrastructure.yaml
+// Daily discovery. Runs every query in data/infrastructure.yaml (the same catalogue as /infrastructure/)
 // against each engine that has a key set. Matches are exposed software, not attribution:
 // the output records the query and the hosts it returned, and nothing is published from it.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -19,13 +19,10 @@ const engines: Record<string, { env: string[]; run: (query: string, env: Record<
   Etugen: { env: ['ETUGEN_API_KEY'], run: (q, env, f) => queryEtugenSearch(q, env.ETUGEN_API_KEY!.trim(), f) },
 };
 
-// Families searched by the daily hunt. Matches are exposed software, not attribution.
-export const huntFamilies = new Set(['ARTEX family', 'Agentic offensive framework']);
-
+// Every catalogue row is searched. Matches are exposed software, not attribution.
 export function artexQueries(yamlText: string): HuntQuery[] {
   const rows = parse(yamlText) as { id: string; family?: string; platform: string; query: string; notes?: string }[];
   return rows
-    .filter((row) => huntFamilies.has(row.family ?? ''))
     .map(({ id, platform, query, notes }) => ({ id, platform, query: query.replace(/\s+/g, ' ').trim(), notes }));
 }
 
