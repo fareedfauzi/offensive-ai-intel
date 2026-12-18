@@ -4,10 +4,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
-import { queryEtugenSearch, queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, type HuntHit } from './hunt-engines';
+import { queryEtugenSearch, queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, queryNetlasSearch, queryLeakIXSearch, type HuntHit } from './hunt-engines';
 import { pacedFetcher, type Fetcher } from './services';
 
-export type HuntQuery = { id: string; platform: string; query: string; notes?: string };
+export type HuntQuery = { id: string; platform: string; query: string; notes?: string; enabled?: boolean };
 
 // Platform names in the catalogue map to the engine keys the search adapters use.
 const engines: Record<string, { env: string[]; run: (query: string, env: Record<string, string | undefined>, fetcher: Fetcher) => Promise<HuntHit[]> }> = {
@@ -17,12 +17,16 @@ const engines: Record<string, { env: string[]; run: (query: string, env: Record<
   Censys: { env: ['CENSYS_API_TOKEN'], run: (q, env, f) => queryCensysSearch(q, env.CENSYS_API_TOKEN!.trim(), f, env.CENSYS_ORG_ID?.trim()) },
   urlscan: { env: ['URLSCAN_API_KEY'], run: (q, env, f) => queryUrlscanSearch(q, env.URLSCAN_API_KEY!.trim(), f) },
   Etugen: { env: ['ETUGEN_API_KEY'], run: (q, env, f) => queryEtugenSearch(q, env.ETUGEN_API_KEY!.trim(), f) },
+  Netlas: { env: ['NETLAS_API_KEY'], run: (q, env, f) => queryNetlasSearch(q, env.NETLAS_API_KEY!.trim(), f) },
+  LeakIX: { env: ['LEAKIX_API_KEY'], run: (q, env, f) => queryLeakIXSearch(q, env.LEAKIX_API_KEY!.trim(), f) },
 };
 
 // Every catalogue row is searched. Matches are exposed software, not attribution.
 export function artexQueries(yamlText: string): HuntQuery[] {
-  const rows = parse(yamlText) as { id: string; family?: string; platform: string; query: string; notes?: string }[];
+  const rows = parse(yamlText) as { id: string; family?: string; platform: string; query: string; notes?: string; enabled?: boolean }[];
+  // Rows marked enabled: false are research placeholders: they stay in the catalogue but are not searched.
   return rows
+    .filter(({ enabled }) => enabled !== false)
     .map(({ id, platform, query, notes }) => ({ id, platform, query: query.replace(/\s+/g, ' ').trim(), notes }));
 }
 

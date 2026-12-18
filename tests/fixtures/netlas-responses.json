@@ -1,0 +1,8 @@
+{
+  "items": [
+    { "highlight": {}, "scan_label": "x", "data": { "ip": "192.0.2.10", "port": 3000, "http": { "title": "hexstrike" }, "whois": { "number": ["14618"], "name": "AMAZON-AES", "country": "US" } } },
+    { "highlight": {}, "scan_label": "x", "data": { "ip": "192.0.2.10", "port": 3000, "http": { "title": "hexstrike" }, "whois": { "number": ["14618"], "name": "AMAZON-AES", "country": "US" } } },
+    { "highlight": {}, "scan_label": "x", "data": { "ip": "198.51.100.44", "port": 443, "http": { "title": "AntiFox — Autonomous Pentest Console" }, "whois": { "name": "Example Hosting", "country": "DE" } } },
+    { "highlight": {}, "scan_label": "x", "data": { "ip": "203.0.113.7", "port": 8443, "http": { "title": "PentAGI" } } }
+  ]
+}

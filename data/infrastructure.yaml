@@ -835,3 +835,48 @@
 # TODO (Agentic offensive framework family): no hunt signatures yet.
 # BugTraceAI, AIDA, ARTEX-CC, Daybreak, ObsidianStrike, VulnClaw
 # Add platform queries here once a signature is verified (title, favicon, or page marker).
+
+- id: ai-hexstrike-netlas-title
+  name: HexStrike console title
+  family: Agentic offensive framework
+  tool: hexstrike-ai
+  platform: Netlas
+  reference: https://app.netlas.io/responses/?q=http.title%3A%22hexstrike%22
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: HTTP page metadata
+  query: http.title:"hexstrike"
+  notes: "Validated 2026-12-18: 2 responses, both on port 3000 with the title hexstrike. Low volume; widen only after review."
+- id: ai-antifox-netlas-title
+  name: AntiFox console title (English and Chinese)
+  family: AntiFox
+  tool: antifox
+  platform: Netlas
+  reference: https://app.netlas.io/responses/?q=http.title%3A%22AntiFox%22
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: HTTP page metadata
+  query: http.title:"AntiFox"
+  notes: "Validated 2026-12-18: about 54 responses, titles 'AntiFox — Autonomous Pentest Console' and 'AntiFox — 自主渗透测试控制台'. Some hits are on CDN edge addresses (Cloudflare), so treat the IP as the front, not the origin."
+- id: ai-redamon-netlas-title
+  name: RedAmon console title
+  family: Agentic offensive framework
+  tool: redamon
+  platform: Netlas
+  reference: https://app.netlas.io/responses/?q=http.title%3A%22RedAmon%22
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: HTTP page metadata
+  query: http.title:"RedAmon"
+  notes: "Validated 2026-12-18: 6 responses, title RedAmon on ports 443 and 3000. Small set; a single word, so review each hit."
+- id: ai-pentagi-netlas-title
+  name: PentAGI console title
+  family: Agentic offensive framework
+  tool: pentagi
+  platform: Netlas
+  reference: https://app.netlas.io/responses/?q=http.title%3A%22PentAGI%22
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: HTTP page metadata
+  query: http.title:"PentAGI"
+  notes: "Validated 2026-12-18: about 123 responses, title PentAGI, mostly on 8443 and 8444. Confirm the title against a page before counting a host."

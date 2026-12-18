@@ -1,0 +1,8 @@
+[
+  { "event_type": "service", "event_source": "HttpPlugin", "ip": "192.0.2.20", "host": "console.example", "port": "443", "protocol": "https",
+    "http": { "title": "RedAmon", "status": 200 }, "network": { "organization_name": "Example Cloud", "asn": 64500 }, "geoip": { "country_iso_code": "NL" } },
+  { "event_type": "service", "event_source": "HttpPlugin", "ip": "192.0.2.20", "host": "console.example", "port": "443", "protocol": "https",
+    "http": { "title": "RedAmon" }, "network": { "organization_name": "Example Cloud" }, "geoip": { "country_iso_code": "NL" } },
+  { "event_type": "leak", "event_source": "DotDsStoreOpenPlugin", "ip": "198.51.100.90", "port": "80", "leak": { "stage": "open", "dataset": { "files": 7 } },
+    "summary": "SHOULD-NOT-BE-INGESTED", "network": { "organization_name": "Leaky Host" } }
+]
