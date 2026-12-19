@@ -145,6 +145,15 @@ const filters = [
   .ioc-section-footer { margin-top: .7rem; }
   .ioc-section-footer div { display: flex; gap: .4rem; }
   .ioc-geo-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem, 23%); gap: .4rem 1rem; align-items: start; }
+  /* Red hit scale for the IOC map only; the dashboard keeps the teal scale. Global because the SVG comes from InfrastructureMap. */
+  :global(.ioc-geo .exposure-map [data-level="1"]) { --map-fill: #7f1d1d; }
+  :global(.ioc-geo .exposure-map [data-level="2"]) { --map-fill: #b91c1c; }
+  :global(.ioc-geo .exposure-map [data-level="3"]) { --map-fill: #ef4444; }
+  :global(.ioc-geo .exposure-map [data-level="4"]) { --map-fill: #fca5a5; }
+  :global(.ioc-geo .exposure-legend [data-level="1"]) { --map-fill: #7f1d1d; }
+  :global(.ioc-geo .exposure-legend [data-level="2"]) { --map-fill: #b91c1c; }
+  :global(.ioc-geo .exposure-legend [data-level="3"]) { --map-fill: #ef4444; }
+  :global(.ioc-geo .exposure-legend [data-level="4"]) { --map-fill: #fca5a5; }
   .ioc-geo-rank h3 { font-size: .9rem; margin: .2rem 0 .3rem; }
   .ioc-frameworks { margin-top: 1rem; }
   .ioc-frameworks h3 { font-size: .9rem; margin: 0 0 .4rem; color: var(--heading); }
