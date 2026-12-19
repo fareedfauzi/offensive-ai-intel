@@ -1,0 +1,100 @@
+# VirusTotal Intelligence queries (GET /api/v3/intelligence/search). Each query carries its framework label directly,
+# so a hit can be attributed to a framework without a catalogue row. A match means the host's URL or page title
+# exposes that framework's console or fingerprint. It is not attribution and not a maliciousness verdict.
+# Requires a VirusTotal premium subscription with Intelligence search. Set VT_API_KEY to run it.
+- id: vt-artex
+  framework: ARTEX
+  aliases: [ARTEX]
+  provider: VirusTotal
+  query: 'entity:url title:"ARTEX"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (14,456 URL hits at probe time)
+  enabled: true
+  known_false_positives: pages with the word ARTEX in an unrelated title
+  last_validated: '2026-12-19'
+- id: vt-cyberstrikeai
+  framework: CyberStrikeAI
+  aliases: [CyberStrikeAI, CSAI]
+  provider: VirusTotal
+  query: 'entity:url title:"CyberStrikeAI"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (2,388 URL hits at probe time)
+  enabled: true
+  known_false_positives: none observed in sample
+  last_validated: '2026-12-19'
+- id: vt-pentagi
+  framework: PentAGI
+  aliases: [PentAGI]
+  provider: VirusTotal
+  query: 'entity:url title:"PentAGI"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (384 URL hits at probe time)
+  enabled: true
+  known_false_positives: none observed in sample
+  last_validated: '2026-12-19'
+- id: vt-redamon
+  framework: RedAmon
+  aliases: [RedAmon]
+  provider: VirusTotal
+  query: 'entity:url title:"RedAmon"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (134 URL hits at probe time)
+  enabled: true
+  known_false_positives: none observed in sample
+  last_validated: '2026-12-19'
+- id: vt-autocve
+  framework: AutoCVE
+  aliases: [AutoCVE]
+  provider: VirusTotal
+  query: 'entity:url title:"AutoCVE"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (258 URL hits at probe time); sample includes the project's GitHub page, filtered out as a domain
+  enabled: true
+  known_false_positives: GitHub project pages (domains, not IPs)
+  last_validated: '2026-12-19'
+- id: vt-obsidianstrike
+  framework: ObsidianStrike
+  aliases: [ObsidianStrike]
+  provider: VirusTotal
+  query: 'entity:url title:"ObsidianStrike"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: low
+  validation_status: validated 2026-12-19 (2 URL hits at probe time, low volume)
+  enabled: true
+  known_false_positives: none observed (too few hits to judge)
+  last_validated: '2026-12-19'
+- id: vt-vulnclaw
+  framework: VulnClaw
+  aliases: [VulnClaw]
+  provider: VirusTotal
+  query: 'entity:url title:"VulnClaw"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: medium
+  validation_status: validated 2026-12-19 (59 URL hits at probe time)
+  enabled: true
+  known_false_positives: none observed in sample
+  last_validated: '2026-12-19'
+- id: vt-antifox
+  framework: AntiFox
+  aliases: [antifox]
+  provider: VirusTotal
+  query: 'entity:url title:"antifox"'
+  fingerprint_category: page title
+  evidence_source: VirusTotal URL report (title, URL, final URL)
+  confidence: high
+  validation_status: validated 2026-12-19 (7,734 URL hits at probe time); sample shows the AntiFox console and its C2 finding pages
+  enabled: true
+  known_false_positives: none observed in sample; a title match adds AntiFox and does not remove ARTEX
+  last_validated: '2026-12-19'

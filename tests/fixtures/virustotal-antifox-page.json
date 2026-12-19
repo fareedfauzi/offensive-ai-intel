@@ -1,0 +1,14 @@
+{
+  "data": [
+    {"type": "url", "attributes": {"url": "http://43.110.148.82/", "last_final_url": "https://43.110.148.82/"}},
+    {"type": "url", "attributes": {"url": "https://47.85.225.149/", "last_final_url": "https://47.85.225.149/"}},
+    {"type": "url", "attributes": {"url": "http://101.33.120.76/", "last_final_url": "http://101.33.120.76/"}},
+    {"type": "url", "attributes": {"url": "https://c2.fe80.network/finding/a", "last_final_url": "https://c2.fe80.network/finding/a"}},
+    {"type": "url", "attributes": {"url": "https://8.221.98.11:443/c2", "last_final_url": "https://8.221.98.11:443/c2"}},
+    {"type": "url", "attributes": {"url": "https://8.216.65.244:443/c2", "last_final_url": "https://10.0.0.7/x"}},
+    {"type": "url", "attributes": {"url": "https://8.211.211.106:443/c2", "last_final_url": "https://8.211.211.106:443/c2"}},
+    {"type": "url", "attributes": {"url": "https://43.110.148.82/dup", "last_final_url": "https://43.110.148.82/dup"}}
+  ],
+  "meta": {"cursor": "next-cursor", "total_hits": 7734, "estimated_total_hits": true, "days_back": 365},
+  "links": {"self": "x", "next": "x"}
+}

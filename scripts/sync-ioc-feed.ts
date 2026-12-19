@@ -15,6 +15,7 @@ const maxBytes = 5 * 1024 * 1024;
 const asnMaxBytes = 20 * 1024 * 1024;
 const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
 const huntFile = new URL('../data/external-intelligence/artex-hunt.json', import.meta.url);
+const virusTotalQueriesFile = new URL('../data/virustotal-queries.yaml', import.meta.url);
 const infrastructureFile = new URL('../data/infrastructure.yaml', import.meta.url);
 const toolsFile = new URL('../data/tools.yaml', import.meta.url);
 const offensiveAgencyLookup = 'https://www.offensive.agency/api/v1/lookup';
@@ -43,6 +44,7 @@ const huntSources = [
   { id: 'urlscan', name: 'urlscan API', platform: 'urlscan', url: 'https://urlscan.io/' },
   { id: 'etugen', name: 'Etugen API', platform: 'Etugen', url: 'https://app.etugen.io/' },
   { id: 'netlas', name: 'Netlas API', platform: 'Netlas', url: 'https://app.netlas.io/' },
+  { id: 'virustotal', name: 'VirusTotal Intelligence', platform: 'VirusTotal', url: 'https://www.virustotal.com/' },
 ] as const;
 
 const sources = [
@@ -168,13 +170,16 @@ async function loadToolNames() {
 }
 
 // Hunt query id -> framework name. A row without a registered tool is labelled only when its family names a framework.
-export async function loadQueryFrameworks(toolNames: Map<string, string>, file: URL = infrastructureFile) {
+export async function loadQueryFrameworks(toolNames: Map<string, string>, file: URL = infrastructureFile, vtFile: URL = virusTotalQueriesFile) {
   const rows = parseYaml(await readFile(file, 'utf8')) as { id: string; tool?: string; family?: string }[];
   const byQuery = new Map<string, string>();
   for (const row of rows) {
     const name = row.tool ? toolNames.get(row.tool) ?? row.tool : row.family && row.family !== genericFamily ? row.family : undefined;
     if (name) byQuery.set(row.id, name);
   }
+  // VirusTotal queries name their framework directly; a disabled query is not in the hunt output, so no mapping is needed.
+  const vt = parseYaml(await readFile(vtFile, 'utf8')) as { id: string; framework: string }[];
+  for (const row of vt) byQuery.set(row.id, row.framework);
   return byQuery;
 }
 

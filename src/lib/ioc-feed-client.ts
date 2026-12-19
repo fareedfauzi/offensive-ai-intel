@@ -85,7 +85,7 @@ async function start(root: HTMLElement) {
       const rows = matching();
       if (!rows.length) return;
       const header = ['indicator', 'asn', 'as_name', 'country_code', 'country', 'sources', 'matched_frameworks'];
-      const credit = '# Matched frameworks: a match shows the host exposes that framework, not attribution. Data by ONYPHE (https://www.onyphe.io), published by offensive.agency (https://www.offensive.agency/). Free to use, please credit both.';
+      const credit = '# Matched frameworks: a match shows the host exposes that framework, not attribution. Data by ONYPHE (https://www.onyphe.io), published by offensive.agency (https://www.offensive.agency/). Free to use, please credit both. Framework matches from VirusTotal Intelligence (https://www.virustotal.com/) are IPs from URL reports only.';
       const lines = [credit, header.join(','), ...rows.map((record) => [
         record.indicator,
         record.asn ? `AS${record.asn}` : '',

@@ -21,6 +21,7 @@
   --provider-etugen: #ff7fb8;
   --provider-fofa: #6fb7ff;
   --provider-netlas: #7fd6c4;
+  --provider-virustotal: #5fa8ff;
   --provider-zoomeye: #9fb4ff;
 }
 :root[data-theme="light"] {
@@ -36,6 +37,7 @@
   --provider-etugen: #b02a6b;
   --provider-fofa: #1f5fa8;
   --provider-netlas: #17735f;
+  --provider-virustotal: #1f5fbf;
   --provider-zoomeye: #3556c4;
 }
 main:has(.catalog-section) .page-heading { padding: 1.25rem 1.5rem; margin-bottom: 1.15rem; }
@@ -85,6 +87,7 @@ main:has(.catalog-section) .page-heading p { margin-top: .4rem; max-width: 75ch;
 #hunt-etugen { --ink: var(--provider-etugen); }
 #hunt-fofa { --ink: var(--provider-fofa); }
 #hunt-netlas { --ink: var(--provider-netlas); }
+#hunt-virustotal { --ink: var(--provider-virustotal); }
 #hunt-zoomeye { --ink: var(--provider-zoomeye); }
 .provider-head { display: flex; gap: .65rem; align-items: flex-start; }
 .provider-head > div { flex: 1; min-width: 0; }

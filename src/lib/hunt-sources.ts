@@ -9,6 +9,7 @@ export const huntApis = [
   { platform: 'FOFA', name: 'FOFA API', url: 'https://en.fofa.info/' },
   { platform: 'Netlas', name: 'Netlas API', url: 'https://app.netlas.io/' },
   { platform: 'ZoomEye', name: 'ZoomEye API', url: 'https://www.zoomeye.org/' },
+  { platform: 'VirusTotal', name: 'VirusTotal Intelligence', url: 'https://www.virustotal.com/' },
 ] as const;
 
 export type HuntStatus = 'collected' | 'no_matches' | 'awaiting';

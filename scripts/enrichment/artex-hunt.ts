@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 import { queryEtugenSearch, queryFofaSearch, queryShodanSearch, queryZoomEyeSearch, queryCensysSearch, queryUrlscanSearch, queryNetlasSearch, type HuntHit } from './hunt-engines';
 import { pacedFetcher, type Fetcher } from './services';
+import { runVirusTotalHunt, virusTotalOptionsFromEnv, virusTotalQueries, type VtResult, type VtStatus } from './virustotal-hunt';
 
 export type HuntQuery = { id: string; platform: string; query: string; notes?: string; enabled?: boolean };
 
@@ -62,18 +63,66 @@ export async function runArtexHunt(queries: HuntQuery[], env: Record<string, str
   return settled.flat().sort((a, b) => a.index - b.index).map(({ result }) => result);
 }
 
-export async function main() {
+const huntFile = new URL('../../data/external-intelligence/artex-hunt.json', import.meta.url);
+type PreviousHunt = { hits?: { queryId?: string; platform?: string; ip?: string }[]; virustotal?: { lastSuccess?: string } };
+
+async function readPreviousHunt(): Promise<PreviousHunt> {
+  try {
+    return JSON.parse(await readFile(huntFile, 'utf8')) as PreviousHunt;
+  } catch {
+    return {};
+  }
+}
+
+export async function main(argv = process.argv.slice(2)) {
+  const dryRun = argv.includes('--dry-run');
   const yaml = await readFile(new URL('../../data/infrastructure.yaml', import.meta.url), 'utf8');
   const queries = artexQueries(yaml);
-  const results = await runArtexHunt(queries, process.env, pacedFetcher((url, init) => fetch(url, init)), (m) => console.log(`artex-hunt: ${m}`));
-  const hosts = new Set(results.flatMap((result) => result.hits.map((hit) => `${result.platform}:${hit.ip}`)));
-  await writeFile(new URL('../../data/external-intelligence/artex-hunt.json', import.meta.url), `${JSON.stringify({
-    checkedAt: new Date().toISOString(),
-    queries: queries.length,
-    engines: results.map(({ id, platform, hits }) => ({ id, platform, hits: hits.length })),
-    hits: results.flatMap(({ id, platform, hits }) => hits.map((hit) => ({ queryId: id, platform, ...hit }))),
-  }, null, 2)}\n`);
-  console.log(`artex-hunt: ${queries.length} queries, ${hosts.size} unique hosts`);
+  const log = (m: string) => console.log(`artex-hunt: ${m}`);
+  const results = await runArtexHunt(queries, process.env, pacedFetcher((url, init) => fetch(url, init)), log);
+
+  // VirusTotal runs in its own loop: cursor paging and budgets do not fit the one-page engines above.
+  const vtQueries = virusTotalQueries(await readFile(new URL('../../data/virustotal-queries.yaml', import.meta.url), 'utf8'));
+  const vt = await runVirusTotalHunt(vtQueries, process.env, pacedFetcher((url, init) => fetch(url, init), { minIntervalMs: 0 }), (m) => log(m), virusTotalOptionsFromEnv(process.env));
+  const previous = await readPreviousHunt();
+  const checkedAt = new Date().toISOString();
+  // A query that failed without any result keeps its last hits, marked stale. A missing key drops them.
+  const vtHits: { queryId: string; platform: string; ip: string; stale?: true }[] = [];
+  const vtQueryMeta: { id: string; ips: number; totalHits?: number; complete: boolean; reason?: string; stale: boolean }[] = [];
+  for (const item of vtQueries) {
+    const result: VtResult | undefined = vt.results.find(({ id }) => id === item.id);
+    const failed = vt.status !== 'skipped' && (!result || Boolean(result.error));
+    const ips = failed
+      ? [...new Set((previous.hits ?? []).filter((hit) => hit.platform === 'VirusTotal' && hit.queryId === item.id && hit.ip).map((hit) => hit.ip!))]
+      : result?.ips ?? [];
+    if (vt.status !== 'skipped') {
+      for (const ip of ips) vtHits.push({ queryId: item.id, platform: 'VirusTotal', ip, ...(failed ? { stale: true as const } : {}) });
+      vtQueryMeta.push({ id: item.id, ips: ips.length, totalHits: result?.totalHits, complete: Boolean(result && result.complete && !failed), reason: failed ? (result?.reason ?? 'not reached in this run') : result?.reason, stale: failed });
+    }
+  }
+  const vtStatus: VtStatus = vt.status;
+  const vtLastSuccess = vtStatus === 'ok' ? checkedAt : previous.virustotal?.lastSuccess;
+
+  const hits = results.flatMap(({ id, platform, hits }) => hits.map((hit) => ({ queryId: id, platform, ...hit })));
+  const allHits = [...hits, ...vtHits];
+  const hosts = new Set(allHits.map((hit) => `${hit.platform}:${hit.ip}`));
+  const output = {
+    checkedAt,
+    queries: queries.length + vtQueries.length,
+    engines: [
+      ...results.map(({ id, platform, hits }) => ({ id, platform, hits: hits.length })),
+      ...vtQueryMeta.map(({ id, ips }) => ({ id, platform: 'VirusTotal', hits: ips })),
+    ],
+    hits: allHits,
+    virustotal: { status: vtStatus, lastSuccess: vtLastSuccess, requests: vt.requests, queries: vtQueryMeta },
+  };
+  if (dryRun) {
+    console.log(`artex-hunt: dry run, not writing ${queries.length + vtQueries.length} queries, ${hosts.size} unique hosts`);
+    return output;
+  }
+  await writeFile(huntFile, `${JSON.stringify(output, null, 2)}\n`);
+  console.log(`artex-hunt: ${queries.length + vtQueries.length} queries, ${hosts.size} unique hosts (VirusTotal ${vtStatus})`);
+  return output;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

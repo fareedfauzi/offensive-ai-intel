@@ -45,15 +45,6 @@ jobs:
       - run: npm test
       - name: Collect and validate feed summaries
         run: npm run sync:infrastructure -- --require-success
-      - name: Refresh combined IOC feed
-        env:
-          SHODAN_API_KEY: ${{ secrets.SHODAN_API_KEY }}
-          FOFA_API_KEY: ${{ secrets.FOFA_API_KEY }}
-          ZOOMEYE_API_KEY: ${{ secrets.ZOOMEYE_API_KEY }}
-          CENSYS_API_TOKEN: ${{ secrets.CENSYS_API_TOKEN }}
-          CENSYS_ORG_ID: ${{ secrets.CENSYS_ORG_ID }}
-          IOC_ENRICH_LIMIT: ${{ vars.IOC_ENRICH_LIMIT }}
-        run: npm run sync:iocs
       - name: Hunt ARTEX family infrastructure
         env:
           SHODAN_API_KEY: ${{ secrets.SHODAN_API_KEY }}
@@ -64,7 +55,17 @@ jobs:
           URLSCAN_API_KEY: ${{ secrets.URLSCAN_API_KEY }}
           ETUGEN_API_KEY: ${{ secrets.ETUGEN_API_KEY }}
           NETLAS_API_KEY: ${{ secrets.NETLAS_API_KEY }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: npm run hunt:artex
+      - name: Refresh combined IOC feed
+        env:
+          SHODAN_API_KEY: ${{ secrets.SHODAN_API_KEY }}
+          FOFA_API_KEY: ${{ secrets.FOFA_API_KEY }}
+          ZOOMEYE_API_KEY: ${{ secrets.ZOOMEYE_API_KEY }}
+          CENSYS_API_TOKEN: ${{ secrets.CENSYS_API_TOKEN }}
+          CENSYS_ORG_ID: ${{ secrets.CENSYS_ORG_ID }}
+          IOC_ENRICH_LIMIT: ${{ vars.IOC_ENRICH_LIMIT }}
+        run: npm run sync:iocs
       - name: Verify static output before committing
         run: npm run build
       - name: Save validated feed data
