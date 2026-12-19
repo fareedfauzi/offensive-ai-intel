@@ -11,10 +11,17 @@ export function directoryCategoryRoute(category: string) {
   return `${directoryRoute}${category}/`;
 }
 
+// Primary navigation, in analyst workflow order: overview, then research and actors, then indicators, hunting and detections, then feeds and references.
 export const navigation = [
-  ['Dashboard', '', 'chart'], ['Articles', articlesRoute, 'article'], ['KB', knowledgeRoute, 'book'], ['Infra hunt', 'infrastructure/', 'binoculars'],
-  ['Feeds', 'feeds/', 'link'], ['Directory', directoryRoute, 'grid'], ['Adversaries', adversariesRoute, 'actor'], ['TH & DE', 'detections/', 'shield'],
+  ['Dashboard', '', 'chart'],
+  ['Research', articlesRoute, 'article'],
+  ['Adversaries', adversariesRoute, 'actor'],
   // Absolute URL: the IOC feed is served from the public GitHub Pages address, not this site's base path.
-  ['IOC', 'https://fareedfauzi.github.io/offensive-ai-intel/detections/ioc/', 'globe'],
-  ['TLDR', 'key-takeaways/', 'book'],
+  ['Indicators', 'https://fareedfauzi.github.io/offensive-ai-intel/detections/ioc/', 'globe'],
+  ['Infra Hunt', 'infrastructure/', 'binoculars'],
+  ['Detections', 'detections/', 'shield'],
+  ['Feeds', 'feeds/', 'link'],
+  ['KB', knowledgeRoute, 'book'],
+  ['Insights', 'key-takeaways/', 'book'],
+  ['Directory', directoryRoute, 'grid'],
 ] as const;
