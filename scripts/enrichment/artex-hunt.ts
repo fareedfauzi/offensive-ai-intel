@@ -25,8 +25,9 @@ const engines: Record<string, { env: string[]; run: (query: string, env: Record<
 export function artexQueries(yamlText: string): HuntQuery[] {
   const rows = parse(yamlText) as { id: string; family?: string; platform: string; query: string; notes?: string; enabled?: boolean }[];
   // Rows marked enabled: false are research placeholders: they stay in the catalogue but are not searched.
+  // VirusTotal rows are catalogue entries only: the VT hunt runs them from data/virustotal-queries.yaml, not here.
   return rows
-    .filter(({ enabled }) => enabled !== false)
+    .filter(({ enabled, platform }) => enabled !== false && platform !== 'VirusTotal')
     .map(({ id, platform, query, notes }) => ({ id, platform, query: query.replace(/\s+/g, ' ').trim(), notes }));
 }
 
