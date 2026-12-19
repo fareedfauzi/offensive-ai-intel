@@ -149,10 +149,11 @@ const filters = [
   .ioc-frameworks { margin-top: 1rem; }
   .ioc-frameworks h3 { font-size: .9rem; margin: 0 0 .4rem; color: var(--heading); }
   .ioc-frameworks-chart { height: 260px; }
-  .ioc-table td.ioc-country { white-space: nowrap; }
-  .ioc-table td.ioc-country :global(.country-flag) { display: inline-block; flex: 0 0 auto; width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
-  .ioc-table td.ioc-country :global(.ioc-country-inner) { display: flex; align-items: center; gap: .55rem; }
-  .ioc-table td.ioc-country span { white-space: normal; }
+  /* Rows are built by the client script, so these must be global: scoped selectors miss the runtime cells. */
+  :global(.ioc-table td.ioc-country) { white-space: nowrap; }
+  :global(.ioc-table td.ioc-country .country-flag) { display: inline-block; flex: 0 0 auto; width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+  :global(.ioc-table td.ioc-country .ioc-country-inner) { display: flex; align-items: center; gap: .55rem; }
+  :global(.ioc-table td.ioc-country .ioc-country-inner > span) { white-space: normal; }
   .ioc-geo-rank ol { padding-inline-start: 1.35rem; margin: 0; }
   .ioc-geo-rank li { margin-block: .36rem; }
   .ioc-geo-rank li strong { float: inline-end; color: var(--heading); }
