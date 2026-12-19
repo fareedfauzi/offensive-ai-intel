@@ -24,6 +24,8 @@ const huntSources = [
   { id: 'censys', name: 'Censys API', platform: 'Censys', url: 'https://search.censys.io/' },
   { id: 'urlscan', name: 'urlscan API', platform: 'urlscan', url: 'https://urlscan.io/' },
   { id: 'etugen', name: 'Etugen API', platform: 'Etugen', url: 'https://app.etugen.io/' },
+  { id: 'netlas', name: 'Netlas API', platform: 'Netlas', url: 'https://app.netlas.io/' },
+  { id: 'leakix', name: 'LeakIX API', platform: 'LeakIX', url: 'https://leakix.net/' },
 ] as const;
 
 const sources = [

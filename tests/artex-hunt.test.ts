@@ -11,9 +11,9 @@ const yaml = readFileSync(new URL('../data/infrastructure.yaml', import.meta.url
 
 test('the ARTEX family queries are read from the infrastructure catalogue', () => {
   const queries = artexQueries(yaml);
-  assert.equal(queries.length, 77);
+  assert.equal(queries.length, 78);
   assert.ok(queries.every((q) => q.platform && q.query && !/\n/.test(q.query)));
-  assert.deepEqual([...new Set(queries.map((q) => q.platform))].sort(), ['Censys', 'Etugen', 'FOFA', 'Netlas', 'Shodan', 'ZoomEye', 'urlscan']);
+  assert.deepEqual([...new Set(queries.map((q) => q.platform))].sort(), ['Censys', 'Etugen', 'FOFA', 'LeakIX', 'Netlas', 'Shodan', 'ZoomEye', 'urlscan']);
 });
 
 test('engine adapters map each response to distinct IP and port hits', async () => {

@@ -880,3 +880,14 @@
   signal: HTTP page metadata
   query: http.title:"PentAGI"
   notes: "Validated 2026-12-18: about 123 responses, title PentAGI, mostly on 8443 and 8444. Confirm the title against a page before counting a host."
+- id: ai-artex-leakix-title
+  name: ARTEX page title (LeakIX service scope)
+  family: Agentic offensive framework
+  tool: artex
+  platform: LeakIX
+  reference: https://leakix.net/search?q=http.title%3A%22artex%22&scope=service
+  last_verified: 2026-12-18
+  scope: exposed software
+  signal: HTTP page metadata
+  query: http.title:"artex"
+  notes: "Validated 2026-12-18 with the LeakIX API (scope=service, first page): 40 service records. Several are real ARTEX-looking consoles (artex.* hostnames), but others are unrelated hosts (a Tailscale desktop name, Cloudflare edge IPs). Treat each hit as exposed software until its page is confirmed."
