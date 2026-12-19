@@ -153,3 +153,67 @@
   description: Oasis Security reported attacks against government and academic institutions.
   articles:
   - oasis-security-05-28-hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
+
+- id: agentzero
+  name: Agent Zero
+  category: General-purpose agent
+  access: '-'
+  url: https://github.com/agent0ai/agent-zero
+  description: Open-source agent framework that runs in its own Linux workspace.
+  articles: []
+
+- id: xalgorix
+  name: Xalgorix
+  category: Agentic pentesting framework
+  access: '-'
+  url: https://github.com/xalgorix/xalgorix
+  description: Open-source autonomous AI penetration testing agent for web apps and APIs.
+  articles: []
+
+- id: decepticon
+  name: Decepticon
+  category: Agentic pentesting framework
+  access: '-'
+  url: https://github.com/BitterSecurity/Decepticon
+  description: Open-source multi-agent framework for authorized red team operations.
+  articles: []
+
+- id: cyberstrike
+  name: CyberStrike
+  category: Agentic pentesting framework
+  access: '-'
+  url: https://github.com/CyberStrikeus/CyberStrike
+  description: Open-source AI pentesting harness. Distinct project from CyberStrikeAI (id cyberstrikeai).
+  articles: []
+
+- id: redcell
+  name: REDCELL
+  category: Agentic pentesting framework
+  access: '-'
+  url: https://github.com/martian56/redcell
+  description: AI red-team platform in which LLM agents run a penetration test inside a Kali container.
+  articles: []
+
+- id: autocve
+  name: AutoCVE
+  category: Agentic code audit
+  access: '-'
+  url: https://github.com/larlarua/AutoCVE
+  description: Agent-driven platform for source-code auditing, vulnerability verification and CVE report drafting.
+  articles: []
+
+- id: cyber-harness
+  name: Cyber Harness
+  category: Agentic pentesting framework
+  access: '-'
+  url: https://github.com/chainreactors/cyber-harness
+  description: General-purpose agent harness for cyber workflows, distributed as a single binary.
+  articles: []
+
+- id: deepaudit
+  name: DeepAudit
+  category: Agentic code audit
+  access: '-'
+  url: https://github.com/lintsinghua/DeepAudit
+  description: Open-source multi-agent code security auditing platform with sandboxed PoC verification.
+  articles: []
