@@ -130,11 +130,14 @@ async function start(root: HTMLElement) {
         const country = document.createElement('td');
         country.className = 'ioc-country';
         if (record.country) {
-          country.append(flagImage(record.country));
+          const inner = document.createElement('span');
+          inner.className = 'ioc-country-inner';
+          inner.append(flagImage(record.country));
           const label = document.createElement('span');
           label.textContent = countryLabel(record.country);
           label.title = `${countryLabel(record.country)} (${record.country})`;
-          country.append(label);
+          inner.append(label);
+          country.append(inner);
         } else {
           country.textContent = '–';
         }

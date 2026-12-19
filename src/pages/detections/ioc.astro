@@ -150,7 +150,8 @@ const filters = [
   .ioc-frameworks h3 { font-size: .9rem; margin: 0 0 .4rem; color: var(--heading); }
   .ioc-frameworks-chart { height: 260px; }
   .ioc-table td.ioc-country { white-space: nowrap; }
-  .ioc-table td.ioc-country :global(.country-flag) { display: inline-block; width: 20px; height: 15px; margin-inline-end: .45rem; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+  .ioc-table td.ioc-country :global(.country-flag) { display: inline-block; flex: 0 0 auto; width: 20px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+  .ioc-table td.ioc-country :global(.ioc-country-inner) { display: flex; align-items: center; gap: .55rem; }
   .ioc-table td.ioc-country span { white-space: normal; }
   .ioc-geo-rank ol { padding-inline-start: 1.35rem; margin: 0; }
   .ioc-geo-rank li { margin-block: .36rem; }
