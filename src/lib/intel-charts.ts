@@ -17,6 +17,7 @@ export type IntelPayload = {
   asns?: Rank[];
   c2?: { frameworks: { id: string; name: string }[]; rows: { name: string; hosts: number; cells: number[] }[] };
   clusters?: { name: string; framework: string; hosts: number; firstSeen?: string }[];
+  iocFrameworks?: Rank[];
   frameworkShare?: Rank[];
   hostRows?: { id: string; name: string; count: number; scope: string }[];
   coverage?: { id: string; name: string; rows: { id: string; name: string; count: number; scope: string }[] }[];
@@ -102,6 +103,17 @@ function option(kind: string, data: IntelPayload, form?: FormData, width = 0): E
           textGap: 10, textStyle: { color: text, fontSize: 11 }, inRange: { color: ['#2b3a63', '#8e72ed', '#27ab9d'] } },
         series: [{ type: 'heatmap', data: values, label: { show: true, color: '#fff', fontSize: 11 },
           itemStyle: { borderColor: panel, borderWidth: 2, borderRadius: 3 } }],
+      };
+    }
+    case 'ioc-frameworks': {
+      const rows = data.iocFrameworks ?? [];
+      if (!rows.length) return 'No framework matches in the daily feed';
+      return {
+        tooltip: { ...tooltip, trigger: 'item', formatter: '{b}\n{c} IPs' },
+        series: [{ type: 'treemap', roam: false, nodeClick: false, breadcrumb: { show: false }, top: 4, left: 4, right: 4, bottom: 4,
+          label: { show: true, color: '#fff', fontSize: 12, lineHeight: 15, overflow: 'truncate', formatter: '{b}\n{c}' },
+          itemStyle: { borderColor: panel, borderWidth: 2, gapWidth: 2 },
+          data: rows.map(({ label, count }, index) => ({ name: label, value: count, itemStyle: { color: palette[index % palette.length] } })) }],
       };
     }
     case 'clusters': {

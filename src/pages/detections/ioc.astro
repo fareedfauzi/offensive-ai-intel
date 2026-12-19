@@ -18,6 +18,12 @@ const feedCountries = new Map<string, number>();
 for (const { country } of feed.indicators) if (country) feedCountries.set(country, (feedCountries.get(country) ?? 0) + 1);
 const geoRanking = [...feedCountries].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
 const geoIps = [...feedCountries.values()].reduce((sum, count) => sum + count, 0);
+// Unique IPs per matched framework (a host can match several), same treemap as the dashboard's tool chart.
+const feedFrameworks = new Map<string, number>();
+for (const { frameworks } of feed.indicators) for (const name of frameworks ?? []) feedFrameworks.set(name, (feedFrameworks.get(name) ?? 0) + 1);
+const iocChartJson = JSON.stringify({
+  iocFrameworks: [...feedFrameworks].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([label, count]) => ({ label, count })),
+});
 const filters = [
   { key: 'type', label: 'Indicator type', options: [...new Set(rows.map(({ type }) => type))].map((type): [string, string] => [type, iocTypes[type]]) },
   { key: 'campaign', label: 'Campaign', options: options(rows.map(({ campaign }) => campaign ?? '').filter(Boolean)) },
@@ -38,8 +44,13 @@ const filters = [
         <ol data-ioc-country-ranking>{geoRanking.map(([code, count]) => <li><span>{countryName(code)}</span><strong>{count.toLocaleString('en')}</strong></li>)}</ol>
       </div>
     </div> : <p class="ioc-note">No country data in the daily feed yet.</p>}
+    {feedFrameworks.size ? <div class="ioc-frameworks">
+      <h3>Indicators by framework</h3>
+      <div class="infra-chart ioc-frameworks-chart" data-intel-chart="ioc-frameworks" role="img" aria-label="Treemap of daily feed IPs by matched framework"></div>
+      <script is:inline type="application/json" id="ioc-intel-data" set:html={iocChartJson}></script>
+    </div> : null}
   </section>
-  <section class="ioc-section" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} aria-labelledby="daily-feed-title">
+  <section class="ioc-section" data-daily-ioc-feed data-endpoint={path('detections/ioc/feed.json')} data-flag-base={path('flags/')} aria-labelledby="daily-feed-title">
     <div class="ioc-section-heading">
       <h2 id="daily-feed-title">Daily aggregated IP feed</h2>
       <p>Updated <time data-feed-updated>loading…</time></p>
@@ -54,7 +65,7 @@ const filters = [
     <div class="ioc-table-frame">
       <table class="ioc-table ioc-table-feed">
         <caption class="sr-only">Daily aggregated IP indicators</caption>
-        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Country</th><th scope="col">Source</th><th scope="col">Matched frameworks</th></tr></thead>
+        <thead><tr><th scope="col">IOC</th><th scope="col">ASN</th><th scope="col">ASN name</th><th scope="col">Country</th><th scope="col">Source</th><th scope="col">Framework</th></tr></thead>
         <tbody data-feed-body></tbody>
       </table>
     </div>
@@ -81,7 +92,7 @@ const filters = [
           <thead>
             <tr>
               <th scope="col">IOC</th>
-              <th scope="col">ASN number</th>
+              <th scope="col">ASN</th>
               <th scope="col">ASN name</th>
               <th scope="col">Source</th>
             </tr>
@@ -114,6 +125,8 @@ const filters = [
 <script>
   import '../../lib/ioc-feed-client';
   import '../../lib/curated-ioc-pager';
+  import { lazyIntelCharts } from '../../lib/intel-charts';
+  lazyIntelCharts(document, 'ioc-intel-data');
 </script>
 <style>
   .ioc-text-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: .65rem; }
@@ -133,6 +146,12 @@ const filters = [
   .ioc-section-footer div { display: flex; gap: .4rem; }
   .ioc-geo-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(11rem, 23%); gap: .4rem 1rem; align-items: start; }
   .ioc-geo-rank h3 { font-size: .9rem; margin: .2rem 0 .3rem; }
+  .ioc-frameworks { margin-top: 1rem; }
+  .ioc-frameworks h3 { font-size: .9rem; margin: 0 0 .4rem; color: var(--heading); }
+  .ioc-frameworks-chart { height: 260px; }
+  .ioc-table td.ioc-country { white-space: nowrap; }
+  .ioc-table td.ioc-country :global(.country-flag) { display: inline-block; width: 20px; height: 15px; margin-inline-end: .45rem; vertical-align: -2px; border-radius: 2px; box-shadow: 0 0 0 1px var(--border); }
+  .ioc-table td.ioc-country span { white-space: normal; }
   .ioc-geo-rank ol { padding-inline-start: 1.35rem; margin: 0; }
   .ioc-geo-rank li { margin-block: .36rem; }
   .ioc-geo-rank li strong { float: inline-end; color: var(--heading); }
@@ -149,21 +168,24 @@ const filters = [
   .ioc-table code { color: var(--accent); }
   .ioc-table tbody tr:hover { background: var(--wash); }
   /* Declared after the base widths so these win; columns total 100%. */
-  .ioc-table-feed th:nth-child(1) { width: 18%; }
-  .ioc-table-feed th:nth-child(2) { width: 12%; }
-  .ioc-table-feed th:nth-child(3) { width: 28%; }
+  .ioc-table-feed th:first-child { width: 15%; }
+  .ioc-table-feed th:nth-child(2) { width: 9%; }
+  .ioc-table-feed th:nth-child(3) { width: 24%; }
   .ioc-table-feed th:nth-child(4) { width: 14%; }
-  .ioc-table-feed th:nth-child(5) { width: 28%; }
+  .ioc-table-feed th:nth-child(5) { width: 18%; }
+  .ioc-table-feed th:nth-child(6) { width: 20%; }
+  .ioc-table-feed td:nth-child(6) { overflow-wrap: normal; word-break: normal; }
   @media (max-width: 520px) {
     .ioc-table { min-width: 34rem; font-size: .78rem; }
     .ioc-table th, .ioc-table td { padding: .45rem .35rem; }
     .ioc-table th:nth-child(2) { width: 18%; }
-    .ioc-table-feed { min-width: 42rem; }
-    .ioc-table-feed th:nth-child(1) { width: 22%; }
-    .ioc-table-feed th:nth-child(2) { width: 12%; }
-    .ioc-table-feed th:nth-child(3) { width: 24%; }
+    .ioc-table-feed { min-width: 40rem; }
+    .ioc-table-feed th:first-child { width: 17%; }
+    .ioc-table-feed th:nth-child(2) { width: 10%; }
+    .ioc-table-feed th:nth-child(3) { width: 21%; }
     .ioc-table-feed th:nth-child(4) { width: 14%; }
-    .ioc-table-feed th:nth-child(5) { width: 28%; }
+    .ioc-table-feed th:nth-child(5) { width: 18%; }
+    .ioc-table-feed th:nth-child(6) { width: 20%; }
     .ioc-geo-layout { grid-template-columns: minmax(0,1fr); }
     [data-curated-ioc] .ioc-table th:first-child { width: 29%; }
     [data-curated-ioc] .ioc-table th:nth-child(2) { width: 17%; }

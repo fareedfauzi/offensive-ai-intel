@@ -9,6 +9,18 @@ const NO_COUNTRY = '__none__';
 const NO_FRAMEWORK = '__none__';
 const countryNames = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
 const countryLabel = (code: string) => countryNames.of(code) ?? code;
+// Real flag vectors (flag-icons SVG), not emoji. Same route as the CountryFlag component.
+const flagBase = document.querySelector<HTMLElement>('[data-daily-ioc-feed]')?.dataset.flagBase ?? '/flags/';
+function flagImage(code: string) {
+  const img = document.createElement('img');
+  img.className = 'country-flag';
+  img.src = `${flagBase}${code.toLowerCase()}.svg`;
+  img.alt = '';
+  img.width = 20;
+  img.height = 15;
+  img.loading = 'lazy';
+  return img;
+}
 const root = document.querySelector<HTMLElement>('[data-daily-ioc-feed]');
 if (root) void start(root);
 
@@ -116,7 +128,16 @@ async function start(root: HTMLElement) {
         const name = document.createElement('td');
         name.textContent = record.name ?? '–';
         const country = document.createElement('td');
-        country.textContent = record.country ? `${countryLabel(record.country)} (${record.country})` : '–';
+        country.className = 'ioc-country';
+        if (record.country) {
+          country.append(flagImage(record.country));
+          const label = document.createElement('span');
+          label.textContent = countryLabel(record.country);
+          label.title = `${countryLabel(record.country)} (${record.country})`;
+          country.append(label);
+        } else {
+          country.textContent = '–';
+        }
         const sourceCell = document.createElement('td');
         recordSourceIds(record).forEach((id) => {
           const item = sources.get(id);
@@ -128,6 +149,7 @@ async function start(root: HTMLElement) {
           sourceCell.append(link);
         });
         const frameworkCell = document.createElement('td');
+        frameworkCell.className = 'ioc-framework';
         frameworkCell.textContent = record.frameworks?.length ? record.frameworks.join(', ') : '–';
         row.append(indicator, asn, name, country, sourceCell, frameworkCell);
         return row;
