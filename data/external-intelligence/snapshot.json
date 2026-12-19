@@ -6,7 +6,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-19T06:09:18.661Z",
       "checkedAt": "2026-12-19T06:09:18.661Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"489be6b114b765ee2718\"",
       "lastGood": {
         "collectedAt": "2026-12-19T12:28:53.192Z",
