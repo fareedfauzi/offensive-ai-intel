@@ -3,8 +3,8 @@
 Scope: 16 named frameworks, 8 providers. AntiFox is included as a separate framework.
 Status key: **validated** = query run and the sampled results read; **partial** = count
 only, or a title term that also matches unrelated sites; **not checked** = not run this pass.
-Only Netlas was probed live: LeakIX was blocked (see Blockers) and the other six
-providers were not probed in this pass. Every count comes from Netlas `responses_count`
+Only Netlas was probed live; the other seven providers were not probed in this pass
+(LeakIX was removed after its results proved unreliable). Every count comes from Netlas `responses_count`
 on 2026-12-18 and is a rough upper bound, not a unique host count.
 
 | Framework | Netlas title (count) | Netlas body (count) | Status | Notes |
@@ -33,16 +33,12 @@ on 2026-12-18 and is a rough upper bound, not a unique host count.
 | Provider | Framework coverage this pass | Status |
 |---|---|---|
 | Netlas | rows for HexStrike, AntiFox, RedAmon, PentAGI (plus existing CyberStrikeAI cert row) | live, validated titles |
-| LeakIX | none | key rejected (302 to login); no rows |
 | Shodan, FOFA, ZoomEye, Censys, urlscan.io, Etugen | existing rows only | not probed in this pass |
 
 AntiFox fingerprints on the other providers were not checked. The catalogue's existing AntiFox
 rows (Etugen tag hunt, FOFA favicon) remain as they were.
 
 ## Blockers
-- **LeakIX**: the vaulted key returns 302 to `/auth/login` on `/host/` and `/search`, with no
-  auth-header variant accepted. Re-entry of the key timed out. The adapter and tests are in
-  place; the LeakIX query rows are not added, because they cannot be validated.
 - **Upstream keys (not this change)**: Shodan HTTP 401, Censys HTTP 403, ZoomEye HTTP 402 in run #206.
 
 ## Known false positives

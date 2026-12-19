@@ -8,7 +8,6 @@ export const huntApis = [
   { platform: 'Etugen', name: 'Etugen API', url: 'https://app.etugen.io/' },
   { platform: 'FOFA', name: 'FOFA API', url: 'https://en.fofa.info/' },
   { platform: 'Netlas', name: 'Netlas API', url: 'https://app.netlas.io/' },
-  { platform: 'LeakIX', name: 'LeakIX API', url: 'https://leakix.net/' },
   { platform: 'ZoomEye', name: 'ZoomEye API', url: 'https://www.zoomeye.org/' },
 ] as const;
 

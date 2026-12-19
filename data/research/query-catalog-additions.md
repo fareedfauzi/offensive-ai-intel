@@ -11,4 +11,3 @@
 Not added (research placeholders, not enabled): ARTEX (title term false positive), BugTraceAI, CyberStrike (distinct product),
 Strix, AIDA, ARTEX-CC, AutoCVE, Cairn, CyberHarness, Daybreak, Decepticon, ObsidianStrike, VulnClaw.
 None of these has a verified distinctive term on Netlas yet; each needs a validated sample before enabling.
-LeakIX queries: none (key blocked).

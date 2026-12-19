@@ -64,7 +64,6 @@ jobs:
           URLSCAN_API_KEY: ${{ secrets.URLSCAN_API_KEY }}
           ETUGEN_API_KEY: ${{ secrets.ETUGEN_API_KEY }}
           NETLAS_API_KEY: ${{ secrets.NETLAS_API_KEY }}
-          LEAKIX_API_KEY: ${{ secrets.LEAKIX_API_KEY }}
         run: npm run hunt:artex
       - name: Verify static output before committing
         run: npm run build

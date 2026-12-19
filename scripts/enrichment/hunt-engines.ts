@@ -7,7 +7,7 @@ export type HuntHit = { ip: string; port?: number; org?: string; country?: strin
 
 const b64 = (value: string) => Buffer.from(value).toString('base64');
 
-async function getJson(fetcher: Fetcher, service: 'shodan' | 'fofa' | 'zoomeye' | 'censys' | 'urlscan' | 'etugen' | 'netlas' | 'leakix', url: string, init?: RequestInit) {
+async function getJson(fetcher: Fetcher, service: 'shodan' | 'fofa' | 'zoomeye' | 'censys' | 'urlscan' | 'etugen' | 'netlas', url: string, init?: RequestInit) {
   const response = await fetcher(url, init);
   if (!response.ok) throw new ProviderError(service, response.status);
   return response.json() as Promise<any>;
@@ -119,15 +119,3 @@ export async function queryNetlasSearch(query: string, key: string, fetcher: Fet
   }).filter((hit) => hit.ip));
 }
 
-// LeakIX: GET /search with the api-key header, scope=service only. The leak scope is never queried, so credentials,
-// sensitive files and dataset contents stay out of the hunt. LeakIX allows about 1 request per second; the paced
-// fetcher enforces that. An invalid or unaccepted key answers 302 to /auth/login, which is reported as HTTP 302.
-export async function queryLeakIXSearch(query: string, key: string, fetcher: Fetcher): Promise<HuntHit[]> {
-  const url = `https://leakix.net/search?scope=service&page=0&q=${encodeURIComponent(query)}`;
-  const body = await getJson(fetcher, 'leakix', url, { headers: { 'api-key': key, accept: 'application/json' } });
-  const events: any[] = Array.isArray(body) ? body : [];
-  return unique(events.filter((event) => event.event_type === 'service').map((event) => ({
-    ip: String(event.ip ?? ''), port: Number(event.port) || undefined,
-    org: event.network?.organization_name || undefined, country: event.geoip?.country_iso_code || undefined,
-  })).filter((hit) => hit.ip));
-}

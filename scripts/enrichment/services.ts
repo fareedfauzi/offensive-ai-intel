@@ -14,7 +14,7 @@ export const serviceEnv: Record<ServiceId, string> = {
 };
 
 export class ProviderError extends Error {
-  constructor(readonly service: ServiceId | 'urlscan' | 'etugen' | 'netlas' | 'leakix', readonly status: number) {
+  constructor(readonly service: ServiceId | 'urlscan' | 'etugen' | 'netlas', readonly status: number) {
     super(`${service} responded with HTTP ${status}`);
   }
 }
