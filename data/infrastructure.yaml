@@ -880,3 +880,89 @@
   signal: HTTP page metadata
   query: http.title:"PentAGI"
   notes: "Validated 2026-12-18: about 123 responses, title PentAGI, mostly on 8443 and 8444. Confirm the title against a page before counting a host."
+- id: ai-vt-artex
+  name: URL report title match
+  family: ARTEX family
+  tool: artex
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"ARTEX"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-cyberstrikeai
+  name: URL report title match
+  family: CyberStrikeAI family
+  tool: cyberstrikeai
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"CyberStrikeAI"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-pentagi
+  name: URL report title match
+  family: PentAGI family
+  tool: pentagi
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"PentAGI"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-redamon
+  name: URL report title match
+  family: RedAmon family
+  tool: redamon
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"RedAmon"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-autocve
+  name: URL report title match
+  family: AutoCVE family
+  tool: autocve
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"AutoCVE"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-obsidianstrike
+  name: URL report title match
+  family: ObsidianStrike family
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"ObsidianStrike"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-vulnclaw
+  name: URL report title match
+  family: VulnClaw family
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"VulnClaw"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
+- id: ai-vt-antifox
+  name: URL report title match
+  family: AntiFox
+  tool: antifox
+  platform: VirusTotal
+  reference: https://www.virustotal.com/
+  last_verified: 2026-12-19
+  scope: exposed software
+  signal: URL report title and final URL
+  query: entity:url title:"antifox"
+  notes: VirusTotal Intelligence search (premium). A match means the URL report exposes this framework's console or page title; it is not attribution.
