@@ -4,6 +4,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
+import { parse as parseYaml } from 'yaml';
 import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
 import { pacedFetcher } from './enrichment/services';
 
@@ -14,6 +15,23 @@ const maxBytes = 5 * 1024 * 1024;
 const asnMaxBytes = 20 * 1024 * 1024;
 const asnUrl = 'https://iptoasn.com/data/ip2asn-combined.tsv.gz';
 const huntFile = new URL('../data/external-intelligence/artex-hunt.json', import.meta.url);
+const infrastructureFile = new URL('../data/infrastructure.yaml', import.meta.url);
+const toolsFile = new URL('../data/tools.yaml', import.meta.url);
+const offensiveAgencyLookup = 'https://www.offensive.agency/api/v1/lookup';
+const artexAndFriendsLive = 'https://raw.githubusercontent.com/brunomarx/artex-and-friends/refs/heads/main/live';
+// all.txt is the source above; these per-framework lists only add the framework label to IPs already in it.
+const artexAndFriendsFamilies = [
+  { file: 'artex.txt', tool: 'artex' },
+  { file: 'cairn.txt', tool: 'cairn' },
+  { file: 'cyberstrikeai.txt', tool: 'cyberstrikeai' },
+] as const;
+// Single-framework feeds: every IP they list gets the framework. This is source-level, not per-IP evidence.
+const sourceFrameworks: Record<string, string> = {
+  'threatbook-artex': 'artex',
+  'threatbook-csai': 'cyberstrikeai',
+  'defensive-networks-artex': 'artex',
+};
+const genericFamily = 'Agentic offensive framework';
 
 // ARTEX family hunt hosts, one feed source per engine. The hunt runs after this sync, so these come from the last committed hunt.
 const huntSources = [
@@ -136,6 +154,135 @@ export async function readHuntHosts(file: URL = huntFile) {
   return byEngine;
 }
 
+type FrameworkMap = Map<string, Set<string>>;
+
+function addFramework(map: FrameworkMap, ip: string, framework: string) {
+  const names = map.get(ip) ?? new Set<string>();
+  names.add(framework);
+  map.set(ip, names);
+}
+
+async function loadToolNames() {
+  const tools = parseYaml(await readFile(toolsFile, 'utf8')) as { id: string; name: string }[];
+  return new Map(tools.map(({ id, name }) => [id, name]));
+}
+
+// Hunt query id -> framework name. A row without a registered tool is labelled only when its family names a framework.
+export async function loadQueryFrameworks(toolNames: Map<string, string>, file: URL = infrastructureFile) {
+  const rows = parseYaml(await readFile(file, 'utf8')) as { id: string; tool?: string; family?: string }[];
+  const byQuery = new Map<string, string>();
+  for (const row of rows) {
+    const name = row.tool ? toolNames.get(row.tool) ?? row.tool : row.family && row.family !== genericFamily ? row.family : undefined;
+    if (name) byQuery.set(row.id, name);
+  }
+  return byQuery;
+}
+
+export async function readHuntFrameworks(queryFrameworks: Map<string, string>, file: URL = huntFile) {
+  const byIp: FrameworkMap = new Map();
+  let hits: { queryId?: string; ip?: string }[];
+  try {
+    hits = (JSON.parse(await readFile(file, 'utf8')) as { hits?: { queryId?: string; ip?: string }[] }).hits ?? [];
+  } catch (error) {
+    console.log(`artex-hunt frameworks skipped: ${(error as Error).message}`);
+    return byIp;
+  }
+  for (const hit of hits) {
+    const framework = hit.queryId ? queryFrameworks.get(hit.queryId) : undefined;
+    const ip = typeof hit.ip === 'string' ? normalizeIP(hit.ip) : undefined;
+    if (framework && ip) addFramework(byIp, ip, framework);
+  }
+  return byIp;
+}
+
+async function readFamilyLists(toolNames: Map<string, string>) {
+  const byIp: FrameworkMap = new Map();
+  for (const { file, tool } of artexAndFriendsFamilies) {
+    try {
+      const values = parsePlain(await downloadText(`${artexAndFriendsLive}/${file}`));
+      for (const ip of values) addFramework(byIp, ip, toolNames.get(tool) ?? tool);
+      console.log(`artex-and-friends ${file}: ${new Set(values).size.toLocaleString('en-US')} IPs`);
+    } catch (error) {
+      console.log(`artex-and-friends ${file} skipped: ${(error as Error).message}`);
+    }
+  }
+  return byIp;
+}
+
+type AgencyHost = { ip?: string; agents?: { slug?: string; name?: string; level?: string }[]; clusters?: string[]; network?: { kind?: string } };
+
+// Bulk lookup of every IP in the feed (no key). Only confirmed agents count; a CDN address is shared with unrelated sites, so it is skipped.
+export async function lookupOffensiveAgency(ips: string[], toolNames: Map<string, string>) {
+  const frameworks: FrameworkMap = new Map();
+  const antifox = new Set<string>();
+  const chunkSize = 5_000;
+  for (let start = 0; start < ips.length; start += chunkSize) {
+    const response = await fetch(offensiveAgencyLookup, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain', Accept: 'application/json' },
+      body: ips.slice(start, start + chunkSize).join('\n'),
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = await response.json() as { data?: { matches?: { hosts?: AgencyHost[] }[] } };
+    for (const match of body.data?.matches ?? []) {
+      for (const host of match.hosts ?? []) {
+        const ip = host.ip ? normalizeIP(host.ip) : undefined;
+        if (!ip || host.network?.kind === 'cdn') continue;
+        for (const agent of host.agents ?? []) {
+          if (agent.level === 'confirmed' && agent.slug) addFramework(frameworks, ip, toolNames.get(agent.slug) ?? agent.name ?? agent.slug);
+        }
+        if (host.clusters?.includes('antifox')) antifox.add(ip);
+      }
+    }
+  }
+  return { frameworks, antifox };
+}
+
+// Framework labels per IP from hunt hits, the ARTEX and Friends family lists and offensive.agency.
+// A failed lookup only drops its labels; the feed still builds.
+export async function collectFrameworks(ips: string[], toolNames: Map<string, string>) {
+  const byIp: FrameworkMap = new Map();
+  const merge = (from: FrameworkMap) => {
+    for (const [ip, names] of from) for (const name of names) addFramework(byIp, ip, name);
+  };
+  merge(await readHuntFrameworks(await loadQueryFrameworks(toolNames)));
+  merge(await readFamilyLists(toolNames));
+  let antifox = new Set<string>();
+  try {
+    const agency = await lookupOffensiveAgency(ips, toolNames);
+    merge(agency.frameworks);
+    antifox = agency.antifox;
+    console.log(`offensive.agency: ${agency.frameworks.size.toLocaleString('en-US')} IPs with confirmed agents, ${antifox.size.toLocaleString('en-US')} in the AntiFox cluster`);
+  } catch (error) {
+    console.log(`offensive.agency frameworks skipped: ${(error as Error).message}`);
+  }
+  return { byIp, antifox };
+}
+
+// Adds the source-level framework, then applies the AntiFox label: AntiFox is shown on its own, not as ARTEX.
+export function labelFrameworks<T extends { indicator: string; sources: string[] }>(
+  records: T[],
+  byIp: FrameworkMap,
+  antifox: Set<string>,
+  toolNames: Map<string, string>,
+) {
+  const artex = toolNames.get('artex') ?? 'artex';
+  const antifoxLabel = toolNames.get('antifox') ?? 'antifox';
+  return records.map((record) => {
+    const names = new Set(byIp.get(record.indicator) ?? []);
+    for (const sourceId of record.sources) {
+      const tool = sourceFrameworks[sourceId];
+      if (tool) names.add(toolNames.get(tool) ?? tool);
+    }
+    if (antifox.has(record.indicator)) {
+      names.delete(artex);
+      names.add(antifoxLabel);
+    }
+    return names.size ? { ...record, frameworks: [...names].sort() } : record;
+  });
+}
+
 export async function collectIocFeed() {
   const results = await Promise.all(sources.map(async (source) => {
     const body = await downloadText('feedUrl' in source ? source.feedUrl : source.url);
@@ -255,7 +402,11 @@ async function addServices(indicators: { indicator: string; sources: string[] }[
 async function main() {
   const collected = await collectIocFeed();
   const enriched = await enrichAsns(collected);
-  const indicators = await addServices(enriched);
+  const services = await addServices(enriched);
+  const toolNames = await loadToolNames();
+  const { byIp, antifox } = await collectFrameworks(services.map(({ indicator }) => indicator), toolNames);
+  const indicators: { indicator: string; sources: string[]; frameworks?: string[] }[] = labelFrameworks(services, byIp, antifox, toolNames);
+  console.log(`frameworks: ${indicators.filter(({ frameworks }) => frameworks).length.toLocaleString('en-US')} IPs labelled`);
   const temporary = new URL(`./ioc.${process.pid}.tmp`, output);
   const catalogTemporary = new URL(`./ioc-feed.${process.pid}.tmp`, catalogOutput);
   try {
@@ -266,6 +417,7 @@ async function main() {
         updatedAt: new Date().toISOString(),
         asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
         sources: [...sources, ...huntSources].map(({ id, name, url }) => ({ id, name, url })),
+        credit: 'Data by ONYPHE (https://www.onyphe.io), published by offensive.agency (https://www.offensive.agency/). Free to use, please credit both.',
         indicators,
       })}\n`, { flag: 'wx' }),
     ]);

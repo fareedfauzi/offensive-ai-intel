@@ -48,18 +48,20 @@ const filters = [
       <label><span>Search IP, ASN, or ASN name</span><input type="search" data-feed-search placeholder="Search daily feed" /></label>
       <label><span>Source</span><select data-feed-source><option value="">All sources</option></select></label>
       <label><span>Country</span><select data-feed-country><option value="">All countries</option></select></label>
+      <label><span>Matched framework</span><select data-feed-framework><option value="">All frameworks</option></select></label>
       <div class="ioc-export"><button class="button" type="button" data-feed-export title="Downloads every IP matching the current search and filters as CSV">Export CSV</button></div>
     </div>
     <div class="ioc-table-frame">
       <table class="ioc-table ioc-table-feed">
         <caption class="sr-only">Daily aggregated IP indicators</caption>
-        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Country</th><th scope="col">Source</th></tr></thead>
+        <thead><tr><th scope="col">IOC</th><th scope="col">ASN number</th><th scope="col">ASN name</th><th scope="col">Country</th><th scope="col">Source</th><th scope="col">Matched frameworks</th></tr></thead>
         <tbody data-feed-body></tbody>
       </table>
     </div>
     <div class="ioc-section-footer"><p role="status" data-feed-status>Loading daily feed…</p><div><button class="button" type="button" data-feed-previous disabled>Previous</button><button class="button" type="button" data-feed-next disabled>Next</button></div></div>
     <details class="ioc-section-note">
       <summary>Data attribution</summary>
+      <ExternalLink href="https://www.offensive.agency/" label="offensive.agency" /> and <ExternalLink href="https://www.onyphe.io" label="ONYPHE" /> (framework matches; free to use, please credit both) ·
       <ExternalLink href="https://iptoasn.com/" label="IPtoASN" /> (ASN and country per announced range; the country is the allocation's registered country, not a precise location) ·
       <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED" label="Defensive Networks ARTEX IOC Feed" /> ·
       <ExternalLink href="https://github.com/Defensive-Networks/ARTEX_IOC_FEED/blob/main/LICENSE-DATA.md" label="CC BY-NC 4.0" />
