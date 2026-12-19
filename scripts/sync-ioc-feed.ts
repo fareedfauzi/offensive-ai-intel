@@ -266,7 +266,7 @@ export function labelFrameworks<T extends { indicator: string; sources: string[]
   byIp: FrameworkMap,
   antifox: Set<string>,
   toolNames: Map<string, string>,
-) {
+): (T & { frameworks?: string[] })[] {
   const artex = toolNames.get('artex') ?? 'artex';
   const antifoxLabel = toolNames.get('antifox') ?? 'antifox';
   return records.map((record) => {
