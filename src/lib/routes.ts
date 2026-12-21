@@ -20,8 +20,10 @@ export const navigation = [
   ['Indicators', 'https://fareedfauzi.github.io/offensive-ai-intel/detections/ioc/', 'globe'],
   ['Infra Hunt', 'infrastructure/', 'binoculars'],
   ['Detections', 'detections/', 'shield'],
+  ['Artifacts', 'detections/artifacts/', 'binoculars'],
   ['Feeds', 'feeds/', 'link'],
   ['KB', knowledgeRoute, 'book'],
+  ['API', 'api/', 'link'],
   ['Insights', 'key-takeaways/', 'book'],
   ['Directory', directoryRoute, 'grid'],
 ] as const;

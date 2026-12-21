@@ -7,7 +7,7 @@ const isAbsolute = (route: string) => /^https?:\/\//.test(route);
 const isCurrent = (route: string) => {
   if (isAbsolute(route)) return new URL(route).pathname === currentPath;
   const target = path(route);
-  if (route === 'detections/') return currentPath.startsWith(target) && !currentPath.startsWith(path('detections/ioc/'));
+  if (route === 'detections/') return currentPath.startsWith(target) && !currentPath.startsWith(path('detections/ioc/')) && !currentPath.startsWith(path('detections/artifacts/'));
   return route === '' ? currentPath === target || currentPath.startsWith(path('dashboard/')) : currentPath.startsWith(target);
 };
 const hrefOf = (route: string) => (isAbsolute(route) ? route : path(route));

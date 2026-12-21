@@ -1,0 +1,88 @@
+---
+import ExternalLink from '../components/ExternalLink.astro';
+import Icon from '../components/Icon.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { path } from '../lib/utils';
+
+// Every endpoint here is a static file or route on this site. Paths are relative to the site root.
+const endpoints = [
+  {
+    group: 'Indicators (IPs)',
+    items: [
+      { file: 'detections/ioc/ioc.txt', format: 'text', summary: 'Every network indicator in the daily feed plus curated IOCs, one per line. Feed a SIEM/EDR block or watchlist.', use: 'Blocklist or watchlist import' },
+      { file: 'detections/ioc/feed.json', format: 'json', summary: 'Daily aggregated IP feed with country, ASN, framework and source fields per indicator.', use: 'Enrichment and dashboards' },
+      { file: 'downloads/iocs.csv', format: 'csv', summary: 'Curated IOCs with type, indicator, article reference and date added.', use: 'Spreadsheet or SOAR import' },
+      { file: 'downloads/iocs.json', format: 'json', summary: 'Curated IOCs with network attribution (ASN, routing basis) and references.', use: 'Structured curated IOC ingestion' },
+    ],
+  },
+  {
+    group: 'Artifacts (host and network telemetry)',
+    items: [
+      { file: 'detections/artifacts.txt', format: 'text', summary: 'Every artifact value across all types (user agents, file paths, file naming patterns, container images, JA4 fingerprints and more), one per line.', use: 'Hunt keyword or regex lists' },
+      { file: 'detections/artifacts.json', format: 'json', summary: 'Same artifacts with type, related frameworks, source kinds (report, rule, query, feed) and reference counts.', use: 'Typed rule generation and triage' },
+    ],
+  },
+  {
+    group: 'Detection rules and hunting queries',
+    items: [
+      { file: 'downloads/detection-library/index.json', format: 'json', summary: 'Index of the detection-rule library: repositories and rule summaries.', use: 'Rule inventory and coverage' },
+      { file: 'downloads/detection-library/0.json', format: 'json', summary: 'Full rule records, chunked. Chunk numbers 0, 1, 2 and so on; each holds the full rule text.', use: 'Bulk rule import into a SIEM' },
+      { file: 'downloads/detections/{id}.{ext}', format: 'text', summary: 'One detection rule as raw text. The extension follows the rule language (e.g. .yml, .kql, .spl).', use: 'Deploy a single rule' },
+    ],
+  },
+  {
+    group: 'Infrastructure',
+    items: [
+      { file: 'downloads/infrastructure-summary.json', format: 'json', summary: 'Public summary of infrastructure exposure and collection status.', use: 'Exposure dashboards' },
+      { file: 'downloads/infra-hunt-credits.txt', format: 'text', summary: 'Credits for the infrastructure hunt rule sources.', use: 'Attribution only' },
+    ],
+  },
+];
+// Absolute URLs for copy-paste into a SIEM or EDR; the site is served from GitHub Pages under /offensive-ai-intel.
+const origin = 'https://fareedfauzi.github.io/offensive-ai-intel';
+const absolute = (file: string) => `${origin}/${file}`;
+const count = endpoints.reduce((total, { items }) => total + items.length, 0);
+---
+<BaseLayout accent="cyan" title="API" description="Machine-readable feeds for SIEM and EDR ingestion: indicators, artifacts, detection rules and infrastructure.">
+  <div class="catalog-meta" slot="heading-actions">
+    <span><Icon name="link" /> {count} endpoints</span>
+    <span><Icon name="check" /> Public, no authentication</span>
+    <span><Icon name="chart" /> Refreshed daily</span>
+  </div>
+
+  <div class="catalog-ioc-link">
+    <p>Plain-text and JSON endpoints for SIEM, EDR and SOAR tooling. Each URL is a static file on this site: fetch it on a schedule and ingest the result.</p>
+  </div>
+
+  {endpoints.map(({ group, items }) => (
+    <section class="api-section" aria-labelledby={`api-${group.replace(/\W+/g, '-').toLowerCase()}`}>
+      <h2 id={`api-${group.replace(/\W+/g, '-').toLowerCase()}`}>{group}</h2>
+      <ul class="api-list">
+        {items.map(({ file, format, summary, use }) => (
+          <li class="api-row">
+            <div class="api-head">
+              <code class="api-url">{absolute(file)}</code>
+              <span class="api-format">{format}</span>
+              <ExternalLink href={path(file)} variant="button" label="Open" />
+            </div>
+            <p>{summary}</p>
+            <p class="api-use"><strong>Use:</strong> {use}</p>
+            <pre class="api-example"><code>{`curl -sS "${absolute(file)}"`}</code></pre>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>
+<style>
+  .api-section { margin-top: 1.4rem; }
+  .api-section h2 { font-size: 1.15rem; margin-bottom: .6rem; }
+  .api-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .api-row { border: 1px solid var(--border); border-radius: .65rem; background: var(--panel); padding: .85rem 1rem; }
+  .api-head { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .api-url { color: var(--accent); overflow-wrap: anywhere; }
+  .api-format { font-size: .75rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: .1rem .5rem; }
+  .api-row p { margin: .4rem 0 0; color: var(--muted); font-size: .9rem; }
+  .api-use { color: var(--text) !important; }
+  .api-example { margin-top: .55rem; overflow-x: auto; font-size: .82rem; }
+</style>

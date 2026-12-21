@@ -2,10 +2,9 @@
 import Icon from './Icon.astro';
 import { path } from '../lib/utils';
 
-const { current } = Astro.props as { current: 'rules' | 'artifacts' | 'behaviours' };
+const { current } = Astro.props as { current: 'rules' | 'behaviours' };
 const views = [
   ['rules', 'Rules & Queries', 'detections/', 'shield'],
-  ['artifacts', 'Artifacts', 'detections/artifacts/', 'binoculars'],
   ['behaviours', 'Behaviours', 'detections/behaviours/', 'crosshairs'],
 ] as const;
 ---
