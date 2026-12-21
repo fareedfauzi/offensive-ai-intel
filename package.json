@@ -11,6 +11,7 @@
     "test": "tsx --test tests/*.test.ts",
     "sync:infrastructure": "tsx scripts/collectors/sync.ts",
     "sync:iocs": "tsx scripts/sync-ioc-feed.ts",
+    "sync:lola": "tsx scripts/import-lola-artifacts.ts",
     "hunt:artex": "tsx scripts/enrichment/artex-hunt.ts",
     "audit:iocs": "tsx scripts/audit-curated-iocs.ts"
   },

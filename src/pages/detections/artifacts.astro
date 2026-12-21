@@ -6,7 +6,7 @@ import DetectionEvidenceNote from '../../components/DetectionEvidenceNote.astro'
 import Icon from '../../components/Icon.astro';
 import { artifactTypes } from '../../lib/artifact-types';
 import { loadData } from '../../lib/data-loader';
-import { loadQueryArtifacts, loadRuleArtifacts } from '../../lib/detection-artifacts';
+import { loadFeedArtifacts, loadQueryArtifacts, loadRuleArtifacts } from '../../lib/detection-artifacts';
 import { articlesRoute, knowledgeRoute } from '../../lib/routes';
 import type { Intelligence } from '../../lib/schemas';
 import { dateLabel, options, path } from '../../lib/utils';
@@ -15,7 +15,7 @@ type Publication = Intelligence['articles'][number];
 type Reference = Pick<Publication, 'id' | 'title' | 'publisher'> & {
   framework: string;
   context: string;
-} & ({ source: 'report'; date: string; section: Publication['section'] } | { source: 'rule' | 'query' });
+} & ({ source: 'report'; date: string; section: Publication['section'] } | { source: 'rule' | 'query' | 'feed' });
 type Entry = { value: string; references: Reference[] };
 
 const byType = new Map(artifactTypes.map(([type]) => [type, new Map<string, Entry>()]));
@@ -32,7 +32,7 @@ for (const { id, title, publisher, date, section, artifacts } of publications) {
     }
   }
 }
-for (const [source, values] of [['rule', loadRuleArtifacts()], ['query', loadQueryArtifacts()]] as const) {
+for (const [source, values] of [['rule', loadRuleArtifacts()], ['query', loadQueryArtifacts()], ['feed', loadFeedArtifacts()]] as const) {
   for (const { type, value, ...reference } of values) {
     const entries = byType.get(type)!;
     const entry = entries.get(value) ?? { value, references: [] };
@@ -44,14 +44,14 @@ const groups = artifactTypes.map(([type, label]) => ({
   type, label, entries: [...byType.get(type)!.values()].sort((a, b) => a.value.localeCompare(b.value)),
 })).filter(({ entries }) => entries.length);
 const filters = [
-  { key: 'source', label: 'Source', options: [['report', 'Articles and KB'], ['rule', 'Detection rules'], ['query', 'Hunting queries']] as [string, string][] },
+  { key: 'source', label: 'Source', options: [['report', 'Articles and KB'], ['rule', 'Detection rules'], ['query', 'Hunting queries'], ['feed', 'Indicator feed']] as [string, string][] },
   { key: 'type', label: 'Artifact type', options: groups.map(({ type, label }): [string, string] => [type, label]) },
   { key: 'framework', label: 'Framework or context', options: options(groups.flatMap(({ entries }) => entries.flatMap(({ references }) => references.map(({ framework }) => framework)))) },
 ];
 ---
 <BaseLayout accent="amber" title="Artifacts" description="Search artifacts from Articles, Knowledge Base, detection rules, and hunting queries.">
   <DetectionViews current="artifacts" />
-  <DetectionEvidenceNote title="Evidence context">Rule and query matches need a report or supporting telemetry to establish incident use.</DetectionEvidenceNote>
+  <DetectionEvidenceNote title="Evidence context">Rule, query and indicator-feed matches need a report or supporting telemetry to establish incident use.</DetectionEvidenceNote>
   <div data-list data-query-filters data-result-label="artifact">
     <Filters label="Search artifacts" filters={filters}>
       <div slot="result-actions" class="artifact-copy-actions" data-copy-actions hidden>
@@ -72,12 +72,14 @@ const filters = [
             const reportCount = new Set(references.filter(({ source }) => source === 'report').map(({ id }) => id)).size;
             const ruleCount = new Set(references.filter(({ source }) => source === 'rule').map(({ id }) => id)).size;
             const queryCount = new Set(references.filter(({ source }) => source === 'query').map(({ id }) => id)).size;
+            const feedCount = new Set(references.filter(({ source }) => source === 'feed').map(({ id }) => id)).size;
             const counts = [reportCount && (reportCount + (reportCount === 1 ? ' report' : ' reports')),
               ruleCount && (ruleCount + (ruleCount === 1 ? ' rule' : ' rules')),
-              queryCount && (queryCount + (queryCount === 1 ? ' query' : ' queries'))].filter(Boolean).join(' · ');
+              queryCount && (queryCount + (queryCount === 1 ? ' query' : ' queries')),
+              feedCount && (feedCount + ' feed ' + (feedCount === 1 ? 'record' : 'records'))].filter(Boolean).join(' · ');
             const frameworks = [...new Set(references.map(({ framework }) => framework))];
             return (
-              <li data-record={[value, label, ...(ruleCount ? ['rule-derived', 'detection rule'] : []), ...(queryCount ? ['query-derived', 'hunting query'] : []), ...references.flatMap(({ framework, context, title, publisher }) => [framework, context, title, publisher])].join(' ')}
+              <li data-record={[value, label, ...(ruleCount ? ['rule-derived', 'detection rule'] : []), ...(queryCount ? ['query-derived', 'hunting query'] : []), ...(feedCount ? ['feed-derived', 'indicator feed'] : []), ...references.flatMap(({ framework, context, title, publisher }) => [framework, context, title, publisher])].join(' ')}
                 data-fields={JSON.stringify({ type, framework: frameworks, source: [...new Set(references.map(({ source }) => source))] })}>
                 <div class="catalog-artifact-heading">
                   <code>{value}</code>
@@ -85,7 +87,7 @@ const filters = [
                     <Icon name="copy" />
                   </button>
                 </div>
-                <div class="catalog-artifact-context">{frameworks.join(' · ')}{!!ruleCount && <span class="rule-source-label">Rule-derived</span>}{!!queryCount && <span class="rule-source-label">Query-derived</span>}</div>
+                <div class="catalog-artifact-context">{frameworks.join(' · ')}{!!ruleCount && <span class="rule-source-label">Rule-derived</span>}{!!queryCount && <span class="rule-source-label">Query-derived</span>}{!!feedCount && <span class="rule-source-label">Feed-derived</span>}</div>
                 <details>
                   <summary>{counts} <span class="sr-only">for {value}</span></summary>
                   <ul>
@@ -94,6 +96,9 @@ const filters = [
                         {reference.source === 'report' ? <>
                           <a href={path(reference.section === 'knowledge' ? knowledgeRoute : articlesRoute) + '#' + reference.id}>{reference.title}</a>
                           <small>{reference.publisher} · {dateLabel(reference.date)}</small>
+                        </> : reference.source === 'feed' ? <>
+                          <a href="https://lolaofs.htora.dev/api/indicators.json">{reference.title}</a>
+                          <small>{reference.publisher} · Indicator feed record {reference.id}</small>
                         </> : <>
                           <a href={path('detections/') + '?rule=' + reference.id}>{reference.title}</a>
                           <small>{reference.publisher} · {reference.source === 'query' ? 'Query-derived' : 'Rule-derived'}</small>

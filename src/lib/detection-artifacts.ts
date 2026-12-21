@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { parse } from 'yaml';
 import { artifactTypes } from './artifact-types';
 import { loadDetectionLibrary } from './detection-library-data';
@@ -73,6 +75,18 @@ const reviewed: Review[] = [
   { id: '5e578af63cf907574713', framework: 'ARIA-X', picks: [pick('user-agent', 'c-useragent|startswith', 'ARIA-X/')] },
   { id: 'd51bdcdb9b0705a44482', framework: 'DarkMoon', picks: [pick('user-agent', 'cs-user-agent', 'dm-edge')] },
 ];
+
+// Snapshot written by scripts/import-lola-artifacts.ts. Each row keeps its feed record id so the page can list it as a reference.
+export function loadFeedArtifacts() {
+  const { artifacts } = JSON.parse(readFileSync(resolve('data/external-intelligence/lola-artifacts.json'), 'utf8')) as {
+    artifacts: { type: ArtifactType; value: string; references: { id: string; framework: string; category: string; tier: string; where: string }[] }[];
+  };
+  return artifacts.flatMap(({ type, value, references }) => references.map((reference) => ({
+    type, value, id: reference.id, framework: reference.framework,
+    title: 'LOLA indicator feed', publisher: 'lolaofs.htora.dev',
+    context: [reference.category.replaceAll('_', ' '), reference.tier, reference.where].filter(Boolean).join(' · '),
+  })));
+}
 
 export function loadRuleArtifacts() {
   const { rules, repositories } = loadDetectionLibrary();
