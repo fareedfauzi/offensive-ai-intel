@@ -6,7 +6,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-21T01:52:23.022Z",
       "checkedAt": "2026-12-21T01:52:23.022Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"d3c6a7f4e94d23045ddd\"",
       "lastGood": {
         "collectedAt": "2026-12-21T01:52:23.022Z",
@@ -1064,22 +1064,22 @@
       "status": "ok",
       "attemptedAt": "2026-12-21T01:52:23.022Z",
       "checkedAt": "2026-12-21T01:52:23.022Z",
-      "httpStatus": 304,
-      "etag": "W/\"135851ea26bcffbdff9e7f583bc2f63e\"",
+      "httpStatus": 200,
+      "etag": "W/\"bba5e07f06d28e1bf408d0b6fed285d6\"",
       "lastGood": {
-        "collectedAt": "2026-12-20T16:10:46.346Z",
+        "collectedAt": "2026-12-21T02:32:35.438Z",
         "summary": {
-          "publishedAt": "2026-12-20T10:00:01",
-          "reportedHosts": 1422,
-          "endpoints": 1560,
-          "records": 1560,
+          "publishedAt": "2026-12-21T10:00:02",
+          "reportedHosts": 1398,
+          "endpoints": 1512,
+          "records": 1512,
           "invalid": 0,
           "frameworks": [
             {
               "id": "artex",
               "name": "ARTEX",
-              "reported": 1422,
-              "endpoints": 1560
+              "reported": 1398,
+              "endpoints": 1512
             }
           ]
         }
@@ -1175,6 +1175,13 @@
           "frameworks": {
             "artex": 1422
           }
+        },
+        {
+          "date": "2026-12-21",
+          "reportedHosts": 1398,
+          "frameworks": {
+            "artex": 1398
+          }
         }
       ]
     },
@@ -1183,22 +1190,22 @@
       "status": "ok",
       "attemptedAt": "2026-12-21T01:52:23.022Z",
       "checkedAt": "2026-12-21T01:52:23.022Z",
-      "httpStatus": 304,
-      "etag": "W/\"b1706cc18aa1ac3f6f1e5d5deefd37c6\"",
+      "httpStatus": 200,
+      "etag": "W/\"c504e03dcdc133506298e10a6cf7aadd\"",
       "lastGood": {
-        "collectedAt": "2026-12-20T16:10:46.346Z",
+        "collectedAt": "2026-12-21T02:32:35.438Z",
         "summary": {
-          "publishedAt": "2026-12-20T10:00:01",
-          "reportedHosts": 508,
-          "endpoints": 630,
-          "records": 630,
+          "publishedAt": "2026-12-21T10:00:02",
+          "reportedHosts": 536,
+          "endpoints": 663,
+          "records": 663,
           "invalid": 0,
           "frameworks": [
             {
               "id": "cyberstrikeai",
               "name": "CyberStrikeAI",
-              "reported": 508,
-              "endpoints": 630
+              "reported": 536,
+              "endpoints": 663
             }
           ]
         }
@@ -1293,6 +1300,13 @@
           "reportedHosts": 508,
           "frameworks": {
             "cyberstrikeai": 508
+          }
+        },
+        {
+          "date": "2026-12-21",
+          "reportedHosts": 536,
+          "frameworks": {
+            "cyberstrikeai": 536
           }
         }
       ]
