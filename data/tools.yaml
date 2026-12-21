@@ -273,7 +273,6 @@
   access: Open source
   url: https://github.com/aliasrobotics/cai
   description: "A multi-agent framework from Alias Robotics built on the OpenAI Agents SDK, with agents and tool modules for recon, exploitation, privilege escalation, lateral movement, C2 and exfiltration. It mixes MIT components with proprietary research-only additions."
-  first_documented: '2025-04'
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/cai/
@@ -297,7 +296,6 @@
   access: Access unverified
   url: https://github.com/bsinger98/Incalmo
   description: "A research system from Carnegie Mellon University for LLM-driven red teaming of multi-host networks. The model plans high-level tasks such as scan, lateral move and exfiltrate, and task agents carry them out through Caldera agents and a small C2 server."
-  first_documented: '2025-01'
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/incalmo/
@@ -333,7 +331,6 @@
   access: Open source
   url: https://github.com/berylliumsec/nebula
   description: "A local-first security testing workbench from Beryllium Security that runs coding agents such as Codex, Claude and Grok against project scope rules, either in a Kali container or on the host."
-  first_documented: '2023-10'
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/nebula/
@@ -393,7 +390,6 @@
   access: Open source
   url: https://github.com/GreyDGL/PentestGPT
   description: "One of the first LLM pentest assistants. It's now an autonomous pipeline that drives the Claude Code or Codex CLI through recon, exploitation and reporting from a Docker container. The older interactive mode is still there as a legacy option."
-  first_documented: '2023-02'
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/pentestgpt/
@@ -417,7 +413,6 @@
   access: Open source
   url: https://github.com/KeygraphHQ/shannon
   description: "An autonomous AI pentester for web apps and APIs from Keygraph that reads the source as well as testing the running app. Temporal orchestrates the run, and worker containers drive Chromium through Playwright."
-  first_documented: '2025-10'
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/shannon/
