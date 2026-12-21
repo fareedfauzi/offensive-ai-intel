@@ -4546,3 +4546,72 @@
     name: ADVIN-AS Advin Services LLC
     basis: routing
     checked_at: 2026-12-10
+
+- id: ioc-154-44-31-4
+  indicator: 154.44.31.4
+  type: ipv4
+  article: aithreats-evt-296
+  notes: Listed as Cairn infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+  date_added: 2026-12-21
+- id: ioc-82-29-129-54
+  indicator: 82.29.129.54
+  type: ipv4
+  article: aithreats-evt-296
+  notes: Listed as Cairn infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://unit42.paloaltonetworks.com/cairn-framework-ai-autonomous-attacks/
+  date_added: 2026-12-21
+- id: ioc-2-26-80-51
+  indicator: 2.26.80.51
+  type: ipv4
+  article: aithreats-evt-317
+  notes: Listed as CyberStrikeAI infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+  date_added: 2026-12-21
+- id: ioc-78-47-123-137
+  indicator: 78.47.123.137
+  type: ipv4
+  article: aithreats-evt-317
+  notes: Listed as CyberStrikeAI infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/
+  date_added: 2026-12-21
+- id: ioc-45-79-183-61
+  indicator: 45.79.183.61
+  type: ipv4
+  notes: Listed as Hermes Agent infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.threatdown.com/blog/carbonato/
+  date_added: 2026-12-21
+- id: ioc-91-99-195-164
+  indicator: 91.99.195.164
+  type: ipv4
+  notes: Listed as Hermes Agent infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.threatdown.com/blog/carbonato/
+  date_added: 2026-12-21
+- id: ioc-213-136-83-197
+  indicator: 213.136.83.197
+  type: ipv4
+  notes: Listed as Hermes Agent infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.threatdown.com/blog/carbonato/
+  date_added: 2026-12-21
+- id: ioc-190-211-124-187
+  indicator: 190.211.124.187
+  type: ipv4
+  notes: Listed as Hermes Agent infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://www.threatdown.com/blog/carbonato/
+  date_added: 2026-12-21
+- id: ioc-162-243-3-92
+  indicator: 162.243.3.92
+  type: ipv4
+  article: aithreats-evt-268
+  notes: Listed as Hermes Agent infrastructure in the LOLAOF indicator feed, citing the linked report.
+  supporting_articles: []
+  reference: https://unit42.paloaltonetworks.com/ai-assisted-cybercrime-analysis/
+  date_added: 2026-12-21

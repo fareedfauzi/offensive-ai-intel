@@ -217,3 +217,411 @@
   url: https://github.com/lintsinghua/DeepAudit
   description: Open-source multi-agent code security auditing platform with sandboxed PoC verification.
   articles: []
+
+
+- id: agenticpentest
+  name: "AgenticPentest"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/AaronCaiii/AgenticPentest
+  description: "A self-hosted Node.js web workbench where LLM agent teams plan and run red-team tasks against assets the operator registers. It ships in one Docker image with a large downloadable toolkit, connects to MCP servers and can push commands to registered hosts over SSH."
+  first_documented: '2026-11-05'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/agenticpentest/
+  articles: []
+
+- id: airecon
+  name: "AIRecon"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/pikpikcu/airecon
+  description: "A Python pentest agent with a terminal UI that talks to any OpenAI-compatible model gateway and runs its tools inside a Kali Docker sandbox. It moves through recon, analysis, exploit and report phases, drives the Caido proxy for web testing and runs a local SearXNG container for web search."
+  first_documented: '2026-03-05'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/airecon/
+  articles: []
+
+- id: aria-x
+  name: "ARIA-X"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/01NGVI-QINGYI/ARIA-X
+  description: "A Python reimplementation, using only the standard library, of ideas taken from ARTEX, Cairn and PentAGI. A planner proposes intents on a shared board of facts and intents, and workers run scoped tools locally or in one-shot Kali containers. Findings, traces and reports are stored in SQLite behind a small web console."
+  first_documented: '2026-10-23'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/aria-x/
+  articles: []
+
+- id: bugtraceai
+  name: "BugTraceAI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/BugTraceAI/BugTraceAI-CLI
+  description: "A self-hosted web pentesting suite whose CLI engine runs LLM-guided recon, discovery, exploitation and browser validation through specialist agents. The engine exposes a terminal UI, a REST API and an MCP server, and the suite repo ties it to a web workspace, an API tester and a launcher."
+  first_documented: '2026-02-16'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/bugtraceai/
+  articles: []
+
+- id: cai
+  name: "CAI (Cybersecurity AI)"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/aliasrobotics/cai
+  description: "A multi-agent framework from Alias Robotics built on the OpenAI Agents SDK, with agents and tool modules for recon, exploitation, privilege escalation, lateral movement, C2 and exfiltration. It mixes MIT components with proprietary research-only additions."
+  first_documented: '2025-04'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/cai/
+  articles: []
+
+- id: hackingbuddygpt
+  name: "hackingBuddyGPT"
+  category: "Agentic pentesting framework"
+  access: Access unverified
+  url: https://github.com/ipa-lab/hackingBuddyGPT
+  description: "A Python research framework for building LLM security-testing agents, from a university lab. Its wintermute CLI runs use cases such as Linux and Windows privilege escalation, web and API testing and an assumed-breach Active Directory test. Commands go over SSH, a local shell or psexec."
+  first_documented: '2023-08-02'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/hackingbuddygpt/
+  articles: []
+
+- id: incalmo
+  name: "Incalmo"
+  category: "Agentic pentesting framework"
+  access: Access unverified
+  url: https://github.com/bsinger98/Incalmo
+  description: "A research system from Carnegie Mellon University for LLM-driven red teaming of multi-host networks. The model plans high-level tasks such as scan, lateral move and exfiltrate, and task agents carry them out through Caldera agents and a small C2 server."
+  first_documented: '2025-01'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/incalmo/
+  articles: []
+
+- id: luan1aoagent
+  name: "LuaN1aoAgent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/SanMuzZzZz/LuaN1aoAgent
+  description: "A TypeScript security agent built on the Pi coding-agent SDK, split into planner, executor and observer roles that share a graph of evidence. Each executor task runs in its own Docker container behind a per-task network gateway and an intercepting traffic proxy. Version 2 is a full rewrite of an earlier Python release."
+  first_documented: '2025-12-04'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/luan1aoagent/
+  articles: []
+
+- id: metatron
+  name: "METATRON"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/sooryathejas/METATRON
+  description: "A small Python CLI that runs a fixed recon set against a target and passes the output to a local Ollama model. The model can ask for more tool runs before it lists vulnerabilities and exploits. Results go to a local MariaDB database and can be exported as PDF or HTML reports."
+  first_documented: '2026-04-02'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/metatron/
+  articles: []
+
+- id: nebula
+  name: "Nebula"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/berylliumsec/nebula
+  description: "A local-first security testing workbench from Beryllium Security that runs coding agents such as Codex, Claude and Grok against project scope rules, either in a Kali container or on the host."
+  first_documented: '2023-10'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/nebula/
+  articles: []
+
+- id: pentest-ai
+  name: "Pentest-AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/0xSteph/pentest-ai
+  description: "A Python pentest and bug bounty tool that an AI client drives over MCP, or that runs from its own CLI and in CI. The model leads the investigation while separate oracle checks decide whether a finding counts as verified. Its scanner traffic has a branded user agent, a request ID with a fixed prefix and an optional bug bounty header by design."
+  first_documented: '2026-04-04'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pentest-ai/
+  articles: []
+
+- id: pentest-copilot
+  name: "Pentest Copilot"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/bugbasesecurity/pentest-copilot
+  description: "An AI pentesting agent with a Next.js front end and a Node backend that drives a Kali attack box over SSH, reads tool output and picks the next step. It can also task a Mythic C2 server and build implants after operator approval."
+  first_documented: '2025-03-08'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pentest-copilot/
+  articles: []
+
+- id: pentest-swarm-ai
+  name: "Pentest Swarm AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Armur-Ai/Pentest-Swarm-AI
+  description: "A Go command line tool from Armur AI that runs a swarm of LLM agents over recon, exploitation and proof-of-concept steps against a scoped target. It wraps ProjectDiscovery tools and many other scanners inside one container image, and keeps an authorization receipt and caches in the operator's home folder. A commercial hosted edition exists beside the open-source build."
+  first_documented: '2024-03-26'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pentest-swarm-ai/
+  articles: []
+
+- id: pentestagent
+  name: "PentestAgent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/GH05TCREW/pentestagent
+  description: "A Python pentest agent from GH05TCREW with a terminal UI, an assist mode and an autonomous multi-agent mode, using LiteLLM to reach the model. It runs tools in a Docker sandbox or in a privileged Kali container that can start Tor, a VPN and the Metasploit database. Notes and reports go to a local loot folder."
+  first_documented: '2025-05-15'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pentestagent/
+  articles: []
+
+- id: pentestgpt
+  name: "PentestGPT"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/GreyDGL/PentestGPT
+  description: "One of the first LLM pentest assistants. It's now an autonomous pipeline that drives the Claude Code or Codex CLI through recon, exploitation and reporting from a Docker container. The older interactive mode is still there as a legacy option."
+  first_documented: '2023-02'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pentestgpt/
+  articles: []
+
+- id: sapper-v2
+  name: "sapper-v2"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/N1nEmAn/sapper-v2
+  description: "A multi-agent runner that drives coding-agent CLIs, Claude Code by default, through a fact and intent graph stored as JSON files in a project-local .sapper directory. Agents negotiate work among themselves and use the graph as shared history. It was built for CTF and attack-defense competitions and ships a Kali-style container image and Claude Code hooks."
+  first_documented: '2026-10-30'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/sapper-v2/
+  articles: []
+
+- id: shannon
+  name: "Shannon"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/KeygraphHQ/shannon
+  description: "An autonomous AI pentester for web apps and APIs from Keygraph that reads the source as well as testing the running app. Temporal orchestrates the run, and worker containers drive Chromium through Playwright."
+  first_documented: '2025-10'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/shannon/
+  articles: []
+
+- id: strikeagent
+  name: "StrikeAgent AtkBrain-Flash"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Yean-Sec/StrikeAgent_AtkBrain-Flash
+  description: "A red team pentest console from the Chinese Yean-Sec team that drives a Pi agent on Kali through an attack graph, with role sessions for long recon, brute force and exploitation and a second verifier for findings. The team says it is aimed at external footholds, and a private Pro edition exists. The default compose file runs it privileged on the host network."
+  first_documented: '2026-09-02'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/strikeagent/
+  articles: []
+
+- id: t3mp3st
+  name: "T3MP3ST"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/elder-plinius/T3MP3ST
+  description: "A TypeScript multi-agent framework that drives a coding-agent CLI the operator is already signed in to, or a local model, through recon, exploitation and reporting. It offers a browser dashboard and a CLI, and covers web apps, CTFs, smart contracts and source code review."
+  first_documented: '2026-07-02'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/t3mp3st/
+  articles: []
+
+- id: villager
+  name: "Villager"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://pypi.org/project/villager/
+  description: "A PyPI package from Cyberspike that turns an LLM into a pentest orchestrator. It serves a FastAPI task interface, talks to MCP services and drives throwaway Kali containers over SSH. Straiker called it Cobalt Strike's AI-native successor."
+  first_documented: '2025-07-23'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/villager/
+  articles: []
+
+- id: vulnclaw
+  name: "VulnClaw"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Netw0rkNoob/VulnClaw
+  description: "A Python agent from China that takes a plain-language request and runs recon, vulnerability discovery, exploitation and a report with Python proof-of-concept scripts, through MCP tools and skill files. It runs as a CLI with a terminal UI and an optional web UI, on OpenAI-compatible, Anthropic, MiniMax or DeepSeek models."
+  first_documented: '2026-04-18'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/vulnclaw/
+  articles: []
+
+- id: xbow
+  name: "XBOW"
+  category: "Agentic pentesting framework"
+  access: Commercial
+  url: https://xbow.com
+  description: "A commercial autonomous pentest service that runs AI agents against customer web apps from its own cloud. XBOW publishes its source addresses and domains so customers can allow its tests, which also lets you tell an authorized XBOW test from an unknown agent."
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/xbow/
+  articles: []
+
+- id: artex-cc
+  name: "ARTEX-CC"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/sresarehumantoo/ARTEX-CC
+  description: "A rebuild of the BaaRai ARTEX continuation that drops the built-in agent loop and exposes the pentest toolset as about 70 MCP tools for Claude Code, using the operator's Claude subscription. It runs a web console, a traffic capture proxy and a PostgreSQL store, and can run each chat agent's shell commands as a separate unprivileged Linux user."
+  first_documented: '2026-11-21'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/artex-cc/
+  articles: []
+
+- id: artex-global
+  name: "artex-global"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/jiwoochris/artex-global
+  description: "A translated ARTEX fork that defaults to English and binds the console to loopback. It keeps the upstream updater and enrich user agents, the session cookie and the data file names, and most upstream host artifacts still match it."
+  first_documented: '2026-10-03'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/artex-global/
+  articles: []
+
+- id: artex-pro
+  name: "ARTEX-Pro (wpsec)"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/wpsec/ARTEX-Pro
+  description: "A maintained ARTEX fork that renames the Go module to ARTEX-local and bundles OWASP ZAP and wafw00f in its image. It's a separate project from the commercial ARTEX Pro that artex.sh says ThreatBook sells with no public source."
+  first_documented: '2026-10-08'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/artex-pro/
+  articles: []
+
+- id: artex-ultra
+  name: "ARTEX-Ultra"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/markmini1234/ARTEX-Ultra
+  description: "A derivative built on artex-global with its own security and threat intelligence modules. It still points its updater and compose image at artex-global, and it sends the upstream user agents plus one of its own."
+  first_documented: '2026-12-06'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/artex-ultra/
+  articles: []
+
+- id: artifex
+  name: "ARTIFEX"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/sebastianmkk/ARTIFEX
+  description: "An English and Traditional Chinese rebrand of ARTEX that renames the binary, cookies, user agents and environment variables to artifex. It adds a Podman sandbox with its own egress proxy, a foothold registry that grades access and persistence with purge scripts, and an ATT&CK technique catalog."
+  first_documented: '2026-10-09'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/artifex/
+  articles: []
+
+- id: baarai-artex
+  name: "ARTEX (BaaRai continuation)"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/BaaRai/ARTEX
+  description: "The most-starred ARTEX continuation, which calls itself the community continuation of Autumn-27/ARTEX. It splits the work into separate runner, worker, egress proxy and MCP binaries, binds the console to loopback by default and drops the old fixed updater and enrich user agents."
+  first_documented: '2026-10-08'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/baarai-artex/
+  articles: []
+
+- id: diting
+  name: "DITING"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/bluechips-zhao/DITING
+  description: "A Chinese-language rebrand of ARTEX packaged as a personal pentest workbench, with a reworked web UI, human approval steps and report traceability. It keeps the upstream Go module path, the artex binary name and several upstream strings, and ships Windows and Docker builds."
+  first_documented: '2026-10-11'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/diting/
+  articles: []
+
+- id: moleft-artex
+  name: "ARTEX (MoLeft line)"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/MoLeft/ARTEX
+  description: "A maintained ARTEX line with its own v0.26 release numbering, built on the RuoJi6 continuation. It keeps the upstream updater user agent and session cookie, adds an egress probe with its own user agent, and publishes its image under moleftcn."
+  first_documented: '2026-10-31'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/moleft-artex/
+  articles: []
+
+- id: nyxstrike
+  name: "NyxStrike"
+  category: "HexStrike AI derivative"
+  access: Open source
+  url: https://github.com/CommonHuman-Lab/nyxstrike
+  description: "A restructured HexStrike AI derivative that wraps more than 200 offensive tools behind a Flask API and an MCP client for Cursor, Claude Desktop, OpenCode and similar clients. It keeps HexStrike's decision engine and workflow classes, adds a web dashboard and chat, and can run its own local Ollama model built from abliterated base models."
+  first_documented: '2026-02-11'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/nyxstrike/
+  articles: []
+
+- id: pojun
+  name: "Pojun"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/chu0119/Pojun
+  description: "A heavily extended ARTEX fork that started from the v0.3.15 release and renamed everything to Pojun. It adds a built-in HTTP C2 with Python and PowerShell implants, a host daemon, a traffic recording proxy and a self-updater, and it runs on PostgreSQL in Docker."
+  first_documented: '2026-10-09'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/pojun/
+  articles: []
+
+- id: prtseek
+  name: "prtseek"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/Team-intN18-SoybeanSeclab/prtseek
+  description: "A CTF-focused derivative of the RuoJi6 ARTEX continuation that strips the bug bounty features and replaces the pentest workflow with a long-running CTF solver loop. It keeps the upstream Go module path, stores state in SQLite and still checks RuoJi6/ARTEX for updates."
+  first_documented: '2026-11-09'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/prtseek/
+  articles: []
+
+- id: ruoji6-artex
+  name: "ARTEX (RuoJi6 continuation)"
+  category: "ARTEX derivative"
+  access: Open source
+  url: https://github.com/RuoJi6/ARTEX
+  description: "A continuation whose repo description says it comes from the original ARTEX developer. It adds a control plane, a transparent gateway and per-task Docker sandboxes behind a socket proxy, and on 2026-11-11 it replaced every fixed user agent with a pool of desktop browser strings."
+  first_documented: '2026-10-09'
+  usage: Security research
+  references:
+    - https://lolaofs.htora.dev/frameworks/ruoji6-artex/
+  articles: []

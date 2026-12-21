@@ -18,6 +18,9 @@ const feedCountries = new Map<string, number>();
 for (const { country } of feed.indicators) if (country) feedCountries.set(country, (feedCountries.get(country) ?? 0) + 1);
 const geoRanking = [...feedCountries].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
 const geoIps = [...feedCountries.values()].reduce((sum, count) => sum + count, 0);
+// Header total must match the daily feed table, which lists every indicator; rows without a country are not on the map.
+const feedIps = feed.indicators.length;
+const noCountryIps = feedIps - geoIps;
 // Unique IPs per matched framework (a host can match several), same treemap as the dashboard's tool chart.
 const feedFrameworks = new Map<string, number>();
 for (const { frameworks } of feed.indicators) for (const name of frameworks ?? []) feedFrameworks.set(name, (feedFrameworks.get(name) ?? 0) + 1);
@@ -35,7 +38,7 @@ const filters = [
   <section class="ioc-section ioc-geo" aria-labelledby="ioc-geo-title">
     <div class="ioc-section-heading">
       <div><h2 id="ioc-geo-title">Global IOC exposure</h2><p>Unique IPs by registered country, daily aggregated feed, all sources.</p></div>
-      <p>{geoIps.toLocaleString('en')} IPs with a country code</p>
+      <p>{feedIps.toLocaleString('en')} IPs in daily feed · {geoIps.toLocaleString('en')} with a country code{noCountryIps ? ` · ${noCountryIps.toLocaleString('en')} without` : ''}</p>
     </div>
     {feedCountries.size ? <div class="ioc-geo-layout">
       <div><InfrastructureMap counts={feedCountries} /></div>
