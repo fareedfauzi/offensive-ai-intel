@@ -9349,3 +9349,16 @@
   research_categories: ['hunting', 'tradecraft', 'defense']
   topics: ['Shodan', 'FOFA', 'Censys', 'Favicon Hashing', 'Exposure Mapping', 'Infrastructure Hunting', 'Detection Engineering']
   description: "A passive exposure study of ten AI offensive frameworks (AOF) that appear in threat reporting and on GitHub. The author read each repo's source for default ports, HTML titles, favicon hashes and certificate fields, then counted matches in Shodan, and checked FOFA page-one samples against Censys and the code. Only four of the ten have a meaningful internet footprint, since the rest ship no web console: CyberStrikeAI, PentAGI, Cairn and Strix. Title counts overstate the picture because a few provider ASNs and odd ports produce most hits, so the author pairs titles with a second artefact. Validation of FOFA samples confirmed most CyberStrikeAI and Cairn hosts. The post also notes one host running four harnesses that a threat-intelligence feed lists as C2. The author keeps the host list private (TLP:AMBER). The receiving-end hunts are technique-based (tempo, default fingerprints, recon-to-exploit timing) so they outlast any single tool name. This is a measurement and detection-engineering study, not a report of observed intrusions."
+- id: rapid7-12-21-inside-artex-operator-workflow-credential-theft-follow-on-access
+  title: "Inside an ARTEX Operator Workflow: How Automation Scales Credential Theft and Follow-on Access"
+  date: 2026-12-21
+  publisher: Rapid7
+  url: https://www.rapid7.com/blog/post/inside-an-artex-operator-workflow-how-automation-scales-credential-theft-and-follow-on-access/
+  description: "Rapid7 Intelligence reviewed offline a supplied ARTEX-associated collection of 645 files (about 203 MiB) and reads the intrusion as a pipeline: targets in, credentials out. Two finding exports hold 3,554 records dated 30 November to 5 December 2026, and an n8n credential export ties 174 records to 14 containers. Offline extraction produced 310 distinct secret candidates (Anthropic, OpenAI, GitHub, AWS, Google and OpenRouter keys), none tested. Scripts show batch scope import of 500 hosts at a time into ARTEX's scope API, concurrency and worker tuning in PostgreSQL across three VMs, and a progress script that counts findings and credentials per hour. The post labels each claim as Observed, Claimed, Interpretation, Hypothesis or Unknown. It is a workflow and throughput study, not a confirmed victim count."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['tradecraft', 'defense', 'hunting']
+  topics: ['Credential Theft', 'Secret Sprawl', 'Exposed Admin Interfaces', 'Docker API', 'Jenkins', 'Cloud Metadata', 'Operator Workflow']
+  ai_tools: [ARTEX]
+  tools: [artex]
