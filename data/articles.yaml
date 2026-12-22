@@ -9507,3 +9507,16 @@
   topics: ['Reference', 'Source Tracking', 'Attribution Confidence']
   ai_tools: [ARTEX]
   tools: [artex]
+- id: unit42-12-21-breaking-agentic-attack-lifecycle-tactical-defense-aof
+  title: "Breaking the Agentic Attack Lifecycle: Tactical Defense Against Agentic Offensive Frameworks"
+  date: 2026-12-21
+  publisher: Unit 42 (Palo Alto Networks)
+  url: https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/
+  description: "Unit 42 compares the agentic offensive frameworks it tracked from September 2026 and turns the shared agentic attack lifecycle into five defensive strategies. It tracks 38 unique AOF platforms, with ARTEX and its forks, CyberStrikeAI and PentAGI the most observed between October and December 2026, followed by HexStrike AI and Pojun. Cortex Xpanse internet scans show detectable AOF instances rising 113 percent over that window, from about 4,000 per day in early October to roughly 8,300 per day in early December. ARTEX is described as hierarchical agents with parallel execution, a shared knowledge graph and centralised planning; CAIRN uses OODA reasoning over a fact-intent blackboard, while HexStrike AI orchestrates 150+ tools over MCP. Nearly 1 in 10 tracked campaigns gained initial access through vulnerable web applications. The defensive guidance covers denying opportunity (surface inventory, short-lived secrets, blocking-mode WAFs, 24-hour virtual patch and 72-hour patch SLAs, guest RDP and anonymous LDAP bind), detecting adaptation (behavioural tempo hunts, 90-day identity lookbacks for paused bursts, honeytokens, Kerberoasting and AD CS misuse event IDs), blocking progression (segmentation, server egress denial, gMSA and IMDSv2 hardening, machine account quota zeroed), automating disruption (pre-approved containment, session and token revocation, wave-based credential rotation, ITSM fail-close) and alerting on automation (LLM-style bracketed comments, high-volume single-use Base64 payloads, sequential naming, rapid User-Agent family switching)."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['defense', 'detection', 'hunting']
+  topics: ['Agentic Attack Lifecycle', 'Detection Engineering', 'Attack Surface Management', 'Kerberoasting', 'AD CS Abuse', 'Containment Automation', 'MFA', 'Segmentation']
+  ai_tools: [ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Cairn]
+  tools: [artex, cyberstrikeai, pentagi, hexstrike-ai, cairn]
