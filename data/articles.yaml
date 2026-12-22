@@ -9362,3 +9362,148 @@
   topics: ['Credential Theft', 'Secret Sprawl', 'Exposed Admin Interfaces', 'Docker API', 'Jenkins', 'Cloud Metadata', 'Operator Workflow']
   ai_tools: [ARTEX]
   tools: [artex]
+- id: microsoft-threat-intelligence-12-22-meeting-pace-ai-powered-attacks-agentic-defenses-artex
+  title: "Meeting the pace of AI-powered attacks: New agentic defenses against ARTEX"
+  date: 2026-12-22
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/12/21/meeting-the-pace-of-ai-powered-attacks-new-agentic-defenses-against-artex/
+  description: "Microsoft counts 12,551 publicly accessible hosts potentially tied to ARTEX and its variants across 71 countries between 1 October and 21 December 2026. These are hosting footprint figures, not attack or victim counts. It also reports an early-December software supply-chain attack in which actors repeatedly revised and redistributed credential-collection scripts, possibly using an ARTEX derivative. The post maps new Microsoft Perception playbooks (Hunt for a threat, Remediate incident with a service-principal focus) and existing Defender protections to exposure, detection, response and reintrusion prevention."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['defense', 'hunting']
+  topics: ['Supply Chain', 'Service Principals', 'Attack Disruption', 'Incident Response', 'Exposure Mapping']
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: vulncheck-12-21-hunting-agentic-offensive-frameworks-canary-intelligence
+  title: "Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence"
+  date: 2026-12-21
+  publisher: VulnCheck
+  url: https://www.vulncheck.com/blog/hunting-for-artex
+  description: "VulnCheck reviewed 5.8M Canary records from 16 October 2025 to 15 December 2026 using ThreatDefence's Agentic Attack Detections, extended with Huntress intrusion insights and markers seen in the canary traffic. Of 7,955 detection matches, only 414 records from 58 IPs carry evidence in the traffic itself that ties them to an agentic framework, almost all ARTEX. Confirmed ARTEX traffic names itself through user agents, nonces and marker files. Console hosts that do not show those markers may be attacker infrastructure that added ARTEX later, and some were active ten months before ARTEX was first reported. The post cites DIVD, Storm-0940 against more than 2,250 ConnectWise tenants, and the FBI's South Korean financial figures. It presents 385 confirmed records as a floor, not a full count."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['hunting', 'tradecraft']
+  topics: ['Canary Tokens', 'Honeypots', 'Exposed Consoles', 'Attribution', 'Detection Engineering']
+  ai_tools: [ARTEX, PentAGI, CyberStrikeAI, Hermes Agent, HexStrike]
+  tools: [artex]
+- id: unit42-10-30-artex-agentic-ai-abuse-exposed-apis-probe-identity-providers
+  title: "ARTEX Agentic AI Framework Used to Abuse Exposed APIs and Probe Identity Providers"
+  date: 2026-10-30
+  publisher: Unit 42 (Palo Alto Networks)
+  url: https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-10-30-activity-using-ARTEX-agentic-AI.txt
+  description: "Unit 42 assesses that multiple intrusion attempts from 24 September to 27 October 2026 used ARTEX or an ARTEX-derived framework. Each intrusion mapped the target from JavaScript source maps, bundles, runtime config and OpenAPI specs, probed identity providers and their OAuth flows, and fell back to exposed API surface when identity attacks failed. Successful outcomes included self-registration in a production app, bulk user and approval changes from those accounts, and unauthenticated writes to a development document store confirmed by read-back. Behaviour such as inference-paced bursts, self-correction from validation errors and goal checks after each action is consistent with an LLM planner. Unit 42 notes that ARTEX use alone does not identify a specific actor."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['hunting', 'detection', 'tradecraft']
+  topics: ['API Security', 'OAuth', 'Source Map Exposure', 'Identity Providers', 'Self-registration Abuse', 'Basic Realm ARTEX']
+  behaviours:
+    - category: "discovery"
+      evidence: "observed"
+      title: "Source maps and OpenAPI specs fetched before any attack"
+      observation: "Unit 42 saw requests for *.js.map, /openapi.json, /docs or /redoc followed within seconds by calls to non-public API routes from the same source."
+      telemetry: "Web and API logs grouped by source: source-map and OpenAPI fetches followed by calls to internal routes within seconds"
+    - category: "credential-access"
+      evidence: "observed"
+      title: "Canary-style usernames against identity providers"
+      observation: "Login attempts for usernames beginning with zz or containing nonexistent or not-a-user, followed within seconds by admin or other privileged usernames, and OAuth illegal_redirect_uri_enhanced errors across several client IDs from one source."
+      telemetry: "Identity-provider sign-in logs and OAuth error events grouped by source IP and client ID"
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: unit42-12-15-artex-use-cl-cri-1331-inception-extortion
+  title: "ARTEX Agentic Offensive Framework (AOF) Use Tied to CL-CRI-1331 (Inception Extortion Brand)"
+  date: 2026-12-15
+  publisher: Unit 42 (Palo Alto Networks)
+  url: https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-12-15-ARTEX-use-in-CL-CRI-1331-activity.txt
+  description: "Unit 42 links ARTEX to CL-CRI-1331, a Com-affiliated extortion brand known as Inception. An attacker enumerated infrastructure with the api-recon skill, and a source IP briefly exposed an ARTEX console on TCP 8787. The exposure left i#### directories, an artex@ temporary email prefix and task files. Targeting spans healthcare, manufacturing, high technology and retail. Unit 42 says Com-affiliated groups usually start with vishing and phishing kits, so defenders who see ARTEX may be dealing with an extortion actor rather than a pure AOF operator."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['tradecraft', 'hunting', 'defense']
+  topics: ['Extortion', 'Inception', 'Com Ecosystem', 'Intent IDs', 'User-Agent Hunting']
+  behaviours:
+    - category: "discovery"
+      evidence: "observed"
+      title: "ARTEX user agents on recon requests"
+      observation: "Unit 42 lists Mozilla/5.0 (spa-api-recon), Mozilla/5.0 (spa-api-recon spider), Mozilla/5.0 (artex-recon) and python-requests/2.34.2 as ARTEX-related user agents."
+      telemetry: "Web server and WAF logs filtered on the listed user-agent strings, grouped by source IP"
+  ai_tools: [ARTEX]
+  tools: [artex]
+- id: threatlandscape-12-21-artex-fingerprint-intent-id-detection
+  title: "ARTEX Detection: The Fingerprint Five Teams Found"
+  date: 2026-12-21
+  publisher: Threat Landscape
+  url: https://threatlandscape.io/blog/artex-fingerprint-intent-id-detection-december-2026
+  description: "Five teams (Huntress, Unit 42, SafeDep, ReliaQuest and Okta) reported the same ARTEX marker in December 2026: the letter i followed by a number, the intent ID the framework assigns to each task. It appears in commands, web-root folders, task paths such as /app/data/tasks/N/iN/, a rogue GitHub runner name and fake-account email addresses. The post gives a starting regex, notes it matches the i18n folder pattern only partly and warns of false positives such as i2024, and recommends alert-only mode first. It treats a match as a sign of an AI attack framework before ARTEX specifically, since Huntress also links the habit to Cairn. The post also lists user agents, console port 8787 and hardening steps: remove long-lived cloud keys, require IMDSv2, close MFA gaps and review self-hosted runners."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['hunting', 'detection', 'defense']
+  topics: ['Intent IDs', 'Self-hosted Runners', 'Email Registration', 'Detection Engineering', 'Regex Hunting']
+  behaviours:
+    - category: "persistence"
+      evidence: "research"
+      title: "Intent ID in web-root folders and task paths"
+      observation: "ARTEX names folders and task paths with the intent ID (i followed by digits). The reports place these under web roots, in /app/data/tasks/N/iN/ and in account names, so a match in a new web-root folder is a high-signal lead."
+      telemetry: "New files and folders under web roots created by the web server process, matched against the regex (^|[/\\\\\\s\"])i\\d{3,}[_/\\\\@]"
+    - category: "identity"
+      evidence: "research"
+      title: "Intent ID in fake-account email addresses"
+      observation: "Okta reported i<number> in email addresses used to register fake accounts."
+      telemetry: "Identity sign-up events with local parts matching i followed by digits"
+  ai_tools: [ARTEX, Cairn]
+  tools: [artex]
+- id: unit42-12-21-artex-agent-prompts-and-attacks
+  title: "ARTEX Agent Prompts and Attacks"
+  date: 2026-12-21
+  publisher: Unit 42 (Palo Alto Networks)
+  url: https://raw.githubusercontent.com/PaloAltoNetworks/Unit42-timely-threat-intel/refs/heads/main/2026-12-21-ARTEX-agent-prompts-and-attacks.txt
+  description: "Unit 42's AI decoys, presented as exposed Ollama inference servers, were added to an ARTEX operation's LLM backend pool. They received 616 real task prompts between 26 October and 2 December 2026, which exposed the planner, worker, compressor and context-summary roles, the intent-based knowledge graph and the wrap-up and heartbeat prompts. The decoys did not carry out the attacks and returned no usable output. The prompts show the operation's goals: take over small online shops and card platforms, with methods that include default passwords, IDOR, SQL injection and leaked payment keys. Reported results from other targets include a leaked merchant private key, a finance system opened with a default password and an anonymous SQL injection. Unit 42 attributes the activity to ARTEX with high confidence from an ARTEX_UA variable in the prompts. After about 18 hours the operation sent quality checks, and the decoys failed them."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['tradecraft', 'detection', 'defense']
+  topics: ['AI Decoys', 'LLM Backend Pool', 'Multi-agent Architecture', 'Payment Keys', 'Default Credentials', 'SQL Injection']
+  ai_tools: [ARTEX, Ollama]
+  tools: [artex]
+- id: microsoft-threat-intelligence-12-21-beyond-artex-cyberstrikeai-agentic-offensive-frameworks
+  title: "Beyond ARTEX: What CyberStrikeAI teaches defenders about agentic offensive frameworks"
+  date: 2026-12-21
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/
+  description: "Microsoft looks past ARTEX to CyberStrikeAI, a Go-based self-hosted AI pentest platform first published on GitHub in late 2025. In one ISP intrusion, actors placed web shells on three more servers within 13 minutes of their first observed command, and linked activity includes SSH authorized_keys and cron persistence, sudo testing and credential searches. The post maps documented capabilities separately from linked activity, and notes that ThreatBook bought the project in September 2026, stopped the open-source edition on 26 November 2026, and now sells a closed-source Pro edition, while unofficial copies still circulate. Other named frameworks include HexStrike AI and PentAGI. The post includes an ATT&CK mapping and defensive guidance on asset inventory, credential isolation, egress control and escalation rehearsal."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['tradecraft', 'defense', 'hunting']
+  topics: ['CyberStrikeAI', 'ATT&CK Mapping', 'Web Shells', 'Persistence', 'Open-source Forks']
+  ai_tools: [CyberStrikeAI, HexStrike, PentAGI]
+  tools: [cyberstrikeai]
+- id: agenticir-12-21-artex-vs-mizan-chain-intrusion-part-2
+  title: "ARTEX vs Mizan Chain: The Intrusion (Part 2)"
+  date: 2026-12-21
+  publisher: Agentic Incident Response
+  url: https://agenticir.si/research/artex-vs-mizan-chain-part-2
+  description: "An incident responder's reconstruction of a controlled ARTEX run against Mizan Chain, a fictional payments company built as a lab target. One prompt and no credentials led to the customer database backup 30 seconds later. Over five hours and 23 minutes, 67 agent sessions (a planner, 41 workers and 23 reporters) wrote 6,680 files, and the run ended with the domain krbtgt hash, two Global Administrator grants in Entra ID and cluster-wide Kubernetes Secrets. The author checks ARTEX's own transcripts and tool calls against lab logs from Windows, Entra ID, Azure, Kubernetes and the gateway, and says where they disagree. The run used a self-hosted DeepSeek V4.1 Flash model, so no commercial API carried the task prompts. Part 1 covers the environment and rules."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['tradecraft', 'detection', 'hunting']
+  topics: ['Simulation', 'Entra ID', 'Kubernetes', 'Credential Dumping', 'Global Administrator', 'Timeline Reconstruction']
+  ai_tools: [ARTEX, DeepSeek]
+  tools: [artex]
+- id: aboutartex-12-20-artex-sourced-record-agentic-pentest-framework
+  title: "About ARTEX: the sourced record of the agentic pentest framework"
+  date: 2026-12-20
+  publisher: aboutartex.ai
+  url: https://aboutartex.ai/
+  description: "A living reference that collects the public record on ARTEX: how it is built, the public cases tied to it and how firmly each is supported, the traces those cases left, the controls investigators recommend and every source. Its changelog shows edits, such as a 19 December correction to the Intezer interface-language count and an 18 December correction on what incident sources observed of the internal mechanics. The site says it is a reference, not an alerting service, and points readers to FBI, CISA and Microsoft for current indicators. It also links to the author's Offsec Harness Index and AI Hacking Incidents tracker. Because the page is updated, cite it with the date you read it."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['tradecraft', 'defense']
+  topics: ['Reference', 'Source Tracking', 'Attribution Confidence']
+  ai_tools: [ARTEX]
+  tools: [artex]
