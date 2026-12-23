@@ -9397,16 +9397,16 @@
   category: agentic
   evidence_type: observed
   section: knowledge
-  research_categories: ['hunting', 'detection', 'tradecraft']
+  research_categories: ['hunting', 'tradecraft']
   topics: ['API Security', 'OAuth', 'Source Map Exposure', 'Identity Providers', 'Self-registration Abuse', 'Basic Realm ARTEX']
   behaviours:
     - category: "discovery"
-      evidence: "observed"
+      evidence: "incident"
       title: "Source maps and OpenAPI specs fetched before any attack"
       observation: "Unit 42 saw requests for *.js.map, /openapi.json, /docs or /redoc followed within seconds by calls to non-public API routes from the same source."
       telemetry: "Web and API logs grouped by source: source-map and OpenAPI fetches followed by calls to internal routes within seconds"
-    - category: "credential-access"
-      evidence: "observed"
+    - category: "identity"
+      evidence: "incident"
       title: "Canary-style usernames against identity providers"
       observation: "Login attempts for usernames beginning with zz or containing nonexistent or not-a-user, followed within seconds by admin or other privileged usernames, and OAuth illegal_redirect_uri_enhanced errors across several client IDs from one source."
       telemetry: "Identity-provider sign-in logs and OAuth error events grouped by source IP and client ID"
@@ -9425,7 +9425,7 @@
   topics: ['Extortion', 'Inception', 'Com Ecosystem', 'Intent IDs', 'User-Agent Hunting']
   behaviours:
     - category: "discovery"
-      evidence: "observed"
+      evidence: "incident"
       title: "ARTEX user agents on recon requests"
       observation: "Unit 42 lists Mozilla/5.0 (spa-api-recon), Mozilla/5.0 (spa-api-recon spider), Mozilla/5.0 (artex-recon) and python-requests/2.34.2 as ARTEX-related user agents."
       telemetry: "Web server and WAF logs filtered on the listed user-agent strings, grouped by source IP"
@@ -9440,7 +9440,7 @@
   category: agentic
   evidence_type: research
   section: knowledge
-  research_categories: ['hunting', 'detection', 'defense']
+  research_categories: ['hunting', 'defense']
   topics: ['Intent IDs', 'Self-hosted Runners', 'Email Registration', 'Detection Engineering', 'Regex Hunting']
   behaviours:
     - category: "persistence"
@@ -9464,7 +9464,7 @@
   category: agentic
   evidence_type: observed
   section: knowledge
-  research_categories: ['tradecraft', 'detection', 'defense']
+  research_categories: ['tradecraft', 'hunting', 'defense']
   topics: ['AI Decoys', 'LLM Backend Pool', 'Multi-agent Architecture', 'Payment Keys', 'Default Credentials', 'SQL Injection']
   ai_tools: [ARTEX, Ollama]
   tools: [artex]
@@ -9490,7 +9490,7 @@
   category: agentic
   evidence_type: research
   section: knowledge
-  research_categories: ['tradecraft', 'detection', 'hunting']
+  research_categories: ['tradecraft', 'hunting']
   topics: ['Simulation', 'Entra ID', 'Kubernetes', 'Credential Dumping', 'Global Administrator', 'Timeline Reconstruction']
   ai_tools: [ARTEX, DeepSeek]
   tools: [artex]
@@ -9516,7 +9516,7 @@
   category: agentic
   evidence_type: research
   section: knowledge
-  research_categories: ['defense', 'detection', 'hunting']
+  research_categories: ['defense', 'hunting']
   topics: ['Agentic Attack Lifecycle', 'Detection Engineering', 'Attack Surface Management', 'Kerberoasting', 'AD CS Abuse', 'Containment Automation', 'MFA', 'Segmentation']
   ai_tools: [ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Cairn]
   tools: [artex, cyberstrikeai, pentagi, hexstrike-ai, cairn]
