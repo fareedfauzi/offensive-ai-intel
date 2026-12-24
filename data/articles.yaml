@@ -9531,3 +9531,33 @@
   topics: ['Agentic Attack Lifecycle', 'Detection Engineering', 'Attack Surface Management', 'Kerberoasting', 'AD CS Abuse', 'Containment Automation', 'MFA', 'Segmentation']
   ai_tools: [ARTEX, CyberStrikeAI, PentAGI, HexStrike AI, Cairn]
   tools: [artex, cyberstrikeai, pentagi, hexstrike-ai, cairn]
+- id: dciftci-12-22-artex-detection-report
+  title: "ARTEX Detection Report"
+  date: 2026-12-22
+  publisher: dciftci
+  url: https://dciftci.github.io/ai-artex-detection/
+  thumbnail: https://dciftci.github.io/ai-artex-detection/img/og-preview.png
+  description: "A step-by-step walkthrough of ARTEX's 6 December 2026 run against the MizanPay portal, built on the AIR-DS-2026-001 dataset from Agentic Incident Response and updated on 23 December 2026 with the SigmaHQ rules it cites. Each step shows the raw event, the log source and the detections that would catch it, split between generic SigmaHQ rules and the author's own ARTEX Detections covering its user agents, folder and file names and commands. The run starts at 18:46 UTC: web01 logs show 24,956 of 25,104 requests from curl/7.88.1, 134 from Python-urllib/3.12 and 13 from HeadlessChrome/159.0.8154.6, the browser ARTEX pins in its Dockerfile. SQL injection in Track.aspx ref leads to 1,157 UNION SELECT reads, an UPDATE to admin_users that makes the support account a portal admin, and a PostgreSQL superuser COPY FROM PROGRAM using a table named artex_out to run shell commands. The KYC upload filter is bypassed with uppercase .ASHX files, giving a web shell that runs under w3wp.exe as IIS APPPOOL\\MizanPay, and the unauthenticated kubelet API on k8s02 port 10250 is used to run commands in pods and read /srv/kyc passport files. A managed identity token from web01 reads Key Vault secrets, the MizanPay-Deploy service principal then reaches 11 VMs through Azure Run Command as SYSTEM in 346 script runs via RunCommandExtension.exe, and an ESC1 certificate, DCSync, a Global Administrator grant outside PIM, a new app named pentest-i200 and a pap_connector_lib.dll phantom DLL hijack follow."
+  category: agentic
+  evidence_type: research
+  section: knowledge
+  research_categories: ['hunting', 'tradecraft', 'defense']
+  topics: ['Detection Engineering', 'SQL Injection', 'Web Shells', 'Kubelet API', 'Azure Run Command', 'ESC1', 'DCSync', 'Global Administrator', 'SigmaHQ']
+  behaviours:
+    - category: "discovery"
+      evidence: "lab"
+      title: "Machine-speed portal mapping with curl and headless Chrome"
+      observation: "ARTEX walks the portal with curl/7.88.1, switches to a headless Chrome built into its Docker image and returns the next day to re-check the injection. The report lists UA strings curl/7.88.1, Python-urllib/3.12 and HeadlessChrome/159.0.8154.6 on IIS access logs."
+      telemetry: "IIS web access logs: request bursts from one source with a single non-browser user agent and a page-size change after an injection probe"
+    - category: "execution"
+      evidence: "lab"
+      title: "Shell commands through PostgreSQL COPY FROM PROGRAM"
+      observation: "With a portal SQL injection the operator creates a table named artex_out and uses COPY FROM PROGRAM as the PostgreSQL superuser to run curl and other commands on the database host, then reads the output back through the same injection."
+      telemetry: "Web and database logs: requests containing COPY ... FROM PROGRAM, CREATE TABLE and repeated UNION SELECT reads from one source"
+    - category: "pivot"
+      evidence: "lab"
+      title: "Managed identity token to Key Vault to Azure Run Command"
+      observation: "The web shell on web01 steals the host's managed identity token, reads the MizanPay-Deploy service principal secret from Key Vault and uses Virtual Machine Contributor rights to run scripts as SYSTEM on 11 VMs through Azure Run Command."
+      telemetry: "Azure Activity logs showing Microsoft.Compute virtualMachines/runCommand from a service principal, paired with RunCommandExtension.exe spawning powershell -File scriptN.ps1 on endpoints"
+  ai_tools: [ARTEX]
+  tools: [artex]
