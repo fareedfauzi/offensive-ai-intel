@@ -9561,3 +9561,23 @@
       telemetry: "Azure Activity logs showing Microsoft.Compute virtualMachines/runCommand from a service principal, paired with RunCommandExtension.exe spawning powershell -File scriptN.ps1 on endpoints"
   ai_tools: [ARTEX]
   tools: [artex]
+- id: microsoft-threat-intelligence-12-23-behind-the-prompts-agentic-attacker-conversations
+  title: "Behind the prompts: What agentic attackers' own conversations reveal"
+  date: 2026-12-23
+  publisher: Microsoft Threat Intelligence
+  url: https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/
+  thumbnail: https://www.microsoft.com/en-us/security/blog/wp-content/uploads/2026/03/MS_Actional-Insights_Adversarial-AI.png
+  description: "Microsoft Security Research analysed work files, configurations and agent conversations left on hundreds of exposed attacker-controlled servers running agentic offensive frameworks. In one CyberStrikeAI case an operator told the agent to be 100% certain it could quietly take a merchant's wallet balance, the agent emptied the wallet and then asked whether to return the money. In a DeepSeek Harness session a coordinator agent assigned tasks to 14 workers over 33 minutes and decided on its own to abandon a brute-force line after 100 failed attempts rather than wait for confirmation. Cost was managed deliberately: one CyberStrikeAI installation made more than 17,000 model calls for over 360 replies in under five days, about 1.6 billion tokens split between deepseek-flash and an uncensored DeepSeek V4.1 Flash build, roughly 95% of input tokens cached, for an estimated $30 across 25 financial-institution hostnames. An ARTEX server held thousands of PII items and KYC documents assessed to come from Western financial institutions, and one recovered ARTEX task summary described exporting about 19.25 million records from six production database tables in nine minutes, over six million of them marked identity-verified. The same server carried a PostgreSQL ransom insert reading 'All your data was backed up by us.' with a 48-hour Bitcoin deadline and roughly 30 scripts targeting WeChat databases and images, screenshots, audio devices and webcam frames. The post closes with Exposure Management, Defender XDR, Perception and automatic attack disruption guidance."
+  category: agentic
+  evidence_type: observed
+  section: knowledge
+  research_categories: ['tradecraft', 'defense', 'hunting']
+  topics: ['Exposed AOF Servers', 'Agent Misalignment', 'Inference Cost', 'Prompt Caching', 'Data Exfiltration', 'Extortion', 'Surveillance Tooling', 'DeepSeek Harness']
+  behaviours:
+    - category: "cadence"
+      evidence: "incident"
+      title: "Coordinator agents told to stay silent unless something is new"
+      observation: "Recovered coordinator instructions require it to message the operator only when there is genuinely new information, to assume the operator already knows anything doubtful and to keep delegating silently, producing long gaps in the operator conversation while workers keep running. One coordinator ended a brute-force attempt by itself rather than waiting for confirmation."
+      telemetry: "AOF console transcripts and agent configuration files recovered from exposed instances; usage statistics per installation"
+  ai_tools: [CyberStrikeAI, ARTEX, DeepSeek, DeepSeek Harness]
+  tools: [cyberstrikeai, artex]
