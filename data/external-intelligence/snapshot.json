@@ -6,7 +6,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-24T04:43:02.136Z",
       "checkedAt": "2026-12-24T04:43:02.136Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"1e31735cce0d9079f702\"",
       "lastGood": {
         "collectedAt": "2026-12-24T04:43:02.136Z",
@@ -1260,7 +1260,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-24T04:43:02.136Z",
       "checkedAt": "2026-12-24T04:43:02.136Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"1fd53b008582e5c0b28529a345fd67bc\"",
       "lastGood": {
         "collectedAt": "2026-12-24T04:43:02.136Z",
@@ -1407,7 +1407,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-24T04:43:02.136Z",
       "checkedAt": "2026-12-24T04:43:02.136Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"911b45477f4a3a9f88f196177116ed26\"",
       "lastGood": {
         "collectedAt": "2026-12-24T04:43:02.136Z",
@@ -1554,7 +1554,7 @@
       "status": "ok",
       "attemptedAt": "2026-12-24T04:43:02.136Z",
       "checkedAt": "2026-12-24T04:43:02.136Z",
-      "httpStatus": 200,
+      "httpStatus": 304,
       "etag": "W/\"3bd2cda008bbee456d7eaefd75c50f5c4e8b9222cbe54d63e4119a1e2fb3635d\"",
       "lastGood": {
         "collectedAt": "2026-12-24T04:43:02.136Z",
