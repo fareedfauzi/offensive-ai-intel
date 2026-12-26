@@ -51,6 +51,8 @@ The Adversary directory at `/adversaries/` lists every tracked threat actor with
 
 Refresh the catalog from local checkouts of the three imported repositories using `node scripts/import-detection-library.mjs /path/to/agentic-attack-detections /path/to/malwaremustdie /path/to/artex-hunting-pack`. The importer merges identical copies, retains distinct engine variants and links to deployment bundles through their source files. Indicator feeds, STIX bundles, test fixtures, and exposure scanners are excluded.
 
+A fourth source, the [offensive.agency](https://www.offensive.agency/rules) rule library (RansomLook Team, CC BY 4.0: 429 Sigma, 616 Suricata and 220 YARA rules, one set per tracked agent), has its own importer and file: `node scripts/import-offensive-agency-rules.mjs /path/to/OffensiveAgency` writes `data/detection-library-offensive-agency.json`. The loader reads every `data/detection-library*.json`.
+
 ## Deploy
 
 In the project repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push or merge to `main`, or run the workflow manually from `main`. Pull requests run checks without publishing. GitHub Pages serves the project under `/offensive-ai-intel/`. [Astro GitHub Pages deployment guide](https://docs.astro.build/en/guides/deploy/github/)

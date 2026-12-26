@@ -5,11 +5,13 @@ import { gunzipSync } from 'node:zlib';
 import { parse } from 'csv-parse/sync';
 import ipaddr from 'ipaddr.js';
 import { parse as parseYaml } from 'yaml';
+import { diffIndicators, recordChanges, type ChangeLog } from '../src/lib/ioc-changes';
 import { cacheTtlMs, enrichServices, type ServiceCache } from './enrichment/run';
 import { pacedFetcher } from './enrichment/services';
 
 const output = new URL('../data/external-intelligence/ioc.txt', import.meta.url);
 const catalogOutput = new URL('../data/external-intelligence/ioc-feed.json', import.meta.url);
+const changesOutput = new URL('../data/external-intelligence/ioc-changes.json', import.meta.url);
 const serviceCacheFile = new URL('../data/external-intelligence/service-cache.json', import.meta.url);
 const maxBytes = 5 * 1024 * 1024;
 const asnMaxBytes = 20 * 1024 * 1024;
@@ -412,6 +414,13 @@ async function main() {
   const { byIp, antifox } = await collectFrameworks(services.map(({ indicator }) => indicator), toolNames);
   const indicators: { indicator: string; sources: string[]; frameworks?: string[] }[] = labelFrameworks(services, byIp, antifox, toolNames);
   console.log(`frameworks: ${indicators.filter(({ frameworks }) => frameworks).length.toLocaleString('en-US')} IPs labelled`);
+  // Daily change log: compare with the feed this run is about to replace.
+  const updatedAt = new Date().toISOString();
+  const previous = await readFile(catalogOutput, 'utf8').then((text) => (JSON.parse(text).indicators as { indicator: string }[]).map(({ indicator }) => indicator), () => undefined);
+  const priorLog = await readFile(changesOutput, 'utf8').then((text) => JSON.parse(text) as ChangeLog, () => undefined);
+  const changes = previous
+    ? recordChanges(priorLog, updatedAt, diffIndicators(previous, indicators.map(({ indicator }) => indicator)))
+    : priorLog ?? recordChanges(undefined, updatedAt, { added: [], removed: [] });
   const temporary = new URL(`./ioc.${process.pid}.tmp`, output);
   const catalogTemporary = new URL(`./ioc-feed.${process.pid}.tmp`, catalogOutput);
   try {
@@ -419,7 +428,7 @@ async function main() {
       writeFile(temporary, `${indicators.map(({ indicator }) => indicator).join('\n')}\n`, { flag: 'wx' }),
       writeFile(catalogTemporary, `${JSON.stringify({
         version: 1,
-        updatedAt: new Date().toISOString(),
+        updatedAt,
         asnSource: { name: 'IPtoASN', url: 'https://iptoasn.com/' },
         sources: [...sources, ...huntSources].map(({ id, name, url }) => ({ id, name, url })),
         credit: 'Data by ONYPHE (https://www.onyphe.io), published by offensive.agency (https://www.offensive.agency/). Free to use, please credit both.',
@@ -428,11 +437,13 @@ async function main() {
     ]);
     await rename(temporary, output);
     await rename(catalogTemporary, catalogOutput);
+    await writeFile(changesOutput, `${JSON.stringify(changes)}\n`);
   } finally {
     await unlink(temporary).catch(() => undefined);
     await unlink(catalogTemporary).catch(() => undefined);
   }
-  console.log(`combined: ${indicators.length.toLocaleString('en-US')} unique IPs`);
+  const today = changes.days.find((day) => day.date === updatedAt.slice(0, 10));
+  console.log(`combined: ${indicators.length.toLocaleString('en-US')} unique IPs (${today?.added.length ?? 0} added, ${today?.removed.length ?? 0} removed today)`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

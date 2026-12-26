@@ -16,6 +16,16 @@ const endpoints = [
     ],
   },
   {
+    group: 'Exchange formats (TIP and network sensors)',
+    items: [
+      { file: 'detections/ioc/indicators.stix.json', format: 'stix 2.1', summary: 'The combined feed and the curated network IOCs as one STIX 2.1 bundle. Ids are stable per indicator, so a TAXII server or OpenCTI import updates in place. Confidence rises with the number of feeds that list an address.', use: 'OpenCTI, TAXII or any STIX consumer' },
+      { file: 'detections/ioc/misp.json', format: 'misp', summary: 'One MISP event with an attribute per address or domain. Feed addresses are not flagged for IDS use; addresses from published reports are.', use: 'MISP import (Event JSON)' },
+      { file: 'detections/ioc/suricata/oai-agentic-ips.rules', format: 'suricata', summary: 'Two Suricata rules (SIDs 9420001 and 9420002) that match traffic to or from the address list below. Needs Suricata 6 or later.', use: 'Network sensor alerting' },
+      { file: 'detections/ioc/suricata/oai-agentic-ips.lst', format: 'text', summary: 'The address list the Suricata rules load as a dataset, IPv4 and IPv6, one per line.', use: 'Suricata dataset file' },
+      { file: 'detections/ioc/changes.json', format: 'json', summary: 'Addresses added to and removed from the combined feed in each of the last 14 days, so a consumer can apply a delta instead of reloading the full list.', use: 'Incremental blocklist updates' },
+    ],
+  },
+  {
     group: 'Artifacts (host and network telemetry)',
     items: [
       { file: 'detections/artifacts.txt', format: 'text', summary: 'Every artifact value across all types (user agents, file paths, file naming patterns, container images, JA4 fingerprints and more), one per line.', use: 'Hunt keyword or regex lists' },

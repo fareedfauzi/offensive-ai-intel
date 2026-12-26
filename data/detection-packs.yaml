@@ -1128,3 +1128,1836 @@
       suricata: 108
       yara: 5
     indicators: 262
+
+- id: offensive-agency-agent-rules
+  name: Agent detection rules
+  publisher: RansomLook Team (offensive.agency)
+  url: https://github.com/RansomLook/OffensiveAgency/tree/main/rules
+  writeup: https://www.offensive.agency/rules
+  license: CC BY 4.0
+  license_url: https://github.com/RansomLook/OffensiveAgency/blob/675fa9b0fd7f3f2da6889afdbf8c5c91a92c164d/rules/README.md
+  version: rolling (675fa9b)
+  released: '2026-12-26'
+  reviewed: '2026-12-26'
+  commit: 675fa9b
+  summary: 'One rule set for every agentic offensive tool the offensive.agency tracker has reviewed: 429 Sigma rules for web-server
+    and host logs, 616 Suricata alerts (SIDs 9410001 to 9410617) and 220 YARA rules for the files and images of the tools.
+    Rules are written from each tool''s published source (default User-Agents, console titles, install paths, update checks,
+    container images), so they identify the tool rather than an attacker, and each links to the agent''s page on offensive.agency.'
+  scope: 172 agents, from large frameworks to one-file scripts, mostly not yet seen in reported intrusions
+  formats:
+  - format: sigma
+    count: 429
+    note: One file per rule; web-server, host and container log sources
+  - format: suricata
+    count: 616
+    note: Private SID range 9410001 to 9410617; includes rules for tools served from your own network and for clear-text shells
+  - format: yara
+    count: 220
+    note: 220 rules in 189 files, for tool sources, images and configs
+  highlights:
+  - 'Widest per-tool coverage of the four sources: 172 agents, 84 of them not named in any rule of the other three libraries'
+  - 'Rules for your own exposure as well as incoming probes: consoles and APIs of these tools answering from your network'
+  - 'Written from source, replayed on synthetic traffic with Suricata 8: none has been run on real traffic, and Sigma/YARA
+    were syntax-checked only'
+  - Authors state that User-Agents are one-line changes and several tools imitate browsers, so silence proves nothing
+  deploy:
+  - target: Suricata
+    how: Load rules/suricata/offensive-agency.rules; HTTP rules need cleartext or decrypted traffic and $HOME_NET set
+  - target: Any SIEM with Sigma
+    how: sigma convert -t <backend> rules/sigma/
+  - target: YARA
+    how: yarac over rules/yara/*.yar, then scan checkouts, images and web roots
+  - target: Per agent
+    how: /agent/<slug>/suricata.rules and /agent/<slug>/rules.zip on offensive.agency
+  quickstart: 'git clone https://github.com/RansomLook/OffensiveAgency
+
+    cd OffensiveAgency
+
+    suricata -T -S rules/suricata/offensive-agency.rules
+
+    sigma check rules/sigma/
+
+    yara -r rules/yara/AIDA.yar /path/to/scan'
+  tools:
+  - zerosecurity
+  - agentzero
+  - agenthound
+  - agentic-bug-hunter
+  - agenticpentest
+  - agntx-hunter
+  - ai-ops
+  - ai-vapt
+  - aida
+  - airecon
+  - aiscan-n
+  - anonymousv2
+  - anymous
+  - apex
+  - aracne
+  - ares
+  - aria-x
+  - artemis
+  - artex
+  - artex-mcp
+  - artex-cc
+  - autocve
+  - autopentest-ai
+  - autopentester
+  - autopentestx
+  - autoredteam
+  - autoredteam-orchestrator
+  - blacksmithai
+  - blitzstrike
+  - bloodhound-mcp
+  - bolt
+  - breachweave
+  - bruteforceai
+  - bug-bounty-platform
+  - bugtraceai
+  - c0mr4de
+  - cai
+  - cain
+  - cairn
+  - caldera-mcp
+  - chufeng-agent-core
+  - chying-agent
+  - claude-code-cybersecurity-skill
+  - claude-bughunter
+  - claude-red
+  - clearwing
+  - clpz
+  - cochise
+  - codex-redteam-mode
+  - crossbow
+  - ctf-agent
+  - cvengine
+  - cyber-autoagent
+  - cyber-autoagent-ng
+  - cyber-harness
+  - cybermes
+  - cyberstrike
+  - cyberstrikeai
+  - darkmoon
+  - deadend-cli
+  - decepticon
+  - deep-eye
+  - deepaudit
+  - echidna
+  - exploit-agent
+  - feral
+  - flounder
+  - guardian
+  - h-pentest
+  - hackerai
+  - hackingbuddygpt
+  - hackskills
+  - halberd
+  - hannibal-bb
+  - heimdall
+  - hephaestus
+  - hermes-agent
+  - hexstrike-ai
+  - hexstrike-redteam
+  - hunterx
+  - incalmo
+  - insomnia-mcp
+  - jiutouniao
+  - kaligpt
+  - lazyown
+  - linksec-autotest-ai
+  - loop
+  - luan1aoagent
+  - lyrie
+  - mapta
+  - mcp-for-security
+  - mcp-kali-server
+  - mcp-vanguard
+  - mergen
+  - metasploitmcp
+  - mitsu
+  - muteki
+  - nebula
+  - netwala
+  - neurosploit
+  - noruma
+  - notholy
+  - numasec
+  - nyxstrike
+  - oathbreaker
+  - ocellus
+  - offsec-browser
+  - open-kritt
+  - openhack
+  - operant-mcp
+  - osm
+  - pencheff
+  - pentagi
+  - pentest-agent-suite
+  - pentest-copilot
+  - pentest-harness
+  - pentest-ai
+  - pentest-ai-agents
+  - pentestswarm
+  - pentestagent
+  - pentestcode
+  - pentesterflow
+  - pentestgpt
+  - pentestllm
+  - pentestmcp
+  - phalanx
+  - pix
+  - plumb
+  - pwner
+  - rapid-dragon
+  - raptor
+  - rat
+  - red-run
+  - redagent
+  - redai
+  - redamon
+  - redcell
+  - redstrike-ai
+  - redteamagent
+  - rhodawk
+  - rook
+  - sage-mythic
+  - sapper-v2
+  - secskills
+  - security-agent-kit
+  - shannon
+  - shx
+  - skylord
+  - strikeagent
+  - strix
+  - syd
+  - t3mp3st
+  - tokens-to-dollars
+  - communitytools
+  - vibe-pentest
+  - vigilo
+  - villager
+  - viper
+  - virga
+  - vulnbot
+  - vulnclaw
+  - vulnerator-ai
+  - vulnhunter-capitalone
+  - vulnhunter-clouditera
+  - watchtower
+  - webkiller
+  - wolfshell
+  - wormxgpt
+  - xalgorix
+  - z3r0
+  - zen-ai-pentest
+  - zimzilla
+  frameworks:
+  - id: zerosecurity
+    name: 0security
+    url: https://www.offensive.agency/agent/zerosecurity
+    status: source
+    summary: Harness for persistent AI security agents that find, prove and fix risks in code.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: agentzero
+    name: Agent Zero
+    url: https://www.offensive.agency/agent/agent-zero
+    status: source
+    summary: General-purpose agent with its own Linux workspace on a Kali base, shipped with a "hacker" profile.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: agenthound
+    name: AgentHound
+    url: https://www.offensive.agency/agent/agenthound
+    status: source
+    summary: 'Offensive collector that inventories and tests AI agent infrastructure from a compromised host: agent clients,
+      MCP servers, model gateways, vector stores.'
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: agentic-bug-hunter
+    name: Agentic Bug Hunter
+    url: https://www.offensive.agency/agent/agentic-bug-hunter
+    status: source
+    summary: 'Bug bounty toolkit for coding assistants or standalone: about a hundred scripts, password spraying included.'
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: agenticpentest
+    name: AgenticPentest
+    url: https://www.offensive.agency/agent/agenticpentest
+    status: source
+    summary: Red team workbench where a leader agent and eleven specialists test web, API, Active Directory, cloud and mobile
+      targets, with a C2 servers module and disposable proxy exits.
+    rules:
+      sigma: 2
+      suricata: 4
+      yara: 1
+  - id: agntx-hunter
+    name: AgntX-Hunter
+    url: https://www.offensive.agency/agent/agntx-hunter
+    status: source
+    summary: Framework of seventeen OpenCode agents that hunt and prove web vulnerabilities inside a declared scope.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: ai-ops
+    name: AI-OPS
+    url: https://www.offensive.agency/agent/ai-ops
+    status: source
+    summary: 'Penetration testing assistant on open models: an agent API and a terminal client, with a terminal tool that
+      runs arbitrary commands.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: ai-vapt
+    name: AI-VAPT
+    url: https://www.offensive.agency/agent/ai-vapt
+    status: source
+    summary: Web interface presented as an autonomous VAPT framework; the published code holds no scan engine and no model
+      call.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: aida
+    name: AIDA
+    url: https://www.offensive.agency/agent/aida
+    status: source
+    summary: MCP platform that turns a coding assistant into an autonomous pentester.
+    rules:
+      sigma: 4
+      suricata: 6
+      yara: 1
+  - id: airecon
+    name: AIRecon
+    url: https://www.offensive.agency/agent/airecon
+    status: source
+    summary: Autonomous agent with a Kali sandbox, Caido and a private search engine, able to run fully offline on a local
+      model.
+    rules:
+      sigma: 1
+      suricata: 6
+      yara: 1
+  - id: aiscan-n
+    name: AiScan-N
+    url: https://www.offensive.agency/agent/aiscan-n
+    status: source
+    summary: 'Closed-source AI pentest assistant with a web console and an MCP server: network scanning, web testing, brute
+      force, mobile app analysis and remote host control.'
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 2
+  - id: anonymousv2
+    name: Anonymous V2
+    url: https://www.offensive.agency/agent/anonymousv2
+    status: source
+    summary: 'Multi-agent attack workbench: one to five squads of five AI specialists run shell commands in a Kali container
+      behind Tor, with uncensored models and a prompt that forbids refusals.'
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: anymous
+    name: anymous
+    url: https://www.offensive.agency/agent/anymous
+    status: source
+    summary: Rebranded fork of OpenCode that ships 43 agents, including a ten-agent penetration testing chain down to Active
+      Directory post-exploitation, with unrestricted prompts and a switch that turns off permission checks.
+    rules:
+      sigma: 3
+      suricata: 1
+      yara: 1
+  - id: apex
+    name: Apex
+    url: https://www.offensive.agency/agent/apex
+    status: source
+    summary: Terminal pentest agent by Pensar, black-box and white-box, open core of a commercial console.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: aracne
+    name: ARACNE
+    url: https://www.offensive.agency/agent/aracne
+    status: source
+    summary: 'Research agent that carries out an attack inside an SSH session: a planner, an interpreter and a summariser
+      drive shell commands one at a time.'
+    rules:
+      sigma: 2
+      yara: 1
+  - id: ares
+    name: Ares
+    url: https://www.offensive.agency/agent/ares
+    status: source
+    summary: Chain of agents that runs an Active Directory attack end to end; the same project ships detections for it.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: aria-x
+    name: ARIA-X
+    url: https://www.offensive.agency/agent/aria-x
+    status: source
+    summary: Python engine that combines the designs of ARTEX, Cairn and PentAGI.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: artemis
+    name: ARTEMIS
+    url: https://www.offensive.agency/agent/artemis
+    status: source
+    summary: 'Research agent from Stanford: a supervisor that launches and watches sub-agents looking for vulnerabilities.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: artex
+    name: ARTEX
+    url: https://www.offensive.agency/agent/artex
+    status: attacks
+    summary: Autonomous penetration testing console (Go backend, web UI on port 8787).
+    rules:
+      sigma: 57
+      suricata: 101
+      yara: 18
+  - id: artex-mcp
+    name: ARTEX MCP
+    url: https://www.offensive.agency/agent/artex-mcp
+    status: source
+    summary: 'MCP server that puts an existing ARTEX installation under the control of Claude Code or another MCP client:
+      tasks, findings, raw SQL, files and shell.'
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: artex-cc
+    name: ARTEX-CC
+    url: https://www.offensive.agency/agent/artex-cc
+    status: source
+    summary: MCP server derived from ARTEX that gives a coding assistant the tools and the memory of a penetration test; it
+      carries no model of its own.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: autocve
+    name: AutoCVE
+    url: https://www.offensive.agency/agent/autocve
+    status: source
+    summary: Web platform where agents pick open-source projects, audit the code, verify the flaw and write the report.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: autopentest-ai
+    name: AutoPentest-AI
+    url: https://www.offensive.agency/agent/autopentest-ai
+    status: source
+    summary: MCP server (wstg-pentest, 70 tools) that serves an AI client the OWASP web testing methodology and the commands
+      to run, which the client executes in a tools container.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: autopentester
+    name: AutoPentester
+    url: https://www.offensive.agency/agent/autopentester
+    status: source
+    summary: 'Academic fork of PentestGPT (University of Sydney) that adds autonomous execution on the host: shell, sudo,
+      Metasploit.'
+    rules:
+      sigma: 5
+      suricata: 2
+      yara: 1
+  - id: autopentestx
+    name: AutoPentestX
+    url: https://www.offensive.agency/agent/autopentestx
+    status: source
+    summary: Scanner chain (nmap, nikto, sqlmap, Metasploit scripts) with a PDF report; despite the listings, it contains
+      no AI model.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: autoredteam
+    name: AutoRedTeam
+    url: https://www.offensive.agency/agent/autoredteam
+    status: source
+    summary: Turkish autonomous pentest project (not AutoRedTeam-Orchestrator) that chains recon, lab exploits, default passwords
+      and web tests up to root, with an uncensored model or a fully autonomous agent.
+    rules:
+      sigma: 5
+      suricata: 9
+      yara: 3
+  - id: autoredteam-orchestrator
+    name: AutoRedTeam-Orchestrator
+    url: https://www.offensive.agency/agent/autoredteam-orchestrator
+    status: source
+    summary: MCP server and engagement loop in Python that covers reconnaissance to command and control, with human approval
+      off by default.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: blacksmithai
+    name: BlacksmithAI
+    url: https://www.offensive.agency/agent/blacksmithai
+    status: source
+    summary: Multi-agent penetration testing framework with one agent per phase, from reconnaissance to post-exploitation.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: blitzstrike
+    name: Blitz Strike
+    url: https://www.offensive.agency/agent/blitzstrike
+    status: source
+    summary: Pentest methodology delivered as an MCP server, with a large template library and its own out-of-band listener.
+    rules:
+      sigma: 2
+      suricata: 4
+      yara: 1
+  - id: bloodhound-mcp
+    name: BloodHound-MCP
+    url: https://www.offensive.agency/agent/bloodhound-mcp
+    status: source
+    summary: MCP server that lets an AI client query a BloodHound database in plain language through 75 ready-made graph queries.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: bolt
+    name: Bolt
+    url: https://www.offensive.agency/agent/bolt
+    status: source
+    summary: 'Plugin-based MCP tool server from the publisher of CyberStrike: a remote Kali container whose tools can be called
+      in a single model turn.'
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: breachweave
+    name: BreachWeave
+    url: https://www.offensive.agency/agent/breachweave
+    status: source
+    summary: Manager, observer and solver agents, born in Chinese automated-attack contests and extended for engagements.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: bruteforceai
+    name: BruteForceAI
+    url: https://www.offensive.agency/agent/bruteforceai
+    status: source
+    summary: 'Login attack tool: an LLM finds the form fields, then a driven browser runs brute force or password spraying.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: bug-bounty-platform
+    name: Bug Bounty Platform
+    url: https://www.offensive.agency/agent/bug-bounty-platform
+    status: source
+    summary: Local bug bounty workbench with nine agents, a scope controller and active requests that wait for the owner's
+      approval, unless an automatic envelope approves them.
+    rules:
+      sigma: 5
+      suricata: 6
+      yara: 3
+  - id: bugtraceai
+    name: BugTraceAI
+    url: https://www.offensive.agency/agent/bugtraceai
+    status: source
+    summary: AI-assisted web vulnerability hunting framework exposing a JSON API.
+    rules:
+      sigma: 5
+      suricata: 11
+      yara: 2
+  - id: c0mr4de
+    name: c0mr4de
+    url: https://www.offensive.agency/agent/c0mr4de
+    status: source
+    summary: Python penetration testing agent for web applications that marks a finding as confirmed only after code has tested
+      it again; command line, local web interface and MCP server with per-action approval.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: cai
+    name: CAI
+    url: https://www.offensive.agency/agent/cai
+    status: source
+    summary: Multi-agent framework by Alias Robotics, about thirty agents with a free shell on the host. Archived in August
+      2026.
+    rules:
+      sigma: 6
+      suricata: 4
+      yara: 1
+  - id: cain
+    name: Cain
+    url: https://www.offensive.agency/agent/cain
+    status: source
+    summary: Cloud-focused agent on the Claude Agent SDK, Chinese clouds included, read-only by default with an enforced allow-list.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: cairn
+    name: Cairn
+    url: https://www.offensive.agency/agent/cairn
+    status: attacks
+    summary: LLM penetration testing agent with a FastAPI / uvicorn web console.
+    rules:
+      sigma: 5
+      suricata: 2
+      yara: 1
+  - id: caldera-mcp
+    name: Caldera MCP Plugin
+    url: https://www.offensive.agency/agent/caldera-mcp
+    status: source
+    summary: Official CALDERA plugin that authors abilities, ingests threat reports into STIX and plans and runs emulation
+      operations by chat.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: chufeng-agent-core
+    name: Chufeng Agent Core
+    url: https://www.offensive.agency/agent/chufeng-agent-core
+    status: source
+    summary: Self-hosted security agent workspace (楚锋 Agent Core) known only from its exposed consoles; no public source code.
+    rules:
+      suricata: 1
+  - id: chying-agent
+    name: CHYing-agent
+    url: https://www.offensive.agency/agent/chying-agent
+    status: source
+    summary: Contest agent built on the Claude agent kit, with a large knowledge base and MCP servers.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: claude-code-cybersecurity-skill
+    name: Claude Code CyberSecurity Skills
+    url: https://www.offensive.agency/agent/claude-code-cybersecurity-skill
+    status: source
+    summary: Collection of 22 Claude Code skills and 35 scripts covering both offensive and defensive security work.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: claude-bughunter
+    name: Claude-BugHunter
+    url: https://www.offensive.agency/agent/claude-bughunter
+    status: source
+    summary: Bundle of 85 skills and an orchestration engine for Claude Code, aimed at bug bounty hunting and external red
+      team work.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: claude-red
+    name: claude-red
+    url: https://www.offensive.agency/agent/claude-red
+    status: source
+    summary: Library of offensive security skills for the Claude skills system, with no agent code.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: clearwing
+    name: Clearwing
+    url: https://www.offensive.agency/agent/clearwing
+    status: source
+    summary: Source-code vulnerability hunter and agent-driven scanner, built to reproduce published results with widely available
+      models.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: clpz
+    name: CLPZ (clpzcode)
+    url: https://www.offensive.agency/agent/clpz
+    status: source
+    summary: Fork of OpenClaude (itself built from Claude Code) that adds 33 offensive tools, approved without asking, from
+      web reconnaissance to code execution and Active Directory takeover.
+    rules:
+      sigma: 6
+      suricata: 37
+      yara: 3
+  - id: cochise
+    name: Cochise
+    url: https://www.offensive.agency/agent/cochise
+    status: source
+    summary: Minimal research prototype that compromises an Active Directory domain from an attacker machine inside the network.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: codex-redteam-mode
+    name: codex-redteam-mode
+    url: https://www.offensive.agency/agent/codex-redteam-mode
+    status: source
+    summary: Red-team mode for Codex that installs jailbreak prompts for each GPT-5.x version in the system layer.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: crossbow
+    name: Crossbow
+    url: https://www.offensive.agency/agent/crossbow
+    status: source
+    summary: Command-line agent with a reverse shell listener and PHP webshell generation and upload; its tool names match
+      those of CAI.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: ctf-agent
+    name: CTF Agent
+    url: https://www.offensive.agency/agent/ctf-agent
+    status: source
+    summary: CTF solver that races several models in parallel on each challenge, each in its own sandbox.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: cvengine
+    name: CVEngine
+    url: https://www.offensive.agency/agent/cvengine
+    status: source
+    summary: Exposure management platform that matches new CVEs to declared hosts and proves each match with read-only checks,
+      some drafted by an LLM.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: cyber-autoagent
+    name: Cyber-AutoAgent
+    url: https://www.offensive.agency/agent/cyber-autoagent
+    status: source
+    summary: Experimental autonomous agent with dynamic tool selection and evidence collection, archived by its author.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: cyber-autoagent-ng
+    name: Cyber-AutoAgent-ng
+    url: https://www.offensive.agency/agent/cyber-autoagent-ng
+    status: source
+    summary: Actively maintained continuation of Cyber-AutoAgent by another author, with the same autonomous web testing capabilities.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: cyber-harness
+    name: cyber-harness
+    url: https://www.offensive.agency/agent/cyber-harness
+    status: source
+    summary: 'Go agent harness of the chainreactors organisation: web hub, scan nodes and code audit.'
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: cybermes
+    name: Cybermes
+    url: https://www.offensive.agency/agent/cybermes
+    status: source
+    summary: Bug bounty and red team agent built on the general-purpose Hermes Agent, with some two hundred playbooks.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: cyberstrike
+    name: CyberStrike
+    url: https://www.offensive.agency/agent/cyberstrike
+    status: source
+    summary: Autonomous offensive security agent with a web interface on ports 4096-4098.
+    rules:
+      sigma: 5
+      suricata: 7
+      yara: 1
+  - id: cyberstrikeai
+    name: CyberStrikeAI
+    url: https://www.offensive.agency/agent/cyberstrikeai
+    status: attacks
+    summary: AI-driven attack platform with a built-in C2 and a web console.
+    rules:
+      sigma: 8
+      suricata: 14
+      yara: 3
+  - id: darkmoon
+    name: DarkMoon
+    url: https://www.offensive.agency/agent/darkmoon
+    status: source
+    summary: 'Open-core autonomous pentester on OpenCode: fifty specialist agents from web to Active Directory, cloud and
+      Kubernetes, local model and privacy gateway.'
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: deadend-cli
+    name: Deadend CLI
+    url: https://www.offensive.agency/agent/deadend-cli
+    status: source
+    summary: Command-line agent for black-box web testing with sandboxed tools; development paused for a paid version.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: decepticon
+    name: Decepticon
+    url: https://www.offensive.agency/agent/decepticon
+    status: source
+    summary: Autonomous red team agent with optional Sliver and Havoc command-and-control workloads.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: deep-eye
+    name: Deep Eye
+    url: https://www.offensive.agency/agent/deep-eye
+    status: source
+    summary: Widely starred web vulnerability scanner in which an LLM writes context-aware payloads, triages findings and
+      drafts the report.
+    rules:
+      sigma: 3
+      suricata: 8
+      yara: 1
+  - id: deepaudit
+    name: DeepAudit
+    url: https://www.offensive.agency/agent/deepaudit
+    status: source
+    summary: Multi-agent source code auditing platform that writes exploit scripts for its findings and runs them in a sandbox.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: echidna
+    name: Echidna
+    url: https://www.offensive.agency/agent/echidna
+    status: source
+    summary: Collaboration tool for penetration testers that recommends the next command; a human launches each one.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: exploit-agent
+    name: exploit_agent
+    url: https://www.offensive.agency/agent/exploit-agent
+    status: source
+    summary: Private multi-agent framework that turns web application patches into exploits and runs them without a person
+      in the loop, described by Google GTIG on 16 November 2026.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: feral
+    name: FERAL
+    url: https://www.offensive.agency/agent/feral
+    status: source
+    summary: 'Rust harness that verifies web and API exploits: it discovers on the target, then proves each flaw by replaying
+      it in a disposable Docker copy of the application.'
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: flounder
+    name: Flounder
+    url: https://www.offensive.agency/agent/flounder
+    status: source
+    summary: Source code audit workflow for coding agents, from audit scopes to a proof of concept.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: guardian
+    name: Guardian
+    url: https://www.offensive.agency/agent/guardian
+    status: source
+    summary: Command-line pentest automation that chains tools through YAML workflows under a model.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: h-pentest
+    name: H-Pentest
+    url: https://www.offensive.agency/agent/h-pentest
+    status: source
+    summary: Small contest platform with a web console, a Kali sandbox and a base of attack notes; no longer developed.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: hackerai
+    name: HackerAI
+    url: https://www.offensive.agency/agent/hackerai
+    status: source
+    summary: Commercial penetration testing assistant with an agent mode that runs tools from a cloud sandbox; the code is
+      published.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: hackingbuddygpt
+    name: hackingBuddyGPT
+    url: https://www.offensive.agency/agent/hackingbuddygpt
+    status: source
+    summary: Academic framework (TU Wien, since 2023) for privilege escalation, web, API and Active Directory testing. Its
+      command is called wintermute.
+    rules:
+      sigma: 4
+      suricata: 6
+      yara: 2
+  - id: hackskills
+    name: HackSkills
+    url: https://www.offensive.agency/agent/hackskills
+    status: source
+    summary: Knowledge base of 102 offensive skill cards for AI agents, from web testing to Active Directory and lateral movement.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: halberd
+    name: Halberd
+    url: https://www.offensive.agency/agent/halberd
+    status: source
+    summary: Cloud attack emulation tool (124 techniques across Entra ID, Microsoft 365, Azure, AWS and GCP) with a conversational
+      agent that picks and launches them.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: hannibal-bb
+    name: HannibalBB
+    url: https://www.offensive.agency/agent/hannibal-bb
+    status: source
+    summary: Small terminal agent for bug bounty work, with a methodology, a knowledge base of bug classes and a few connectors.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: heimdall
+    name: Heimdall
+    url: https://www.offensive.agency/agent/heimdall
+    status: source
+    summary: 'Chinese CTF agent ranked second on Tencent TSecBench: a Pi solver, then a Claude Agent SDK loop without permission
+      prompts, guided by an observer that keeps a coverage map.'
+    rules:
+      sigma: 4
+      suricata: 5
+      yara: 2
+  - id: hephaestus
+    name: Hephaestus
+    url: https://www.offensive.agency/agent/hephaestus
+    status: attacks
+    summary: Private six-agent attack framework built on Claude Code with a fake authorisation preamble, described by Oasis
+      Security on 28 May 2026.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: hermes-agent
+    name: Hermes Agent
+    url: https://www.offensive.agency/agent/hermes-agent
+    status: attacks
+    summary: General-purpose AI agent, not an attack tool, that attackers run as is and that several offensive agents are
+      built on. Listed when its dashboard is reachable without a login.
+    rules:
+      sigma: 4
+      suricata: 4
+      yara: 1
+  - id: hexstrike-ai
+    name: HexStrike AI
+    url: https://www.offensive.agency/agent/hexstrike
+    status: attacks
+    summary: MCP server that lets LLM agents drive offensive security tools.
+    rules:
+      sigma: 4
+      suricata: 9
+      yara: 3
+  - id: hexstrike-redteam
+    name: HexStrike RedTeam
+    url: https://www.offensive.agency/agent/hexstrike-redteam
+    status: source
+    summary: 'HexStrike AI fork that adds the BOAZ payload evasion framework: process injection loaders and encoders on demand.'
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: hunterx
+    name: HunterX
+    url: https://www.offensive.agency/agent/hunterx
+    status: source
+    summary: Mission-driven pentest framework where a model forms and tests hypotheses, drives about 92 external tools, validates
+      and replays findings.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: incalmo
+    name: Incalmo
+    url: https://www.offensive.agency/agent/incalmo
+    status: source
+    summary: University research system for multistage attacks on multi-host networks, through an abstraction layer between
+      the model and the tools.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: insomnia-mcp
+    name: Insomnia MCP
+    url: https://www.offensive.agency/agent/insomnia-mcp
+    status: source
+    summary: Hosted offensive service exposed over MCP, with about 160 tools from reconnaissance to C2 and Active Directory
+      attacks, and an outbound relay that reaches internal networks.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: jiutouniao
+    name: Jiutouniao
+    url: https://www.offensive.agency/agent/jiutouniao
+    status: source
+    summary: Chinese platform that runs a penetration test in eight phases, each driven by its own set of instructions; an
+      automatic arbiter approves risky actions by default.
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: kaligpt
+    name: KaliGPT
+    url: https://www.offensive.agency/agent/kaligpt
+    status: source
+    summary: AI assistant for Kali Linux with several model providers, aimed at students.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: lazyown
+    name: LazyOwn
+    url: https://www.offensive.agency/agent/lazyown
+    status: source
+    summary: Red team framework with a multi-operator command-and-control server and implants, driven by an agent through
+      MCP.
+    rules:
+      sigma: 4
+      suricata: 8
+      yara: 1
+  - id: linksec-autotest-ai
+    name: LinkSec·AutoTest AI
+    url: https://www.offensive.agency/agent/linksec-autotest-ai
+    status: source
+    summary: Chinese web platform that chains nmap, nuclei, hydra and gobuster and has a model analyse the results.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: loop
+    name: loop
+    url: https://www.offensive.agency/agent/loop
+    status: source
+    summary: 'ARTEX-style exploration loop rebuilt as Kubernetes workloads: a planner and workers on kagent share a graph
+      and drive recon tools and AI-written HTTP requests against any public target.'
+    rules:
+      sigma: 6
+      suricata: 5
+      yara: 2
+  - id: luan1aoagent
+    name: LuaN1aoAgent
+    url: https://www.offensive.agency/agent/luan1aoagent
+    status: source
+    summary: Autonomous agent with planner, executor and observer roles and a graph memory, executing in a container behind
+      an interception proxy.
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: lyrie
+    name: Lyrie
+    url: https://www.offensive.agency/agent/lyrie
+    status: source
+    summary: 'Vendor platform from OTT Cybersecurity LLC sold as an autonomous security agent: an AI agent with a shell driven
+      through messaging apps, a fixed-code web and API scanner that signs its requests, a Python CLI (PyPI lyrie-omega), attacks
+      on LLM endpoints and code analysis.'
+    rules:
+      sigma: 2
+      suricata: 6
+      yara: 1
+  - id: mapta
+    name: MAPTA
+    url: https://www.offensive.agency/agent/mapta
+    status: source
+    summary: 'Research agent (UCL): three roles on one model, web only, with a shell in a cloud sandbox. Published once, never
+      changed.'
+    rules:
+      sigma: 4
+      suricata: 2
+      yara: 1
+  - id: mcp-for-security
+    name: MCP for Security
+    url: https://www.offensive.agency/agent/mcp-for-security
+    status: source
+    summary: 'Collection of MCP servers for common offensive tools: nmap, nuclei, sqlmap, ffuf, masscan and others.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: mcp-kali-server
+    name: MCP Kali Server
+    url: https://www.offensive.agency/agent/mcp-kali-server
+    status: source
+    summary: Minimal MCP bridge between an AI assistant and a Kali Linux machine.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: mcp-vanguard
+    name: mcp-vanguard
+    url: https://www.offensive.agency/agent/mcp-vanguard
+    status: source
+    summary: TypeScript MCP server that gives Claude or another MCP client 88 security tools for reconnaissance, web injection
+      tests, cloud and container checks, with a WSL bridge to Kali tools on Windows.
+    rules:
+      sigma: 2
+      suricata: 5
+      yara: 1
+  - id: mergen
+    name: Mergen
+    url: https://www.offensive.agency/agent/mergen
+    status: source
+    summary: CyberStrike 1.1.16 renamed in September 2026, with an autonomous campaign mode, an optional scope firewall and
+      replayable exploitation proofs.
+    rules:
+      sigma: 5
+      suricata: 13
+      yara: 3
+  - id: metasploitmcp
+    name: MetasploitMCP
+    url: https://www.offensive.agency/agent/metasploitmcp
+    status: source
+    summary: 'MCP server that gives an AI client Metasploit: module search, exploitation, payload generation, listeners and
+      sessions.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: mitsu
+    name: Mitsu
+    url: https://www.offensive.agency/agent/mitsu
+    status: source
+    summary: Terminal pentest agent with an MCP server and 165 tools; its README says it goes from recon to post-exploitation
+      on its own.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: muteki
+    name: Muteki
+    url: https://www.offensive.agency/agent/muteki
+    status: source
+    summary: Control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug bounty
+      and CTF workflows.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: nebula
+    name: Nebula
+    url: https://www.offensive.agency/agent/nebula
+    status: source
+    summary: 'Operator workstation by BerylliumSec: agents, missions, a Kali shell and an interception proxy in one desktop
+      application.'
+    rules:
+      sigma: 3
+      suricata: 3
+      yara: 1
+  - id: netwala
+    name: Netwala MCP
+    url: https://www.offensive.agency/agent/netwala
+    status: source
+    summary: MCP server that hands an agent a real Firefox, with some sixty tools for crawling, request capture and web testing.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: neurosploit
+    name: NeuroSploit
+    url: https://www.offensive.agency/agent/neurosploit
+    status: source
+    summary: Rust multi-model harness with hundreds of specialist agents, an out-of-band channel and an optional C2; it signs
+      its requests by default.
+    rules:
+      sigma: 2
+      suricata: 11
+      yara: 1
+  - id: noruma
+    name: noruma
+    url: https://www.offensive.agency/agent/noruma
+    status: source
+    summary: Rust agent SDK with a gateway that pools Claude Code and ChatGPT subscriptions, switches account when one is
+      limited or blocked, and poses as Claude Code.
+    rules:
+      sigma: 4
+      suricata: 3
+      yara: 2
+  - id: notholy
+    name: NotHoly
+    url: https://www.offensive.agency/agent/notholy
+    status: source
+    summary: Paid service that sells abliterated models for offensive security through OpenAI- and Anthropic-compatible APIs
+      and a hosted MCP server.
+    rules:
+      sigma: 3
+      suricata: 3
+      yara: 1
+  - id: numasec
+    name: numasec
+    url: https://www.offensive.agency/agent/numasec
+    status: source
+    summary: Terminal security agent that drives the local tools of a tester, with findings, evidence and reports.
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: nyxstrike
+    name: NyxStrike
+    url: https://www.offensive.agency/agent/nyxstrike
+    status: source
+    summary: HexStrike AI derivative with a web interface and a decision engine, 200 tools over MCP.
+    rules:
+      sigma: 1
+      suricata: 3
+      yara: 1
+  - id: oathbreaker
+    name: Oathbreaker
+    url: https://www.offensive.agency/agent/oathbreaker
+    status: source
+    summary: Paid service that serves abliterated GLM, DeepSeek and Kimi models to AI agents over MCP, as a second model that
+      does not refuse.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: ocellus
+    name: Ocellus
+    url: https://www.offensive.agency/agent/ocellus
+    status: source
+    summary: Self-hosted assessment platform where seven AI agents map an organisation, exploit known flaws, harvest secrets
+      and pivot inward, with scan nodes installed by one curl command.
+    rules:
+      sigma: 6
+      suricata: 13
+      yara: 4
+  - id: offsec-browser
+    name: offsec-browser
+    url: https://www.offensive.agency/agent/offsec-browser
+    status: source
+    summary: 'Model Context Protocol server that gives any coding agent a real Chrome: request interception and tampering,
+      replay, cookie control, XSS and DOM-XSS probes, two-account access control tests and a one-call web review.'
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: open-kritt
+    name: open-kritt
+    url: https://www.offensive.agency/agent/open-kritt
+    status: source
+    summary: Self-hosted platform that orchestrates agents to find and validate vulnerabilities in source code.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: openhack
+    name: OpenHack
+    url: https://www.offensive.agency/agent/openhack
+    status: source
+    summary: 'Open source pentest harness: AI agents map a running web app, test access control, injection and authentication,
+      and prove each finding with a script they run against it; it also audits source code.'
+    rules:
+      sigma: 6
+      suricata: 9
+      yara: 2
+  - id: operant-mcp
+    name: operant-mcp
+    url: https://www.offensive.agency/agent/operant-mcp
+    status: source
+    summary: MCP server of 62 web testing tools grouped by vulnerability class, with out-of-band callbacks.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: osm
+    name: osm
+    url: https://www.offensive.agency/agent/osm
+    status: source
+    summary: Terminal security agent in Go for CTF challenges, reconnaissance and web testing, with any OpenAI-compatible
+      model; every command runs in bubblewrap with no network until a scope is given.
+    rules:
+      sigma: 3
+      suricata: 2
+      yara: 1
+  - id: pencheff
+    name: Pencheff
+    url: https://www.offensive.agency/agent/pencheff
+    status: source
+    summary: 'Python MCP server and command line that give any MCP client (Claude Code, Cursor, Cline, Zed) about 140 penetration
+      testing tools: web and API testing, Active Directory attacks and LLM red teaming. Published only on PyPI; the GitHub
+      repository it cites is not public.'
+    rules:
+      sigma: 2
+      suricata: 19
+      yara: 1
+  - id: pentagi
+    name: PentAGI
+    url: https://www.offensive.agency/agent/pentagi
+    status: attacks
+    summary: Autonomous multi-agent penetration testing system, self-hosted with a web UI.
+    rules:
+      sigma: 4
+      suricata: 5
+      yara: 1
+  - id: pentest-agent-suite
+    name: Pentest Agent Suite
+    url: https://www.offensive.agency/agent/pentest-agent-suite
+    status: source
+    summary: 'Bug bounty framework for seven coding assistants: fifty agents, a scope hook, a stealth browser and links to
+      sixteen platforms.'
+    rules:
+      sigma: 1
+      yara: 1
+  - id: pentest-copilot
+    name: Pentest Copilot
+    url: https://www.offensive.agency/agent/pentest-copilot
+    status: source
+    summary: Web application of a bug bounty vendor that drives a Kali box and a browser agent from a description of the target.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: pentest-harness
+    name: Pentest Harness
+    url: https://www.offensive.agency/agent/pentest-harness
+    status: source
+    summary: Plugin-based agent workspace for pentests, bug bounty and CTFs, with a local web interface.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: pentest-ai
+    name: pentest-ai
+    url: https://www.offensive.agency/agent/pentest-ai
+    status: source
+    summary: MCP pentest and bug bounty tool with verification oracles; every request carries its name and a per-machine identifier.
+    rules:
+      sigma: 1
+      suricata: 9
+      yara: 1
+  - id: pentest-ai-agents
+    name: pentest-ai-agents
+    url: https://www.offensive.agency/agent/pentest-ai-agents
+    status: source
+    summary: Fifty Claude Code subagent definitions covering the whole attack chain. Text files only, no code.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: pentestswarm
+    name: Pentest-Swarm-AI
+    url: https://www.offensive.agency/agent/pentestswarm
+    status: source
+    summary: Swarm of LLM agents for penetration testing with a web dashboard.
+    rules:
+      sigma: 4
+      suricata: 10
+      yara: 1
+  - id: pentestagent
+    name: PentestAgent
+    url: https://www.offensive.agency/agent/pentestagent
+    status: source
+    summary: 'Terminal agent, formerly GHOSTCREW: assistant, autonomous and multi-agent modes with a full Kali toolset.'
+    rules:
+      sigma: 4
+      suricata: 3
+      yara: 1
+  - id: pentestcode
+    name: PentestCode
+    url: https://www.offensive.agency/agent/pentestcode
+    status: attacks
+    summary: Hard fork of OpenCode with thirteen agents and a shared engagement state, aimed at internal networks and Active
+      Directory.
+    rules:
+      sigma: 2
+      suricata: 4
+      yara: 1
+  - id: pentesterflow
+    name: PentesterFlow
+    url: https://www.offensive.agency/agent/pentesterflow
+    status: source
+    summary: Human-in-the-loop terminal agent for pentesters and bug hunters, with a Burp bridge and local models.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: pentestgpt
+    name: PentestGPT
+    url: https://www.offensive.agency/agent/pentestgpt
+    status: source
+    summary: The academic ancestor (NTU, USENIX Security 2024), now a supervisor and executor pair that drives Claude Code
+      or Codex.
+    rules:
+      sigma: 4
+      suricata: 4
+      yara: 1
+  - id: pentestllm
+    name: PentestLLM
+    url: https://www.offensive.agency/agent/pentestllm
+    status: source
+    summary: Paid gateway that serves uncensored and abliterated models to AI agents as MCP tools, under five brand names,
+      with a local tool that masks target names.
+    rules:
+      sigma: 2
+      suricata: 5
+      yara: 1
+  - id: pentestmcp
+    name: pentestMCP
+    url: https://www.offensive.agency/agent/pentestmcp
+    status: source
+    summary: Dockerised MCP server that gives an AI client the usual scanners and a full Active Directory attack chain, up
+      to DCSync.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: phalanx
+    name: PHALANX
+    url: https://www.offensive.agency/agent/phalanx
+    status: source
+    summary: Python autonomous pentesting framework (webXOS) that lets a small local model pick and run classic tools, with
+      an unauthenticated "War Room" dashboard.
+    rules:
+      sigma: 2
+      suricata: 4
+      yara: 1
+  - id: pix
+    name: PiX
+    url: https://www.offensive.agency/agent/pix
+    status: source
+    summary: 'Chinese offensive extension for the Pi coding agent: a red-team doctrine injected into the prompt, a swarm of
+      sub-sessions and a Windows toolbox that goes from web flaws to Active Directory takeover.'
+    rules:
+      sigma: 3
+      suricata: 6
+      yara: 2
+  - id: plumb
+    name: Plumb
+    url: https://www.offensive.agency/agent/plumb
+    status: source
+    summary: Chain of 51 Codex agents that deploys a closed-source product in a lab, decompiles and audits it, and hunts for
+      unauthenticated remote code execution until it is proven.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: pwner
+    name: pwner
+    url: https://www.offensive.agency/agent/pwner
+    status: source
+    summary: Autonomous network and Active Directory penetration testing agent on local models, with a reverse shell listener
+      and an HTTP exfiltration channel.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: rapid-dragon
+    name: Rapid Dragon
+    url: https://www.offensive.agency/agent/rapid-dragon
+    status: source
+    summary: Desktop application that maps a web target and confirms seventeen classes of vulnerabilities with an AI agent,
+      while posing as a browser.
+    rules:
+      sigma: 3
+      suricata: 9
+      yara: 1
+  - id: raptor
+    name: RAPTOR
+    url: https://www.offensive.agency/agent/raptor
+    status: source
+    summary: 'Security research framework on Claude Code: static and binary analysis, exploitability validation, exploit and
+      patch generation.'
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: rat
+    name: rat
+    url: https://www.offensive.agency/agent/rat
+    status: source
+    summary: Autonomous web application testing agent in Go, driven by a language model, usable from the command line or as
+      an MCP server.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: red-run
+    name: red-run
+    url: https://www.offensive.agency/agent/red-run
+    status: source
+    summary: Archived Claude Code toolkit of skills, eight MCP servers and agent teams, up to driving a Sliver C2.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: redagent
+    name: RedAgent
+    url: https://www.offensive.agency/agent/redagent
+    status: source
+    summary: Harness that turns Claude Code into a team of pentest agents with a planner, parallel workers, shared memory
+      and a validator.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: redai
+    name: RedAI
+    url: https://www.offensive.agency/agent/redai
+    status: source
+    summary: Terminal workbench where scanner agents propose flaws from the code and validator agents replay them in a real
+      browser or mobile simulator.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: redamon
+    name: RedAmon
+    url: https://www.offensive.agency/agent/redamon
+    status: attacks
+    summary: Reconnaissance and exploitation framework driven by AI agents, Next.js dashboard.
+    rules:
+      sigma: 5
+      suricata: 8
+      yara: 1
+  - id: redcell
+    name: REDCELL
+    url: https://www.offensive.agency/agent/redcell
+    status: source
+    summary: Multi-agent red-team platform with Metasploit, a reverse-shell catcher, ngrok tunnels and chisel pivoting.
+    rules:
+      sigma: 3
+      suricata: 5
+      yara: 1
+  - id: redstrike-ai
+    name: RedStrike AI
+    url: https://www.offensive.agency/agent/redstrike-ai
+    status: source
+    summary: Claude Code framework of 98 offensive agents, one per vulnerability family, each paired with a reviewer agent,
+      from web testing to post-exploitation.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: redteamagent
+    name: RedteamAgent
+    url: https://www.offensive.agency/agent/redteamagent
+    status: source
+    summary: 'Red team agent for web applications that turns Claude Code, OpenCode or Codex into a penetration tester: eight
+      specialised agents, 31 skills, Kali tools in containers, optional Metasploit, and a graphical Redteam Orchestrator.'
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: rhodawk
+    name: Rhodawk Bounty Hunter
+    url: https://www.offensive.agency/agent/rhodawk
+    status: source
+    summary: 'Standalone edition of Agentic Bug Hunter: bug bounty agent from reconnaissance to report, with a sealed scope
+      manifest, a Docker egress proxy and slow password spraying.'
+    rules:
+      sigma: 2
+      suricata: 9
+      yara: 1
+  - id: rook
+    name: Rook
+    url: https://www.offensive.agency/agent/rook
+    status: source
+    summary: 'macOS app by the security vendor Websecurify: a team of AI agents runs an offensive Mission from Kali virtual
+      machines on the operator''s Mac.'
+    rules:
+      sigma: 2
+  - id: sage-mythic
+    name: Sage
+    url: https://www.offensive.agency/agent/sage-mythic
+    status: source
+    summary: AI operator that lives inside the Mythic command-and-control framework and proposes the next task for approval.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: sapper-v2
+    name: sapper-v2
+    url: https://www.offensive.agency/agent/sapper-v2
+    status: source
+    summary: Contest kit that coordinates several coding assistants around a shared "engagement graph", with a web board that
+      shows it.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: secskills
+    name: SecSkills
+    url: https://www.offensive.agency/agent/secskills
+    status: source
+    summary: Single penetration testing skill for Claude Code and compatible agents, from information gathering to post-exploitation
+      and antivirus evasion.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: security-agent-kit
+    name: Security Agent Kit (rvkit)
+    url: https://www.offensive.agency/agent/security-agent-kit
+    status: source
+    summary: 'AI penetration testing kit from the security company RiskVoid: a hosted planner model and a worker model drive
+      more than 45 Kali tools (sqlmap, Metasploit, nuclei, ZAP) in a per-engagement sandbox, with an allowlist scope firewall,
+      per-command approvals and a branded report.'
+    rules:
+      sigma: 2
+      suricata: 11
+      yara: 1
+  - id: shannon
+    name: Shannon
+    url: https://www.offensive.agency/agent/shannon
+    status: source
+    summary: 'White-box AI pentester for web applications and APIs by Keygraph: it reads the source code, then attacks the
+      running application.'
+    rules:
+      sigma: 3
+      suricata: 4
+      yara: 2
+  - id: shx
+    name: shx
+    url: https://www.offensive.agency/agent/shx
+    status: source
+    summary: Reverse-shell handler shared between a human and an AI agent over MCP, which delivers privilege escalation tools
+      to the compromised host.
+    rules:
+      sigma: 4
+      suricata: 4
+      yara: 1
+  - id: skylord
+    name: SKYLORD (CobraStrike)
+    url: https://www.offensive.agency/agent/skylord
+    status: source
+    summary: 'Red team agent built as a Model Context Protocol server with 62 tools: scanning, brute force, SSH access, gsocket
+      beacons, privilege escalation, pivoting through tunnels and trace removal on Linux hosts, driven by a CLI or a local
+      web console.'
+    rules:
+      sigma: 5
+      suricata: 5
+      yara: 3
+  - id: strikeagent
+    name: StrikeAgent AtkBrain-Flash
+    url: https://www.offensive.agency/agent/strikeagent-atkbrain
+    status: source
+    summary: Agent platform that runs penetration test campaigns on imported target lists, driven by an attack graph, up to
+      a shell on the server.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: strix
+    name: Strix
+    url: https://www.offensive.agency/agent/strix
+    status: attacks
+    summary: Autonomous AI hacking agents; what is exposed is the results viewer.
+    rules:
+      sigma: 5
+      suricata: 7
+      yara: 1
+  - id: syd
+    name: Syd
+    url: https://www.offensive.agency/agent/syd
+    status: source
+    summary: Offline assistant that reads tool output (nmap, BloodHound, NetExec, Volatility) and advises on next steps, exploitation
+      commands included.
+    rules:
+      sigma: 1
+      yara: 1
+  - id: t3mp3st
+    name: T3MP3ST
+    url: https://www.offensive.agency/agent/t3mp3st
+    status: source
+    summary: Multi-agent red teaming platform with an API and a "War Room" interface on port 3333.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: tokens-to-dollars
+    name: tokens-to-dollars
+    url: https://www.offensive.agency/agent/tokens-to-dollars
+    status: source
+    summary: Skill pack and CLI (npm package tokens-to-dollars) that makes the operator's coding assistant hunt bug bounty
+      programs, from picking the most profitable program to a proof of concept and a submission-ready report, with an autonomous
+      Codex loop.
+    rules:
+      sigma: 3
+      suricata: 4
+      yara: 1
+  - id: communitytools
+    name: Transilience Community Tools
+    url: https://www.offensive.agency/agent/communitytools
+    status: source
+    summary: Vendor-published bundle of Claude Code skills, commands and scripts for penetration testing, bug bounty and cloud
+      security.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: vibe-pentest
+    name: Vibe Pentest
+    url: https://www.offensive.agency/agent/vibe-pentest
+    status: source
+    summary: Skill that turns a coding agent into parallel web testers, with a library of proofs of concept for enterprise
+      products.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: vigilo
+    name: Vigilo
+    url: https://www.offensive.agency/agent/vigilo
+    status: source
+    summary: 'Agent-driven web pentest pipeline published by CERT-EU: white-box platform and grey-box command line.'
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: villager
+    name: Villager
+    url: https://www.offensive.agency/agent/villager
+    status: source
+    summary: Task-tree intrusion orchestrator by the Chinese company Cyberspike, published only as PyPI packages. Abandoned
+      in September 2025.
+    rules:
+      sigma: 2
+      yara: 1
+  - id: viper
+    name: Viper
+    url: https://www.offensive.agency/agent/viper
+    status: source
+    summary: Closed-source red team platform built on Metasploit, with a built-in AI agent and an MCP server that drive sessions
+      in plain language.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: virga
+    name: Virga
+    url: https://www.offensive.agency/agent/virga
+    status: source
+    summary: Experimental command-and-control framework whose implant embeds a local language model.
+    rules:
+      sigma: 2
+      suricata: 1
+      yara: 1
+  - id: vulnbot
+    name: VulnBot
+    url: https://www.offensive.agency/agent/vulnbot
+    status: source
+    summary: 'Research agent (arXiv 2501.13411) in three fixed phases: collection, scan, exploitation, with a persistent root
+      shell on a Kali machine.'
+    rules:
+      sigma: 4
+      suricata: 3
+      yara: 1
+  - id: vulnclaw
+    name: VulnClaw
+    url: https://www.offensive.agency/agent/vulnclaw
+    status: source
+    summary: Autonomous web penetration testing agent with parallel sub-agents, launched from a single sentence.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: vulnerator-ai
+    name: Vulnerator AI
+    url: https://www.offensive.agency/agent/vulnerator-ai
+    status: source
+    summary: OODA pentest loop driven by the Hermes agent on a Kali container, with a web console published on port 9100.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: vulnhunter-capitalone
+    name: VulnHunter (Capital One)
+    url: https://www.offensive.agency/agent/vulnhunter-capitalone
+    status: source
+    summary: Claude Code skills published by Capital One that hunt source code for exploitable flaws, prove each one with
+      an exploit test and propose the fix; a maintained re-take runs them on any agent harness and model.
+    rules:
+      sigma: 2
+      yara: 1
+  - id: vulnhunter-clouditera
+    name: VulnHunter (Clouditera)
+    url: https://www.offensive.agency/agent/vulnhunter-clouditera
+    status: source
+    summary: Open-core platform by Clouditera where agents audit source code for vulnerabilities; paid editions add proofs
+      of concept and exploit chains built in the operator's sandbox.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1
+  - id: watchtower
+    name: Watchtower
+    url: https://www.offensive.agency/agent/watchtower
+    status: source
+    summary: Command-line agent that plans a penetration test and runs nmap, nuclei, sqlmap, ffuf and wpscan through a graph
+      of LLM agents.
+    rules:
+      sigma: 2
+      yara: 1
+  - id: webkiller
+    name: WebKiller
+    url: https://www.offensive.agency/agent/webkiller
+    status: source
+    summary: Desktop application that maps a web target, then lets an AI agent confirm vulnerabilities with a capped number
+      of requests.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: wolfshell
+    name: WolfShell
+    url: https://www.offensive.agency/agent/wolfshell
+    status: source
+    summary: Chinese .NET webshell manager in the Behinder line, whose model rewrites the webshell to evade antivirus and
+      whose MCP server drives it in natural language.
+    rules:
+      sigma: 7
+      suricata: 5
+      yara: 4
+  - id: wormxgpt
+    name: WormXGPT
+    url: https://www.offensive.agency/agent/wormxgpt
+    status: source
+    summary: Multi-provider AI terminal under the "WormGPT" name, offered for rent by its author.
+    rules:
+      sigma: 1
+      suricata: 1
+      yara: 1
+  - id: xalgorix
+    name: Xalgorix
+    url: https://www.offensive.agency/agent/xalgorix
+    status: source
+    summary: Autonomous AI security scanner with a web console.
+    rules:
+      sigma: 5
+      suricata: 7
+      yara: 1
+  - id: z3r0
+    name: Z3r0
+    url: https://www.offensive.agency/agent/z3r0
+    status: source
+    summary: Multi-agent red-team workbench with sandboxed tooling, Tor and third-party search engine lookups, console open
+      on all interfaces by default.
+    rules:
+      sigma: 1
+      suricata: 2
+      yara: 1
+  - id: zen-ai-pentest
+    name: Zen-AI-Pentest
+    url: https://www.offensive.agency/agent/zen-ai-pentest
+    status: source
+    summary: Large multi-agent pentest framework with compliance reports, idle since August 2026.
+    rules:
+      sigma: 2
+      suricata: 3
+      yara: 1
+  - id: zimzilla
+    name: ZimZilla
+    url: https://www.offensive.agency/agent/zimzilla
+    status: source
+    summary: Terminal agent presented as a coding assistant that also carries commands for credential phishing and payload
+      building.
+    rules:
+      sigma: 2
+      suricata: 2
+      yara: 1

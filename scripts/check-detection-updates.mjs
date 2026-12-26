@@ -1,12 +1,14 @@
 import { execFile } from 'node:child_process';
-import { appendFile, readFile } from 'node:fs/promises';
+import { appendFile, readdir, readFile } from 'node:fs/promises';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
 const readJson = async (filename) => JSON.parse(await readFile(new URL(`../data/${filename}`, import.meta.url), 'utf8'));
-const [{ repositories }, references] = await Promise.all([
-  readJson('detection-library.json'), readJson('detection-references.json'),
+const libraries = (await readdir(new URL('../data/', import.meta.url))).filter((name) => /^detection-library(?:-[\w-]+)?\.json$/.test(name)).sort();
+const [libraryParts, references] = await Promise.all([
+  Promise.all(libraries.map(readJson)), readJson('detection-references.json'),
 ]);
+const repositories = libraryParts.flatMap((part) => part.repositories);
 const shaPattern = /^[a-f0-9]{40}$/;
 
 const results = await Promise.all([...repositories, ...references].map(async ({ repo, commit }) => {

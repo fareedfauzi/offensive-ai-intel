@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 
@@ -25,10 +25,22 @@ export type DetectionSummary = Pick<DetectionRule, 'id' | 'title' | 'platform' |
 export const rulesPerChunk = 100;
 let library: z.infer<typeof schema> | undefined;
 
+// Each data/detection-library*.json is one import (same format). They are read together, so a source can be
+// imported on its own and no single file has to hold the whole library.
 export function loadDetectionLibrary() {
   if (library) return library;
-  const parsed = schema.parse(JSON.parse(readFileSync(resolve('data/detection-library.json'), 'utf8')));
+  const files = readdirSync(resolve('data')).filter((name) => /^detection-library(?:-[\w-]+)?\.json$/.test(name)).sort();
+  const parsed = {
+    repositories: [] as z.infer<typeof schema>['repositories'],
+    rules: [] as z.infer<typeof schema>['rules'],
+  };
+  for (const file of files) {
+    const part = schema.parse(JSON.parse(readFileSync(resolve('data', file), 'utf8')));
+    parsed.repositories.push(...part.repositories);
+    parsed.rules.push(...part.rules);
+  }
   const repositories = new Set(parsed.repositories.map(({ id }) => id));
+  if (repositories.size !== parsed.repositories.length) throw new Error('Duplicate detection library repository ID');
   const ids = new Set<string>();
   for (const entry of parsed.rules) {
     if (ids.has(entry.id)) throw new Error(`Duplicate detection library ID: ${entry.id}`);

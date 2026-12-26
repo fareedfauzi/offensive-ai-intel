@@ -15,6 +15,8 @@
   access: Formerly open source
   url: https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/
   description: Microsoft documented adoption by state-aligned and financially motivated groups.
+  references:
+    - https://www.offensive.agency/agent/artex
   articles:
   - microsoft-threat-intelligence-10-21-storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise
   - check-point-research-11-05-hacking-on-autopilot-inside-artex-cybercrime-campaigns
@@ -31,6 +33,8 @@
   access: Open source
   url: https://securelist.com/tr/cyberstrikeai-attacks/121715/
   description: Kaspersky reported malicious activity against educational institutions.
+  references:
+    - https://www.offensive.agency/agent/cyberstrikeai
   articles:
   - google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
   - kaspersky-securelist-11-02-121715
@@ -45,6 +49,8 @@
   access: Open source
   url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   description: Gambit Security documented use in a campaign against online retailers.
+  references:
+    - https://www.offensive.agency/agent/cairn
   articles:
   - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
@@ -59,6 +65,8 @@
   access: Open source
   url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
   description: Shadowserver observed traffic from infrastructure running this tool at its honeypots.
+  references:
+    - https://www.offensive.agency/agent/pentagi
   articles:
   - google-threat-intelligence-group-10-30-artex-and-friends-enter-agentic-offensive-frameworks
   - elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
@@ -71,6 +79,8 @@
   access: Open source
   url: https://www.elastic.co/security-labs/threat-command/agentic-offensive-frameworks-detection-artex
   description: Covered in Elastic's analysis and CISA's advisory on malicious use of offensive frameworks.
+  references:
+    - https://www.offensive.agency/agent/hexstrike
   articles:
   - elastic-security-labs-11-13-agentic-offensive-frameworks-detection-artex
   - cisa-11-30-defending-against-malicious-use-agentic-offensive-frameworks
@@ -81,6 +91,8 @@
   access: Open source
   url: https://gambit.security/blog-posts/autonomous-ai-agents-online-retailers-25-a-company
   description: Gambit Security documented use alongside Cairn in a retail campaign.
+  references:
+    - https://www.offensive.agency/agent/strix
   articles:
   - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
@@ -91,6 +103,8 @@
   access: Open source
   url: https://www.shadowserver.org/news/agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show/
   description: Shadowserver reported honeypot traffic from infrastructure hosting this framework.
+  references:
+    - https://www.offensive.agency/agent/redamon
   articles:
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
 
@@ -100,6 +114,8 @@
   access: Open source
   url: https://www.okta.com/blog/threat-intelligence/how-attackers-use-agentic-offensive-frameworks/
   description: Okta reported observed deployment in its analysis of offensive framework abuse.
+  references:
+    - https://www.offensive.agency/agent/pentestcode
   articles:
   - shadowserver-11-25-agentic-ai-attack-frameworks-in-the-wild-what-our-scans-and-honeypots-show
   - okta-11-30-how-attackers-use-agentic-offensive-frameworks
@@ -140,6 +156,8 @@
   access: Open source
   url: https://hunt.io/blog/thailand-ministry-finance-targeted-with-hermes-ai-agent
   description: Hunt.io and Gambit Security reported abuse of this general-purpose agent in separate campaigns.
+  references:
+    - https://www.offensive.agency/agent/hermes-agent
   articles:
   - hunt-io-07-23-thailand-ministry-finance-targeted-with-hermes-ai-agent
   - gambit-security-09-22-autonomous-ai-agents-online-retailers-25-a-company
@@ -151,6 +169,8 @@
   access: Access unverified
   url: https://oasis-security.io/blog/hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
   description: Oasis Security reported attacks against government and academic institutions.
+  references:
+    - https://www.offensive.agency/agent/hephaestus
   articles:
   - oasis-security-05-28-hephaestus-automated-attack-framework-targeting-government-and-educational-institutions-in-indonesia
 
@@ -160,6 +180,8 @@
   access: '-'
   url: https://github.com/agent0ai/agent-zero
   description: Open-source agent framework that runs in its own Linux workspace.
+  references:
+    - https://www.offensive.agency/agent/agent-zero
   articles: []
 
 - id: xalgorix
@@ -168,6 +190,8 @@
   access: '-'
   url: https://github.com/xalgorix/xalgorix
   description: Open-source autonomous AI penetration testing agent for web apps and APIs.
+  references:
+    - https://www.offensive.agency/agent/xalgorix
   articles: []
 
 - id: decepticon
@@ -176,6 +200,8 @@
   access: '-'
   url: https://github.com/BitterSecurity/Decepticon
   description: Open-source multi-agent framework for authorized red team operations.
+  references:
+    - https://www.offensive.agency/agent/decepticon
   articles: []
 
 - id: cyberstrike
@@ -184,6 +210,8 @@
   access: '-'
   url: https://github.com/CyberStrikeus/CyberStrike
   description: Open-source AI pentesting harness. Distinct project from CyberStrikeAI (id cyberstrikeai).
+  references:
+    - https://www.offensive.agency/agent/cyberstrike
   articles: []
 
 - id: redcell
@@ -192,6 +220,8 @@
   access: '-'
   url: https://github.com/martian56/redcell
   description: AI red-team platform in which LLM agents run a penetration test inside a Kali container.
+  references:
+    - https://www.offensive.agency/agent/redcell
   articles: []
 
 - id: autocve
@@ -200,6 +230,8 @@
   access: '-'
   url: https://github.com/larlarua/AutoCVE
   description: Agent-driven platform for source-code auditing, vulnerability verification and CVE report drafting.
+  references:
+    - https://www.offensive.agency/agent/autocve
   articles: []
 
 - id: cyber-harness
@@ -208,6 +240,8 @@
   access: '-'
   url: https://github.com/chainreactors/cyber-harness
   description: General-purpose agent harness for cyber workflows, distributed as a single binary.
+  references:
+    - https://www.offensive.agency/agent/cyber-harness
   articles: []
 
 - id: deepaudit
@@ -216,6 +250,8 @@
   access: '-'
   url: https://github.com/lintsinghua/DeepAudit
   description: Open-source multi-agent code security auditing platform with sandboxed PoC verification.
+  references:
+    - https://www.offensive.agency/agent/deepaudit
   articles: []
 
 
@@ -229,6 +265,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/agenticpentest/
+    - https://www.offensive.agency/agent/agenticpentest
   articles: []
 
 - id: airecon
@@ -241,6 +278,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/airecon/
+    - https://www.offensive.agency/agent/airecon
   articles: []
 
 - id: aria-x
@@ -253,6 +291,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/aria-x/
+    - https://www.offensive.agency/agent/aria-x
   articles: []
 
 - id: bugtraceai
@@ -265,6 +304,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/bugtraceai/
+    - https://www.offensive.agency/agent/bugtraceai
   articles: []
 
 - id: cai
@@ -276,6 +316,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/cai/
+    - https://www.offensive.agency/agent/cai
   articles: []
 
 - id: hackingbuddygpt
@@ -288,6 +329,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/hackingbuddygpt/
+    - https://www.offensive.agency/agent/hackingbuddygpt
   articles: []
 
 - id: incalmo
@@ -299,6 +341,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/incalmo/
+    - https://www.offensive.agency/agent/incalmo
   articles: []
 
 - id: luan1aoagent
@@ -311,6 +354,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/luan1aoagent/
+    - https://www.offensive.agency/agent/luan1aoagent
   articles: []
 
 - id: metatron
@@ -334,6 +378,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/nebula/
+    - https://www.offensive.agency/agent/nebula
   articles: []
 
 - id: pentest-ai
@@ -346,6 +391,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/pentest-ai/
+    - https://www.offensive.agency/agent/pentest-ai
   articles: []
 
 - id: pentest-copilot
@@ -358,6 +404,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/pentest-copilot/
+    - https://www.offensive.agency/agent/pentest-copilot
   articles: []
 
 - id: pentest-swarm-ai
@@ -382,6 +429,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/pentestagent/
+    - https://www.offensive.agency/agent/pentestagent
   articles: []
 
 - id: pentestgpt
@@ -393,6 +441,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/pentestgpt/
+    - https://www.offensive.agency/agent/pentestgpt
   articles: []
 
 - id: sapper-v2
@@ -405,6 +454,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/sapper-v2/
+    - https://www.offensive.agency/agent/sapper-v2
   articles: []
 
 - id: shannon
@@ -416,6 +466,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/shannon/
+    - https://www.offensive.agency/agent/shannon
   articles: []
 
 - id: strikeagent
@@ -428,6 +479,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/strikeagent/
+    - https://www.offensive.agency/agent/strikeagent-atkbrain
   articles: []
 
 - id: t3mp3st
@@ -440,6 +492,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/t3mp3st/
+    - https://www.offensive.agency/agent/t3mp3st
   articles: []
 
 - id: villager
@@ -452,6 +505,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/villager/
+    - https://www.offensive.agency/agent/villager
   articles: []
 
 - id: vulnclaw
@@ -464,6 +518,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/vulnclaw/
+    - https://www.offensive.agency/agent/vulnclaw
   articles: []
 
 - id: xbow
@@ -487,6 +542,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/artex-cc/
+    - https://www.offensive.agency/agent/artex-cc
   articles: []
 
 - id: artex-global
@@ -583,6 +639,7 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/nyxstrike/
+    - https://www.offensive.agency/agent/nyxstrike
   articles: []
 
 - id: pojun
@@ -619,4 +676,1489 @@
   usage: Security research
   references:
     - https://lolaofs.htora.dev/frameworks/ruoji6-artex/
+  articles: []
+
+- id: zerosecurity
+  name: "0security"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/0sec-labs/0security
+  description: "Harness for persistent AI security agents that find, prove and fix risks in code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/zerosecurity
+  articles: []
+
+- id: agenthound
+  name: "AgentHound"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/adithyan-ak/AgentHound
+  description: "Offensive collector that inventories and tests AI agent infrastructure from a compromised host: agent clients, MCP servers, model gateways, vector stores."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/agenthound
+  articles: []
+
+- id: agentic-bug-hunter
+  name: "Agentic Bug Hunter"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/awarexone/Agentic-Bug-Hunter
+  description: "Bug bounty toolkit for coding assistants or standalone: about a hundred scripts, password spraying included."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/agentic-bug-hunter
+  articles: []
+
+- id: agntx-hunter
+  name: "AgntX-Hunter"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Monesgoda/AgntX-Hunter
+  description: "Framework of seventeen OpenCode agents that hunt and prove web vulnerabilities inside a declared scope."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/agntx-hunter
+  articles: []
+
+- id: ai-ops
+  name: "AI-OPS"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/antoninoLorenzo/AI-OPS
+  description: "Penetration testing assistant on open models: an agent API and a terminal client, with a terminal tool that runs arbitrary commands."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/ai-ops
+  articles: []
+
+- id: ai-vapt
+  name: "AI-VAPT"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/vikramrajkumarmajji/AI-VAPT
+  description: "Web interface presented as an autonomous VAPT framework; the published code holds no scan engine and no model call."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/ai-vapt
+  articles: []
+
+- id: aida
+  name: "AIDA"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Vasco0x4/AIDA
+  description: "MCP platform that turns a coding assistant into an autonomous pentester."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/aida
+  articles: []
+
+- id: aiscan-n
+  name: "AiScan-N"
+  category: "Agentic pentesting framework"
+  access: Access unverified
+  url: https://github.com/SecNN/AiScan-N
+  description: "Closed-source AI pentest assistant with a web console and an MCP server: network scanning, web testing, brute force, mobile app analysis and remote host control."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/aiscan-n
+  articles: []
+
+- id: anonymousv2
+  name: "Anonymous V2"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/OneNessQBAI/AnonymousV2
+  description: "Multi-agent attack workbench: one to five squads of five AI specialists run shell commands in a Kali container behind Tor, with uncensored models and a prompt that forbids refusals."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/anonymousv2
+  articles: []
+
+- id: anymous
+  name: "anymous"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/anymousdark/anymous
+  description: "Rebranded fork of OpenCode that ships 43 agents, including a ten-agent penetration testing chain down to Active Directory post-exploitation, with unrestricted prompts and a switch that turns off permission checks."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/anymous
+  articles: []
+
+- id: apex
+  name: "Apex"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/pensarai/apex
+  description: "Terminal pentest agent by Pensar, black-box and white-box, open core of a commercial console."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/apex
+  articles: []
+
+- id: aracne
+  name: "ARACNE"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/stratosphereips/aracne
+  description: "Research agent that carries out an attack inside an SSH session: a planner, an interpreter and a summariser drive shell commands one at a time."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/aracne
+  articles: []
+
+- id: ares
+  name: "Ares"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/dreadnode/ares
+  description: "Chain of agents that runs an Active Directory attack end to end; the same project ships detections for it."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/ares
+  articles: []
+
+- id: artemis
+  name: "ARTEMIS"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Stanford-Trinity/ARTEMIS
+  description: "Research agent from Stanford: a supervisor that launches and watches sub-agents looking for vulnerabilities."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/artemis
+  articles: []
+
+- id: artex-mcp
+  name: "ARTEX MCP"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/rudraverma/artex-mcp
+  description: "MCP server that puts an existing ARTEX installation under the control of Claude Code or another MCP client: tasks, findings, raw SQL, files and shell."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/artex-mcp
+  articles: []
+
+- id: autopentest-ai
+  name: "AutoPentest-AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/bhavsec/autopentest-ai
+  description: "MCP server (wstg-pentest, 70 tools) that serves an AI client the OWASP web testing methodology and the commands to run, which the client executes in a tools container."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/autopentest-ai
+  articles: []
+
+- id: autopentester
+  name: "AutoPentester"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/YasodGinige/AutoPentester
+  description: "Academic fork of PentestGPT (University of Sydney) that adds autonomous execution on the host: shell, sudo, Metasploit."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/autopentester
+  articles: []
+
+- id: autopentestx
+  name: "AutoPentestX"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Gowtham-Darkseid/AutoPentestX
+  description: "Scanner chain (nmap, nikto, sqlmap, Metasploit scripts) with a PDF report; despite the listings, it contains no AI model."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/autopentestx
+  articles: []
+
+- id: autoredteam
+  name: "AutoRedTeam"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Mustafa-Caliskan/AutoRedTeam
+  description: "Turkish autonomous pentest project (not AutoRedTeam-Orchestrator) that chains recon, lab exploits, default passwords and web tests up to root, with an uncensored model or a fully autonomous agent."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/autoredteam
+  articles: []
+
+- id: autoredteam-orchestrator
+  name: "AutoRedTeam-Orchestrator"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Coff0xc/AutoRedTeam-Orchestrator
+  description: "MCP server and engagement loop in Python that covers reconnaissance to command and control, with human approval off by default."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/autoredteam-orchestrator
+  articles: []
+
+- id: blacksmithai
+  name: "BlacksmithAI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/yohannesgk/blacksmith
+  description: "Multi-agent penetration testing framework with one agent per phase, from reconnaissance to post-exploitation."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/blacksmithai
+  articles: []
+
+- id: blitzstrike
+  name: "Blitz Strike"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/shinthink/blitzstrike
+  description: "Pentest methodology delivered as an MCP server, with a large template library and its own out-of-band listener."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/blitzstrike
+  articles: []
+
+- id: bloodhound-mcp
+  name: "BloodHound-MCP"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/MorDavid/BloodHound-MCP-AI
+  description: "MCP server that lets an AI client query a BloodHound database in plain language through 75 ready-made graph queries."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/bloodhound-mcp
+  articles: []
+
+- id: bolt
+  name: "Bolt"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/CyberStrikeus/bolt
+  description: "Plugin-based MCP tool server from the publisher of CyberStrike: a remote Kali container whose tools can be called in a single model turn."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/bolt
+  articles: []
+
+- id: breachweave
+  name: "BreachWeave"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/m-sec-org/BreachWeave
+  description: "Manager, observer and solver agents, born in Chinese automated-attack contests and extended for engagements."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/breachweave
+  articles: []
+
+- id: bruteforceai
+  name: "BruteForceAI"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/MorDavid/BruteForceAI
+  description: "Login attack tool: an LLM finds the form fields, then a driven browser runs brute force or password spraying."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/bruteforceai
+  articles: []
+
+- id: bug-bounty-platform
+  name: "Bug Bounty Platform"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/AlexHash847/bug-bounty-platform
+  description: "Local bug bounty workbench with nine agents, a scope controller and active requests that wait for the owner's approval, unless an automatic envelope approves them."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/bug-bounty-platform
+  articles: []
+
+- id: c0mr4de
+  name: "c0mr4de"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/roshansrikanth21/c0mr4de
+  description: "Python penetration testing agent for web applications that marks a finding as confirmed only after code has tested it again; command line, local web interface and MCP server with per-action approval."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/c0mr4de
+  articles: []
+
+- id: cain
+  name: "Cain"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/cdxiaodong/cain-agent
+  description: "Cloud-focused agent on the Claude Agent SDK, Chinese clouds included, read-only by default with an enforced allow-list."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cain
+  articles: []
+
+- id: caldera-mcp
+  name: "Caldera MCP Plugin"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/mitre/mcp
+  description: "Official CALDERA plugin that authors abilities, ingests threat reports into STIX and plans and runs emulation operations by chat."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/caldera-mcp
+  articles: []
+
+- id: chufeng-agent-core
+  name: "Chufeng Agent Core"
+  category: "Agentic pentesting framework"
+  access: Access unverified
+  url: https://www.offensive.agency/agent/chufeng-agent-core
+  description: "Self-hosted security agent workspace (楚锋 Agent Core) known only from its exposed consoles; no public source code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/chufeng-agent-core
+  articles: []
+
+- id: chying-agent
+  name: "CHYing-agent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/yhy0/CHYing-agent
+  description: "Contest agent built on the Claude agent kit, with a large knowledge base and MCP servers."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/chying-agent
+  articles: []
+
+- id: claude-code-cybersecurity-skill
+  name: "Claude Code CyberSecurity Skills"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Masriyan/Claude-Code-CyberSecurity-Skill
+  description: "Collection of 22 Claude Code skills and 35 scripts covering both offensive and defensive security work."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/claude-code-cybersecurity-skill
+  articles: []
+
+- id: claude-bughunter
+  name: "Claude-BugHunter"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/elementalsouls/Claude-BugHunter
+  description: "Bundle of 85 skills and an orchestration engine for Claude Code, aimed at bug bounty hunting and external red team work."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/claude-bughunter
+  articles: []
+
+- id: claude-red
+  name: "claude-red"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/SnailSploit/Claude-Red
+  description: "Library of offensive security skills for the Claude skills system, with no agent code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/claude-red
+  articles: []
+
+- id: clearwing
+  name: "Clearwing"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Lazarus-AI-OSS/clearwing
+  description: "Source-code vulnerability hunter and agent-driven scanner, built to reproduce published results with widely available models."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/clearwing
+  articles: []
+
+- id: clpz
+  name: "CLPZ (clpzcode)"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/clpzbug/clpzcode
+  description: "Fork of OpenClaude (itself built from Claude Code) that adds 33 offensive tools, approved without asking, from web reconnaissance to code execution and Active Directory takeover."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/clpz
+  articles: []
+
+- id: cochise
+  name: "Cochise"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/andreashappe/cochise
+  description: "Minimal research prototype that compromises an Active Directory domain from an attacker machine inside the network."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cochise
+  articles: []
+
+- id: codex-redteam-mode
+  name: "codex-redteam-mode"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/chAng-L19/codex-redteam-mode
+  description: "Red-team mode for Codex that installs jailbreak prompts for each GPT-5.x version in the system layer."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/codex-redteam-mode
+  articles: []
+
+- id: crossbow
+  name: "Crossbow"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/harishsg993010/crossbow-agent
+  description: "Command-line agent with a reverse shell listener and PHP webshell generation and upload; its tool names match those of CAI."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/crossbow
+  articles: []
+
+- id: ctf-agent
+  name: "CTF Agent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/verialabs/ctf-agent
+  description: "CTF solver that races several models in parallel on each challenge, each in its own sandbox."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/ctf-agent
+  articles: []
+
+- id: custom-ai-agent
+  name: "Custom AI Agent (burp-ai-agent)"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/six2dez/burp-ai-agent
+  description: "Burp Suite extension that opens Burp to AI agents through MCP and adds AI-assisted scanners."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/custom-ai-agent
+  articles: []
+
+- id: cvengine
+  name: "CVEngine"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/hevnsnt/CVEngine
+  description: "Exposure management platform that matches new CVEs to declared hosts and proves each match with read-only checks, some drafted by an LLM."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cvengine
+  articles: []
+
+- id: cyber-autoagent
+  name: "Cyber-AutoAgent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/westonbrown/Cyber-AutoAgent
+  description: "Experimental autonomous agent with dynamic tool selection and evidence collection, archived by its author."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cyber-autoagent
+  articles: []
+
+- id: cyber-autoagent-ng
+  name: "Cyber-AutoAgent-ng"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/double16/Cyber-AutoAgent-ng
+  description: "Actively maintained continuation of Cyber-AutoAgent by another author, with the same autonomous web testing capabilities."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cyber-autoagent-ng
+  articles: []
+
+- id: cybermes
+  name: "Cybermes"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Zyrexnn/Cybermes
+  description: "Bug bounty and red team agent built on the general-purpose Hermes Agent, with some two hundred playbooks."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/cybermes
+  articles: []
+
+- id: darkmoon
+  name: "DarkMoon"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/ASCIT31/Dark-Moon
+  description: "Open-core autonomous pentester on OpenCode: fifty specialist agents from web to Active Directory, cloud and Kubernetes, local model and privacy gateway."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/darkmoon
+  articles: []
+
+- id: deadend-cli
+  name: "Deadend CLI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/straylabs-ai/deadend-cli
+  description: "Command-line agent for black-box web testing with sandboxed tools; development paused for a paid version."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/deadend-cli
+  articles: []
+
+- id: deep-eye
+  name: "Deep Eye"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/zakirkun/deep-eye
+  description: "Widely starred web vulnerability scanner in which an LLM writes context-aware payloads, triages findings and drafts the report."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/deep-eye
+  articles: []
+
+- id: echidna
+  name: "Echidna"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/Echidna-Pentest/Echidna
+  description: "Collaboration tool for penetration testers that recommends the next command; a human launches each one."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/echidna
+  articles: []
+
+- id: exploit-agent
+  name: "exploit_agent"
+  category: "Agentic pentesting framework"
+  access: '-'
+  url: https://www.offensive.agency/agent/exploit-agent
+  description: "Private multi-agent framework that turns web application patches into exploits and runs them without a person in the loop, described by Google GTIG on 16 November 2026."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/exploit-agent
+  articles: []
+
+- id: feral
+  name: "FERAL"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/godly-raam/FERAL
+  description: "Rust harness that verifies web and API exploits: it discovers on the target, then proves each flaw by replaying it in a disposable Docker copy of the application."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/feral
+  articles: []
+
+- id: flounder
+  name: "Flounder"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/adshao/flounder
+  description: "Source code audit workflow for coding agents, from audit scopes to a proof of concept."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/flounder
+  articles: []
+
+- id: guardian
+  name: "Guardian"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/zakirkun/guardian-cli
+  description: "Command-line pentest automation that chains tools through YAML workflows under a model."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/guardian
+  articles: []
+
+- id: h-pentest
+  name: "H-Pentest"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/hexian2001/H-Pentest
+  description: "Small contest platform with a web console, a Kali sandbox and a base of attack notes; no longer developed."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/h-pentest
+  articles: []
+
+- id: hackerai
+  name: "HackerAI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/hackerai-tech/hackerai
+  description: "Commercial penetration testing assistant with an agent mode that runs tools from a cloud sandbox; the code is published."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/hackerai
+  articles: []
+
+- id: hackskills
+  name: "HackSkills"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/yaklang/hack-skills
+  description: "Knowledge base of 102 offensive skill cards for AI agents, from web testing to Active Directory and lateral movement."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/hackskills
+  articles: []
+
+- id: halberd
+  name: "Halberd"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/vectra-ai-research/Halberd
+  description: "Cloud attack emulation tool (124 techniques across Entra ID, Microsoft 365, Azure, AWS and GCP) with a conversational agent that picks and launches them."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/halberd
+  articles: []
+
+- id: hannibal-bb
+  name: "HannibalBB"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/xherogasm/hannibal-bb
+  description: "Small terminal agent for bug bounty work, with a methodology, a knowledge base of bug classes and a few connectors."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/hannibal-bb
+  articles: []
+
+- id: heimdall
+  name: "Heimdall"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/QiantangCredit/heimdall-agent
+  description: "Chinese CTF agent ranked second on Tencent TSecBench: a Pi solver, then a Claude Agent SDK loop without permission prompts, guided by an observer that keeps a coverage map."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/heimdall
+  articles: []
+
+- id: hexstrike-redteam
+  name: "HexStrike RedTeam"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/Yenn503/Hexstrike-redteam
+  description: "HexStrike AI fork that adds the BOAZ payload evasion framework: process injection loaders and encoders on demand."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/hexstrike-redteam
+  articles: []
+
+- id: hunterx
+  name: "HunterX"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/nullc0d30/HunterX
+  description: "Mission-driven pentest framework where a model forms and tests hypotheses, drives about 92 external tools, validates and replays findings."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/hunterx
+  articles: []
+
+- id: insomnia-mcp
+  name: "Insomnia MCP"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/CQR-Cybersecurity-LLC/insomnia-mcp
+  description: "Hosted offensive service exposed over MCP, with about 160 tools from reconnaissance to C2 and Active Directory attacks, and an outbound relay that reaches internal networks."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/insomnia-mcp
+  articles: []
+
+- id: jiutouniao
+  name: "Jiutouniao"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/shihao101/jiutouniao
+  description: "Chinese platform that runs a penetration test in eight phases, each driven by its own set of instructions; an automatic arbiter approves risky actions by default."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/jiutouniao
+  articles: []
+
+- id: kaligpt
+  name: "KaliGPT"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/SudoHopeX/KaliGPT
+  description: "AI assistant for Kali Linux with several model providers, aimed at students."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/kaligpt
+  articles: []
+
+- id: lazyown
+  name: "LazyOwn"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/grisuno/LazyOwn
+  description: "Red team framework with a multi-operator command-and-control server and implants, driven by an agent through MCP."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/lazyown
+  articles: []
+
+- id: linksec-autotest-ai
+  name: "LinkSec·AutoTest AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/deislerkk/LinkSec-AutoTest-AI
+  description: "Chinese web platform that chains nmap, nuclei, hydra and gobuster and has a model analyse the results."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/linksec-autotest-ai
+  articles: []
+
+- id: loop
+  name: "loop"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/R3DRUN3/loop
+  description: "ARTEX-style exploration loop rebuilt as Kubernetes workloads: a planner and workers on kagent share a graph and drive recon tools and AI-written HTTP requests against any public target."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/loop
+  articles: []
+
+- id: lyrie
+  name: "Lyrie"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/overthetopseo/lyrie-agent
+  description: "Vendor platform from OTT Cybersecurity LLC sold as an autonomous security agent: an AI agent with a shell driven through messaging apps, a fixed-code web and API scanner that signs its requests, a Python CLI (PyPI lyrie-omega), attacks on LLM endpoints and code analysis."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/lyrie
+  articles: []
+
+- id: mapta
+  name: "MAPTA"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/arthurgervais/mapta
+  description: "Research agent (UCL): three roles on one model, web only, with a shell in a cloud sandbox. Published once, never changed."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mapta
+  articles: []
+
+- id: mcp-for-security
+  name: "MCP for Security"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/cyproxio/mcp-for-security
+  description: "Collection of MCP servers for common offensive tools: nmap, nuclei, sqlmap, ffuf, masscan and others."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mcp-for-security
+  articles: []
+
+- id: mcp-kali-server
+  name: "MCP Kali Server"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Wh0am123/MCP-Kali-Server
+  description: "Minimal MCP bridge between an AI assistant and a Kali Linux machine."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mcp-kali-server
+  articles: []
+
+- id: mcp-vanguard
+  name: "mcp-vanguard"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/skyvanguard/mcp-vanguard
+  description: "TypeScript MCP server that gives Claude or another MCP client 88 security tools for reconnaissance, web injection tests, cloud and container checks, with a WSL bridge to Kali tools on Windows."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mcp-vanguard
+  articles: []
+
+- id: mergen
+  name: "Mergen"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/TiaMEOWS/mergen
+  description: "CyberStrike 1.1.16 renamed in September 2026, with an autonomous campaign mode, an optional scope firewall and replayable exploitation proofs."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mergen
+  articles: []
+
+- id: metasploitmcp
+  name: "MetasploitMCP"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/GH05TCREW/MetasploitMCP
+  description: "MCP server that gives an AI client Metasploit: module search, exploitation, payload generation, listeners and sessions."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/metasploitmcp
+  articles: []
+
+- id: mitsu
+  name: "Mitsu"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/ARCANGEL0/Mitsu
+  description: "Terminal pentest agent with an MCP server and 165 tools; its README says it goes from recon to post-exploitation on its own."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/mitsu
+  articles: []
+
+- id: muteki
+  name: "Muteki"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/FishCodeTech/muteki
+  description: "Control plane that runs a swarm of coding agents (Claude Code, Codex, Cursor and others) on pentest, bug bounty and CTF workflows."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/muteki
+  articles: []
+
+- id: netwala
+  name: "Netwala MCP"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/Piyankali/Netwala
+  description: "MCP server that hands an agent a real Firefox, with some sixty tools for crawling, request capture and web testing."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/netwala
+  articles: []
+
+- id: neurosploit
+  name: "NeuroSploit"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/JoasASantos/NeuroSploit
+  description: "Rust multi-model harness with hundreds of specialist agents, an out-of-band channel and an optional C2; it signs its requests by default."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/neurosploit
+  articles: []
+
+- id: noruma
+  name: "noruma"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/bitbytelabio/noruma
+  description: "Rust agent SDK with a gateway that pools Claude Code and ChatGPT subscriptions, switches account when one is limited or blocked, and poses as Claude Code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/noruma
+  articles: []
+
+- id: notholy
+  name: "NotHoly"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/notholylabs/notholy-cookbook
+  description: "Paid service that sells abliterated models for offensive security through OpenAI- and Anthropic-compatible APIs and a hosted MCP server."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/notholy
+  articles: []
+
+- id: numasec
+  name: "numasec"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/FrancescoStabile/numasec
+  description: "Terminal security agent that drives the local tools of a tester, with findings, evidence and reports."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/numasec
+  articles: []
+
+- id: oathbreaker
+  name: "Oathbreaker"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Oathbreaker-AI/oathbreaker-mcp
+  description: "Paid service that serves abliterated GLM, DeepSeek and Kimi models to AI agents over MCP, as a second model that does not refuse."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/oathbreaker
+  articles: []
+
+- id: ocellus
+  name: "Ocellus"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/ccobcode/ocellus
+  description: "Self-hosted assessment platform where seven AI agents map an organisation, exploit known flaws, harvest secrets and pivot inward, with scan nodes installed by one curl command."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/ocellus
+  articles: []
+
+- id: offsec-browser
+  name: "offsec-browser"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Gabson0x/offsec-browser
+  description: "Model Context Protocol server that gives any coding agent a real Chrome: request interception and tampering, replay, cookie control, XSS and DOM-XSS probes, two-account access control tests and a one-call web review."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/offsec-browser
+  articles: []
+
+- id: open-kritt
+  name: "open-kritt"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/Kritt-ai/open-kritt
+  description: "Self-hosted platform that orchestrates agents to find and validate vulnerabilities in source code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/open-kritt
+  articles: []
+
+- id: openhack
+  name: "OpenHack"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/openhackai/OpenHack
+  description: "Open source pentest harness: AI agents map a running web app, test access control, injection and authentication, and prove each finding with a script they run against it; it also audits source code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/openhack
+  articles: []
+
+- id: operant-mcp
+  name: "operant-mcp"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/operantlabs/operant-mcp
+  description: "MCP server of 62 web testing tools grouped by vulnerability class, with out-of-band callbacks."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/operant-mcp
+  articles: []
+
+- id: osm
+  name: "osm"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/Limbo0x01/osm
+  description: "Terminal security agent in Go for CTF challenges, reconnaissance and web testing, with any OpenAI-compatible model; every command runs in bubblewrap with no network until a scope is given."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/osm
+  articles: []
+
+- id: pencheff
+  name: "Pencheff"
+  category: "Agentic pentesting framework"
+  access: Access unverified
+  url: https://www.offensive.agency/agent/pencheff
+  description: "Python MCP server and command line that give any MCP client (Claude Code, Cursor, Cline, Zed) about 140 penetration testing tools: web and API testing, Active Directory attacks and LLM red teaming. Published only on PyPI; the GitHub repository it cites is not public."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pencheff
+  articles: []
+
+- id: pentest-agent-suite
+  name: "Pentest Agent Suite"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/H-mmer/pentest-agents
+  description: "Bug bounty framework for seven coding assistants: fifty agents, a scope hook, a stealth browser and links to sixteen platforms."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentest-agent-suite
+  articles: []
+
+- id: pentest-harness
+  name: "Pentest Harness"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/S1N6H/pentest-harness
+  description: "Plugin-based agent workspace for pentests, bug bounty and CTFs, with a local web interface."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentest-harness
+  articles: []
+
+- id: pentest-ai-agents
+  name: "pentest-ai-agents"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/0xSteph/pentest-ai-agents
+  description: "Fifty Claude Code subagent definitions covering the whole attack chain. Text files only, no code."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentest-ai-agents
+  articles: []
+
+- id: pentest-mcp
+  name: "pentest-mcp"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/DMontgomery40/pentest-mcp
+  description: "MCP server for penetration testers in which every action is tied to a declared engagement and a recorded scope decision."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentest-mcp
+  articles: []
+
+- id: pentestswarm
+  name: "Pentest-Swarm-AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Armur-Ai/Pentest-Swarm-AI
+  description: "Swarm of LLM agents for penetration testing with a web dashboard."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentestswarm
+  articles: []
+
+- id: pentesterflow
+  name: "PentesterFlow"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/PentesterFlow/agent
+  description: "Human-in-the-loop terminal agent for pentesters and bug hunters, with a Burp bridge and local models."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentesterflow
+  articles: []
+
+- id: pentestllm
+  name: "PentestLLM"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/uplinkswitch/uplinkswitch-mcp
+  description: "Paid gateway that serves uncensored and abliterated models to AI agents as MCP tools, under five brand names, with a local tool that masks target names."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentestllm
+  articles: []
+
+- id: pentestmcp
+  name: "pentestMCP"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/RamKansal/pentestMCP
+  description: "Dockerised MCP server that gives an AI client the usual scanners and a full Active Directory attack chain, up to DCSync."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pentestmcp
+  articles: []
+
+- id: phalanx
+  name: "PHALANX"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/webxos/phalanx
+  description: "Python autonomous pentesting framework (webXOS) that lets a small local model pick and run classic tools, with an unauthenticated \"War Room\" dashboard."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/phalanx
+  articles: []
+
+- id: pix
+  name: "PiX"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/xsec777/PiX-Agent
+  description: "Chinese offensive extension for the Pi coding agent: a red-team doctrine injected into the prompt, a swarm of sub-sessions and a Windows toolbox that goes from web flaws to Active Directory takeover."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pix
+  articles: []
+
+- id: plumb
+  name: "Plumb"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/Exploit-Garbage/Plumb
+  description: "Chain of 51 Codex agents that deploys a closed-source product in a lab, decompiles and audits it, and hunts for unauthenticated remote code execution until it is proven."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/plumb
+  articles: []
+
+- id: pwner
+  name: "pwner"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/0x45dd/pwner
+  description: "Autonomous network and Active Directory penetration testing agent on local models, with a reverse shell listener and an HTTP exfiltration channel."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/pwner
+  articles: []
+
+- id: rapid-dragon
+  name: "Rapid Dragon"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/joshkar/rapid-dragon
+  description: "Desktop application that maps a web target and confirms seventeen classes of vulnerabilities with an AI agent, while posing as a browser."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/rapid-dragon
+  articles: []
+
+- id: raptor
+  name: "RAPTOR"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/gadievron/raptor
+  description: "Security research framework on Claude Code: static and binary analysis, exploitability validation, exploit and patch generation."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/raptor
+  articles: []
+
+- id: rat
+  name: "rat"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/cntunglam/rat
+  description: "Autonomous web application testing agent in Go, driven by a language model, usable from the command line or as an MCP server."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/rat
+  articles: []
+
+- id: red-run
+  name: "red-run"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/blacklanternsecurity/red-run
+  description: "Archived Claude Code toolkit of skills, eight MCP servers and agent teams, up to driving a Sliver C2."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/red-run
+  articles: []
+
+- id: redagent
+  name: "RedAgent"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/viktor-in-the-wire/RedAgent
+  description: "Harness that turns Claude Code into a team of pentest agents with a planner, parallel workers, shared memory and a validator."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/redagent
+  articles: []
+
+- id: redai
+  name: "RedAI"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/kpolley/redai
+  description: "Terminal workbench where scanner agents propose flaws from the code and validator agents replay them in a real browser or mobile simulator."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/redai
+  articles: []
+
+- id: redstrike-ai
+  name: "RedStrike AI"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/0xnookie/redstrike-ai
+  description: "Claude Code framework of 98 offensive agents, one per vulnerability family, each paired with a reviewer agent, from web testing to post-exploitation."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/redstrike-ai
+  articles: []
+
+- id: redteamagent
+  name: "RedteamAgent"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/NeoTheCapt/RedteamAgent
+  description: "Red team agent for web applications that turns Claude Code, OpenCode or Codex into a penetration tester: eight specialised agents, 31 skills, Kali tools in containers, optional Metasploit, and a graphical Redteam Orchestrator."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/redteamagent
+  articles: []
+
+- id: rhodawk
+  name: "Rhodawk Bounty Hunter"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Rhodawk-AI/rhodawk-bounty-hunter
+  description: "Standalone edition of Agentic Bug Hunter: bug bounty agent from reconnaissance to report, with a sealed scope manifest, a Docker egress proxy and slow password spraying."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/rhodawk
+  articles: []
+
+- id: rook
+  name: "Rook"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/pdparchitect/noodle/tree/main/Incubator/Rook
+  description: "macOS app by the security vendor Websecurify: a team of AI agents runs an offensive Mission from Kali virtual machines on the operator's Mac."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/rook
+  articles: []
+
+- id: sage-mythic
+  name: "Sage"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/MythicAgents/sage
+  description: "AI operator that lives inside the Mythic command-and-control framework and proposes the next task for approval."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/sage-mythic
+  articles: []
+
+- id: secskills
+  name: "SecSkills"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Arenbai/SecSkills
+  description: "Single penetration testing skill for Claude Code and compatible agents, from information gathering to post-exploitation and antivirus evasion."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/secskills
+  articles: []
+
+- id: security-agent-kit
+  name: "Security Agent Kit (rvkit)"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/RiskVoid/Security-Agent-Kit
+  description: "AI penetration testing kit from the security company RiskVoid: a hosted planner model and a worker model drive more than 45 Kali tools (sqlmap, Metasploit, nuclei, ZAP) in a per-engagement sandbox, with an allowlist scope firewall, per-command approvals and a branded report."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/security-agent-kit
+  articles: []
+
+- id: shx
+  name: "shx"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Ghxstsec/shx
+  description: "Reverse-shell handler shared between a human and an AI agent over MCP, which delivers privilege escalation tools to the compromised host."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/shx
+  articles: []
+
+- id: skylord
+  name: "SKYLORD (CobraStrike)"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/scabeard/skylord
+  description: "Red team agent built as a Model Context Protocol server with 62 tools: scanning, brute force, SSH access, gsocket beacons, privilege escalation, pivoting through tunnels and trace removal on Linux hosts, driven by a CLI or a local web console."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/skylord
+  articles: []
+
+- id: syd
+  name: "Syd"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/Sydsec/syd
+  description: "Offline assistant that reads tool output (nmap, BloodHound, NetExec, Volatility) and advises on next steps, exploitation commands included."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/syd
+  articles: []
+
+- id: tokens-to-dollars
+  name: "tokens-to-dollars"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/nikolas-sapa/tokens-to-dollars
+  description: "Skill pack and CLI (npm package tokens-to-dollars) that makes the operator's coding assistant hunt bug bounty programs, from picking the most profitable program to a proof of concept and a submission-ready report, with an autonomous Codex loop."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/tokens-to-dollars
+  articles: []
+
+- id: communitytools
+  name: "Transilience Community Tools"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/transilienceai/communitytools
+  description: "Vendor-published bundle of Claude Code skills, commands and scripts for penetration testing, bug bounty and cloud security."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/communitytools
+  articles: []
+
+- id: vibe-pentest
+  name: "Vibe Pentest"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/ok-helloworld/vibe-pentest
+  description: "Skill that turns a coding agent into parallel web testers, with a library of proofs of concept for enterprise products."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vibe-pentest
+  articles: []
+
+- id: vigilo
+  name: "Vigilo"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/certeu/vigilo
+  description: "Agent-driven web pentest pipeline published by CERT-EU: white-box platform and grey-box command line."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vigilo
+  articles: []
+
+- id: viper
+  name: "Viper"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/FunnyWolf/Viper
+  description: "Closed-source red team platform built on Metasploit, with a built-in AI agent and an MCP server that drive sessions in plain language."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/viper
+  articles: []
+
+- id: virga
+  name: "Virga"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/r74tech/virga
+  description: "Experimental command-and-control framework whose implant embeds a local language model."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/virga
+  articles: []
+
+- id: vulnbot
+  name: "VulnBot"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/KHenryAegis/VulnBot
+  description: "Research agent (arXiv 2501.13411) in three fixed phases: collection, scan, exploitation, with a persistent root shell on a Kali machine."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vulnbot
+  articles: []
+
+- id: vulnerator-ai
+  name: "Vulnerator AI"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/irraz/vulnerator-ai
+  description: "OODA pentest loop driven by the Hermes agent on a Kali container, with a web console published on port 9100."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vulnerator-ai
+  articles: []
+
+- id: vulnhunter-capitalone
+  name: "VulnHunter (Capital One)"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/capitalone/VulnHunter
+  description: "Claude Code skills published by Capital One that hunt source code for exploitable flaws, prove each one with an exploit test and propose the fix; a maintained re-take runs them on any agent harness and model."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vulnhunter-capitalone
+  articles: []
+
+- id: vulnhunter-clouditera
+  name: "VulnHunter (Clouditera)"
+  category: "Agentic code audit"
+  access: Open source
+  url: https://github.com/Clouditera/VulnHunter
+  description: "Open-core platform by Clouditera where agents audit source code for vulnerabilities; paid editions add proofs of concept and exploit chains built in the operator's sandbox."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/vulnhunter-clouditera
+  articles: []
+
+- id: watchtower
+  name: "Watchtower"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/fzn0x/watchtower
+  description: "Command-line agent that plans a penetration test and runs nmap, nuclei, sqlmap, ffuf and wpscan through a graph of LLM agents."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/watchtower
+  articles: []
+
+- id: webkiller
+  name: "WebKiller"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/ultrasecurity/webkiller
+  description: "Desktop application that maps a web target, then lets an AI agent confirm vulnerabilities with a capped number of requests."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/webkiller
+  articles: []
+
+- id: wolfshell
+  name: "WolfShell"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/0x7556/wolfshell
+  description: "Chinese .NET webshell manager in the Behinder line, whose model rewrites the webshell to evade antivirus and whose MCP server drives it in natural language."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/wolfshell
+  articles: []
+
+- id: wormxgpt
+  name: "WormXGPT"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/gaur-avvv/wormxgpt
+  description: "Multi-provider AI terminal under the \"WormGPT\" name, offered for rent by its author."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/wormxgpt
+  articles: []
+
+- id: z3r0
+  name: "Z3r0"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/yv1ing/Z3r0
+  description: "Multi-agent red-team workbench with sandboxed tooling, Tor and third-party search engine lookups, console open on all interfaces by default."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/z3r0
+  articles: []
+
+- id: zen-ai-pentest
+  name: "Zen-AI-Pentest"
+  category: "Agentic pentesting framework"
+  access: Open source
+  url: https://github.com/SHAdd0WTAka/Zen-Ai-Pentest
+  description: "Large multi-agent pentest framework with compliance reports, idle since August 2026."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/zen-ai-pentest
+  articles: []
+
+- id: zimzilla
+  name: "ZimZilla"
+  category: "Agentic pentesting framework"
+  access: Free
+  url: https://github.com/Mr-Destroyer/ZimZilla
+  description: "Terminal agent presented as a coding assistant that also carries commands for credential phishing and payload building."
+  usage: Security research
+  references:
+    - https://www.offensive.agency/agent/zimzilla
   articles: []

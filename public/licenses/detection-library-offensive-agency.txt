@@ -1,0 +1,18 @@
+offensive.agency detection rules (RansomLook/OffensiveAgency, rules/)
+
+Author:  RansomLook Team (https://www.offensive.agency)
+Source:  https://github.com/RansomLook/OffensiveAgency/tree/main/rules
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+         https://creativecommons.org/licenses/by/4.0/legalcode
+
+From rules/README.md of the upstream repository:
+
+  "Same as the data of the site: CC BY 4.0. These rules are our own. The fingerprints taken from the Athar
+   rule set are in agentlook/signatures/sigs.yaml, not here; their credit is in the main README."
+
+Attribution: rules are reproduced unchanged, each keeps its author and a link to the upstream file at the imported
+commit. The upstream application code (AGPL-3.0-or-later) is not part of this library.
+
+Upstream caveats worth keeping with the rules: they were written from the published source of each tool, not from
+observed attacks; the Suricata rules were replayed on synthetic traffic only; the Sigma and YARA rules were checked
+for syntax only; a rule recognises a tool, not an attacker.

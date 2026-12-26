@@ -72,7 +72,7 @@ jobs:
         id: snapshot
         if: "!inputs.dry_run"
         run: |
-          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/service-cache.json data/external-intelligence/artex-hunt.json
+          git add -- data/external-intelligence/snapshot.json data/external-intelligence/ioc.txt data/external-intelligence/ioc-feed.json data/external-intelligence/ioc-changes.json data/external-intelligence/service-cache.json data/external-intelligence/artex-hunt.json
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update infrastructure and IOC feeds'
             # The feed files are committed above. Any other tracked change left by earlier steps (for example
