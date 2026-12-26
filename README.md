@@ -53,6 +53,8 @@ Refresh the catalog from local checkouts of the three imported repositories usin
 
 A fourth source, the [offensive.agency](https://www.offensive.agency/rules) rule library (RansomLook Team, CC BY 4.0: 429 Sigma, 616 Suricata and 220 YARA rules, one set per tracked agent), has its own importer and file: `node scripts/import-offensive-agency-rules.mjs /path/to/OffensiveAgency` writes `data/detection-library-offensive-agency.json`. The loader reads every `data/detection-library*.json`.
 
+The same checkout also feeds the infrastructure catalogue: `node scripts/import-offensive-agency-queries.mjs /path/to/OffensiveAgency` appends the 205 ONYPHE ctiscan queries from `agentlook/signatures/sigs.yaml` as `ONYPHE` reference rows (`enabled: false`, no ONYPHE key in the daily hunt) and one Shodan and FOFA translation per tracked agent for the indicators the engines can express (59 rows, 30 agents). Hand-written rows are kept; the generated block at the end of the file is replaced on every run.
+
 ## Deploy
 
 In the project repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push or merge to `main`, or run the workflow manually from `main`. Pull requests run checks without publishing. GitHub Pages serves the project under `/offensive-ai-intel/`. [Astro GitHub Pages deployment guide](https://docs.astro.build/en/guides/deploy/github/)

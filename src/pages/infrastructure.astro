@@ -10,13 +10,14 @@ import { lastUpdated, options, path, toolLink } from '../lib/utils';
 const data = loadData();
 const { infrastructure, tools } = data;
 const toolById = new Map(tools.map((tool) => [tool.id, tool]));
-const services: Record<string, { logo: string; searchUrl: (query: string) => string }> = {
+const services: Record<string, { logo?: string; searchUrl: (query: string) => string }> = {
   Shodan: { logo: 'shodan', searchUrl: (query) => `https://www.shodan.io/search?query=${encodeURIComponent(query)}` },
   FOFA: { logo: 'fofa', searchUrl: (query) => `https://fofa.info/result?qbase64=${encodeURIComponent(Buffer.from(query, 'utf8').toString('base64'))}` },
   ZoomEye: { logo: 'zoomeye', searchUrl: (query) => `https://www.zoomeye.ai/searchResult?q=${encodeURIComponent(query)}` },
   urlscan: { logo: 'urlscan', searchUrl: (query) => `https://urlscan.io/search/#${encodeURIComponent(query)}` },
   Censys: { logo: 'censys', searchUrl: (query) => `https://platform.censys.io/search?q=${encodeURIComponent(query)}` },
   Netlas: { logo: 'netlas', searchUrl: (query) => `https://app.netlas.io/responses/?q=${encodeURIComponent(query)}` },
+  ONYPHE: { searchUrl: (query) => `https://search.onyphe.io/search?q=${encodeURIComponent(query)}` },
 };
 const logoPath = (logo: string) => path(`images/engines/${logo}.png`);
 const engines = options(infrastructure.map(({ platform }) => platform));
@@ -30,7 +31,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
       <legend>Target engine</legend>
       {[['', 'All engines'], ...engines].map(([value, label]) => (
         <button type="button" data-engine={value} aria-pressed={value === ''} title={label}>
-          {services[value] ? <img src={logoPath(services[value].logo)} alt={label} width="18" height="18" /> : label}
+          {services[value]?.logo ? <img src={logoPath(services[value].logo)} alt={label} width="18" height="18" /> : label}
           <span>{value ? counts.get(value)?.length : infrastructure.length}</span>
         </button>
       ))}
@@ -52,13 +53,14 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
             <header>
               <div class="catalog-labels">
                 <span class="platform-logo" title={row.platform}>
-                  {service ? <img src={logoPath(service.logo)} alt={row.platform} width="16" height="16" /> : row.platform}
+                  {service?.logo ? <img src={logoPath(service.logo)} alt={row.platform} width="16" height="16" /> : row.platform}
                 </span>
                 {tool ? <a class="family-label" href={toolLink(tool)}>{row.family}</a> : <span class="family-label">{row.family}</span>}
                 <h2 class="technique-label">{row.name}</h2>
               </div>
             </header>
             <pre class="catalog-query" aria-label={`${row.platform} query`}><code>{row.query}</code></pre>
+            {row.enabled === false && <p class="catalog-reference">Reference only — not run by our daily hunt</p>}
             <footer class="catalog-actions">
               <CopyButton value={row.query} label="Copy query" iconOnly />
               {service && (
@@ -176,6 +178,7 @@ const toolOptions = [...new Map(infrastructure.map(({ tool, family }) => [tool ?
     background: #f2f5fa;
   }
   .catalog-credits-link { margin-top: 1rem; font-size: .76rem; }
+  .catalog-reference { margin: .35rem 0 0; color: var(--muted); font-size: .74rem; }
   .catalog-query {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
