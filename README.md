@@ -55,6 +55,8 @@ A fourth source, the [offensive.agency](https://www.offensive.agency/rules) rule
 
 The same checkout also feeds the infrastructure catalogue: `node scripts/import-offensive-agency-queries.mjs /path/to/OffensiveAgency` appends the 205 ONYPHE ctiscan queries from `agentlook/signatures/sigs.yaml` as `ONYPHE` reference rows (`enabled: false`, no ONYPHE key in the daily hunt) and one Shodan and FOFA translation per tracked agent for the indicators the engines can express (59 rows, 30 agents). Hand-written rows are kept; the generated block at the end of the file is replaced on every run.
 
+The `/detections/artifacts/` page also carries the [AOF User-Agent Tracker](https://github.com/SakshamInABox/aof-ua-tracker) dataset (MIT; portions derived from ThreatDefence/agentic-attack-detections, MIT). `npm run sync:aof-ua` (`scripts/import-aof-user-agents.ts`) fetches `https://aof.s4.nz/data/user-agents.json` and writes `data/external-intelligence/aof-user-agent-artifacts.json`: 492 user-agent strings across 90 tools, each tagged hard-coded, dynamic or unknown, with confidence, where it was seen, first-seen date and the source link. The two heuristic patterns upstream hides by default are left out. A tracker hit names a framework whose user agent was sent, not that the traffic was malicious.
+
 ## Deploy
 
 In the project repository, choose **Settings → Pages → Build and deployment → Source → GitHub Actions**. Push or merge to `main`, or run the workflow manually from `main`. Pull requests run checks without publishing. GitHub Pages serves the project under `/offensive-ai-intel/`. [Astro GitHub Pages deployment guide](https://docs.astro.build/en/guides/deploy/github/)

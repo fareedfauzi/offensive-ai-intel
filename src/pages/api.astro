@@ -29,7 +29,7 @@ const endpoints = [
     group: 'Artifacts (host and network telemetry)',
     items: [
       { file: 'detections/artifacts.txt', format: 'text', summary: 'Every artifact value across all types (user agents, file paths, file naming patterns, container images, JA4 fingerprints and more), one per line.', use: 'Hunt keyword or regex lists' },
-      { file: 'detections/artifacts.json', format: 'json', summary: 'Same artifacts with type, related frameworks, source kinds (report, rule, query, feed) and reference counts.', use: 'Typed rule generation and triage' },
+      { file: 'detections/artifacts.json', format: 'json', summary: 'Same artifacts with type, related frameworks, source kinds (report, rule, query, feed, aof-ua) and reference counts.', use: 'Typed rule generation and triage' },
     ],
   },
   {

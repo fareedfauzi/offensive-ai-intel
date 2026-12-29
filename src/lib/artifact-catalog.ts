@@ -1,13 +1,13 @@
 import { artifactTypes } from './artifact-types';
 import { loadData } from './data-loader';
-import { loadFeedArtifacts, loadQueryArtifacts, loadRuleArtifacts } from './detection-artifacts';
+import { loadAofUserAgentArtifacts, loadFeedArtifacts, loadQueryArtifacts, loadRuleArtifacts } from './detection-artifacts';
 import type { Intelligence } from './schemas';
 
 export type Publication = Intelligence['articles'][number];
 export type Reference = Pick<Publication, 'id' | 'title' | 'publisher'> & {
   framework: string;
   context: string;
-} & ({ source: 'report'; date: string; section: Publication['section'] } | { source: 'rule' | 'query' | 'feed' });
+} & ({ source: 'report'; date: string; section: Publication['section'] } | { source: 'rule' | 'query' | 'feed' } | { source: 'aof-ua'; url: string });
 export type Entry = { value: string; references: Reference[] };
 
 export function artifactGroups() {
@@ -32,6 +32,12 @@ export function artifactGroups() {
       entry.references.push({ ...reference, source });
       entries.set(value, entry);
     }
+  }
+  for (const { type, value, ...reference } of loadAofUserAgentArtifacts()) {
+    const entries = byType.get(type)!;
+    const entry = entries.get(value) ?? { value, references: [] };
+    entry.references.push({ ...reference, source: 'aof-ua' });
+    entries.set(value, entry);
   }
   return artifactTypes.map(([type, label]) => ({
     type, label, entries: [...byType.get(type)!.values()].sort((a, b) => a.value.localeCompare(b.value)),

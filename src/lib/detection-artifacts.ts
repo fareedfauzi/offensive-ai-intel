@@ -88,6 +88,28 @@ export function loadFeedArtifacts() {
   })));
 }
 
+// Snapshot written by scripts/import-aof-user-agents.ts from the AOF User-Agent Tracker (aof.s4.nz, MIT).
+// Each row keeps its tracker entry id and the source link behind the string, so the page can cite where it was seen.
+export function loadAofUserAgentArtifacts() {
+  const { artifacts } = JSON.parse(readFileSync(resolve('data/external-intelligence/aof-user-agent-artifacts.json'), 'utf8')) as {
+    artifacts: { type: ArtifactType; value: string; references: {
+      id: string; framework: string; generation: string; confidence: string;
+      seenIn: string; firstSeen: string; wildcard: boolean; source: string; url: string;
+    }[] }[];
+  };
+  return artifacts.flatMap(({ type, value, references }) => references.map((reference) => ({
+    type, value, id: reference.id, framework: reference.framework,
+    title: 'AOF User-Agent Tracker', publisher: 'aof.s4.nz', url: reference.url,
+    context: [
+      reference.generation + (reference.wildcard ? ' · wildcard' : ''),
+      reference.confidence + ' confidence',
+      reference.seenIn && 'seen in ' + reference.seenIn,
+      reference.firstSeen && 'first seen ' + reference.firstSeen,
+      reference.source,
+    ].filter(Boolean).join(' · '),
+  })));
+}
+
 export function loadRuleArtifacts() {
   const { rules, repositories } = loadDetectionLibrary();
   const rulesById = new Map(rules.map((rule) => [rule.id, rule]));
