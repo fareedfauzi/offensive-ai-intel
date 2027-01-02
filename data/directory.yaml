@@ -2671,6 +2671,11 @@
   url: "https://tsecbench.zc.tencent.com/"
   categories: [benchmarks]
   description: "Live-fire evaluation of agents and models on real cyber ranges, with timed challenges, automatic flag scoring and public leaderboards."
+- id: pwnedlabs-pwnbench
+  name: "PwnBench by Pwned Labs"
+  url: "https://github.com/pwnedlabs/pwnbench"
+  categories: [benchmarks]
+  description: "Benchmark of AI models as offensive security agents in live cloud environments. Edition 1 covers 18 models, 540 attempts and 10 scenarios drawn from more than 50,000 generated attack paths, with results and method published as data files."
 - id: aaronjmars-aeon
   name: "Aeon"
   url: "https://github.com/aaronjmars/aeon"
